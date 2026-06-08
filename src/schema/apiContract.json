@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "StandardError": {
+      "type": "object",
+      "properties": {
+        "error_code": { "type": "string" },
+        "message": { "type": "string" },
+        "request_id": { "type": "string" }
+      },
+      "required": ["error_code", "message", "request_id"],
+      "additionalProperties": false
+    },
+    "TodayResponse": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["OK", "Watch", "Focus"] },
+        "strain": { "type": "number" },
+        "window_id": { "type": "string" },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "sleep": { "type": "number" },
+            "recovery": { "type": "number" },
+            "strain": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "context_sentence": { "type": "string" },
+        "drivers_top3": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+        "strain_source": { "type": "string" }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    },
+    "StaffTodayLayerA": {
+      "type": "object",
+      "properties": {
+        "actor_code": { "type": "string" },
+        "status": { "type": "string", "enum": ["OK", "Watch", "Focus", "MISSING"] },
+        "scores": {
+          "type": ["object", "null"],
+          "properties": {
+            "sleep": { "type": "number" },
+            "recovery": { "type": "number" },
+            "strain": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "last_checkin": { "type": ["string", "null"] }
+      },
+      "required": ["actor_code", "status", "scores", "last_checkin"],
+      "additionalProperties": false
+    },
+    "StaffTodayLayerB": {
+      "type": "object",
+      "properties": {
+        "actor_code": { "type": "string" },
+        "status": { "type": "string", "enum": ["OK", "Watch", "Focus", "MISSING"] },
+        "scores": {
+          "type": ["object", "null"],
+          "properties": {
+            "sleep": { "type": "number" },
+            "recovery": { "type": "number" },
+            "strain": { "type": "number" }
+          },
+          "additionalProperties": false
+        },
+        "last_checkin": { "type": ["string", "null"] },
+        "drivers_top3": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+        "context_sentence": { "type": "string" }
+      },
+      "required": ["actor_code", "status", "scores", "last_checkin"],
+      "additionalProperties": false
+    },
+    "WindowResponse": {
+      "type": "object",
+      "properties": {
+        "window_id": { "type": "string" },
+        "anchor_at": { "type": "string" },
+        "window_start_at": { "type": "string" },
+        "window_end_at": { "type": "string" },
+        "is_active": { "type": "boolean" }
+      },
+      "required": ["window_id", "anchor_at", "window_start_at", "window_end_at", "is_active"],
+      "additionalProperties": false
+    },
+    "CheckinResponse": {
+      "type": "object",
+      "properties": {
+        "success": { "type": "boolean" },
+        "window_id": { "type": "string" }
+      },
+      "required": ["success", "window_id"],
+      "additionalProperties": false
+    },
+    "TrendsResponse": {
+      "type": "object",
+      "properties": {
+        "timeline_list": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["timeline_list"],
+      "additionalProperties": false
+    },
+    "OverrideResponse": {
+      "type": "object",
+      "properties": {
+        "success": { "type": "boolean" },
+        "strain": { "type": "number" }
+      },
+      "required": ["success", "strain"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "teamchiu-dev",
+    "production": "team-chiu-os"
+  },
+  "targets": {},
+  "etags": {}
+}

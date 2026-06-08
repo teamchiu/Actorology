@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- PWA / App Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="background-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ACTOROLOGY" />
+
+    <!-- SEO -->
+    <title>ACTOROLOGY V5 · Cinematic Actor OS</title>
+    <meta name="description" content="Team CHIU Cinematic Performance OS · Optimized for Elite Actors" />
+
+    <!-- Fonts: Preconnect first, then load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
+    </noscript>
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Privacy Shield — Inline CSS for instant render, no FOUC -->
+    <style>
+      #privacy-shield {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background: #000000;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+      #privacy-shield.active {
+        display: flex;
+      }
+      #privacy-shield svg {
+        opacity: 0.22;
+        animation: shield-pulse 2.5s ease-in-out infinite;
+      }
+      #privacy-shield-label {
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.38em;
+        color: rgba(255,255,255,0.18);
+        font-family: 'SF Mono', 'Fira Code', monospace;
+        text-transform: uppercase;
+      }
+      @keyframes shield-pulse {
+        0%, 100% { opacity: 0.22; transform: scale(1); }
+        50%       { opacity: 0.12; transform: scale(0.94); }
+      }
+    </style>
+
+    <!-- 0-Second Privacy Shield Script — Activates before React loads -->
+    <script>
+      (function() {
+        var shield = document.getElementById('privacy-shield');
+        function showShield() {
+          if (shield) shield.classList.add('active');
+        }
+        function hideShield() {
+          if (shield) shield.classList.remove('active');
+        }
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden) showShield();
+          else hideShield();
+        });
+        window.addEventListener('blur', showShield);
+        window.addEventListener('focus', hideShield);
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Privacy Shield Overlay -->
+    <div id="privacy-shield" role="presentation" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L3 6.5V12C3 16.5 7.02 20.74 12 22C16.98 20.74 21 16.5 21 12V6.5L12 2Z" fill="white" fill-opacity="0.9"/>
+        <path d="M9 12L11 14L15 10" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div id="privacy-shield-label">PRIVATE</div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function isStaff() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved' &&
+        (
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'staff' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        );
+    }
+    function isApproved() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
+    }
+    function isActor() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'actor';
+    }
+    function hasProductionAccess(productionId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds is list &&
+        productionId in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds;
+    }
+    function ownHealthRecord(actorId) {
+      return isSignedIn() &&
+        request.auth.uid == actorId &&
+        request.resource.data.actorId == request.auth.uid &&
+        request.resource.data.productionIds is list &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds is list &&
+        request.resource.data.productionIds.hasOnly(get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds);
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && (
+        (request.auth.uid == userId && (
+          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+          resource.data.status == 'pending' ||
+          (
+            resource.data.status == 'approved' &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeProductionId', 'updatedAt']) &&
+            request.resource.data.activeProductionId in resource.data.productionIds
+          )
+        )) || 
+        isAdmin()
+      );
+      // SUPREME ADMIN DELETE PERMISSION
+      allow delete: if isAdmin();
+    }
+
+    // Performance data (Check-ins)
+    match /checkins/{checkinId} {
+      allow read: if isSignedIn() && (
+        resource == null ||
+        (resource.data.userId == request.auth.uid && hasProductionAccess(resource.data.productionId))
+      );
+      allow create: if isApproved() &&
+        isActor() &&
+        request.resource.data.userId == request.auth.uid &&
+        hasProductionAccess(request.resource.data.productionId);
+      allow update: if isAdmin() || (
+        isApproved() &&
+        isActor() &&
+        resource.data.userId == request.auth.uid &&
+        hasProductionAccess(resource.data.productionId) &&
+        request.resource.data.productionId == resource.data.productionId
+      );
+      // SUPREME ADMIN DELETE PERMISSION
+      allow delete: if isAdmin();
+    }
+
+    // Longitudinal actor health records: injury history, care plans, treatment log, rehab progress.
+    match /actor_health_records/{actorId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == actorId ||
+        isAdmin()
+      );
+      allow create, update: if isSignedIn() && (
+        ownHealthRecord(actorId) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+    
+    // Default deny
+    match /{path=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
