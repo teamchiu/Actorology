@@ -30,13 +30,22 @@ node-v*-win-x64/
 build_*.txt
 deploy_log*.txt
 diag*.txt
+diag*.mjs
 probe*.txt
+probe*.js
+probe*.mjs
 ssot_test.txt
 staff_proof.txt
 tsc_errors*.txt
 verdict.txt
+verdict*.mjs
 vitest*_output.txt
 vitest_verbose.txt
+verify*.js
+test_api*.mjs
+firebase_use.txt
+mcp-launcher.ps1
+strip_bg.js
 
 # Scratch and duplicate local workspaces
 scratch/
