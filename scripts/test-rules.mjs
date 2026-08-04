@@ -4,10 +4,12 @@ import { getAuth as getAdminAuth } from 'firebase-admin/auth';
 import { initializeApp as initClientApp } from 'firebase/app';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { getAuth, connectAuthEmulator, signInWithCustomToken, signOut } from 'firebase/auth';
+import { connectStorageEmulator, getBytes, getStorage, ref, uploadBytes } from 'firebase/storage';
 
 const PROJECT_ID = 'team-chiu-os';
 const FIRESTORE_PORT = Number(process.env.FIRESTORE_TEST_PORT || 8080);
 const AUTH_PORT = Number(process.env.AUTH_TEST_PORT || 9099);
+const STORAGE_PORT = Number(process.env.STORAGE_TEST_PORT || 9199);
 
 // Setup Admin
 process.env.FIRESTORE_EMULATOR_HOST = `127.0.0.1:${FIRESTORE_PORT}`;
@@ -17,11 +19,17 @@ const adminDb = getAdminFirestore(adminApp);
 const adminAuth = getAdminAuth(adminApp);
 
 // Setup Client App
-const clientApp = initClientApp({ projectId: PROJECT_ID, apiKey: 'fake-api-key' });
+const clientApp = initClientApp({
+  projectId: PROJECT_ID,
+  apiKey: 'fake-api-key',
+  storageBucket: `${PROJECT_ID}.appspot.com`,
+});
 const clientDb = getFirestore(clientApp);
 connectFirestoreEmulator(clientDb, '127.0.0.1', FIRESTORE_PORT);
 const clientAuth = getAuth(clientApp);
 connectAuthEmulator(clientAuth, `http://127.0.0.1:${AUTH_PORT}`);
+const clientStorage = getStorage(clientApp);
+connectStorageEmulator(clientStorage, '127.0.0.1', STORAGE_PORT);
 
 async function setupData() {
   console.log('Setting up mock data...');
@@ -136,6 +144,29 @@ async function setReq(path, data, uid) {
   }
 }
 
+async function storageReq(path, uid, action = 'read') {
+  if (uid) {
+    const customToken = await adminAuth.createCustomToken(uid);
+    await signInWithCustomToken(clientAuth, customToken);
+  } else {
+    await signOut(clientAuth);
+  }
+
+  try {
+    const objectRef = ref(clientStorage, path);
+    if (action === 'write') {
+      await uploadBytes(objectRef, new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), { contentType: 'image/jpeg' });
+    } else {
+      await getBytes(objectRef);
+    }
+    return 'ALLOWED';
+  } catch (err) {
+    if (err?.code === 'storage/unauthorized' || err?.status_ === 403 || err?.status === 403) return 'DENIED';
+    console.error('Unexpected Storage rules error:', err?.code || 'UNKNOWN');
+    return 'ERROR';
+  }
+}
+
 async function runTests() {
   await setupData();
   console.log('\n--- Running Tests ---\n');
@@ -201,6 +232,13 @@ async function runTests() {
   await test("20i. actor cannot forge a mission completion", setReq('actor_growth/actorA/events/2026-06-26', {
     actorId: 'actorA', date: '2026-06-26', missionId: 'breathing',
   }, 'actorA'), 'DENIED');
+
+  // Storage avatar isolation: owner-only until a server-mediated delivery path exists.
+  await test("20j. actor A can write own avatar", storageReq('profile_photos/actorA/avatar.jpg', 'actorA', 'write'), 'ALLOWED');
+  await test("20k. actor A can read own avatar", storageReq('profile_photos/actorA/avatar.jpg', 'actorA'), 'ALLOWED');
+  await test("20l. actor B cannot read actor A avatar", storageReq('profile_photos/actorA/avatar.jpg', 'actorB'), 'DENIED');
+  await test("20m. unauthenticated user cannot read actor A avatar", storageReq('profile_photos/actorA/avatar.jpg', null), 'DENIED');
+  await test("20n. unscoped staff cannot read actor A avatar", storageReq('profile_photos/actorA/avatar.jpg', 'staff1'), 'DENIED');
 
   // ----- 6. Retired invitations & pending checks -----
   const legacyInvitationId = 'retired_' + Date.now();

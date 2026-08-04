@@ -55,11 +55,9 @@ service cloud.firestore {
 
     // User profiles
     match /users/{userId} {
-      allow read: if isSignedIn() && (
-        request.auth.uid == userId ||
-        isAdmin() ||
-        (isStaff() && sharesProduction(resource.data.productionIds))
-      );
+      // Full profiles may contain owner-only avatar download references.
+      // TEAM CHIU roster access must use the sanitized Functions boundary.
+      allow read: if isSignedIn() && request.auth.uid == userId;
       allow create: if isSignedIn() && request.auth.uid == userId &&
                     request.resource.data.role == 'actor' &&
                     (request.resource.data.requestedRole == 'actor' || request.resource.data.requestedRole == 'staff') &&

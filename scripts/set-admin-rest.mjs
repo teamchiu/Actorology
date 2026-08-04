@@ -30,7 +30,7 @@ if (!getApps().length) {
   if (keyPath) {
     const svc = JSON.parse(readFileSync(keyPath, 'utf8'));
     initializeApp({ credential: cert(svc), projectId: PROJECT_ID });
-    console.log(`✅ 서비스 계정 키 사용: ${keyPath}`);
+    console.log('✅ 서비스 계정 자격 증명 사용');
   } else {
     const { applicationDefault } = await import('firebase-admin/app');
     initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
@@ -43,7 +43,7 @@ const authAdmin = getAuth();
 
 async function run() {
   console.log(`\n🔧 총 관리자 설정 시작`);
-  console.log(`   대상: ${TARGET_EMAIL} (UID: ${TARGET_UID})\n`);
+  console.log('   대상 계정 확인 완료\n');
 
   // 1. Custom Claims 설정
   await authAdmin.setCustomUserClaims(TARGET_UID, { role: 'admin' });
@@ -87,8 +87,7 @@ async function run() {
   // 5. 결과 확인
   const snap = await userRef.get();
   const data = snap.data();
-  console.log('\n📄 최종 Firestore 문서:');
-  console.log(JSON.stringify(data, null, 2));
+  console.log('\n📄 Firestore 문서 갱신 확인:', { exists: Boolean(data), role: data?.role, status: data?.status });
 
   console.log(`
 ╔══════════════════════════════════════════════════╗

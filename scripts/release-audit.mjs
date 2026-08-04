@@ -8,7 +8,7 @@ const baseUrl = process.env.ACTOROLOGY_WEB_URL || 'http://127.0.0.1:5173';
 const apiBase = process.env.ACTOROLOGY_API_URL || 'http://127.0.0.1:5001/team-chiu-os/asia-northeast3/api';
 const authBase = process.env.ACTOROLOGY_AUTH_URL || 'http://127.0.0.1:9099';
 const productionId = process.env.ACTOROLOGY_PRODUCTION_ID || 'DEMO_FILM_01';
-const password = process.env.ACTOROLOGY_DEMO_PASSWORD || 'ActorologyDemo123!';
+const password = process.env.ACTOROLOGY_DEMO_PASSWORD || '';
 const requestTimeoutMs = Number(process.env.ACTOROLOGY_AUDIT_TIMEOUT_MS || 10000);
 
 const demoAccounts = {
@@ -19,6 +19,10 @@ const demoAccounts = {
 };
 
 const localAudit = /^(https?:\/\/)?(127\.0\.0\.1|localhost)(:|\/)/.test(apiBase);
+
+if (!password) {
+  throw new Error('ACTOROLOGY_DEMO_PASSWORD is required for the local release audit.');
+}
 
 const scanRoots = [
   'src/routes/admin',

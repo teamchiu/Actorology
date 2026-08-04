@@ -9,7 +9,7 @@ const useEmulator = args.has('--emulator') || !useProd;
 const dryRun = args.has('--dry-run');
 const projectId = useProd ? process.env.GCLOUD_PROJECT || process.env.FIREBASE_PROJECT_ID || 'team-chiu-os' : 'team-chiu-os';
 const productionId = 'DEMO_FILM_01';
-const password = 'ActorologyDemo123!';
+const password = process.env.ACTOROLOGY_DEMO_PASSWORD || '';
 
 if (useProd && !dryRun && process.env.ALLOW_DEMO_PROD_SEED !== 'I_UNDERSTAND_THIS_WRITES_DEMO_DATA') {
   throw new Error('Production demo seeding is blocked. Set ALLOW_DEMO_PROD_SEED=I_UNDERSTAND_THIS_WRITES_DEMO_DATA to continue intentionally.');
@@ -315,9 +315,13 @@ async function main() {
   }
 
   if (dryRun) {
-    users.forEach((user) => log(`${user.role}: ${user.email} / ${password}`));
+    users.forEach((user) => log(`${user.role}: synthetic account configured`));
     log(`Production: ${productionId}`);
     return;
+  }
+
+  if (!password) {
+    throw new Error('ACTOROLOGY_DEMO_PASSWORD is required. The password is never printed.');
   }
 
   const app = initializeApp({ projectId });
@@ -450,7 +454,7 @@ async function main() {
   }, { merge: true });
 
   log('Demo accounts');
-  users.forEach((user) => log(`${user.role.padEnd(5)} ${user.email} / ${password}`));
+  users.forEach((user) => log(`${user.role.padEnd(5)} synthetic account ready`));
   log(`Production seeded: ${productionId}`);
 }
 

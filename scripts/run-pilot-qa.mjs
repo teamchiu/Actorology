@@ -4,8 +4,12 @@ import path from 'node:path';
 import { chromium, devices } from '@playwright/test';
 
 const baseUrl = process.env.ACTOROLOGY_WEB_URL || 'http://127.0.0.1:5173';
-const password = process.env.ACTOROLOGY_DEMO_PASSWORD || 'ActorologyDemo123!';
+const password = process.env.ACTOROLOGY_DEMO_PASSWORD || '';
 const screenshotDir = path.join(process.cwd(), 'docs', 'qa', 'screenshots');
+
+if (!password) {
+  throw new Error('ACTOROLOGY_DEMO_PASSWORD is required for local pilot QA.');
+}
 
 const accounts = {
   actor: 'demo.actor.ready@actorology.local',

@@ -32,7 +32,7 @@ if (!admin.apps.length) {
       credential: admin.credential.cert(serviceAccount),
       projectId: PROJECT_ID,
     });
-    console.log(`✅ 서비스 계정 키 사용: ${keyPath}`);
+    console.log('✅ 서비스 계정 자격 증명 사용');
   } else {
     // Firebase CLI 로그인 후 Application Default Credentials 사용
     admin.initializeApp({
@@ -47,15 +47,14 @@ const authClient = admin.auth();
 const db = admin.firestore();
 
 async function setAdmin() {
-  console.log(`\n🔧 ${TARGET_EMAIL} → admin 설정 시작\n`);
+  console.log('\n🔧 admin 설정 시작\n');
 
   // 1. Firebase Auth에서 사용자 찾기
   let uid;
   try {
     const user = await authClient.getUserByEmail(TARGET_EMAIL);
     uid = user.uid;
-    console.log(`✅ Auth 계정 발견: UID = ${uid}`);
-    console.log(`   이름: ${user.displayName || '(없음)'}, 이메일: ${user.email}`);
+    console.log('✅ Auth 계정 발견');
 
     // displayName 업데이트
     if (user.displayName !== DISPLAY_NAME) {
@@ -64,7 +63,7 @@ async function setAdmin() {
     }
   } catch (err) {
     if (err.code === 'auth/user-not-found') {
-      console.error(`❌ ${TARGET_EMAIL} 계정이 Firebase Auth에 없습니다.`);
+      console.error('❌ 대상 계정이 Firebase Auth에 없습니다.');
       console.error('   먼저 앱에서 회원가입을 완료해 주세요.');
       process.exit(1);
     }

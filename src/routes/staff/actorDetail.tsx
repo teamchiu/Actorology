@@ -473,7 +473,7 @@ export default function StaffActorDetailPage() {
 
         <section className="staff-actor-hero staff-actor-overview">
           <article className="staff-actor-profile-tile">
-            <Avatar src={actor.photoURL} name={actor.actorName} />
+            <Avatar name={actor.actorName} />
             <div>
               <div className="staff-badge-row">
                 <SceneBadge tone={actionTone}>{actionLabelKo[actor.metrics.actionLevel]}</SceneBadge>
