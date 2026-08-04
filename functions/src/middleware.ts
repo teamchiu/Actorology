@@ -133,6 +133,14 @@ export function setupErrorHandler(app: express.Express) {
       status = 401;
       errorCode = '401';
       publicMessage = 'UNAUTHORIZED';
+    } else if (
+      err.message === 'CONSENT_REQUIRED' ||
+      err.message === 'CONSENT_VERSION_MISMATCH' ||
+      err.message === 'CONSENT_INVALID'
+    ) {
+      status = 403;
+      errorCode = err.message;
+      publicMessage = err.message;
     } else if (err.status === 403 || err.message === 'FORBIDDEN') {
       status = 403;
       errorCode = '403';

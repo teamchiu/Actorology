@@ -17,6 +17,7 @@ import {
 } from '../scienceEngine';
 import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
 import type { RequesterProfile, GrowthMissionCompletion, GrowthMissionId, WeeklyGrowthGoal } from '../types';
+import { REQUIRED_SERVICE_CONSENT_VERSION, validateRequiredServiceConsent } from '../serviceConsent';
 
 export const meRouter = Router();
 
@@ -63,11 +64,20 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
     const requestedProductionId = typeof req.body.productionId === 'string'
       ? req.body.productionId.trim()
       : '';
-    const productionId = requesterProfile.productionIds.includes(requestedProductionId)
-      ? requestedProductionId
-      : requesterProfile.productionIds[0];
-    if (!productionId) {
+    if (!requestedProductionId || !requesterProfile.productionIds.includes(requestedProductionId)) {
       const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      next(err);
+      return;
+    }
+    const productionId = requestedProductionId;
+
+    const consentSnap = await db().doc(
+      `users/${actorId}/consents/${REQUIRED_SERVICE_CONSENT_VERSION}`,
+    ).get();
+    const consentError = validateRequiredServiceConsent(consentSnap.exists ? consentSnap.data() : null);
+    if (consentError) {
+      const err = new Error(consentError);
       (err as Error & { status?: number }).status = 403;
       next(err);
       return;

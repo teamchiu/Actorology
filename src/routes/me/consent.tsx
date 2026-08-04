@@ -63,7 +63,7 @@ export default function ConsentScreen() {
 
   function handleDecline() {
     alert(t('consent.decline_alert'));
-    navigate('/me/flow', { replace: true });
+    navigate('/me/today', { replace: true });
   }
 
   return (

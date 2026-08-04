@@ -8,7 +8,7 @@ import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useOfflineQueueStore } from '../../stores/useOfflineQueueStore';
 import { submitDailyCheck } from '../../services/checkinSubmission';
 import { getApiErrorDetails } from '../../api/apiClient';
-import { getTodayMetricsCache, getTodayStr, saveTodayMetricsCache } from '../../utils/storage';
+import { clearActorSessionCaches, getTodayMetricsCache, getTodayStr, saveTodayMetricsCache } from '../../utils/storage';
 import { useI18nStore, useT } from '../../i18n';
 import { firebaseService } from '../../services/firebaseService';
 import { createInitialCheckinAnswers } from '../../utils/checkinInitialState';
@@ -382,6 +382,13 @@ export default function CheckinPage() {
       }
     } catch (error) {
       const apiError = getApiErrorDetails(error);
+      if (apiError && ['CONSENT_REQUIRED', 'CONSENT_VERSION_MISMATCH', 'CONSENT_INVALID'].includes(apiError.code)) {
+        clearActorSessionCaches(user.uid, prodId);
+        await useOfflineQueueStore.getState().clearQueueForUser(user.uid);
+        useCheckinDraftStore.getState().clearDraft();
+        navigate('/me/consent', { replace: true });
+        return;
+      }
       if (apiError && (apiError.status === 409 || apiError.code === 'DAILY_CHECK_ALREADY_EXISTS' || apiError.message === 'DAILY_CHECK_ALREADY_EXISTS')) {
         useCheckinDraftStore.getState().clearDraft();
         setTodayLocked(true);
