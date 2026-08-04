@@ -186,6 +186,26 @@
       "sha256": "227f566e7f9eeea4a34fb388bdaf33d141a61b251ea7929e0841039fb33bb30d"
     },
     {
+      "document_id": "HUMAN-APPROVAL-003",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-003_v1.0.0_Step-1-Master-Registry.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "b91a51e0156b078a6f430c05be31b54279a84f1f092c6875195eea55db2b23e8"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-004",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-004_v1.0.0_Step-1-Documentation-Governance-Correction.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "3594ba85cd58a11c9b69c67291dd6d5a062e1c48224b0120545589950c0014cb"
+    },
+    {
       "document_id": "OWNER-DECISION-001",
       "version": "1.0.0",
       "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
@@ -203,7 +223,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "7f78744d5d871e344c579520196b42194fe008b900e464b156f8a7d08a3cf046"
+      "sha256": "038578fe5fc2b5a97f606742fe6d1aef674b6a97afe30539ba6fa4af075fab22"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -303,7 +323,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "a725e07c890fe798a777d3c98210b0e9e46fbc35005f522e17aaf2b9c4d3a2e0"
+      "sha256": "c0b253e2c770ebbf60fbfc77a6e499796ce3cc40e205fd95bfb0158df8b696fe"
     },
     {
       "document_id": "QUESTIONNAIRE",
