@@ -1,0 +1,18 @@
+{
+  "kind": "CLIENT_SUBMISSION",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "submissionId": "synthetic-invalid-union",
+  "requestedProjectId": "synthetic-project-alpha",
+  "questionnaireVersion": "ASDC-Q-0.1",
+  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+  "responses": [
+    {
+      "questionId": "ASDC-FAT-01",
+      "fieldName": "fatigue_current",
+      "responseState": "ANSWERED",
+      "value": 5,
+      "missingCode": "DK_DONT_KNOW"
+    }
+  ]
+}

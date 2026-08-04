@@ -1,0 +1,18 @@
+{
+  "kind": "DIRECT_SUPPORT_REQUEST_DRAFT",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "eventId": "synthetic-invalid-support-no",
+  "requestedProjectId": "synthetic-project-alpha",
+  "operationalDayId": "synthetic-day-001",
+  "sourceSubmissionId": null,
+  "clientCreatedAt": "2030-01-01T01:03:00.000Z",
+  "responses": [
+    {
+      "questionId": "ASDC-SUP-01",
+      "fieldName": "support_request_status",
+      "responseState": "ANSWERED",
+      "value": "NO"
+    }
+  ]
+}

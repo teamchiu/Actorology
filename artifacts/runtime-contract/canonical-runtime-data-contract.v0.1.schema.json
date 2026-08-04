@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://actorology.local/contracts/canonical-runtime-data-contract.v0.1.schema.json",
+  "title": "Actorlogy Canonical Runtime Data Contract",
+  "description": "Transport-neutral static contract. It is not connected to runtime, Firebase, Firestore, or production.",
+  "x-actorology": {
+    "contractId": "ARDC-001",
+    "contractVersion": "ARDC-0.1-DRAFT",
+    "status": "STATIC_CONTRACT_ONLY",
+    "registryId": "AMR-001",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "registrySource": "shared/measurement-registry/master-registry.json",
+    "runtimeIntegrationAuthorized": false,
+    "firestoreWriteAuthorized": false,
+    "endpointIntegrationAuthorized": false,
+    "migrationAuthorized": false,
+    "productionDataAuthorized": false,
+    "authorityMatrix": [
+      {
+        "field": "requestedProjectId",
+        "authority": "CLIENT_CLAIM_UNTRUSTED_SERVER_VERIFIED",
+        "clientWritable": true
+      },
+      {
+        "field": "clientSubmittedAt",
+        "authority": "CLIENT_METADATA_NOT_SERVER_TIME",
+        "clientWritable": true
+      },
+      {
+        "field": "actorId",
+        "authority": "SERVER_FROM_FIREBASE_AUTH",
+        "clientWritable": false
+      },
+      {
+        "field": "projectId",
+        "authority": "SERVER_AFTER_MEMBERSHIP_VERIFICATION",
+        "clientWritable": false
+      },
+      {
+        "field": "consentVerified",
+        "authority": "SERVER_AFTER_SERVICE_CONSENT_VERIFICATION",
+        "clientWritable": false
+      },
+      {
+        "field": "membershipVerified",
+        "authority": "SERVER_AFTER_PROJECT_MEMBERSHIP_VERIFICATION",
+        "clientWritable": false
+      },
+      {
+        "field": "receivedAt",
+        "authority": "SERVER_TIMESTAMP",
+        "clientWritable": false
+      },
+      {
+        "field": "recordId",
+        "authority": "SERVER_ASSIGNED",
+        "clientWritable": false
+      }
+    ],
+    "clientForbiddenAuthorityFields": [
+      "actorId",
+      "projectId",
+      "authUid",
+      "role",
+      "email",
+      "consentAccepted",
+      "consentVerified",
+      "membershipVerified",
+      "receivedAt",
+      "serverTimestamp",
+      "recordId",
+      "identitySource"
+    ],
+    "prohibitedOutcomeFields": [
+      "score",
+      "readiness",
+      "readinessScore",
+      "recoveryScore",
+      "risk",
+      "riskScore",
+      "injuryRisk",
+      "injuryProbability",
+      "prediction",
+      "forecast",
+      "fitToShoot",
+      "shootingClearance",
+      "statusColor",
+      "actorRanking"
+    ]
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/clientSubmission"
+    },
+    {
+      "$ref": "#/$defs/directSupportRequestDraft"
+    },
+    {
+      "$ref": "#/$defs/serverRecord"
+    },
+    {
+      "$ref": "#/$defs/bodyRegionEventDraft"
+    }
+  ],
+  "$defs": {
+    "answeredResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionId",
+        "fieldName",
+        "responseState",
+        "value"
+      ],
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fieldName": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "maxLength": 128
+        },
+        "responseState": {
+          "const": "ANSWERED"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ]
+        }
+      }
+    },
+    "missingResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionId",
+        "fieldName",
+        "responseState",
+        "missingCode"
+      ],
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fieldName": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "maxLength": 128
+        },
+        "responseState": {
+          "const": "MISSING"
+        },
+        "missingCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "maxLength": 64
+        }
+      }
+    },
+    "response": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answeredResponse"
+        },
+        {
+          "$ref": "#/$defs/missingResponse"
+        }
+      ]
+    },
+    "bodyRegionAnswered": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "eventId",
+        "questionId",
+        "fieldName",
+        "bodyRegionDictionaryVersion",
+        "responseState",
+        "regionCode",
+        "laterality"
+      ],
+      "properties": {
+        "kind": {
+          "const": "BODY_REGION_EVENT_DRAFT"
+        },
+        "eventId": {
+          "$ref": "#/$defs/localId"
+        },
+        "questionId": {
+          "const": "ASDC-PHY-02"
+        },
+        "fieldName": {
+          "const": "body_region_events"
+        },
+        "bodyRegionDictionaryVersion": {
+          "const": "ABR-DICT-0.1"
+        },
+        "responseState": {
+          "const": "ANSWERED"
+        },
+        "regionCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]{1,63}$"
+        },
+        "laterality": {
+          "enum": [
+            "LEFT",
+            "RIGHT",
+            "MIDLINE",
+            "NOT_APPLICABLE",
+            "UNSPECIFIED"
+          ]
+        }
+      }
+    },
+    "bodyRegionMissing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "eventId",
+        "questionId",
+        "fieldName",
+        "bodyRegionDictionaryVersion",
+        "responseState",
+        "missingCode"
+      ],
+      "properties": {
+        "kind": {
+          "const": "BODY_REGION_EVENT_DRAFT"
+        },
+        "eventId": {
+          "$ref": "#/$defs/localId"
+        },
+        "questionId": {
+          "const": "ASDC-PHY-02"
+        },
+        "fieldName": {
+          "const": "body_region_events"
+        },
+        "bodyRegionDictionaryVersion": {
+          "const": "ABR-DICT-0.1"
+        },
+        "responseState": {
+          "const": "MISSING"
+        },
+        "missingCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "maxLength": 64
+        }
+      }
+    },
+    "bodyRegionEventDraft": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/bodyRegionAnswered"
+        },
+        {
+          "$ref": "#/$defs/bodyRegionMissing"
+        }
+      ]
+    },
+    "clientSubmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "contractVersion",
+        "registryVersion",
+        "submissionId",
+        "requestedProjectId",
+        "questionnaireVersion",
+        "clientSubmittedAt",
+        "responses"
+      ],
+      "properties": {
+        "kind": {
+          "const": "CLIENT_SUBMISSION"
+        },
+        "contractVersion": {
+          "const": "ARDC-0.1-DRAFT"
+        },
+        "registryVersion": {
+          "const": "AMR-1.0-DRAFT"
+        },
+        "submissionId": {
+          "$ref": "#/$defs/localId"
+        },
+        "requestedProjectId": {
+          "$ref": "#/$defs/projectClaim"
+        },
+        "questionnaireVersion": {
+          "enum": [
+            "ASDC-Q-0.1",
+            "APEX-Q-0.1"
+          ]
+        },
+        "clientSubmittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "responses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/response"
+          }
+        },
+        "bodyRegionEvents": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/bodyRegionEventDraft"
+          }
+        }
+      }
+    },
+    "directSupportRequestDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "contractVersion",
+        "registryVersion",
+        "eventId",
+        "requestedProjectId",
+        "operationalDayId",
+        "sourceSubmissionId",
+        "clientCreatedAt",
+        "responses"
+      ],
+      "properties": {
+        "kind": {
+          "const": "DIRECT_SUPPORT_REQUEST_DRAFT"
+        },
+        "contractVersion": {
+          "const": "ARDC-0.1-DRAFT"
+        },
+        "registryVersion": {
+          "const": "AMR-1.0-DRAFT"
+        },
+        "eventId": {
+          "$ref": "#/$defs/localId"
+        },
+        "requestedProjectId": {
+          "$ref": "#/$defs/projectClaim"
+        },
+        "operationalDayId": {
+          "$ref": "#/$defs/localId"
+        },
+        "sourceSubmissionId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/localId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clientCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "responses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/response"
+          }
+        }
+      }
+    },
+    "serverRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "contractVersion",
+        "registryVersion",
+        "recordId",
+        "actorId",
+        "projectId",
+        "identitySource",
+        "membershipVerified",
+        "consentVerified",
+        "receivedAt",
+        "clientPayload"
+      ],
+      "properties": {
+        "kind": {
+          "const": "SERVER_RECORD"
+        },
+        "contractVersion": {
+          "const": "ARDC-0.1-DRAFT"
+        },
+        "registryVersion": {
+          "const": "AMR-1.0-DRAFT"
+        },
+        "recordId": {
+          "$ref": "#/$defs/serverId"
+        },
+        "actorId": {
+          "$ref": "#/$defs/serverId"
+        },
+        "projectId": {
+          "$ref": "#/$defs/serverId"
+        },
+        "identitySource": {
+          "const": "FIREBASE_AUTH"
+        },
+        "membershipVerified": {
+          "const": true
+        },
+        "consentVerified": {
+          "const": true
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "clientPayload": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/clientSubmission"
+            },
+            {
+              "$ref": "#/$defs/directSupportRequestDraft"
+            }
+          ]
+        }
+      }
+    },
+    "localId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
+    },
+    "serverId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
+    },
+    "projectClaim": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
+    }
+  }
+}

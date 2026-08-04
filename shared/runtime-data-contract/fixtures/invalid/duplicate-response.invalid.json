@@ -1,0 +1,23 @@
+{
+  "kind": "CLIENT_SUBMISSION",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "submissionId": "synthetic-invalid-duplicate",
+  "requestedProjectId": "synthetic-project-alpha",
+  "questionnaireVersion": "ASDC-Q-0.1",
+  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+  "responses": [
+    {
+      "questionId": "ASDC-SLP-02",
+      "fieldName": "sleep_quality",
+      "responseState": "ANSWERED",
+      "value": 4
+    },
+    {
+      "questionId": "ASDC-SLP-02",
+      "fieldName": "sleep_quality",
+      "responseState": "ANSWERED",
+      "value": 3
+    }
+  ]
+}

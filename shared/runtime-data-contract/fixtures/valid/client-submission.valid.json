@@ -1,0 +1,35 @@
+{
+  "kind": "CLIENT_SUBMISSION",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "submissionId": "synthetic-submission-001",
+  "requestedProjectId": "synthetic-project-alpha",
+  "questionnaireVersion": "ASDC-Q-0.1",
+  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+  "responses": [
+    {
+      "questionId": "ASDC-SLP-01",
+      "fieldName": "sleep_duration_min",
+      "responseState": "ANSWERED",
+      "value": 480
+    },
+    {
+      "questionId": "ASDC-FAT-01",
+      "fieldName": "fatigue_current",
+      "responseState": "MISSING",
+      "missingCode": "DK_DONT_KNOW"
+    }
+  ],
+  "bodyRegionEvents": [
+    {
+      "kind": "BODY_REGION_EVENT_DRAFT",
+      "eventId": "synthetic-body-event-001",
+      "questionId": "ASDC-PHY-02",
+      "fieldName": "body_region_events",
+      "bodyRegionDictionaryVersion": "ABR-DICT-0.1",
+      "responseState": "ANSWERED",
+      "regionCode": "SYNTHETIC_REGION_01",
+      "laterality": "UNSPECIFIED"
+    }
+  ]
+}

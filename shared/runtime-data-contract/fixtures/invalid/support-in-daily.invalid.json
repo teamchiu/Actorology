@@ -1,0 +1,17 @@
+{
+  "kind": "CLIENT_SUBMISSION",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "submissionId": "synthetic-invalid-support-in-daily",
+  "requestedProjectId": "synthetic-project-alpha",
+  "questionnaireVersion": "ASDC-Q-0.1",
+  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+  "responses": [
+    {
+      "questionId": "ASDC-SUP-01",
+      "fieldName": "support_request_status",
+      "responseState": "ANSWERED",
+      "value": "YES"
+    }
+  ]
+}

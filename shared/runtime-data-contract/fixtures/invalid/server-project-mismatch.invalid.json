@@ -1,0 +1,29 @@
+{
+  "kind": "SERVER_RECORD",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "recordId": "synthetic-invalid-project-record",
+  "actorId": "synthetic-actor-001",
+  "projectId": "synthetic-project-beta",
+  "identitySource": "FIREBASE_AUTH",
+  "membershipVerified": true,
+  "consentVerified": true,
+  "receivedAt": "2030-01-01T01:02:04.000Z",
+  "clientPayload": {
+    "kind": "CLIENT_SUBMISSION",
+    "contractVersion": "ARDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "submissionId": "synthetic-invalid-project-payload",
+    "requestedProjectId": "synthetic-project-alpha",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SLP-02",
+        "fieldName": "sleep_quality",
+        "responseState": "ANSWERED",
+        "value": 4
+      }
+    ]
+  }
+}

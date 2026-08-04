@@ -1,0 +1,18 @@
+{
+  "kind": "CLIENT_SUBMISSION",
+  "contractVersion": "ARDC-0.1-DRAFT",
+  "registryVersion": "AMR-1.0-DRAFT",
+  "submissionId": "synthetic-invalid-prediction",
+  "requestedProjectId": "synthetic-project-alpha",
+  "questionnaireVersion": "ASDC-Q-0.1",
+  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
+  "prediction": "SYNTHETIC_PROHIBITED_VALUE",
+  "responses": [
+    {
+      "questionId": "ASDC-SLP-01",
+      "fieldName": "sleep_duration_min",
+      "responseState": "ANSWERED",
+      "value": 480
+    }
+  ]
+}

@@ -22,7 +22,10 @@
     "qa:pilot": "node scripts/run-pilot-qa.mjs",
     "registry:validate": "node scripts/registry-validate.mjs",
     "registry:export": "node scripts/registry-export.mjs",
-    "registry:check-drift": "node scripts/registry-export.mjs --check"
+    "registry:check-drift": "node scripts/registry-export.mjs --check",
+    "runtime-contract:export": "node scripts/runtime-contract-export.mjs",
+    "runtime-contract:check-drift": "node scripts/runtime-contract-export.mjs --check",
+    "runtime-contract:validate": "node scripts/runtime-contract-validate.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",
