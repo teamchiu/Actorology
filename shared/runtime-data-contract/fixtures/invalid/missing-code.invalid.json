@@ -1,17 +1,28 @@
 {
-  "kind": "CLIENT_SUBMISSION",
-  "contractVersion": "ARDC-0.1-DRAFT",
-  "registryVersion": "AMR-1.0-DRAFT",
-  "submissionId": "synthetic-invalid-missing",
-  "requestedProjectId": "synthetic-project-alpha",
-  "questionnaireVersion": "ASDC-Q-0.1",
-  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
-  "responses": [
-    {
-      "questionId": "ASDC-SLP-01",
-      "fieldName": "sleep_duration_min",
-      "responseState": "MISSING",
-      "missingCode": "DK_DONT_KNOW"
-    }
-  ]
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "MISSING_CODE_NOT_ALLOWED",
+    "expectedRule": "REGISTERED_MISSING_CODE",
+    "description": "Missing code is not approved for the question."
+  },
+  "document": {
+    "kind": "CLIENT_SUBMISSION",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "submissionId": "synthetic_submission_001",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-morning-0001",
+    "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "responseState": "MISSING",
+        "missingCode": "DK_DONT_KNOW"
+      }
+    ]
+  }
 }

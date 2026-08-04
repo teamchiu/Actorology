@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "BODY_REGION_CODE_NOT_APPROVED",
+    "expectedRule": "ABR_DICT_CLOSED_ENUM",
+    "description": "Diagnostic body code is not approved."
+  },
+  "document": {
+    "kind": "BODY_REGION_EVENT_DRAFT",
+    "eventId": "synthetic_body_001",
+    "questionId": "ASDC-PHY-02",
+    "fieldName": "body_region_events",
+    "bodyRegionDictionaryVersion": "ABR-DICT-0.1",
+    "responseState": "ANSWERED",
+    "regionCode": "INJURY_ACL",
+    "laterality": "LEFT"
+  }
+}

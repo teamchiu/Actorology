@@ -1,18 +1,53 @@
 {
-  "kind": "CLIENT_SUBMISSION",
-  "contractVersion": "ARDC-0.1-DRAFT",
-  "registryVersion": "AMR-1.0-DRAFT",
-  "submissionId": "synthetic-invalid-risk",
-  "requestedProjectId": "synthetic-project-alpha",
-  "questionnaireVersion": "ASDC-Q-0.1",
-  "clientSubmittedAt": "2030-01-01T01:02:03.000Z",
-  "risk": "SYNTHETIC_PROHIBITED_VALUE",
-  "responses": [
-    {
-      "questionId": "ASDC-SLP-01",
-      "fieldName": "sleep_duration_min",
-      "responseState": "ANSWERED",
-      "value": 480
-    }
-  ]
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "PROHIBITED_OUTCOME_FIELD",
+    "expectedRule": "NO_SCORE_RISK_PREDICTION",
+    "description": "Risk output is prohibited."
+  },
+  "document": {
+    "kind": "CLIENT_SUBMISSION",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "submissionId": "synthetic_submission_001",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-morning-0001",
+    "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "responseState": "ANSWERED",
+        "value": 480
+      },
+      {
+        "questionId": "ASDC-SLP-02",
+        "fieldName": "sleep_quality",
+        "responseState": "ANSWERED",
+        "value": 4
+      },
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "ANSWERED",
+        "value": 3
+      },
+      {
+        "questionId": "ASDC-PHY-01",
+        "fieldName": "physical_discomfort_current",
+        "responseState": "ANSWERED",
+        "value": 2
+      },
+      {
+        "questionId": "ASDC-PSY-01",
+        "fieldName": "shooting_related_burden",
+        "responseState": "ANSWERED",
+        "value": 1
+      }
+    ],
+    "risk": "LOW"
+  }
 }

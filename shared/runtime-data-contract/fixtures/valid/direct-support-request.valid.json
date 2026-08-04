@@ -1,30 +1,27 @@
 {
-  "kind": "DIRECT_SUPPORT_REQUEST_DRAFT",
-  "contractVersion": "ARDC-0.1-DRAFT",
-  "registryVersion": "AMR-1.0-DRAFT",
-  "eventId": "synthetic-support-event-001",
-  "requestedProjectId": "synthetic-project-alpha",
-  "operationalDayId": "synthetic-day-001",
-  "sourceSubmissionId": null,
-  "clientCreatedAt": "2030-01-01T01:03:00.000Z",
-  "responses": [
-    {
-      "questionId": "ASDC-SUP-01",
-      "fieldName": "support_request_status",
-      "responseState": "ANSWERED",
-      "value": "YES"
-    },
-    {
-      "questionId": "ASDC-SUP-02",
-      "fieldName": "preferred_support_timing",
-      "responseState": "ANSWERED",
-      "value": "DURING_BREAK"
-    },
-    {
-      "questionId": "ASDC-SUP-03",
-      "fieldName": "support_request_note",
-      "responseState": "ANSWERED",
-      "value": "SYNTHETIC SUPPORT NOTE ONLY"
-    }
-  ]
+  "metadata": {
+    "expectedValid": true,
+    "description": "YES is a valid support response and future candidate only."
+  },
+  "document": {
+    "kind": "SUPPORT_RESPONSE_DRAFT",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "eventId": "synthetic_support_yes",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-support-yes-0001",
+    "sourceSubmissionId": "synthetic_submission_001",
+    "clientSubmittedAt": "2026-08-04T00:05:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "YES"
+      }
+    ]
+  }
 }

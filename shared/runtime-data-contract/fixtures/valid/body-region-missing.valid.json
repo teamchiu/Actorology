@@ -1,9 +1,15 @@
 {
-  "kind": "BODY_REGION_EVENT_DRAFT",
-  "eventId": "synthetic-body-event-002",
-  "questionId": "ASDC-PHY-02",
-  "fieldName": "body_region_events",
-  "bodyRegionDictionaryVersion": "ABR-DICT-0.1",
-  "responseState": "MISSING",
-  "missingCode": "DC_DECLINED"
+  "metadata": {
+    "expectedValid": true,
+    "description": "Body region missingness remains explicit without inventing a code."
+  },
+  "document": {
+    "kind": "BODY_REGION_EVENT_DRAFT",
+    "eventId": "synthetic_body_missing_001",
+    "questionId": "ASDC-PHY-02",
+    "fieldName": "body_region_events",
+    "bodyRegionDictionaryVersion": "ABR-DICT-0.1",
+    "responseState": "MISSING",
+    "missingCode": "NA_NOT_APPLICABLE"
+  }
 }
