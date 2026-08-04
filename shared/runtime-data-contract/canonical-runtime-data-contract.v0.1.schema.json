@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://actorology.local/contracts/canonical-runtime-data-contract.v0.1.schema.json",
+  "$id": "https://actorology.local/contracts/acrdc-001.v0.1.schema.json",
   "title": "Actorlogy Canonical Runtime Data Contract",
-  "description": "Transport-neutral static contract. It is not connected to runtime, Firebase, Firestore, or production.",
+  "description": "Development Contract Draft. Static and transport-neutral; no runtime read/write, Firestore migration, production deployment, composite, prediction, production individual access, or real-user data use is authorized.",
   "x-actorology": {
-    "contractId": "ARDC-001",
-    "contractVersion": "ARDC-0.1-DRAFT",
-    "status": "STATIC_CONTRACT_ONLY",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "status": "DEVELOPMENT_CONTRACT_DRAFT",
     "registryId": "AMR-001",
     "registryVersion": "AMR-1.0-DRAFT",
     "registrySource": "shared/measurement-registry/master-registry.json",
@@ -15,84 +15,108 @@
     "endpointIntegrationAuthorized": false,
     "migrationAuthorized": false,
     "productionDataAuthorized": false,
+    "runtimeReadAuthorized": false,
+    "runtimeWriteAuthorized": false,
+    "firestoreMigrationAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "compositeAuthorized": false,
+    "predictionAuthorized": false,
+    "questionnaireRuntimeEarliestStep": "STEP_2B_NOT_AUTHORIZED_BY_THIS_CONTRACT",
+    "writePathEarliestStep": "STEP_2D_NOT_AUTHORIZED_BY_THIS_CONTRACT",
+    "replacementAuthorization": "NOT_AUTHORIZED",
+    "revisionAuthorization": "NOT_AUTHORIZED",
+    "recordIdPolicy": "OPAQUE_SERVER_ID",
+    "idempotency": {
+      "scope": [
+        "authenticatedActorId",
+        "verifiedProjectId",
+        "productionDayKey",
+        "questionnaireVersion",
+        "idempotencyKey"
+      ],
+      "clientWritableScopeFields": [
+        "requestedProjectId",
+        "productionDayKey",
+        "questionnaireVersion",
+        "idempotencyKey"
+      ],
+      "sameScopeSameLogicalSubmission": true,
+      "crossActorIsolationRequired": true,
+      "crossProjectIsolationRequired": true,
+      "replacementAuthorized": false,
+      "revisionAuthorized": false
+    },
+    "bodyRegionPolicy": {
+      "dictionaryVersion": "ABR-DICT-0.1",
+      "approvedRegionCodes": [],
+      "codeListStatus": "NOT_PUBLISHED_IN_APPROVED_REGISTRY",
+      "inventedCodesAuthorized": false,
+      "diagnosticCodesAuthorized": false,
+      "emptyArrayMeaning": "REVIEWED_NO_REGION_SELECTED",
+      "omittedMeaning": "OPTIONAL_FIELD_NOT_PROVIDED",
+      "missingMeaning": "EXPLICIT_MISSING_EVENT",
+      "duplicateEventIdAuthorized": false,
+      "duplicateRegionAuthorized": false,
+      "productionReadable": false
+    },
+    "supportPolicy": {
+      "actorResponseValues": ["YES", "NO", "UNSURE"],
+      "yesMayCreateCandidateEvent": true,
+      "noAndUnsureAreValidResponses": true,
+      "runtimeEventCreationAuthorized": false,
+      "staffProcessingIsSeparateServerOwnedContract": true,
+      "noteMaxLength": 500,
+      "productionReadable": false,
+      "scoreRiskPredictionInput": false
+    },
+    "researchConditions": [
+      "SEPARATE_RESEARCH_CONSENT_REQUIRED",
+      "PSEUDONYMIZATION_REQUIRED"
+    ],
     "authorityMatrix": [
-      {
-        "field": "requestedProjectId",
-        "authority": "CLIENT_CLAIM_UNTRUSTED_SERVER_VERIFIED",
-        "clientWritable": true
-      },
-      {
-        "field": "clientSubmittedAt",
-        "authority": "CLIENT_METADATA_NOT_SERVER_TIME",
-        "clientWritable": true
-      },
-      {
-        "field": "actorId",
-        "authority": "SERVER_FROM_FIREBASE_AUTH",
-        "clientWritable": false
-      },
-      {
-        "field": "projectId",
-        "authority": "SERVER_AFTER_MEMBERSHIP_VERIFICATION",
-        "clientWritable": false
-      },
-      {
-        "field": "consentVerified",
-        "authority": "SERVER_AFTER_SERVICE_CONSENT_VERIFICATION",
-        "clientWritable": false
-      },
-      {
-        "field": "membershipVerified",
-        "authority": "SERVER_AFTER_PROJECT_MEMBERSHIP_VERIFICATION",
-        "clientWritable": false
-      },
-      {
-        "field": "receivedAt",
-        "authority": "SERVER_TIMESTAMP",
-        "clientWritable": false
-      },
-      {
-        "field": "recordId",
-        "authority": "SERVER_ASSIGNED",
-        "clientWritable": false
-      }
+      { "field": "requestedProjectId", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": false, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "PROJECT_CLAIM_UNTRUSTED" },
+      { "field": "productionDayKey", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "SENSITIVE_OPERATIONAL" },
+      { "field": "questionnaireVersion", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "CONTRACT_METADATA" },
+      { "field": "idempotencyKey", "clientWritable": true, "serverOwned": false, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": false, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_METADATA" },
+      { "field": "clientSubmittedAt", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "SENSITIVE_OPERATIONAL" },
+      { "field": "responses", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "HIGHLY_SENSITIVE_SELF_REPORT" },
+      { "field": "bodyRegionEvents", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "HIGHLY_SENSITIVE_BODY_DATA" },
+      { "field": "support_request_status", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "HIGHLY_SENSITIVE_SUPPORT_DATA" },
+      { "field": "support_request_note", "clientWritable": true, "serverOwned": false, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "HIGHLY_SENSITIVE_FREE_TEXT" },
+      { "field": "recordId", "clientWritable": false, "serverOwned": true, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "PSEUDONYMOUS_IDENTIFIER" },
+      { "field": "authenticatedActorId", "clientWritable": false, "serverOwned": true, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "DIRECT_IDENTIFIER" },
+      { "field": "verifiedProjectId", "clientWritable": false, "serverOwned": true, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "PROJECT_IDENTIFIER" },
+      { "field": "receivedAt", "clientWritable": false, "serverOwned": true, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": true, "privacyClass": "SENSITIVE_OPERATIONAL" },
+      { "field": "authenticationVerified", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_ASSERTION" },
+      { "field": "actorRoleVerified", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_ASSERTION" },
+      { "field": "approvalStatusVerified", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_ASSERTION" },
+      { "field": "projectMembershipVerified", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_ASSERTION" },
+      { "field": "serviceConsentVerified", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "CONSENT_ASSERTION" },
+      { "field": "serviceConsentVersion", "clientWritable": false, "serverOwned": true, "actorReadable": true, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "CONSENT_METADATA" },
+      { "field": "verificationPerformedAt", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "SECURITY_METADATA" },
+      { "field": "staffProcessingState", "clientWritable": false, "serverOwned": true, "actorReadable": false, "actorCrossUserReadable": false, "teamChiuProjectScopedReadable": true, "productionReadable": false, "researchReadableWithSeparateConsent": false, "privacyClass": "RESTRICTED_OPERATIONAL" }
     ],
     "clientForbiddenAuthorityFields": [
-      "actorId",
-      "projectId",
-      "authUid",
-      "role",
-      "email",
-      "consentAccepted",
-      "consentVerified",
-      "membershipVerified",
-      "receivedAt",
-      "serverTimestamp",
-      "recordId",
-      "identitySource"
+      "actorId", "authenticatedActorId", "projectId", "verifiedProjectId", "authUid", "role", "email", "phone", "displayName",
+      "consentAccepted", "consentVerified", "membershipVerified", "receivedAt", "serverTimestamp", "recordId", "identitySource",
+      "authenticationVerified", "actorRoleVerified", "approvalStatusVerified", "projectMembershipVerified", "serviceConsentVerified",
+      "serviceConsentVersion", "verificationPerformedAt", "serverVerification", "staffProcessingState", "assigned", "acknowledged",
+      "contacted", "completed", "productionReadable"
     ],
     "prohibitedOutcomeFields": [
-      "score",
-      "readiness",
-      "readinessScore",
-      "recoveryScore",
-      "risk",
-      "riskScore",
-      "injuryRisk",
-      "injuryProbability",
-      "prediction",
-      "forecast",
-      "fitToShoot",
-      "shootingClearance",
-      "statusColor",
-      "actorRanking"
+      "score", "readiness", "readinessScore", "recoveryScore", "risk", "riskScore", "injuryRisk", "injuryProbability",
+      "prediction", "forecast", "fitToShoot", "shootingClearance", "statusColor", "actorRanking", "composite"
+    ],
+    "prohibitedClinicalFields": [
+      "diagnosis", "disease", "treatment", "shootingEligibility", "medicalClearance"
     ]
   },
   "oneOf": [
     { "$ref": "#/$defs/clientSubmission" },
-    { "$ref": "#/$defs/directSupportRequestDraft" },
+    { "$ref": "#/$defs/supportResponseDraft" },
     { "$ref": "#/$defs/serverRecord" },
-    { "$ref": "#/$defs/bodyRegionEventDraft" }
+    { "$ref": "#/$defs/bodyRegionEventDraft" },
+    { "$ref": "#/$defs/staffSupportProcessingRecord" }
   ],
   "$defs": {
     "answeredResponse": {
@@ -103,12 +127,7 @@
         "questionId": { "type": "string", "minLength": 1, "maxLength": 64 },
         "fieldName": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 128 },
         "responseState": { "const": "ANSWERED" },
-        "value": {
-          "oneOf": [
-            { "type": "number" },
-            { "type": "string", "minLength": 1, "maxLength": 500 }
-          ]
-        }
+        "value": { "oneOf": [{ "type": "number" }, { "type": "string", "minLength": 1, "maxLength": 500 }] }
       }
     },
     "missingResponse": {
@@ -122,12 +141,7 @@
         "missingCode": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$", "maxLength": 64 }
       }
     },
-    "response": {
-      "oneOf": [
-        { "$ref": "#/$defs/answeredResponse" },
-        { "$ref": "#/$defs/missingResponse" }
-      ]
-    },
+    "response": { "oneOf": [{ "$ref": "#/$defs/answeredResponse" }, { "$ref": "#/$defs/missingResponse" }] },
     "bodyRegionAnswered": {
       "type": "object",
       "additionalProperties": false,
@@ -139,7 +153,7 @@
         "fieldName": { "const": "body_region_events" },
         "bodyRegionDictionaryVersion": { "const": "ABR-DICT-0.1" },
         "responseState": { "const": "ANSWERED" },
-        "regionCode": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,63}$" },
+        "regionCode": { "not": {}, "description": "Closed empty approved set until ABR-DICT-0.1 publishes region codes." },
         "laterality": { "enum": ["LEFT", "RIGHT", "MIDLINE", "NOT_APPLICABLE", "UNSPECIFIED"] }
       }
     },
@@ -157,97 +171,95 @@
         "missingCode": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$", "maxLength": 64 }
       }
     },
-    "bodyRegionEventDraft": {
-      "oneOf": [
-        { "$ref": "#/$defs/bodyRegionAnswered" },
-        { "$ref": "#/$defs/bodyRegionMissing" }
-      ]
-    },
+    "bodyRegionEventDraft": { "oneOf": [{ "$ref": "#/$defs/bodyRegionAnswered" }, { "$ref": "#/$defs/bodyRegionMissing" }] },
     "clientSubmission": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "contractVersion", "registryVersion", "submissionId", "requestedProjectId", "questionnaireVersion", "clientSubmittedAt", "responses"],
+      "required": ["kind", "contractId", "contractVersion", "registryVersion", "submissionId", "requestedProjectId", "productionDayKey", "questionnaireVersion", "idempotencyKey", "clientSubmittedAt", "responses"],
       "properties": {
         "kind": { "const": "CLIENT_SUBMISSION" },
-        "contractVersion": { "const": "ARDC-0.1-DRAFT" },
+        "contractId": { "const": "ACRDC-001" },
+        "contractVersion": { "const": "ACRDC-0.1-DRAFT" },
         "registryVersion": { "const": "AMR-1.0-DRAFT" },
         "submissionId": { "$ref": "#/$defs/localId" },
         "requestedProjectId": { "$ref": "#/$defs/projectClaim" },
+        "productionDayKey": { "$ref": "#/$defs/productionDayKey" },
         "questionnaireVersion": { "enum": ["ASDC-Q-0.1", "APEX-Q-0.1"] },
+        "idempotencyKey": { "$ref": "#/$defs/idempotencyKey" },
         "clientSubmittedAt": { "type": "string", "format": "date-time" },
-        "responses": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 64,
-          "items": { "$ref": "#/$defs/response" }
-        },
-        "bodyRegionEvents": {
-          "type": "array",
-          "maxItems": 32,
-          "items": { "$ref": "#/$defs/bodyRegionEventDraft" }
-        }
+        "responses": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/response" } },
+        "bodyRegionEvents": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/bodyRegionEventDraft" } }
       }
     },
-    "directSupportRequestDraft": {
+    "supportResponseDraft": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "contractVersion", "registryVersion", "eventId", "requestedProjectId", "operationalDayId", "sourceSubmissionId", "clientCreatedAt", "responses"],
+      "required": ["kind", "contractId", "contractVersion", "registryVersion", "eventId", "requestedProjectId", "productionDayKey", "questionnaireVersion", "idempotencyKey", "sourceSubmissionId", "clientSubmittedAt", "responses"],
       "properties": {
-        "kind": { "const": "DIRECT_SUPPORT_REQUEST_DRAFT" },
-        "contractVersion": { "const": "ARDC-0.1-DRAFT" },
+        "kind": { "const": "SUPPORT_RESPONSE_DRAFT" },
+        "contractId": { "const": "ACRDC-001" },
+        "contractVersion": { "const": "ACRDC-0.1-DRAFT" },
         "registryVersion": { "const": "AMR-1.0-DRAFT" },
         "eventId": { "$ref": "#/$defs/localId" },
         "requestedProjectId": { "$ref": "#/$defs/projectClaim" },
-        "operationalDayId": { "$ref": "#/$defs/localId" },
-        "sourceSubmissionId": {
-          "oneOf": [
-            { "$ref": "#/$defs/localId" },
-            { "type": "null" }
-          ]
-        },
-        "clientCreatedAt": { "type": "string", "format": "date-time" },
-        "responses": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 3,
-          "items": { "$ref": "#/$defs/response" }
-        }
+        "productionDayKey": { "$ref": "#/$defs/productionDayKey" },
+        "questionnaireVersion": { "const": "ASDC-Q-0.1" },
+        "idempotencyKey": { "$ref": "#/$defs/idempotencyKey" },
+        "sourceSubmissionId": { "oneOf": [{ "$ref": "#/$defs/localId" }, { "type": "null" }] },
+        "clientSubmittedAt": { "type": "string", "format": "date-time" },
+        "responses": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "$ref": "#/$defs/response" } }
+      }
+    },
+    "serverVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authenticationVerified", "actorRoleVerified", "approvalStatusVerified", "projectMembershipVerified", "serviceConsentVerified", "serviceConsentVersion", "verificationPerformedAt"],
+      "properties": {
+        "authenticationVerified": { "const": true },
+        "actorRoleVerified": { "const": true },
+        "approvalStatusVerified": { "const": true },
+        "projectMembershipVerified": { "const": true },
+        "serviceConsentVerified": { "const": true },
+        "serviceConsentVersion": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+        "verificationPerformedAt": { "type": "string", "format": "date-time" }
       }
     },
     "serverRecord": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "contractVersion", "registryVersion", "recordId", "actorId", "projectId", "identitySource", "membershipVerified", "consentVerified", "receivedAt", "clientPayload"],
+      "required": ["kind", "contractId", "contractVersion", "registryVersion", "recordId", "authenticatedActorId", "verifiedProjectId", "receivedAt", "serverVerification", "clientPayload"],
       "properties": {
         "kind": { "const": "SERVER_RECORD" },
-        "contractVersion": { "const": "ARDC-0.1-DRAFT" },
+        "contractId": { "const": "ACRDC-001" },
+        "contractVersion": { "const": "ACRDC-0.1-DRAFT" },
         "registryVersion": { "const": "AMR-1.0-DRAFT" },
         "recordId": { "$ref": "#/$defs/serverId" },
-        "actorId": { "$ref": "#/$defs/serverId" },
-        "projectId": { "$ref": "#/$defs/serverId" },
-        "identitySource": { "const": "FIREBASE_AUTH" },
-        "membershipVerified": { "const": true },
-        "consentVerified": { "const": true },
+        "authenticatedActorId": { "$ref": "#/$defs/serverId" },
+        "verifiedProjectId": { "$ref": "#/$defs/serverId" },
         "receivedAt": { "type": "string", "format": "date-time" },
-        "clientPayload": {
-          "oneOf": [
-            { "$ref": "#/$defs/clientSubmission" },
-            { "$ref": "#/$defs/directSupportRequestDraft" }
-          ]
-        }
+        "serverVerification": { "$ref": "#/$defs/serverVerification" },
+        "clientPayload": { "oneOf": [{ "$ref": "#/$defs/clientSubmission" }, { "$ref": "#/$defs/supportResponseDraft" }] }
       }
     },
-    "localId": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
+    "staffSupportProcessingRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "contractId", "contractVersion", "recordId", "sourceSupportEventId", "verifiedProjectId", "staffProcessingState", "verificationPerformedAt"],
+      "properties": {
+        "kind": { "const": "STAFF_SUPPORT_PROCESSING_RECORD" },
+        "contractId": { "const": "ACRDC-001" },
+        "contractVersion": { "const": "ACRDC-0.1-DRAFT" },
+        "recordId": { "$ref": "#/$defs/serverId" },
+        "sourceSupportEventId": { "$ref": "#/$defs/serverId" },
+        "verifiedProjectId": { "$ref": "#/$defs/serverId" },
+        "staffProcessingState": { "enum": ["ASSIGNED", "ACKNOWLEDGED", "CONTACTED", "COMPLETED"] },
+        "verificationPerformedAt": { "type": "string", "format": "date-time" }
+      }
     },
-    "serverId": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
-    },
-    "projectClaim": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
-    }
+    "localId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$" },
+    "serverId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$", "description": "OPAQUE_SERVER_ID" },
+    "projectClaim": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$" },
+    "productionDayKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "idempotencyKey": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$" }
   }
 }

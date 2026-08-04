@@ -23,9 +23,13 @@
     "registry:validate": "node scripts/registry-validate.mjs",
     "registry:export": "node scripts/registry-export.mjs",
     "registry:check-drift": "node scripts/registry-export.mjs --check",
-    "runtime-contract:export": "node scripts/runtime-contract-export.mjs",
-    "runtime-contract:check-drift": "node scripts/runtime-contract-export.mjs --check",
-    "runtime-contract:validate": "node scripts/runtime-contract-validate.mjs"
+    "contract:export": "node scripts/runtime-contract-export.mjs && node scripts/runtime-contract-fixtures.mjs",
+    "contract:check-drift": "node scripts/runtime-contract-export.mjs --check && node scripts/runtime-contract-fixtures.mjs --check",
+    "contract:validate": "node scripts/runtime-contract-validate.mjs",
+    "contract:test-fixtures": "node scripts/runtime-contract-fixture-test.mjs",
+    "runtime-contract:export": "npm run contract:export",
+    "runtime-contract:check-drift": "npm run contract:check-drift",
+    "runtime-contract:validate": "npm run contract:validate"
   },
   "dependencies": {
     "firebase": "^12.11.0",
