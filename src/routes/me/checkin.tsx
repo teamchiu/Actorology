@@ -16,6 +16,10 @@ import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
 
 type StepId = 'perceivedRecovery' | 'fatigue' | 'mentalTension' | 'energyLevel' | 'focusArea' | 'sceneDemand';
 
+export function checkinSlideTransform(direction: number, reducedMotion: boolean) {
+  return reducedMotion ? 'none' : `translateX(${12 * direction}px)`;
+}
+
 interface DailyCheckStep {
   id: StepId;
   icon: ReactNode;
@@ -529,9 +533,9 @@ export default function CheckinPage() {
             className="clinical-question premium-glass-card"
             style={{ position: 'relative', overflow: 'hidden' }}
             aria-live="polite"
-            initial={{ opacity: 0, transform: shouldReduceMotion ? 'none' : `translateX(${12 * stepDirectionRef.current}px)` }}
+            initial={{ opacity: 0, transform: checkinSlideTransform(stepDirectionRef.current, Boolean(shouldReduceMotion)) }}
             animate={{ opacity: 1, transform: 'translateX(0)' }}
-            exit={{ opacity: 0, transform: shouldReduceMotion ? 'none' : `translateX(${-12 * stepDirectionRef.current}px)` }}
+            exit={{ opacity: 0, transform: checkinSlideTransform(-stepDirectionRef.current, Boolean(shouldReduceMotion)) }}
             transition={{ duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] }}
           >
             <div className="clinical-question-signal">
@@ -555,7 +559,7 @@ export default function CheckinPage() {
                       onClick={() => handleChoice(opt.value as number)}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                       animate={selected ? { scale: [0.95, 1.02, 1] } : {}}
-                      transition={{ type: 'spring', damping: 20, stiffness: 300, duration: 0.25 }}
+                      transition={{ type: 'tween', duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                     >
                       <b>{opt.value}</b>
                       <span>{t(opt.labelKey)}</span>

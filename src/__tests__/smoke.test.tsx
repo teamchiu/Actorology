@@ -87,7 +87,7 @@ describe('E2E Ritual Smoke Test', () => {
     fireEvent.click(proceedBtn);
 
     await waitFor(() => {
-      expect(screen.getAllByText(/오늘 제출한 기록|Today's submitted record|Today/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/오늘 제출한 직접 응답|Today's direct responses|Today/i).length).toBeGreaterThan(0);
     }, { timeout: 8000 });
 
     expect(screen.getAllByText('Left ankle').length).toBeGreaterThan(0);
