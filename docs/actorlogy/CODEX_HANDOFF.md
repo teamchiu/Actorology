@@ -1,3 +1,29 @@
+<!-- ACTORLOGY_STEP_2B_QUESTIONNAIRE_DEFINITION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2B
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-007_v1.0.0_Step-2B-Questionnaire-Definition.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a Step 2B local branch;
+3. reconcile the Manifest;
+4. create one authoritative UI-neutral Questionnaire Definition;
+5. connect AMR and ACRDC references;
+6. define sections, order, controls, localization and accessibility;
+7. keep Body Region ANSWERED input blocked;
+8. define synthetic questionnaire scenarios;
+9. generate type-only adapters and documents;
+10. run validation, drift, tests and builds;
+11. create reviewed local commits;
+12. issue the Step 2B final gate.
+
+Runtime UI, Firebase Writes, Rules, Endpoint behavior, Migration, Deploy,
+Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2A_CONTRACT_CORRECTION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2A CONTRACT CORRECTION

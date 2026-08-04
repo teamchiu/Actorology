@@ -1,3 +1,27 @@
+<!-- ACTORLOGY_STEP_2B_QUESTIONNAIRE_DEFINITION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B
+
+## Current Authorized Phase
+
+`STEP 2B — Questionnaire Definition and Presentation Contract`
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-007_v1.0.0_Step-2B-Questionnaire-Definition.md`
+
+Codex is authorized to create UI-neutral questionnaire definitions,
+presentation metadata, localization copy, accessibility metadata, synthetic
+scenarios, validators, generated type-only adapters, documentation, tests,
+Manifest updates and reviewed local commits.
+
+For Step 2B only, this block supersedes conflicting repository-level
+restrictions that prohibit the specific definition, validation, documentation,
+test, Manifest and local commit work authorized above.
+
+Runtime UI integration, Firestore, Rules, Endpoint behavior, Migration,
+Deploy, Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2A_CONTRACT_CORRECTION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2A CONTRACT CORRECTION
