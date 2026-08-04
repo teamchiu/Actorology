@@ -29,7 +29,11 @@
     "contract:test-fixtures": "node scripts/runtime-contract-fixture-test.mjs",
     "runtime-contract:export": "npm run contract:export",
     "runtime-contract:check-drift": "npm run contract:check-drift",
-    "runtime-contract:validate": "npm run contract:validate"
+    "runtime-contract:validate": "npm run contract:validate",
+    "questionnaire:export": "node scripts/questionnaire-export.mjs && node scripts/questionnaire-fixtures.mjs",
+    "questionnaire:check-drift": "node scripts/questionnaire-export.mjs --check && node scripts/questionnaire-fixtures.mjs --check",
+    "questionnaire:validate": "node scripts/questionnaire-validate.mjs",
+    "questionnaire:test-fixtures": "node scripts/questionnaire-fixture-test.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",

@@ -1,0 +1,1664 @@
+{
+  "metadata": {
+    "definitionId": "AQD-001",
+    "definitionVersion": "AQD-0.1-DRAFT",
+    "registryId": "AMR-001",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "runtimeContractId": "ACRDC-001",
+    "runtimeContractVersion": "ACRDC-0.1-DRAFT",
+    "morningQuestionnaireVersion": "ASDC-Q-0.1",
+    "exposureQuestionnaireVersion": "APEX-Q-0.1",
+    "status": "DEVELOPMENT_QUESTIONNAIRE_DRAFT",
+    "runtimeRenderAuthorized": false,
+    "runtimeReadAuthorized": false,
+    "runtimeWriteAuthorized": false,
+    "firestoreIntegrationAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "compositeAuthorized": false,
+    "predictionAuthorized": false,
+    "productionIndividualAccessAuthorized": false,
+    "realUserDataAuthorized": false,
+    "runtimeImportEarliestStep": "STEP_2C_SEPARATE_AUTHORIZATION_REQUIRED",
+    "writePathEarliestStep": "STEP_2D_SEPARATE_AUTHORIZATION_REQUIRED"
+  },
+  "definitionKinds": [
+    "MorningQuestionnaireDefinition",
+    "ExposureQuestionnaireDefinition",
+    "QuestionPresentationDefinition",
+    "SectionDefinition",
+    "ControlDefinition",
+    "LocalizationDefinition",
+    "VisibilityRuleDefinition",
+    "MissingOptionDefinition",
+    "ValidationMessageDefinition",
+    "AccessibilityDefinition",
+    "CompletionDefinition"
+  ],
+  "authorityCountReconciliation": {
+    "approvalRequestedAsdcQuestionCount": 11,
+    "registryAsdcQuestionCount": 10,
+    "registryApexQuestionCount": 1,
+    "registryTotalQuestionCount": 11,
+    "disposition": "TRACK_REGISTRY_10_ASDC_PLUS_1_APEX_WITHOUT_RECLASSIFICATION"
+  },
+  "sections": {
+    "morning": [
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "SLEEP",
+        "displayOrder": 1,
+        "titleKey": "section.SLEEP.title",
+        "runtimeRenderAuthorized": false
+      },
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "CURRENT_STATE",
+        "displayOrder": 2,
+        "titleKey": "section.CURRENT_STATE.title",
+        "runtimeRenderAuthorized": false
+      },
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "SHOOTING_CONTEXT",
+        "displayOrder": 3,
+        "titleKey": "section.SHOOTING_CONTEXT.title",
+        "runtimeRenderAuthorized": false
+      },
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "SUPPORT",
+        "displayOrder": 4,
+        "titleKey": "section.SUPPORT.title",
+        "runtimeRenderAuthorized": false
+      },
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "OPTIONAL_DETAILS",
+        "displayOrder": 5,
+        "titleKey": "section.OPTIONAL_DETAILS.title",
+        "runtimeRenderAuthorized": false
+      }
+    ],
+    "exposure": [
+      {
+        "definitionType": "SectionDefinition",
+        "sectionId": "EXPOSURE_CONTEXT",
+        "displayOrder": 1,
+        "titleKey": "section.EXPOSURE_CONTEXT.title",
+        "runtimeRenderAuthorized": false
+      }
+    ]
+  },
+  "morningQuestionnaire": {
+    "definitionType": "MorningQuestionnaireDefinition",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "status": "DEVELOPMENT_QUESTIONNAIRE_DRAFT",
+    "runtimeAuthorized": false,
+    "privacyNoticeKey": "notice.privacy",
+    "supportNoticeKey": "notice.support",
+    "completionNoticeKey": "notice.completion",
+    "sections": [
+      "SLEEP",
+      "CURRENT_STATE",
+      "SHOOTING_CONTEXT",
+      "SUPPORT",
+      "OPTIONAL_DETAILS"
+    ],
+    "questions": [
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "constructId": "SLP-DUR",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "SLEEP",
+        "displayOrder": 1,
+        "submissionRequirement": "OPTIONAL",
+        "presentationStatus": "OPTIONAL",
+        "controlId": "control.ASDC-SLP-01",
+        "controlType": "INTEGER_STEPPER",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-SLP-01.wording",
+        "helperTextKey": "question.ASDC-SLP-01.helper",
+        "missingOptionKeys": [
+          "missing.RC_CANNOT_RECALL.label",
+          "missing.DC_DECLINED.label",
+          "missing.SL_NO_MAIN_SLEEP.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_ACTORLOGY_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-SLP-01.wording",
+          "screenReaderHelpKey": "question.ASDC-SLP-01.helper",
+          "focusOrder": 1,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-SLP-02",
+        "fieldName": "sleep_quality",
+        "constructId": "SLP-QLT",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "SLEEP",
+        "displayOrder": 2,
+        "submissionRequirement": "OPTIONAL",
+        "presentationStatus": "OPTIONAL",
+        "controlId": "control.ASDC-SLP-02",
+        "controlType": "ORDINAL_SINGLE_SELECT",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-SLP-02.wording",
+        "helperTextKey": "question.ASDC-SLP-02.helper",
+        "missingOptionKeys": [
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.SL_NO_MAIN_SLEEP.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_ACTORLOGY_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-SLP-02.wording",
+          "screenReaderHelpKey": "question.ASDC-SLP-02.helper",
+          "focusOrder": 2,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "constructId": "FAT-CUR",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "CURRENT_STATE",
+        "displayOrder": 3,
+        "submissionRequirement": "OPTIONAL",
+        "presentationStatus": "OPTIONAL",
+        "controlId": "control.ASDC-FAT-01",
+        "controlType": "NUMERIC_RATING",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-FAT-01.wording",
+        "helperTextKey": "question.ASDC-FAT-01.helper",
+        "missingOptionKeys": [
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.BS_BUSY_SHOOTING.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_ACTORLOGY_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-FAT-01.wording",
+          "screenReaderHelpKey": "question.ASDC-FAT-01.helper",
+          "focusOrder": 3,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-PHY-01",
+        "fieldName": "physical_discomfort_current",
+        "constructId": "PHY-DIS",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "CURRENT_STATE",
+        "displayOrder": 4,
+        "submissionRequirement": "OPTIONAL",
+        "presentationStatus": "OPTIONAL",
+        "controlId": "control.ASDC-PHY-01",
+        "controlType": "NUMERIC_RATING",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-PHY-01.wording",
+        "helperTextKey": "question.ASDC-PHY-01.helper",
+        "missingOptionKeys": [
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.BS_BUSY_SHOOTING.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_ACTORLOGY_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-PHY-01.wording",
+          "screenReaderHelpKey": "question.ASDC-PHY-01.helper",
+          "focusOrder": 4,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-PSY-01",
+        "fieldName": "shooting_related_burden",
+        "constructId": "PSY-BUR",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "SHOOTING_CONTEXT",
+        "displayOrder": 6,
+        "submissionRequirement": "OPTIONAL",
+        "presentationStatus": "OPTIONAL",
+        "controlId": "control.ASDC-PSY-01",
+        "controlType": "NUMERIC_RATING",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-PSY-01.wording",
+        "helperTextKey": "question.ASDC-PSY-01.helper",
+        "missingOptionKeys": [
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.BS_BUSY_SHOOTING.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_CONTENT_AND_COGNITIVE_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-PSY-01.wording",
+          "screenReaderHelpKey": "question.ASDC-PSY-01.helper",
+          "focusOrder": 6,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-GLB-01",
+        "fieldName": "global_condition_anchor",
+        "constructId": "GLB-CON",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "CURRENT_STATE",
+        "displayOrder": 5,
+        "submissionRequirement": "DRAFT_NOT_RUNTIME_AUTHORIZED",
+        "presentationStatus": "DRAFT_NOT_RUNTIME_AUTHORIZED",
+        "controlId": "control.ASDC-GLB-01",
+        "controlType": "NUMERIC_RATING",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-GLB-01.wording",
+        "helperTextKey": "question.ASDC-GLB-01.helper",
+        "missingOptionKeys": [
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.BS_BUSY_SHOOTING.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-GLB-01.wording",
+          "screenReaderHelpKey": "question.ASDC-GLB-01.helper",
+          "focusOrder": 5,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "constructId": "SUP-REQ",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "SUPPORT",
+        "displayOrder": 7,
+        "submissionRequirement": "OPERATIONAL_OPTIONAL",
+        "presentationStatus": "OPERATIONAL_OPTIONAL",
+        "controlId": "control.ASDC-SUP-01",
+        "controlType": "ENUM_SINGLE_SELECT",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-SUP-01.wording",
+        "helperTextKey": "question.ASDC-SUP-01.helper",
+        "missingOptionKeys": [
+          "missing.DC_DECLINED.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "NOT_A_MEASUREMENT_SCORE",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-SUP-01.wording",
+          "screenReaderHelpKey": "question.ASDC-SUP-01.helper",
+          "focusOrder": 7,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-PHY-02",
+        "fieldName": "body_region_events",
+        "constructId": "PHY-DIS",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "OPTIONAL_DETAILS",
+        "displayOrder": 9,
+        "submissionRequirement": "BLOCKED_PENDING_DICTIONARY",
+        "presentationStatus": "BLOCKED_PENDING_DICTIONARY",
+        "controlId": "control.ASDC-PHY-02",
+        "controlType": "BODY_REGION_SELECTOR",
+        "responseContractReference": "ACRDC-001#/$defs/bodyRegionEventDraft",
+        "localizationKey": "question.ASDC-PHY-02.wording",
+        "helperTextKey": "question.ASDC-PHY-02.helper",
+        "missingOptionKeys": [
+          "missing.NA_NOT_APPLICABLE.label",
+          "missing.DC_DECLINED.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": false,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_CONTRACT_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-PHY-02.wording",
+          "screenReaderHelpKey": "question.ASDC-PHY-02.helper",
+          "focusOrder": 9,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-SUP-02",
+        "fieldName": "preferred_support_timing",
+        "constructId": "SUP-REQ",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "SUPPORT",
+        "displayOrder": 8,
+        "submissionRequirement": "OPERATIONAL_OPTIONAL",
+        "presentationStatus": "OPERATIONAL_OPTIONAL",
+        "controlId": "control.ASDC-SUP-02",
+        "controlType": "ENUM_SINGLE_SELECT",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-SUP-02.wording",
+        "helperTextKey": "question.ASDC-SUP-02.helper",
+        "missingOptionKeys": [
+          "missing.NA_NOT_APPLICABLE.label",
+          "missing.DK_DONT_KNOW.label",
+          "missing.DC_DECLINED.label",
+          "missing.NT_NO_PRIVATE_TIME.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "NOT_A_MEASUREMENT_SCORE",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-SUP-02.wording",
+          "screenReaderHelpKey": "question.ASDC-SUP-02.helper",
+          "focusOrder": 8,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      },
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "ASDC-SUP-03",
+        "fieldName": "support_request_note",
+        "constructId": "SUP-REQ",
+        "questionnaireVersion": "ASDC-Q-0.1",
+        "sectionId": "OPTIONAL_DETAILS",
+        "displayOrder": 10,
+        "submissionRequirement": "OPERATIONAL_OPTIONAL",
+        "presentationStatus": "OPERATIONAL_OPTIONAL",
+        "controlId": "control.ASDC-SUP-03",
+        "controlType": "OPTIONAL_TEXTAREA",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.ASDC-SUP-03.wording",
+        "helperTextKey": "question.ASDC-SUP-03.helper",
+        "missingOptionKeys": [
+          "missing.NA_NOT_APPLICABLE.label",
+          "missing.DC_DECLINED.label",
+          "missing.NT_NO_PRIVATE_TIME.label",
+          "missing.OT_OTHER.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "NOT_A_MEASUREMENT_SCORE",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.ASDC-SUP-03.wording",
+          "screenReaderHelpKey": "question.ASDC-SUP-03.helper",
+          "focusOrder": 10,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      }
+    ]
+  },
+  "exposureQuestionnaire": {
+    "definitionType": "ExposureQuestionnaireDefinition",
+    "questionnaireVersion": "APEX-Q-0.1",
+    "status": "RESEARCH_CANDIDATE_DRAFT",
+    "runtimeAuthorized": false,
+    "sections": [
+      "EXPOSURE_CONTEXT"
+    ],
+    "questions": [
+      {
+        "definitionType": "QuestionPresentationDefinition",
+        "questionId": "APEX-LOAD-01",
+        "fieldName": "perceived_production_load",
+        "constructId": "PEX-LOAD",
+        "questionnaireVersion": "APEX-Q-0.1",
+        "sectionId": "EXPOSURE_CONTEXT",
+        "displayOrder": 1,
+        "submissionRequirement": "DRAFT_NOT_RUNTIME_AUTHORIZED",
+        "presentationStatus": "DRAFT_NOT_RUNTIME_AUTHORIZED",
+        "controlId": "control.APEX-LOAD-01",
+        "controlType": "NUMERIC_RATING",
+        "responseContractReference": "ACRDC-001#/$defs/response",
+        "localizationKey": "question.APEX-LOAD-01.wording",
+        "helperTextKey": "question.APEX-LOAD-01.helper",
+        "missingOptionKeys": [
+          "missing.NS_NOT_SCHEDULED.label",
+          "missing.DK_DONT_KNOW.label",
+          "missing.RC_CANNOT_RECALL.label",
+          "missing.DC_DECLINED.label"
+        ],
+        "visibilityRule": "ALWAYS",
+        "runtimeControlEnabled": false,
+        "answeredResponseAuthorized": true,
+        "missingResponseAuthorized": true,
+        "productionVisible": false,
+        "scoreInput": false,
+        "predictionFeature": false,
+        "requiredForSubmission": false,
+        "requiredForScore": false,
+        "evidenceLabel": "REQUIRES VALIDATION",
+        "evidenceStatus": "REQUIRES_ACTORLOGY_VALIDATION",
+        "accessibility": {
+          "definitionType": "AccessibilityDefinition",
+          "screenReaderLabelKey": "question.APEX-LOAD-01.wording",
+          "screenReaderHelpKey": "question.APEX-LOAD-01.helper",
+          "focusOrder": 1,
+          "keyboardSupported": true,
+          "touchTargetMinimum": 44,
+          "errorAnnouncementMode": "ASSERTIVE",
+          "requiredStateAnnouncement": "NOT_REQUIRED_BY_AMR",
+          "missingStateAnnouncement": "POLITE",
+          "colorOnlyStateAllowed": false
+        }
+      }
+    ]
+  },
+  "controls": [
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-SLP-01",
+      "controlType": "INTEGER_STEPPER",
+      "valueType": "integer",
+      "minimum": 0,
+      "maximum": 1440,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-SLP-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-SLP-02",
+      "controlType": "ORDINAL_SINGLE_SELECT",
+      "valueType": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "step": 1,
+      "allowedValues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-SLP-02.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-FAT-01",
+      "controlType": "NUMERIC_RATING",
+      "valueType": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-FAT-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-PHY-01",
+      "controlType": "NUMERIC_RATING",
+      "valueType": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-PHY-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-PSY-01",
+      "controlType": "NUMERIC_RATING",
+      "valueType": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-PSY-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-GLB-01",
+      "controlType": "NUMERIC_RATING",
+      "valueType": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-GLB-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-SUP-01",
+      "controlType": "ENUM_SINGLE_SELECT",
+      "valueType": "string",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "allowedValues": [
+        "YES",
+        "NO",
+        "UNSURE"
+      ],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-SUP-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-PHY-02",
+      "controlType": "BODY_REGION_SELECTOR",
+      "valueType": "body_region_event",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-PHY-02.wording",
+      "errorMessageKey": "validation.BODY_REGION_DICTIONARY_UNAVAILABLE",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-SUP-02",
+      "controlType": "ENUM_SINGLE_SELECT",
+      "valueType": "string",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "allowedValues": [
+        "AS_SOON_AS_POSSIBLE",
+        "DURING_BREAK",
+        "AFTER_SHOOT",
+        "DISCUSS_WITH_STAFF"
+      ],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-SUP-02.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.ASDC-SUP-03",
+      "controlType": "OPTIONAL_TEXTAREA",
+      "valueType": "string",
+      "minimum": null,
+      "maximum": 500,
+      "step": null,
+      "allowedValues": [],
+      "maxLength": 500,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.ASDC-SUP-03.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    },
+    {
+      "definitionType": "ControlDefinition",
+      "controlId": "control.APEX-LOAD-01",
+      "controlType": "NUMERIC_RATING",
+      "valueType": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "step": 1,
+      "allowedValues": [],
+      "maxLength": null,
+      "touchTargetMinimum": 44,
+      "keyboardSupported": true,
+      "sliderOnly": false,
+      "screenReaderLabelKey": "question.APEX-LOAD-01.wording",
+      "errorMessageKey": "validation.VALUE_TYPE_INVALID",
+      "runtimeControlEnabled": false
+    }
+  ],
+  "localization": {
+    "fallbackAcrossLanguagesAuthorized": false,
+    "requiredLocales": [
+      "ko",
+      "en"
+    ],
+    "entries": [
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SLP-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "가장 최근의 주 수면에서 실제로 잠든 시간은 총 몇 분이었나요?",
+        "en": "How many minutes did you actually sleep during your most recent main sleep?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SLP-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "시간과 분을 합산한 분 단위로 기록합니다.",
+        "en": "Record the combined hours and minutes as total minutes.",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SLP-02.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "가장 최근의 주 수면의 질은 전반적으로 어떠했나요?",
+        "en": "Overall, how was the quality of your most recent main sleep?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SLP-02.helper",
+        "category": "HELPER_TEXT",
+        "ko": "최근 주 수면에 대한 주관적인 느낌을 선택해 주세요.",
+        "en": "Choose the response that best reflects your most recent main sleep.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-FAT-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "지금 느끼는 전반적인 피로는 어느 정도인가요?",
+        "en": "How much overall fatigue do you feel right now?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-FAT-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "현재 느끼는 피로의 정도를 선택해 주세요.",
+        "en": "Choose the level that best reflects your current fatigue.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PHY-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "지금 몸의 불편감은 어느 정도인가요?",
+        "en": "How much physical discomfort do you feel right now?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PHY-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "진단이나 부상 여부가 아니라 현재 느끼는 불편감을 묻습니다.",
+        "en": "This asks about current discomfort, not a diagnosis or injury status.",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PSY-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "지금 오늘의 촬영을 생각했을 때, 느끼는 부담은 어느 정도인가요?",
+        "en": "Considering today's shooting, how much burden do you feel right now?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PSY-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "정신건강 선별이나 진단을 위한 질문이 아닙니다.",
+        "en": "This is not a mental-health screening or diagnostic item.",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-GLB-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "지금 전반적인 컨디션은 어느 정도인가요?",
+        "en": "How would you rate your overall condition right now?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-GLB-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "촬영 가능 여부나 준비도를 묻는 질문이 아닙니다.",
+        "en": "This does not ask about shooting eligibility or readiness.",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "오늘 TEAM CHIU의 확인이나 지원을 원하나요?",
+        "en": "Would you like TEAM CHIU to check in or provide support today?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "지원이 필요하지 않거나 확실하지 않은 경우에도 그대로 선택할 수 있습니다.",
+        "en": "You can choose No or Unsure without affecting other answers.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PHY-02.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "확인받고 싶은 신체 부위가 있나요?",
+        "en": "Are there body regions you would like checked?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-PHY-02.helper",
+        "category": "HELPER_TEXT",
+        "ko": "공식 신체 부위 사전이 준비될 때까지 부위 선택은 사용할 수 없습니다.",
+        "en": "Body-region selection remains unavailable until the approved dictionary is published.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-02.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "언제 확인받거나 지원받는 것이 좋나요?",
+        "en": "When would you prefer to be checked or supported?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-02.helper",
+        "category": "HELPER_TEXT",
+        "ko": "원하는 확인 시점을 선택하거나 잘 모르겠음을 선택할 수 있습니다.",
+        "en": "Choose a preferred time or use an allowed missing option when needed.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-03.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "추가로 전달하고 싶은 내용이 있나요?",
+        "en": "Is there anything else you would like to share?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.ASDC-SUP-03.helper",
+        "category": "HELPER_TEXT",
+        "ko": "선택 입력이며 최대 500자입니다.",
+        "en": "Optional, up to 500 characters.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.APEX-LOAD-01.wording",
+        "category": "QUESTION_WORDING",
+        "ko": "해당 촬영일 전체를 기준으로 느낀 촬영 부하는 어느 정도였나요?",
+        "en": "Across the entire production day, how much production load did you perceive?",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "question.APEX-LOAD-01.helper",
+        "category": "HELPER_TEXT",
+        "ko": "시간과 곱하지 않으며 단일 인지 부하 응답으로만 기록합니다.",
+        "en": "Record only the perceived load response; do not multiply it by duration.",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.SLEEP.title",
+        "category": "SECTION_TITLE",
+        "ko": "수면",
+        "en": "Sleep",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.CURRENT_STATE.title",
+        "category": "SECTION_TITLE",
+        "ko": "현재 상태",
+        "en": "Current state",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.SHOOTING_CONTEXT.title",
+        "category": "SECTION_TITLE",
+        "ko": "촬영 맥락",
+        "en": "Shooting context",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.SUPPORT.title",
+        "category": "SECTION_TITLE",
+        "ko": "지원 요청",
+        "en": "Support request",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.OPTIONAL_DETAILS.title",
+        "category": "SECTION_TITLE",
+        "ko": "선택 상세",
+        "en": "Optional details",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "section.EXPOSURE_CONTEXT.title",
+        "category": "SECTION_TITLE",
+        "ko": "촬영일 부하 초안",
+        "en": "Production-day load draft",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.NA_NOT_APPLICABLE.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "해당 없음",
+        "en": "Not applicable",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.NS_NOT_SCHEDULED.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "일정 없음",
+        "en": "Not scheduled",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.DK_DONT_KNOW.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "잘 모르겠음",
+        "en": "Do not know",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.RC_CANNOT_RECALL.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "기억나지 않음",
+        "en": "Cannot recall",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.DC_DECLINED.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "응답하지 않음",
+        "en": "Declined",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.BS_BUSY_SHOOTING.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "촬영 중이라 응답 어려움",
+        "en": "Busy shooting",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.NT_NO_PRIVATE_TIME.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "개인적으로 응답할 시간 없음",
+        "en": "No private time",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.AL_ALERT_NOT_SEEN.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "알림을 보지 못함",
+        "en": "Alert not seen",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.TE_TECHNICAL_ERROR.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "기술 오류",
+        "en": "Technical error",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.EW_EXPIRED_WINDOW.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "응답 시간 만료",
+        "en": "Expired window",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.PD_PRODUCTION_DAY_CHANGED.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "촬영일 변경",
+        "en": "Production day changed",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.SL_NO_MAIN_SLEEP.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "주 수면 없음",
+        "en": "No main sleep",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.OT_OTHER.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "기타",
+        "en": "Other",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "missing.UK_UNKNOWN.label",
+        "category": "MISSING_OPTION_LABEL",
+        "ko": "알 수 없음",
+        "en": "Unknown",
+        "copyStatus": "AMR_REGISTERED_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.YES.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "예",
+        "en": "Yes",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.NO.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "아니요",
+        "en": "No",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.UNSURE.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "잘 모르겠어요",
+        "en": "Unsure",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.AS_SOON_AS_POSSIBLE.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "가능한 한 빨리",
+        "en": "As soon as possible",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.DURING_BREAK.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "휴식 시간",
+        "en": "During a break",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.AFTER_SHOOT.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "촬영 후",
+        "en": "After the shoot",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "option.DISCUSS_WITH_STAFF.label",
+        "category": "CONTROL_OPTION_LABEL",
+        "ko": "TEAM CHIU와 상의",
+        "en": "Discuss with TEAM CHIU",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.REQUIRED_RESPONSE_MISSING",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "필수 응답을 확인해 주세요.",
+        "en": "Review the required response.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.VALUE_OUT_OF_RANGE",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "허용된 범위 안의 값을 선택해 주세요.",
+        "en": "Choose a value within the allowed range.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.VALUE_TYPE_INVALID",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "허용된 형식의 응답을 선택해 주세요.",
+        "en": "Choose a response in the allowed format.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.QUESTION_FIELD_MISMATCH",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "질문과 응답 항목이 일치하지 않습니다.",
+        "en": "The question and response field do not match.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.MISSING_CODE_NOT_ALLOWED",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "이 질문에서 사용할 수 없는 미응답 사유입니다.",
+        "en": "That missing-response reason is not allowed for this question.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.ANSWERED_AND_MISSING_CONFLICT",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "응답 값과 미응답 사유 중 하나만 선택해 주세요.",
+        "en": "Choose either an answer or a missing-response reason, not both.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.UNKNOWN_QUESTION",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "등록되지 않은 질문입니다.",
+        "en": "This question is not registered.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.UNKNOWN_FIELD",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "등록되지 않은 응답 항목입니다.",
+        "en": "This response field is not registered.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.BODY_REGION_DICTIONARY_UNAVAILABLE",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "공식 신체 부위 사전이 준비될 때까지 부위 선택을 사용할 수 없습니다.",
+        "en": "Body-region selection is unavailable until the approved dictionary is published.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.TEXT_TOO_LONG",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "입력 가능한 글자 수를 초과했습니다.",
+        "en": "The text exceeds the allowed length.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.UNSUPPORTED_VISIBILITY_RULE",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "승인되지 않은 표시 조건입니다.",
+        "en": "This visibility rule is not authorized.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "validation.LOCALIZATION_MISSING",
+        "category": "VALIDATION_MESSAGE",
+        "ko": "표시 문구를 불러올 수 없습니다.",
+        "en": "The presentation copy is unavailable.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "notice.privacy",
+        "category": "PRIVACY_NOTICE",
+        "ko": "응답은 배우 본인과 권한이 확인된 TEAM CHIU 범위에서만 다루며 Production에는 개인 응답을 제공하지 않습니다.",
+        "en": "Responses are limited to the actor and authorized TEAM CHIU scope; individual responses are not provided to Production.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "notice.support",
+        "category": "SUPPORT_REQUEST_NOTICE",
+        "ko": "지원 요청은 다른 응답이나 점수와 관계없이 직접 선택할 수 있습니다.",
+        "en": "You can request support directly, independently of other responses or any score.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "notice.bodyRegionBlocked",
+        "category": "BODY_REGION_BLOCKED_NOTICE",
+        "ko": "공식 신체 부위 사전이 준비 중이므로 현재 부위 선택은 차단되어 있습니다.",
+        "en": "Body-region selection is blocked while the approved dictionary is pending.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "notice.completion",
+        "category": "COMPLETION_NOTICE",
+        "ko": "로컬 응답 준비 상태는 저장 또는 서버 접수를 의미하지 않습니다.",
+        "en": "Local response readiness does not mean saved, submitted, or accepted by a server.",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "completion.NOT_STARTED",
+        "category": "COMPLETION_LABEL",
+        "ko": "아직 시작하지 않음",
+        "en": "Not started",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "completion.IN_PROGRESS",
+        "category": "COMPLETION_LABEL",
+        "ko": "응답 작성 중",
+        "en": "In progress",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "completion.READY_FOR_SUBMISSION",
+        "category": "COMPLETION_LABEL",
+        "ko": "제출 준비됨",
+        "en": "Ready for submission",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "completion.BLOCKED_BY_REQUIRED_RESPONSE",
+        "category": "COMPLETION_LABEL",
+        "ko": "필수 응답 확인 필요",
+        "en": "Blocked by a required response",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      },
+      {
+        "definitionType": "LocalizationDefinition",
+        "key": "completion.COMPLETED_LOCALLY_NOT_SUBMITTED",
+        "category": "COMPLETION_LABEL",
+        "ko": "로컬 작성 완료·미제출",
+        "en": "Completed locally, not submitted",
+        "copyStatus": "DRAFT_PRESENTATION_COPY"
+      }
+    ]
+  },
+  "missingOptions": [
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "NA_NOT_APPLICABLE",
+      "labelKey": "missing.NA_NOT_APPLICABLE.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "NS_NOT_SCHEDULED",
+      "labelKey": "missing.NS_NOT_SCHEDULED.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "DK_DONT_KNOW",
+      "labelKey": "missing.DK_DONT_KNOW.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "RC_CANNOT_RECALL",
+      "labelKey": "missing.RC_CANNOT_RECALL.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "DC_DECLINED",
+      "labelKey": "missing.DC_DECLINED.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "BS_BUSY_SHOOTING",
+      "labelKey": "missing.BS_BUSY_SHOOTING.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "NT_NO_PRIVATE_TIME",
+      "labelKey": "missing.NT_NO_PRIVATE_TIME.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "AL_ALERT_NOT_SEEN",
+      "labelKey": "missing.AL_ALERT_NOT_SEEN.label",
+      "actorSelectable": false,
+      "systemGenerated": true,
+      "countsAsValidResponse": false,
+      "presentedToActor": false
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "TE_TECHNICAL_ERROR",
+      "labelKey": "missing.TE_TECHNICAL_ERROR.label",
+      "actorSelectable": false,
+      "systemGenerated": true,
+      "countsAsValidResponse": false,
+      "presentedToActor": false
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "EW_EXPIRED_WINDOW",
+      "labelKey": "missing.EW_EXPIRED_WINDOW.label",
+      "actorSelectable": false,
+      "systemGenerated": true,
+      "countsAsValidResponse": false,
+      "presentedToActor": false
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "PD_PRODUCTION_DAY_CHANGED",
+      "labelKey": "missing.PD_PRODUCTION_DAY_CHANGED.label",
+      "actorSelectable": false,
+      "systemGenerated": true,
+      "countsAsValidResponse": false,
+      "presentedToActor": false
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "SL_NO_MAIN_SLEEP",
+      "labelKey": "missing.SL_NO_MAIN_SLEEP.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "OT_OTHER",
+      "labelKey": "missing.OT_OTHER.label",
+      "actorSelectable": true,
+      "systemGenerated": false,
+      "countsAsValidResponse": false,
+      "presentedToActor": true
+    },
+    {
+      "definitionType": "MissingOptionDefinition",
+      "missingCode": "UK_UNKNOWN",
+      "labelKey": "missing.UK_UNKNOWN.label",
+      "actorSelectable": false,
+      "systemGenerated": true,
+      "countsAsValidResponse": false,
+      "presentedToActor": false
+    }
+  ],
+  "visibilityRules": [
+    {
+      "definitionType": "VisibilityRuleDefinition",
+      "ruleId": "ALWAYS",
+      "ruleType": "ALWAYS",
+      "status": "AUTHORIZED",
+      "clinicalOrScoreBased": false
+    },
+    {
+      "definitionType": "VisibilityRuleDefinition",
+      "ruleId": "NOT_AUTHORIZED",
+      "ruleType": "NOT_AUTHORIZED",
+      "status": "NOT_AUTHORIZED",
+      "clinicalOrScoreBased": false
+    }
+  ],
+  "bodyRegionGuard": {
+    "dictionaryVersion": "ABR-DICT-0.1",
+    "approvedRegionCodes": [],
+    "presentationStatus": "BLOCKED_PENDING_DICTIONARY",
+    "runtimeControlEnabled": false,
+    "answeredResponseAuthorized": false,
+    "missingResponseAuthorized": true,
+    "freeTextAuthorized": false,
+    "blockedNoticeKey": "notice.bodyRegionBlocked"
+  },
+  "supportPresentation": {
+    "statusQuestionId": "ASDC-SUP-01",
+    "allowedValues": [
+      "YES",
+      "NO",
+      "UNSURE"
+    ],
+    "visibilityRule": "ALWAYS",
+    "independentFromScoresAndThresholds": true,
+    "yesMayCreateFutureCandidateEvent": true,
+    "runtimeEventCreationAuthorized": false,
+    "preferredTimingQuestionId": "ASDC-SUP-02",
+    "noteQuestionId": "ASDC-SUP-03",
+    "noteMaxLength": 500,
+    "staffProcessingStateExposed": false,
+    "productionVisible": false,
+    "scoreInput": false,
+    "predictionFeature": false
+  },
+  "completion": {
+    "definitionType": "CompletionDefinition",
+    "allowedStates": [
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "READY_FOR_SUBMISSION",
+      "BLOCKED_BY_REQUIRED_RESPONSE",
+      "COMPLETED_LOCALLY_NOT_SUBMITTED"
+    ],
+    "excludedServerStates": [
+      "SUBMITTED",
+      "SERVER_ACCEPTED",
+      "SAVED"
+    ],
+    "requiredQuestionPolicy": "AMR_REQUIRED_FOR_SUBMISSION_ONLY",
+    "registryRequiredQuestionCount": 0,
+    "missingMaySatisfyRequiredWhenAllowedByRegistryAndAcrdc": true,
+    "scoreOrReadinessMeaning": false
+  },
+  "validationMessages": [
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "REQUIRED_RESPONSE_MISSING",
+      "localizationKey": "validation.REQUIRED_RESPONSE_MISSING",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "VALUE_OUT_OF_RANGE",
+      "localizationKey": "validation.VALUE_OUT_OF_RANGE",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "VALUE_TYPE_INVALID",
+      "localizationKey": "validation.VALUE_TYPE_INVALID",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "QUESTION_FIELD_MISMATCH",
+      "localizationKey": "validation.QUESTION_FIELD_MISMATCH",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "MISSING_CODE_NOT_ALLOWED",
+      "localizationKey": "validation.MISSING_CODE_NOT_ALLOWED",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "ANSWERED_AND_MISSING_CONFLICT",
+      "localizationKey": "validation.ANSWERED_AND_MISSING_CONFLICT",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "UNKNOWN_QUESTION",
+      "localizationKey": "validation.UNKNOWN_QUESTION",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "UNKNOWN_FIELD",
+      "localizationKey": "validation.UNKNOWN_FIELD",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "BODY_REGION_DICTIONARY_UNAVAILABLE",
+      "localizationKey": "validation.BODY_REGION_DICTIONARY_UNAVAILABLE",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "TEXT_TOO_LONG",
+      "localizationKey": "validation.TEXT_TOO_LONG",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "UNSUPPORTED_VISIBILITY_RULE",
+      "localizationKey": "validation.UNSUPPORTED_VISIBILITY_RULE",
+      "privacySafe": true
+    },
+    {
+      "definitionType": "ValidationMessageDefinition",
+      "errorCode": "LOCALIZATION_MISSING",
+      "localizationKey": "validation.LOCALIZATION_MISSING",
+      "privacySafe": true
+    }
+  ],
+  "runtimeEvidence": {
+    "inspectedOnly": true,
+    "existingDailyCheckPath": "src/routes/me/checkin.tsx",
+    "existingLocalizationPath": "src/i18n.ts",
+    "observedAccessibilityPatterns": [
+      "FOCUS_HEADING_ON_STEP_CHANGE",
+      "ARIA_LIVE",
+      "ROLE_ALERT",
+      "ARIA_PRESSED",
+      "PROGRESSBAR"
+    ],
+    "parityClaimed": false,
+    "runtimeImportAuthorized": false
+  }
+}
