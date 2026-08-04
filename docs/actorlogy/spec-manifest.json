@@ -236,6 +236,146 @@
       "sha256": "9c48af7c0e51ee6aecd34917126f025dfc2a7f04a24c89d5c3db2cd2df008bbc"
     },
     {
+      "document_id": "AQD-001",
+      "version": "AQD-0.1-DRAFT",
+      "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193"
+    },
+    {
+      "document_id": "AQD-ACCESSIBILITY-CONTRACT",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/ACCESSIBILITY_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6bed06cb883cdf16136dafc1876f44cc296b407b071f37269de9e6008cd48b21"
+    },
+    {
+      "document_id": "ADR-QUESTIONNAIRE-001",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/ADR-QUESTIONNAIRE-001.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b1c78e64db633056b9e851a5956697bb7d553507662507109ab6d4f8ed832d6f"
+    },
+    {
+      "document_id": "AQD-COMPLETION-VALIDATION",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/COMPLETION_AND_VALIDATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9cc38f57d1781e593194d8a587d8869272f076b32a200c3ffee2f2074b4ce9d9"
+    },
+    {
+      "document_id": "AQD-CONTROL-DICTIONARY",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/CONTROL_DICTIONARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "95d07d4630c79bf03b5dbb9aa03851d340c5c5e0530f38e2782a5fb07f59931f"
+    },
+    {
+      "document_id": "AQD-EXPOSURE-DRAFT",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/EXPOSURE_QUESTIONNAIRE_DRAFT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "41265bae2a8a42229c20c2da205756e4a6e1c14ce6ebfc7c27149967b7e50c3e"
+    },
+    {
+      "document_id": "AQD-LOCALIZATION-DICTIONARY",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/LOCALIZATION_DICTIONARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6f20d70c5f718a1c65f51092ed60c9d3093c7911ca72b9ed0ef5e951bb422cae"
+    },
+    {
+      "document_id": "AQD-MISSING-PRESENTATION",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/MISSING_PRESENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "af267666868372ea7fe4f11e5535a8e568acbb9eb0ae18c9f6f1f98b77645a8a"
+    },
+    {
+      "document_id": "AQD-MORNING-DEFINITION",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/MORNING_QUESTIONNAIRE_DEFINITION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "294c3208a8433deabffd472dba81cff7712c13927edd1b5255b4d1efa825db89"
+    },
+    {
+      "document_id": "AQD-QUESTIONNAIRE-OVERVIEW",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/QUESTIONNAIRE_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c9c8e812f7a266eadc34e2ad6a5a8ea18ca5f3ca8742383d2db2050c5931ae91"
+    },
+    {
+      "document_id": "AQD-SECTION-ORDER",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/SECTION_AND_ORDER.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "228c212637dd567cc8324a6ad2b2f52f6f5b5cc2b2349dd963b04ec02cdecd2f"
+    },
+    {
+      "document_id": "AQD-STEP-2B-LIMITATIONS",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/STEP-2B-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5dba48668f655d7ec682ab429aa9807dbcc6ad93ec20d221881bae4ac0e5b1c3"
+    },
+    {
+      "document_id": "AQD-SYNTHETIC-SCENARIOS",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/SYNTHETIC_SCENARIOS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a13cf5407b9a7f1f64f54ee419d58da6581665c34127f4f61d2c4b7b998d218d"
+    },
+    {
+      "document_id": "AQD-VISIBILITY-SKIP-LOGIC",
+      "version": "AQD-0.1-DRAFT",
+      "path": "docs/actorlogy/questionnaire/VISIBILITY_AND_SKIP_LOGIC.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6b4839ac047ddc6b92fb1f41941c610a1d4a98ca1e7b226959b412f63106a91b"
+    },
+    {
       "document_id": "OWNER-DECISION-001",
       "version": "1.0.0",
       "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
