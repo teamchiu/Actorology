@@ -19,7 +19,10 @@
     "seed:demo:dry": "node scripts/seed-demo.mjs --dry-run",
     "qa:release": "node scripts/release-audit.mjs",
     "qa:production": "node scripts/production-smoke.mjs",
-    "qa:pilot": "node scripts/run-pilot-qa.mjs"
+    "qa:pilot": "node scripts/run-pilot-qa.mjs",
+    "registry:validate": "node scripts/registry-validate.mjs",
+    "registry:export": "node scripts/registry-export.mjs",
+    "registry:check-drift": "node scripts/registry-export.mjs --check"
   },
   "dependencies": {
     "firebase": "^12.11.0",
