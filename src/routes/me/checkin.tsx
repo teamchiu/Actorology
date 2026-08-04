@@ -254,7 +254,8 @@ export default function CheckinPage() {
         // Continue with the authoritative server lock check when secure local
         // storage is unavailable in a restricted browser.
       }
-      const cachedToday = getTodayMetricsCache<DayMetrics>(prodId);
+      const cacheScope = { uid: user.uid, productionId: prodId };
+      const cachedToday = getTodayMetricsCache<DayMetrics>(cacheScope);
       if (cachedToday) {
         if (!cancelled) {
           useCheckinDraftStore.getState().clearDraft();
@@ -268,7 +269,7 @@ export default function CheckinPage() {
         const cloudToday = await firebaseService.getTodayCheckin(user.uid, getTodayStr());
         if (!cancelled && cloudToday && cloudToday.productionId === prodId) {
           useCheckinDraftStore.getState().clearDraft();
-          saveTodayMetricsCache(prodId, cloudToday.metrics);
+          saveTodayMetricsCache(cacheScope, cloudToday.metrics);
           setTodayLocked(true);
           setCheckingLock(false);
           return;
@@ -376,7 +377,7 @@ export default function CheckinPage() {
         complete(optimisticMetrics, true);
       } else {
         const response = await submitDailyCheck(checkinPayload);
-        saveTodayMetricsCache(prodId, response.metrics);
+        saveTodayMetricsCache({ uid: user.uid, productionId: prodId }, response.metrics);
         complete(response.metrics);
       }
     } catch (error) {

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -11,7 +11,9 @@ import { useOfflineSync } from './hooks/useOfflineSync';
 import { useAppLifecycle } from './hooks/useAppLifecycle';
 import { useAuthStore } from './stores/useAuthStore';
 import { useSettingsStore } from './stores/useSettingsStore';
+import { useOfflineQueueStore } from './stores/useOfflineQueueStore';
 import { setPrivacyShield } from './utils/privacyShield';
+import { clearActorSessionCaches } from './utils/storage';
 
 const RitualFlow = lazy(() => import('./routes/me/flow'));
 const ConsentScreen = lazy(() => import('./routes/me/consent'));
@@ -129,6 +131,7 @@ function AppShell() {
   const theme = useSettingsStore((state) => state.theme);
   const activeProductionId = useSettingsStore((state) => state.activeProductionId);
   const setActiveProductionId = useSettingsStore((state) => state.setActiveProductionId);
+  const previousProductionId = useRef(activeProductionId);
 
   useOfflineSync();
   useAppLifecycle();
@@ -136,6 +139,14 @@ function AppShell() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const previous = previousProductionId.current;
+    previousProductionId.current = activeProductionId;
+    if (!user || previous === activeProductionId) return;
+    clearActorSessionCaches(user.uid, previous);
+    void useOfflineQueueStore.getState().clearQueueForUser(user.uid);
+  }, [activeProductionId, user]);
 
   useEffect(() => {
     if (!profile?.activeProductionId) return;

@@ -19,6 +19,7 @@ interface OfflineQueueStore {
   enqueue: (payload: Record<string, unknown>) => Promise<void>;
   flushQueue: () => Promise<void>;
   clearQueue: () => void;
+  clearQueueForUser: (userId: string) => Promise<void>;
 }
 
 const MAX_QUEUE_ITEMS = 3;
@@ -97,7 +98,7 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     for (const item of eligible) {
       try {
         const response = await submitDailyCheck(item.payload as unknown as Parameters<typeof submitDailyCheck>[0]);
-        saveTodayMetricsCache(item.productionId, response.metrics);
+        saveTodayMetricsCache({ uid: item.userId, productionId: item.productionId, dateKey: item.date }, response.metrics);
         await deleteEncryptedQueueItem(item.id).catch((error) => {
           if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
             testFallbackQueue = testFallbackQueue.filter((entry) => entry.id !== item.id);
@@ -123,5 +124,12 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     testFallbackQueue = userId ? testFallbackQueue.filter((item) => item.userId !== userId) : [];
     void clearEncryptedQueue(userId).catch(() => undefined);
     set({ pendingCount: 0, hydratedUserId: userId ?? null });
+  },
+  clearQueueForUser: async (userId) => {
+    testFallbackQueue = testFallbackQueue.filter((item) => item.userId !== userId);
+    await clearEncryptedQueue(userId).catch((error) => {
+      if (!secureStorageUnavailable(error)) throw error;
+    });
+    set({ pendingCount: 0, hydratedUserId: null });
   },
 }));

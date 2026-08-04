@@ -16,6 +16,7 @@ import type { UserProfileSummary } from '../types';
 import { useHealthDraftStore } from './useHealthDraftStore';
 import { useCheckinDraftStore } from './useCheckinDraftStore';
 import { useOfflineQueueStore } from './useOfflineQueueStore';
+import { clearActorSessionCaches, purgeForeignActorSessionCaches } from '../utils/storage';
 
 interface AuthStore {
   user: User | null;
@@ -171,9 +172,12 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   },
 
   logout: async () => {
+    const currentUid = get().user?.uid;
     localStorage.removeItem('offlineQueue');
-    // Keep encrypted pending submissions across logout. They can only be
-    // decrypted and sent after the same Firebase user authenticates again.
+    if (currentUid) {
+      clearActorSessionCaches(currentUid);
+      await useOfflineQueueStore.getState().clearQueueForUser(currentUid);
+    }
     useOfflineQueueStore.setState({ pendingCount: 0, hydratedUserId: null });
     useHealthDraftStore.getState().clearDraft();
     useCheckinDraftStore.getState().clearDraft();
@@ -183,6 +187,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 }));
 
 let unsubscribeProfile: (() => void) | null = null;
+let previousAuthUid: string | null = null;
 
 onAuthStateChanged(auth, async (user) => {
   // Clean up any existing profile subscription
@@ -194,7 +199,12 @@ onAuthStateChanged(auth, async (user) => {
   // 프로필 조회 중 loading: true 유지 → AppShell이 중간에 로그인 화면을 보여주는 것 방지
   useAuthStore.setState({ loading: true });
   try {
+    if (previousAuthUid && previousAuthUid !== user?.uid) {
+      clearActorSessionCaches(previousAuthUid);
+      await useOfflineQueueStore.getState().clearQueueForUser(previousAuthUid);
+    }
     if (user) {
+      purgeForeignActorSessionCaches(user.uid);
       const profile = await resolveUserProfile(user);
       useAuthStore.setState({ user, profile, isLocked: false, loading: false });
 
@@ -216,7 +226,11 @@ onAuthStateChanged(auth, async (user) => {
               currentProfile.photoURL !== updatedProfile.photoURL ||
               currentProfile.consentVersion !== updatedProfile.consentVersion
             ) {
-              console.log('[AuthStore] Real-time profile update received:', updatedProfile);
+              console.info('[AuthStore] Profile refreshed', {
+                hasProfile: true,
+                role: updatedProfile.role,
+                status: updatedProfile.status,
+              });
               useAuthStore.setState({ profile: updatedProfile as UserProfileSummary });
             }
           }
@@ -227,6 +241,7 @@ onAuthStateChanged(auth, async (user) => {
     } else {
       useAuthStore.setState({ user: null, profile: null, isLocked: true, loading: false });
     }
+    previousAuthUid = user?.uid ?? null;
   } catch (err) {
     console.error('[Auth] Error syncing user profile:', err);
     // 에러 시에도 user는 유지하고 fallback profile 사용 (로그인 화면으로 튕기지 않도록)

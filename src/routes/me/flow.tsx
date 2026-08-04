@@ -25,7 +25,7 @@ export default function RitualFlow() {
       if (!user) return;
       try {
         const todayStr = getTodayStr();
-        const cachedToday = getTodayMetricsCache<DayMetrics>(activeProductionId);
+        const cachedToday = getTodayMetricsCache<DayMetrics>({ uid: user.uid, productionId: activeProductionId });
         if (cachedToday) {
           setTodayData(cachedToday);
         }
