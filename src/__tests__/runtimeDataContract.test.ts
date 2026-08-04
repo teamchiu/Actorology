@@ -56,6 +56,19 @@ describe('Actorlogy ACRDC-001 canonical runtime data contract', () => {
     expect(deriveIdempotencyScope(first.document)).toBe(deriveIdempotencyScope(second.document))
   })
 
+  it('isolates idempotency scopes across actors and verified projects', async () => {
+    const fixture = await readFixture('shared/runtime-data-contract/fixtures/valid/server-record.valid.json')
+    const baseline = fixture.document
+    const otherActor = { ...baseline, authenticatedActorId: 'synthetic_actor_002' }
+    const otherProject = {
+      ...baseline,
+      verifiedProjectId: 'synthetic_project_002',
+      clientPayload: { ...baseline.clientPayload, requestedProjectId: 'synthetic_project_002' },
+    }
+    expect(deriveIdempotencyScope(otherActor)).not.toBe(deriveIdempotencyScope(baseline))
+    expect(deriveIdempotencyScope(otherProject)).not.toBe(deriveIdempotencyScope(baseline))
+  })
+
   it('keeps client and Functions type-only adapters byte-identical and disconnected from runtime', async () => {
     const [client, functions] = await Promise.all([
       readFile('src/contracts/runtimeDataContract.generated.ts', 'utf8'),
