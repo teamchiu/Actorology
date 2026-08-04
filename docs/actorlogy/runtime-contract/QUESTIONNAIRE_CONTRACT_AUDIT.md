@@ -1,8 +1,14 @@
 # Step 2A Questionnaire Contract Audit
 
+> **Development Contract Draft.** Runtime read/write, Firestore migration,
+> production deployment, composite, prediction, production individual access,
+> and real-user data use are not authorized. Questionnaire runtime work requires
+> a separate Step 2B authorization; a write path requires a separate Step 2D
+> authorization.
+
 ## Disposition
 
-`ARDC-0.1-DRAFT` is a static, transport-neutral contract derived from the
+`ACRDC-001` / `ACRDC-0.1-DRAFT` is a static, transport-neutral contract derived from the
 unchanged `AMR-1.0-DRAFT` Question–Field pairs. It is not Runtime UI parity,
 Firestore parity, endpoint integration, migration authority, or production
 activation.

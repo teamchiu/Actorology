@@ -1,16 +1,9 @@
 # Runtime Contract Security Boundary
 
-> Status: **Static Contract Only**. No Runtime UI, Firestore, Rules, endpoint, migration, deployment, production access, or real-user data use is authorized.
+> **Development Contract Draft.** Runtime read authorized: **NO**. Runtime write authorized: **NO**. Firestore migration authorized: **NO**. Production deployment authorized: **NO**. Composite authorized: **NO**. Prediction authorized: **NO**. Production individual access is prohibited. No real-user data may be used. Questionnaire runtime work cannot begin before Step 2B authorization, and a write path cannot begin before Step 2D authorization.
 
-| Field | Authority | Client writable |
-| --- | --- | --- |
-| `requestedProjectId` | CLIENT_CLAIM_UNTRUSTED_SERVER_VERIFIED | true |
-| `clientSubmittedAt` | CLIENT_METADATA_NOT_SERVER_TIME | true |
-| `actorId` | SERVER_FROM_FIREBASE_AUTH | false |
-| `projectId` | SERVER_AFTER_MEMBERSHIP_VERIFICATION | false |
-| `consentVerified` | SERVER_AFTER_SERVICE_CONSENT_VERIFICATION | false |
-| `membershipVerified` | SERVER_AFTER_PROJECT_MEMBERSHIP_VERIFICATION | false |
-| `receivedAt` | SERVER_TIMESTAMP | false |
-| `recordId` | SERVER_ASSIGNED | false |
+- Contract ID: `ACRDC-001`
+- Contract version: `ACRDC-0.1-DRAFT`
+- Registry: `AMR-1.0-DRAFT`
 
-Client identity, role, email, consent assertions, server timestamps, and record IDs are rejected. `requestedProjectId` is an untrusted routing claim and must be verified by the server before `projectId` is assigned. Sensitive free text is synthetic-only in fixtures and must never enter analytics or error payloads.
+Identity, verified project, consent, verification, record ID, staff processing, and server timestamps are server-owned. All actor cross-user access and production read of raw responses, body data, support status, and notes are false. Real data and production access are prohibited.

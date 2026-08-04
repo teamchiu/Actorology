@@ -1,21 +1,9 @@
-# Canonical Runtime Data Contract ARDC-0.1-DRAFT
+# Canonical Runtime Data Contract
 
-> Status: **Static Contract Only**. No Runtime UI, Firestore, Rules, endpoint, migration, deployment, production access, or real-user data use is authorized.
+> **Development Contract Draft.** Runtime read authorized: **NO**. Runtime write authorized: **NO**. Firestore migration authorized: **NO**. Production deployment authorized: **NO**. Composite authorized: **NO**. Prediction authorized: **NO**. Production individual access is prohibited. No real-user data may be used. Questionnaire runtime work cannot begin before Step 2B authorization, and a write path cannot begin before Step 2D authorization.
 
-## Source
-
-- Single authoritative source: `shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json`
+- Contract ID: `ACRDC-001`
+- Contract version: `ACRDC-0.1-DRAFT`
 - Registry: `AMR-1.0-DRAFT`
-- JSON Schema: Draft 2020-12
-- Client and server records are separate schemas.
-- Response state is an explicit `ANSWERED | MISSING` union.
-- Unknown properties are rejected.
 
-## Document kinds
-
-- `CLIENT_SUBMISSION`
-- `DIRECT_SUPPORT_REQUEST_DRAFT`
-- `BODY_REGION_EVENT_DRAFT`
-- `SERVER_RECORD`
-
-Support requests remain operational events independent from daily submissions. Server records wrap, but do not mutate, the validated client payload.
+This index points to the eleven official ACRDC documents and the single authoritative schema. Generated adapters are type-only and byte-identical between client and Functions.

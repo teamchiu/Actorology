@@ -347,23 +347,133 @@
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
-      "version": "0.1.0-draft",
+      "version": "ACRDC-0.1-DRAFT",
       "path": "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json",
       "classification": "AUTHORITATIVE_CONTRACT",
       "precedence_rank": 5,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "ac270cbb846114a3f65974604969f58656605c42fba6cdecf8aba4acae539f8a"
+      "sha256": "89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-DOC",
-      "version": "0.1.0-draft",
+      "version": "ACRDC-0.1-DRAFT",
       "path": "docs/actorlogy/runtime-contract/CANONICAL_RUNTIME_DATA_CONTRACT.md",
       "classification": "AUTHORITATIVE_CONTRACT",
       "precedence_rank": 5,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "1c67b6ea614fbd5bcebe52556aa27e8d84a3db0b37a5f3ce7ce0433e83dcadd4"
+      "sha256": "7cae5da66cdaa6e6b3cb0af7fe7646558563a5444553a4233721f5b59158e5f9"
+    },
+    {
+      "document_id": "ACRDC-ADR-001",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/ADR-RUNTIME-CONTRACT-001.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "86bb76d769c9f91346f26186f311b822a16b8318752a4185d9f5abdc61a6afe5"
+    },
+    {
+      "document_id": "ACRDC-CONTRACT-OVERVIEW",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/CONTRACT_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "34f20d1164e7bec3c12fc8639d786a4e48c3accd59b9deb9bfa7c123c5615c0c"
+    },
+    {
+      "document_id": "ACRDC-CLIENT-SUBMISSION",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/CLIENT_SUBMISSION_CONTRACT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "adcc880b3b6e8db82a9af114d2558d6dc8313916ac4e55661a85a7931645afaf"
+    },
+    {
+      "document_id": "ACRDC-SERVER-RECORD",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/SERVER_RECORD_CONTRACT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "d5b95572e9821362ec726d198ff0b385d857387892e3ee0904b0fec5efb4e70a"
+    },
+    {
+      "document_id": "ACRDC-RESPONSE-MISSINGNESS",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/RESPONSE_AND_MISSINGNESS.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "20bea530822967bb6ff4292cf18d4051112038e482a618b91e3dbb28e3763dbb"
+    },
+    {
+      "document_id": "ACRDC-BODY-REGION-DRAFT",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/BODY_REGION_EVENT_DRAFT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "b7b240244ef455accc3626a6f30263e63d2390863188588e6ed389a78c847ee8"
+    },
+    {
+      "document_id": "ACRDC-SUPPORT-RESPONSE-DRAFT",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/SUPPORT_REQUEST_EVENT_DRAFT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "522352f77565b3ee5d105146ac2892df1e47e41d5a35e51bc3c10285acf55412"
+    },
+    {
+      "document_id": "ACRDC-FIELD-AUTHORITY-MATRIX",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/FIELD_AUTHORITY_MATRIX.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "577f0dc331c11e1676fde47a1b764a5d06bb5d89796781ce3141006e30968ab3"
+    },
+    {
+      "document_id": "ACRDC-IDEMPOTENCY-CONTRACT",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/IDEMPOTENCY_CONTRACT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "afc9d7b70b8a62196aab2b06d09b150ddf315aef100cb9b5df438327bbf766e8"
+    },
+    {
+      "document_id": "ACRDC-SYNTHETIC-FIXTURES",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/SYNTHETIC_FIXTURES.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "81773894024ba7b0466f63b97ec75987154297f5ee94af8486cb65858a44e47d"
+    },
+    {
+      "document_id": "ACRDC-STEP-2A-LIMITATIONS",
+      "version": "ACRDC-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-contract/STEP-2A-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "eaee84dccb36ae3393133c58ee79c94765a09a2d47c19f128bd58f1ccc08f9dd"
     },
     {
       "document_id": "QUESTIONNAIRE",
