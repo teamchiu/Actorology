@@ -81,8 +81,8 @@ export function setupAppCheckMiddleware(app: express.Express) {
     try {
       await getAppCheck().verifyToken(appCheckToken);
       next();
-    } catch (error) {
-      console.error('App Check verification failed:', error);
+    } catch {
+      console.error('App Check verification failed.');
       next(new Error('UNAUTHORIZED'));
     }
   });
@@ -107,8 +107,8 @@ export function setupAuthMiddleware(app: express.Express) {
       res.locals.requesterProfile = requesterProfile;
       
       next();
-    } catch (error) {
-      console.error('Auth Verification Failed:', error);
+    } catch {
+      console.error('Auth verification failed.');
       next(new Error('UNAUTHORIZED'));
     }
   });
@@ -195,7 +195,7 @@ export function setupErrorHandler(app: express.Express) {
       path: req.path,
       status,
       errorCode,
-      message: err.message,
+      message: publicMessage,
     };
 
     if (status >= 500) {

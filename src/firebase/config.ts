@@ -36,7 +36,7 @@ if (useEmulator) {
   } catch (err: unknown) {
     const e = err as { message?: string; code?: string };
     if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
-      console.warn('Auth emulator connection warning:', e);
+      console.warn('Auth emulator connection warning.');
     }
   }
 
@@ -45,7 +45,7 @@ if (useEmulator) {
   } catch (err: unknown) {
     const e = err as { message?: string; code?: string };
     if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
-      console.warn('Firestore emulator connection warning:', e);
+      console.warn('Firestore emulator connection warning.');
     }
   }
 
@@ -73,8 +73,8 @@ export async function getAppCheckToken() {
   try {
     const result = await getToken(appCheck, false);
     return result.token || null;
-  } catch (error) {
-    console.warn('[Firebase] App Check token unavailable:', error);
+  } catch {
+    console.warn('[Firebase] App Check token unavailable.');
     return null;
   }
 }

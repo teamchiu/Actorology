@@ -40,8 +40,8 @@ export default function AdminMembersPage() {
       setProductions(roster.productions);
       setUsers(roster.users);
       setSelectedProductionId((current) => current || roster.productions[0]?.id || '');
-    } catch (err) {
-      console.error('[AdminMembersPage] load failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] load failed.');
       setError('데이터를 불러오지 못했습니다.');
     } finally {
       setLoading(false);
@@ -66,8 +66,8 @@ export default function AdminMembersPage() {
     try {
       await firebaseService.approveUserForProduction(target.id, prodId);
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] approve failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] approve failed.');
       setError('승인 처리에 실패했습니다.');
     } finally {
       setSaving(false);
@@ -80,7 +80,7 @@ export default function AdminMembersPage() {
       await firebaseService.updateUserStatus(target.id, 'rejected');
       await load();
     } catch (err) {
-      console.error('[AdminMembersPage] reject failed:', err);
+      console.error('[AdminMembersPage] reject failed.');
       const details = getApiErrorDetails(err);
       setError(details?.code === 'REAUTH_REQUIRED'
         ? '보안을 위해 다시 로그인한 뒤 계정 접근 차단을 진행해 주세요.'
@@ -109,8 +109,8 @@ export default function AdminMembersPage() {
       await firebaseService.createProduction(name, name);
       setNewProductionName('');
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] create production failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] create production failed.');
       setError('프로덕션 생성에 실패했습니다.');
     } finally {
       setSaving(false);
@@ -123,8 +123,8 @@ export default function AdminMembersPage() {
     try {
       await firebaseService.addUserToProduction(target.id, selectedProductionId);
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] add member failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] add member failed.');
       setError('멤버 추가에 실패했습니다.');
     } finally {
       setSaving(false);
@@ -142,7 +142,7 @@ export default function AdminMembersPage() {
       await firebaseService.removeUserFromProduction(target.id, selectedProductionId);
       await load();
     } catch (err) {
-      console.error('[AdminMembersPage] remove member failed:', err);
+      console.error('[AdminMembersPage] remove member failed.');
       const details = getApiErrorDetails(err);
       setError(details?.code === 'REAUTH_REQUIRED'
         ? '보안을 위해 다시 로그인한 뒤 멤버 제거를 진행해 주세요.'

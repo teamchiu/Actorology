@@ -54,7 +54,7 @@ async function resolveUserProfile(user: User): Promise<UserProfileSummary> {
 
       if (profile?.role !== 'admin' || profile?.status !== 'approved') {
         firebaseService.syncUserProfile(user.uid, adminProfile)
-          .catch((err) => console.warn('[Auth] Admin profile sync skipped:', err));
+          .catch(() => console.warn('[Auth] Admin profile sync skipped.'));
       }
       return adminProfile;
     }
@@ -88,10 +88,10 @@ async function resolveUserProfile(user: User): Promise<UserProfileSummary> {
     };
 
     firebaseService.syncUserProfile(user.uid, fallbackProfile)
-      .catch((err) => console.warn('[Auth] Initial profile sync skipped:', err));
+      .catch(() => console.warn('[Auth] Initial profile sync skipped.'));
     return fallbackProfile;
-  } catch (err) {
-    console.error('[Auth] Failed to resolve user profile:', err);
+  } catch {
+    console.error('[Auth] Failed to resolve user profile.');
     return {
       id: user.uid,
       displayName: user.displayName || user.email || '사용자',
@@ -166,8 +166,8 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       await firebaseService.syncUserProfile(user.uid, { displayName: name, role: 'actor' });
       const updatedProfile = await firebaseService.getUserProfile(user.uid);
       set({ profile: updatedProfile as UserProfileSummary | null });
-    } catch (err) {
-      console.error('[Auth] Name update failed:', err);
+    } catch {
+      console.error('[Auth] Name update failed.');
     }
   },
 
@@ -240,16 +240,16 @@ onAuthStateChanged(auth, async (user) => {
               useAuthStore.setState({ profile: updatedProfile as UserProfileSummary });
             }
           }
-        }, (error) => {
-          console.error('[AuthStore] Profile real-time sync failed:', error);
+        }, () => {
+          console.error('[AuthStore] Profile real-time sync failed.');
         });
       }
     } else {
       useAuthStore.setState({ user: null, profile: null, isLocked: true, loading: false });
     }
     previousAuthUid = user?.uid ?? null;
-  } catch (err) {
-    console.error('[Auth] Error syncing user profile:', err);
+  } catch {
+    console.error('[Auth] Error syncing user profile.');
     // 에러 시에도 user는 유지하고 fallback profile 사용 (로그인 화면으로 튕기지 않도록)
     useAuthStore.setState({ user: user ?? null, profile: null, isLocked: !user, loading: false });
   }

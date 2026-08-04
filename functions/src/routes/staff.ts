@@ -130,8 +130,8 @@ staffRouter.get('/staff/actor/:id/checkins', async (req: Request, res: Response,
         diagnosis: false,
       },
     });
-  } catch (e: unknown) {
-    console.error('Failed to get actor checkin trend:', e);
+  } catch {
+    console.error('Failed to get actor checkin history.');
     next(new Error('Internal Server Error'));
   }
 });
@@ -294,8 +294,8 @@ staffRouter.get('/staff/roster', async (_req: Request, res: Response, next: Next
         productionIds: toStringList(data.productionIds),
       })),
     });
-  } catch (error) {
-    console.error('Failed to load staff roster:', error);
+  } catch {
+    console.error('Failed to load staff roster.');
     next(new Error('Internal Server Error'));
   }
 });
@@ -332,8 +332,8 @@ staffRouter.get('/staff/productions', async (_req: Request, res: Response, next:
         .filter((production) => production.status !== 'archived')
         .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))),
     });
-  } catch (error) {
-    console.error('Failed to load TEAM CHIU productions:', error);
+  } catch {
+    console.error('Failed to load TEAM CHIU productions.');
     next(new Error('Internal Server Error'));
   }
 });
@@ -436,7 +436,7 @@ staffRouter.post('/staff/users/:uid/status', async (req: Request, res: Response,
     await batch.commit();
     res.json({ ok: true });
   } catch (error) {
-    console.error('Failed to update user status:', error);
+    console.error('Failed to update user status.');
     next(error as Error);
   }
 });
@@ -615,8 +615,8 @@ staffRouter.get('/staff/production/:productionId/checkins', async (req: Request,
     });
 
     res.json(Array.from(latestByUser.values()));
-  } catch (e: unknown) {
-    console.error('Failed to get production checkins:', e);
+  } catch {
+    console.error('Failed to get production checkins.');
     next(new Error('Internal Server Error'));
   }
 });

@@ -434,7 +434,7 @@ meRouter.post('/me/active-production', async (req: Request, res: Response, next:
     await batch.commit();
     res.json({ ok: true, activeProductionId: productionId });
   } catch (error) {
-    console.error('Failed to update active production:', error);
+    console.error('Failed to update active production.');
     next(error as Error);
   }
 });

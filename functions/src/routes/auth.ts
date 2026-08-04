@@ -34,7 +34,7 @@ async function handleCheckEmail(req: Request, res: Response, next: NextFunction)
       return;
     }
 
-    console.error('Error checking email registration status:', error);
+    console.error('Error checking email registration status.');
     next(error as Error);
   }
 }

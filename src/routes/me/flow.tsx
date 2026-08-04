@@ -37,8 +37,8 @@ export default function RitualFlow() {
 
         const recent = await firebaseService.getRecentCheckins(user.uid, activeProductionId, 28);
         setHistory(recent.filter((day) => Number.isFinite(day.readiness)).sort((a, b) => a.date.localeCompare(b.date)));
-      } catch (err) {
-        console.error('[RitualFlow] Init failed:', err);
+      } catch {
+        console.error('[RitualFlow] Init failed.');
       } finally {
         setLoading(false);
         clearTimeout(timeout);

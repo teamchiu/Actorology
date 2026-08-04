@@ -20,8 +20,8 @@ export default function AdminControlCenterPage() {
     setError('');
     try {
       setData(await firebaseService.getAdminControlCenter());
-    } catch (loadError) {
-      console.error('[AdminControlCenter] load failed:', loadError);
+    } catch {
+      console.error('[AdminControlCenter] load failed.');
       setError('관리 센터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
     } finally {
       setLoading(false);

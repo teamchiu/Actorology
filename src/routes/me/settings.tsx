@@ -120,8 +120,8 @@ export default function SettingsPage() {
     try {
       if (user) await firebaseService.updateActiveProduction(productionId);
       showMessage(c.productionSaved);
-    } catch (err) {
-      console.error('[SettingsPage] Failed to update active production:', err);
+    } catch {
+      console.error('[SettingsPage] Failed to update active production.');
       setActiveProductionId(currentProductionId);
       showMessage(c.productionFailed, 'error');
     } finally {
@@ -141,14 +141,14 @@ export default function SettingsPage() {
       await firebaseService.syncUserProfile(user.uid, { photoURL });
       try {
         await updateProfile(user, { photoURL });
-      } catch (authProfileError) {
-        console.warn('[SettingsPage] Auth profile photo sync skipped:', authProfileError);
+      } catch {
+        console.warn('[SettingsPage] Auth profile photo sync skipped.');
       }
       useAuthStore.setState({ profile: { ...profile, photoURL } });
       showMessage(c.photoSaved);
     } catch (err: unknown) {
       const e = err as { message?: string };
-      console.error('[SettingsPage] Photo upload failed:', err);
+      console.error('[SettingsPage] Photo upload failed.');
       showMessage(e?.message === 'IMAGE_TOO_LARGE' ? c.photoTooLarge : c.photoFailed, 'error');
     } finally {
       setUploadingPhoto(false);

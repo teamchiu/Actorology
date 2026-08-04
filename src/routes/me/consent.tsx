@@ -51,8 +51,8 @@ export default function ConsentScreen() {
         },
       });
       navigate('/me/checkin', { replace: true });
-    } catch (err) {
-      console.error('Consent save failed:', err);
+    } catch {
+      console.error('Consent save failed.');
       setError(lang === 'ko'
         ? '동의 저장에 실패했습니다. 계정 승인 상태 또는 Firestore 권한 설정을 확인해 주세요.'
         : 'Failed to save consent. Please check account approval or Firestore permissions.');

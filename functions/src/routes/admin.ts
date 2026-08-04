@@ -52,8 +52,8 @@ adminRouter.get('/admin/control-center', async (_req: Request, res: Response, ne
         };
       }),
     });
-  } catch (error) {
-    console.error('Failed to load admin control center:', error);
+  } catch {
+    console.error('Failed to load admin control center.');
     next(new Error('Internal Server Error'));
   }
 });
@@ -123,7 +123,7 @@ adminRouter.post('/admin/users/:uid/production', async (req: Request, res: Respo
     await batch.commit();
     res.json({ ok: true });
   } catch (error) {
-    console.error('Failed to update production membership:', error);
+    console.error('Failed to update production membership.');
     next(error as Error);
   }
 });
@@ -174,7 +174,7 @@ adminRouter.post('/admin/productions', async (req: Request, res: Response, next:
     await batch.commit();
     res.status(201).json({ ok: true, productionId });
   } catch (error) {
-    console.error('Failed to create production:', error);
+    console.error('Failed to create production.');
     next(error as Error);
   }
 });
