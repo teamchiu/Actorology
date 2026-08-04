@@ -16,15 +16,16 @@
     <meta name="apple-mobile-web-app-title" content="ACTOROLOGY" />
 
     <!-- SEO -->
-    <title>ACTOROLOGY V5 · Cinematic Actor OS</title>
-    <meta name="description" content="Team CHIU Cinematic Performance OS · Optimized for Elite Actors" />
+    <title>ACTOROLOGY · TEAM CHIU</title>
+    <meta name="description" content="Private set-readiness app for actors and TEAM CHIU field operators." />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
 
     <!-- Fonts: Preconnect first, then load -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     </noscript>
 
     <!-- Icons -->
@@ -68,19 +69,18 @@
     <!-- 0-Second Privacy Shield Script — Activates before React loads -->
     <script>
       (function() {
-        var shield = document.getElementById('privacy-shield');
         function showShield() {
+          var shield = document.getElementById('privacy-shield');
           if (shield) shield.classList.add('active');
         }
         function hideShield() {
+          var shield = document.getElementById('privacy-shield');
           if (shield) shield.classList.remove('active');
         }
         document.addEventListener('visibilitychange', function() {
           if (document.hidden) showShield();
           else hideShield();
         });
-        window.addEventListener('blur', showShield);
-        window.addEventListener('focus', hideShield);
       })();
     </script>
   </head>

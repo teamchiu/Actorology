@@ -14,7 +14,7 @@ describe('A-03 Staff Custom Claims Probe', () => {
   // Helper to simulate a trusted verified token with claims.
   // In a real e2e test, we'd exchange a custom token for an ID token 
   // via the Auth Emulator REST API.
-  const getEmulatorIdToken = async (uid: string, claims: any) => {
+  const getEmulatorIdToken = async (uid: string, claims: unknown) => {
     // 1. Create/Update user with claims
     await admin.auth().deleteUser(uid).catch(() => {});
     await admin.auth().createUser({ uid });

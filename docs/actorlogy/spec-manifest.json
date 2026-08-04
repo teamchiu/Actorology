@@ -1,0 +1,642 @@
+{
+  "manifest_id": "actorlogy-governance-1.3.0",
+  "manifest_version": "1.3.0",
+  "status": "ACTIVE",
+  "effective_date": "2026-07-24",
+  "previous_manifest_version": "1.2.0",
+  "active_implementation_baseline": "1.2.0",
+  "product_direction_version": "1.3.0",
+  "hash_algorithm": "SHA-256",
+  "manifest_self_hash": "EXCLUDED_TO_AVOID_CIRCULAR_HASH",
+  "recognized_classifications": [
+    "AUTHORITATIVE_PRODUCT_DIRECTION",
+    "AUTHORITATIVE_CONTRACT",
+    "AUTHORITATIVE_PROVISIONAL",
+    "RESEARCH_CANDIDATE",
+    "LEGACY",
+    "SUPERSEDED",
+    "REJECTED"
+  ],
+  "precedence": [
+    {
+      "rank": 1,
+      "authority": "HUMAN-APPROVAL-001",
+      "scope": "v1.3 documentation governance activation"
+    },
+    {
+      "rank": 2,
+      "authority": "OWNER-DECISION-001",
+      "scope": "product and research direction"
+    },
+    {
+      "rank": 3,
+      "authority": "AGENTS.override.md approved scope",
+      "scope": "repository authorization boundary"
+    },
+    {
+      "rank": 4,
+      "authority": "v1.3 Authoritative Product Direction",
+      "scope": "PCI definition, interpretation, separation, trends and Prediction R&D documentation"
+    },
+    {
+      "rank": 5,
+      "authority": "v1.3 Authoritative Contract",
+      "scope": "Independent Support Request Event and Intervention/Outcome"
+    },
+    {
+      "rank": 6,
+      "authority": "v1.2 Safety, Privacy and Access documents",
+      "scope": "preserved gates and access controls"
+    },
+    {
+      "rank": 7,
+      "authority": "existing v1.2 Operational documents",
+      "scope": "active implementation baseline"
+    },
+    {
+      "rank": 8,
+      "authority": "v1.0 Baseline",
+      "scope": "historical baseline only where not superseded by ranks 1-7"
+    },
+    {
+      "rank": 9,
+      "authority": "Research Candidate",
+      "scope": "documentation and synthetic fixture validation only; not implementation authority"
+    },
+    {
+      "rank": 10,
+      "authority": "Legacy Archive",
+      "scope": "history only; not implementation authority"
+    }
+  ],
+  "implementation_allowlist": [
+    "docs/actorlogy/CODEX_HANDOFF.md",
+    "docs/actorlogy/PRODUCT_BOUNDARY_v1.2.md",
+    "docs/actorlogy/QUESTIONNAIRE_v1.2.md",
+    "docs/actorlogy/RUNTIME_SHADOW_v1.2.md",
+    "docs/actorlogy/REPORT_v1.2.md",
+    "docs/actorlogy/PRIVACY_SECURITY_GATES_v1.2.md",
+    "docs/actorlogy/SCIENCE_DECISION_REPORT_v1.2.md",
+    "docs/actorlogy/VALIDATION_GATES_v1.2.md",
+    "docs/actorlogy/MIGRATION_RULES_v1.2.md",
+    "docs/actorlogy/legacy-supersession-register.csv",
+    "docs/actorlogy/SUPPORT-REQUEST-EVENT-CONTRACT_v1.3.0.md",
+    "docs/actorlogy/INTERVENTION-OUTCOME-CONTRACT_v1.3.0.md"
+  ],
+  "provisional_documentation_test_allowlist": [
+    "docs/actorlogy/proposals/v1.3.0/API-CONTRACT-CANDIDATES_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/DAILY-CHECK-CONTRACT-CANDIDATE_v1.3.0.schema.json",
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-CODEBOOK-001_v1.3.0.json",
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-MIGRATION-001_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-TEST-001_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-TRACEABILITY-001_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-VALIDATION-001_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/SYNTHETIC-FIXTURE-SPEC_v1.3.0.md"
+  ],
+  "research_candidate_documents": [
+    "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-001_v1.3.0_Red-Team-Candidate.md",
+    "docs/actorlogy/proposals/v1.3.0/SHOOTING-EXPOSURE-001_v1.3.0.md",
+    "docs/actorlogy/proposals/v1.3.0/PREDICTION-DATA-CONTRACT-001_v1.3.0.md"
+  ],
+  "research_candidate_subjects": [
+    "PCI-PROVISIONAL-EQUAL-v1.0",
+    "global_condition_anchor",
+    "new shooting exposure fields and scales",
+    "prediction predictors, targets and data contracts",
+    "actor-facing prediction copy",
+    "PCI thresholds and color bands",
+    "body field, registry and scale changes"
+  ],
+  "capability_status": [
+    {
+      "capability": "pci_product_direction",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "status": "ACTIVE"
+    },
+    {
+      "capability": "pci_equal_weight_calculation_model",
+      "classification": "RESEARCH_CANDIDATE",
+      "status": "NOT_AUTHORIZED_FOR_RUNTIME"
+    },
+    {
+      "capability": "real_actor_pci",
+      "classification": "REJECTED",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "capability": "actor_facing_pci",
+      "classification": "REJECTED",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "capability": "independent_support_request_event",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "status": "ACTIVE"
+    },
+    {
+      "capability": "intervention_and_outcome",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "status": "ACTIVE"
+    },
+    {
+      "capability": "prediction_rd_documentation",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "status": "ACTIVE_RESEARCH_DOCUMENTATION_ONLY"
+    },
+    {
+      "capability": "prediction_model",
+      "classification": "REJECTED",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "capability": "actor_facing_prediction",
+      "classification": "REJECTED",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "capability": "injury_probability",
+      "classification": "REJECTED",
+      "status": "PROHIBITED"
+    },
+    {
+      "capability": "fit_to_shoot",
+      "classification": "REJECTED",
+      "status": "PROHIBITED"
+    },
+    {
+      "capability": "actor_ranking",
+      "classification": "REJECTED",
+      "status": "PROHIBITED"
+    },
+    {
+      "capability": "production_individual_score",
+      "classification": "REJECTED",
+      "status": "PROHIBITED"
+    }
+  ],
+  "document_registry": [
+    {
+      "document_id": "HUMAN-APPROVAL-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-001_v1.3.0_Governance-Activation.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "227f566e7f9eeea4a34fb388bdaf33d141a61b251ea7929e0841039fb33bb30d"
+    },
+    {
+      "document_id": "OWNER-DECISION-001",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 2,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8be208c8dcc16a176aaa6b9e94594b3d96b75451a0ad1cd4461305339bfa9e4f"
+    },
+    {
+      "document_id": "AGENTS-OVERRIDE-SCOPE",
+      "version": "1.3.0",
+      "path": "AGENTS.override.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 3,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7f78744d5d871e344c579520196b42194fe008b900e464b156f8a7d08a3cf046"
+    },
+    {
+      "document_id": "PCI-STAGED-AUTHORIZATION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/PCI-STAGED-AUTHORIZATION_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 4,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "15927f34264247b8ef6dd616e6dcf935535b9f55759d8f733b2616b2ba7047f0"
+    },
+    {
+      "document_id": "PREDICTION-RD-STAGED-AUTHORIZATION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/PREDICTION-RD-STAGED-AUTHORIZATION_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 4,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "68d95a3ce766a50ec28e9402f4280f71c941bc21ff6e1328c410539da5cbf999"
+    },
+    {
+      "document_id": "V1.3-AUTHORITATIVE-BOUNDARY",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/audit/V1.3-AUTHORITATIVE-BOUNDARY_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 4,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3a92041358bbe530b5aec0cd720f3b9ac1ec0b23a1c13d2fe5e9950b673a3012"
+    },
+    {
+      "document_id": "SUPPORT-REQUEST-EVENT-CONTRACT",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/SUPPORT-REQUEST-EVENT-CONTRACT_v1.3.0.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "03b1716c82d5d7c78ea043ef4971e60a3ceb196f8683abf623391dbbed0f09f0"
+    },
+    {
+      "document_id": "INTERVENTION-OUTCOME-CONTRACT",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/INTERVENTION-OUTCOME-CONTRACT_v1.3.0.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "aca05f144821df0873e78920a4aee7df633f6a618aa7e819ce1079e8d63ad224"
+    },
+    {
+      "document_id": "PRODUCT-BOUNDARY",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/PRODUCT_BOUNDARY_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 6,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "f67c0acdbf8c396b896060ffa29e263ddc82b3f553f6514bcf4197f6eeef7b5d"
+    },
+    {
+      "document_id": "PRIVACY-SECURITY-GATES",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/PRIVACY_SECURITY_GATES_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 6,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "f9d38bc356c787b60e8811b6131b8b05579f28f9c77880d4272a8d2b01c5acdd"
+    },
+    {
+      "document_id": "VALIDATION-GATES",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/VALIDATION_GATES_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 6,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "d409267621b8f690c9fc210ec0b3a018bd0cfcdf985a0082b7ea6f8b39987b84"
+    },
+    {
+      "document_id": "MIGRATION-RULES",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/MIGRATION_RULES_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 6,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "3cbdcb4746736d8f2398e35a4f8c905ca47bf3235f2b13de1d6f5f64991fbc1b"
+    },
+    {
+      "document_id": "CODEX-HANDOFF",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/CODEX_HANDOFF.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "a725e07c890fe798a777d3c98210b0e9e46fbc35005f522e17aaf2b9c4d3a2e0"
+    },
+    {
+      "document_id": "QUESTIONNAIRE",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/QUESTIONNAIRE_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "b88d7e97fb84af24a115ec53e3485828cb0eabd7b1ac9fea094248af31a9805e"
+    },
+    {
+      "document_id": "RUNTIME-SHADOW",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/RUNTIME_SHADOW_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "f9da293b99afea03eeab3045f58b037def56836f95482f78fbd53151e247ae1e"
+    },
+    {
+      "document_id": "REPORT",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/REPORT_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "3280ce7facdf1f8cdbb53691701ab922a34309c8f2ed7113940e50cc790c3b8b"
+    },
+    {
+      "document_id": "SCIENCE-DECISION-REPORT",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/SCIENCE_DECISION_REPORT_v1.2.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "3396c67305b71500f802bce61570c4ca51cac30bd7942af28a89101789e399a1"
+    },
+    {
+      "document_id": "LEGACY-SUPERSESSION-REGISTER",
+      "version": "1.2.0",
+      "path": "docs/actorlogy/legacy-supersession-register.csv",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 7,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "ed18b50afb57bb142441eda314b7f7e8f931c2e87d7ccce61938e51adfe9d67b"
+    },
+    {
+      "document_id": "API-CONTRACT-CANDIDATES",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/API-CONTRACT-CANDIDATES_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4618ac492088eca83f76ae8293149b1f0c19f321c9faab34b9eb3cfe746ed16e"
+    },
+    {
+      "document_id": "DAILY-CHECK-CONTRACT-CANDIDATE",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/DAILY-CHECK-CONTRACT-CANDIDATE_v1.3.0.schema.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8eec9d4ddb6614cad5085cc8c29a85ebe82967c444bc51d027ab5ca4e46a5775"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-CODEBOOK-001",
+      "version": "1.3.0-candidate.1",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-CODEBOOK-001_v1.3.0.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "263bd96220083e8b245c7c6daee4c3c8d3e1a0129c9ce2af7effc2a932a63cd5"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-MIGRATION-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-MIGRATION-001_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c81bbe7af04ad72befb79c7b6e3f9a5580f6b6d8b2ae207af2c1e003dba9be49"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-TEST-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-TEST-001_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "95b26360b8d3645b561f0b94da28199d816390285d520196699f868c522fafe5"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-TRACEABILITY-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-TRACEABILITY-001_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0dc80e89eb822e68b90323635064eef6f5b9bd584a4a72aee86af2630b6642ec"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-VALIDATION-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-VALIDATION-001_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "609999b70ecd46d26f408a2baea11f674936c309949a05e1555c2458e5d56913"
+    },
+    {
+      "document_id": "SYNTHETIC-FIXTURE-SPEC",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/SYNTHETIC-FIXTURE-SPEC_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "398c75a54a547d74820d4f0e069e1b5c792c42d3e3c93ad4960d22535bc970dc"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-001-CANDIDATE",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-001_v1.3.0_Red-Team-Candidate.md",
+      "classification": "RESEARCH_CANDIDATE",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b8e5b34663a4d9ac20f5da917bcd5b1be88353c7509b7fb3218c6104500b2793"
+    },
+    {
+      "document_id": "MEASUREMENT-ARCHITECTURE-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/MEASUREMENT-ARCHITECTURE-001_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 4,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "19a6511b5a049e899dd5b927acca6b655ab42dbdf706fef5e16f3a9b745b8ec9"
+    },
+    {
+      "document_id": "SHOOTING-EXPOSURE-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/SHOOTING-EXPOSURE-001_v1.3.0.md",
+      "classification": "RESEARCH_CANDIDATE",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2727ff5442e5e8f142964b815a3a64920fc76fb43101d4e7d5a1de620ef8330f"
+    },
+    {
+      "document_id": "PREDICTION-DATA-CONTRACT-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/PREDICTION-DATA-CONTRACT-001_v1.3.0.md",
+      "classification": "RESEARCH_CANDIDATE",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4626a0f6e6a3358e6be9f22e9d21dae7c4fef0c8ca21b12c8c66752acdae6206"
+    },
+    {
+      "document_id": "CANDIDATE-PACKAGE-MANIFEST",
+      "version": "1.3.0-candidate.1",
+      "path": "docs/actorlogy/proposals/v1.3.0/candidate-manifest.json",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a5bf6436f5659cb356645ba606ec5cabbb785095a74f9380a15c646d58916436"
+    },
+    {
+      "document_id": "CANDIDATE-PACKAGE-README",
+      "version": "1.3.0-candidate.1",
+      "path": "docs/actorlogy/proposals/v1.3.0/README.md",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4e28f6743b9982a4c9c12854b7cb61e79129e335ee5e886bd51e93177ba43e87"
+    },
+    {
+      "document_id": "PERSONAL-CONDITION-INDEX-001-DISPOSITION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/PERSONAL-CONDITION-INDEX-001_v1.3.0.md",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e9acb5d9adf59be553a1c4ec7e7471b56d6f0ae0d36ce660f17173159c53276b"
+    },
+    {
+      "document_id": "PREDICTION-ROADMAP-001-DISPOSITION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/PREDICTION-ROADMAP-001_v1.3.0.md",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "288c44a4c9a32a72c887627594e6eee9a6b8b7b2c76fed5f0d901853aa0bb45f"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-CHANGELOG-001",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-CHANGELOG-001_v1.3.0.md",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2290b01838fbf46743e99c8ddd254838d89daf4888363649381432610e22cad5"
+    },
+    {
+      "document_id": "QUESTIONNAIRE-SUPERSESSION-REGISTER",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/QUESTIONNAIRE-SUPERSESSION-REGISTER_v1.3.0.csv",
+      "classification": "LEGACY",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "525e21e934f6570ed7593908cd67869b3f040a457c234cb19c72a6ecc6c9ddaf"
+    },
+    {
+      "document_id": "INTERVENTION-OUTCOME-001-CANDIDATE",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/INTERVENTION-OUTCOME-001_v1.3.0.md",
+      "classification": "SUPERSEDED",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "superseded_by": "INTERVENTION-OUTCOME-CONTRACT",
+      "sha256": "2e93b6108eb4a556d97812ff5dec16ae70cd1eb87826c1b6eb931a19e0b0ba1d"
+    },
+    {
+      "document_id": "MANIFEST-CHANGE-PROPOSAL",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/proposals/v1.3.0/MANIFEST-CHANGE-PROPOSAL_v1.3.0.md",
+      "classification": "SUPERSEDED",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "superseded_by": "actorlogy-governance-1.3.0",
+      "sha256": "53ea28efb4829d8cf401fc2610c02dd6bc08f51f63f040a6f6066411249e077e"
+    },
+    {
+      "document_id": "MANIFEST-REVISION-PROPOSAL",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/MANIFEST-REVISION-PROPOSAL_v1.3.0.md",
+      "classification": "SUPERSEDED",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "superseded_by": "actorlogy-governance-1.3.0",
+      "sha256": "c5c825af618c90743ddec9f9a59bbc1ae3998e17f60ba5f8c6eb223ffad31805"
+    },
+    {
+      "document_id": "GOVERNANCE-PROMOTION-DISPOSITION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/audit/GOVERNANCE-PROMOTION-DISPOSITION_v1.3.0.md",
+      "classification": "SUPERSEDED",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "superseded_by": "HUMAN-APPROVAL-001",
+      "sha256": "5f7bb633836d1b103b7997d5a5d11bc6110b9c9916d71b1045866cd34bdba69d"
+    },
+    {
+      "document_id": "GOVERNANCE-PROMOTION-GAP-MATRIX",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/audit/GOVERNANCE-PROMOTION-GAP-MATRIX_v1.3.0.md",
+      "classification": "SUPERSEDED",
+      "precedence_rank": 10,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "superseded_by": "HUMAN-APPROVAL-001",
+      "sha256": "6cdf524c74b706a64bd6fcd62ff53e78e177dda4b51ebd38c0b9921f7ee4c0c6"
+    },
+    {
+      "document_id": "OWNER-DECISION-IMPLEMENTATION-MATRIX",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/audit/OWNER-DECISION-IMPLEMENTATION-MATRIX_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e3ccc299c7fa46c19bb897081da6e7369991ae5aa9893eb22d7fa59f60e97e4e"
+    },
+    {
+      "document_id": "CANDIDATE-RECLASSIFICATION",
+      "version": "1.3.0",
+      "path": "docs/actorlogy/audit/CANDIDATE-RECLASSIFICATION_v1.3.0.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0a264f7b79d6f1b170528ba0444d48c986d3203a706cd6d99fd28e8dd0211183"
+    }
+  ],
+  "proposal_archive": {
+    "path": "docs/actorlogy/proposals/v1.3.0/",
+    "preservation_status": "PRESERVED",
+    "candidate_manifest": "docs/actorlogy/proposals/v1.3.0/candidate-manifest.json",
+    "candidate_manifest_internal_hashes_verified": true
+  },
+  "excluded_from_implementation": [
+    "docs/archive/**",
+    "**/*vFinal*",
+    "**/*Frozen*",
+    "**/*SUPERSEDED*",
+    "**/supabase/**",
+    "docs/actorlogy/proposals/** except provisional_documentation_test_allowlist",
+    "all RESEARCH_CANDIDATE documents and subjects",
+    "legacy documents not present in implementation_allowlist"
+  ],
+  "governance_assertions": {
+    "v1_2_safety_privacy_access_preserved": true,
+    "pci_product_direction_active": true,
+    "pci_equal_weight_model_research_candidate": true,
+    "real_actor_pci_authorized": false,
+    "support_event_contract_active": true,
+    "intervention_outcome_contract_active": true,
+    "prediction_rd_documentation_only": true,
+    "prediction_feature_authorized": false,
+    "real_actor_data_authorized": false,
+    "app_implementation_started_by_activation": false
+  }
+}

@@ -1,4 +1,5 @@
 /// <reference types="vitest" />
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -10,14 +11,17 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
+      injectRegister: null,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'ACTOROLOGY Performance',
+        id: '/',
+        name: 'ACTOROLOGY by TEAM CHIU',
         short_name: 'ACTOROLOGY',
-        description: 'Team CHIU Performance Monitoring System',
-        theme_color: '#000000',
-        background_color: '#000000',
+        description: 'Private set-readiness app for actors and TEAM CHIU field operators.',
+        theme_color: '#090B0C',
+        background_color: '#090B0C',
+        display_override: ['standalone', 'fullscreen', 'browser'],
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/me',
@@ -38,7 +42,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['assets/*.{js,css}', 'index.html', 'favicon.svg', 'apple-touch-icon.png', 'icons/*.png'],
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        importScripts: ['/sw-force-refresh.js'],
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/api\//],
+        globPatterns: ['index.html', 'assets/*.{js,css}', 'favicon.svg', 'apple-touch-icon.png', 'icons/*.png'],
         globIgnores: ['**/brand/character.png'], 
         runtimeCaching: [
           {
@@ -65,6 +75,13 @@ export default defineConfig({
   ],
 
   server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    hmr: {
+      protocol: 'ws',
+      host: '127.0.0.1',
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:5001/team-chiu-os/asia-northeast3',
@@ -73,11 +90,32 @@ export default defineConfig({
     }
   },
 
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
+            return 'vendor-firebase';
+          }
+          if (id.includes('node_modules/framer-motion')) {
+            return 'vendor-motion';
+          }
+          if (id.includes('node_modules/lucide-react')) {
+            return 'vendor-lucide';
+          }
+        },
+      },
+    },
+  },
+
   // ─── Vitest Configuration ───────────────────────────────────────────────────
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
     globals: true,
+    alias: {
+      'virtual:pwa-register/react': fileURLToPath(new URL('./src/mocks/pwaRegister.ts', import.meta.url)),
+    },
     // Load .env.development for test env vars
     env: {
       VITE_FIREBASE_API_KEY: 'test-fake-key-for-unit-tests',

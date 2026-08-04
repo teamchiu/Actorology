@@ -3,8 +3,8 @@ import { vi } from 'vitest';
 
 // ─── Browser API Polyfills for JSDOM ──────────────────────────────────────────
 
-// IntersectionObserver — used by SubmitRevealCTA
-globalThis.IntersectionObserver = vi.fn().mockImplementation((_callback) => ({
+// IntersectionObserver — browser API shim for component tests
+globalThis.IntersectionObserver = vi.fn().mockImplementation(() => ({
   observe: vi.fn(),
   unobserve: vi.fn(),
   disconnect: vi.fn(),
@@ -55,12 +55,12 @@ vi.mock('./firebase/config', () => ({
     collection: vi.fn(),
     doc: vi.fn(),
   },
+  getAppCheckToken: vi.fn(() => Promise.resolve(null)),
 }));
 
 // Mock firebase/auth module
 vi.mock('firebase/auth', () => ({
   onAuthStateChanged: vi.fn(() => () => {}),
-  signInAnonymously: vi.fn(),
   signInWithEmailAndPassword: vi.fn(),
   createUserWithEmailAndPassword: vi.fn(),
   signOut: vi.fn(),
@@ -72,14 +72,57 @@ vi.mock('firebase/auth', () => ({
 }));
 
 // WebCrypto polyfill for AES-GCM tests
-// @ts-ignore
+// @ts-expect-error - intentional test mock
 import { webcrypto } from 'node:crypto';
 if (!globalThis.crypto?.subtle) {
-  // @ts-ignore
   globalThis.crypto = webcrypto as Crypto;
 }
 
-let mockTodayCheckinData: any = null;
+let mockTodayCheckinData: unknown = null;
+
+vi.mock('./services/checkinSubmission', () => ({
+  submitDailyCheck: vi.fn().mockImplementation((payload) => {
+    const metrics = {
+      date: payload.date,
+      readiness: 75,
+      sceneRisk: 25,
+      sceneStrain: 4,
+      confidence: 100,
+      actionLevel: 'Green',
+      status: 'OK',
+      color: 'rgba(0, 255, 157, 0.4)',
+      labels: { sleep: 75, load: 25, scene: 75 },
+      subscores: {
+        sleepRecovery: 75,
+        bodyReadiness: 75,
+        mentalReadiness: 75,
+        strainReserve: 75,
+        sceneTolerance: 75,
+      },
+      burden: { fatigue: 50, pain: 0, mental: 50, illness: 0, scene: 50 },
+      reportMetrics: [],
+      riskFlags: [],
+      inferredFields: [],
+      protocol: {
+        mode: 'triage',
+        directFields: ['perceivedRecovery', 'fatigue', 'mentalTension', 'energyLevel', 'focusArea', 'sceneDemand'],
+        inferredFields: [],
+        adaptiveBranches: [],
+        evidenceModel: 'subjective-readiness-v7',
+        researchUse: {
+          suitableForImmediateTriage: true,
+          suitableForTrendDisplay: true,
+          minimumDailyProfileComplete: false,
+        },
+      },
+      coachingMessage: { ko: '', en: '' },
+      insight: { ko: '', en: '' },
+      answers: payload.answers,
+    };
+    mockTodayCheckinData = { metrics, productionId: payload.productionId };
+    return Promise.resolve({ success: true, date: payload.date, productionId: payload.productionId, metrics });
+  }),
+}));
 
 // Mock firebaseService to avoid Firestore connection failures in DOM tests
 vi.mock('./services/firebaseService', () => ({
@@ -91,6 +134,7 @@ vi.mock('./services/firebaseService', () => ({
     getTodayCheckin: vi.fn().mockImplementation(() => Promise.resolve(mockTodayCheckinData)),
     getRecentCheckins: vi.fn().mockResolvedValue([]),
     getProductionLatestCheckins: vi.fn().mockResolvedValue([]),
+    uploadUserPhoto: vi.fn().mockResolvedValue('https://example.com/profile.jpg'),
     syncUserProfile: vi.fn().mockResolvedValue(undefined),
     createProduction: vi.fn().mockResolvedValue(undefined),
     getProductions: vi.fn().mockResolvedValue([]),

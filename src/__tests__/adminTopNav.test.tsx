@@ -18,6 +18,12 @@ vi.mock('../stores/useAuthStore', () => ({
 }));
 
 describe('AdminTopNav role-aware links', () => {
+  function expectEveryNamedLinkHref(name: string, href: string) {
+    const links = screen.getAllByRole('link', { name });
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((link) => expect(link).toHaveAttribute('href', href));
+  }
+
   it('shows staff-safe Korean navigation for staff users', () => {
     mockRole = 'staff';
 
@@ -27,14 +33,14 @@ describe('AdminTopNav role-aware links', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/스태프/)).toBeInTheDocument();
-    expect(screen.queryByText('멤버')).not.toBeInTheDocument();
-    expect(screen.getByText('모니터').closest('a')).toHaveAttribute('href', '/staff');
-    expect(screen.getByText('리포트').closest('a')).toHaveAttribute('href', '/staff/report');
+    expect(screen.getByText(/TEAM CHIU/)).toBeInTheDocument();
+    expectEveryNamedLinkHref('모니터', '/staff');
+    expectEveryNamedLinkHref('멤버', '/staff/members');
+    expectEveryNamedLinkHref('리포트', '/staff/report');
     expect(screen.queryByText('마이데이')).not.toBeInTheDocument();
     expect(screen.queryByText('오늘')).not.toBeInTheDocument();
     expect(screen.queryByText('개인')).not.toBeInTheDocument();
-    expect(screen.getByText('설정').closest('a')).toHaveAttribute('href', '/me/settings');
+    expectEveryNamedLinkHref('설정', '/me/settings');
   });
 
   it('keeps admin-only Korean links for admin users', () => {
@@ -47,8 +53,10 @@ describe('AdminTopNav role-aware links', () => {
     );
 
     expect(screen.getByText(/관리자/)).toBeInTheDocument();
-    expect(screen.getByText('멤버').closest('a')).toHaveAttribute('href', '/admin/members');
-    expect(screen.getByText('리포트').closest('a')).toHaveAttribute('href', '/staff/report');
-    expect(screen.getByText('설정').closest('a')).toHaveAttribute('href', '/admin/settings');
+    expectEveryNamedLinkHref('모니터', '/staff');
+    expectEveryNamedLinkHref('멤버', '/admin/members');
+    expectEveryNamedLinkHref('리포트', '/staff/report');
+    expectEveryNamedLinkHref('관리 센터', '/admin/control-center');
+    expectEveryNamedLinkHref('설정', '/admin/settings');
   });
 });

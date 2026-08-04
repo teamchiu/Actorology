@@ -11,8 +11,8 @@ describe('Team Chiu OS Backend Contract Tests', () => {
   beforeAll(async () => {
     process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
     if (!admin.apps.length) admin.initializeApp({ projectId: 'team-chiu-os' });
-    try { await admin.auth().getUser('staff123'); } catch(e) { await admin.auth().createUser({ uid: 'staff123' }); }
-    try { await admin.auth().getUser('actor123'); } catch(e) { await admin.auth().createUser({ uid: 'actor123' }); }
+    try { await admin.auth().getUser('staff123'); } catch { await admin.auth().createUser({ uid: 'staff123' }); }
+    try { await admin.auth().getUser('actor123'); } catch { await admin.auth().createUser({ uid: 'actor123' }); }
 
     // Generate valid tokens from the emulator
     actorToken = await getEmulatorIdToken('actor123');
@@ -201,7 +201,7 @@ describe('Team Chiu OS Backend Contract Tests', () => {
       expect(res.status).toBe(200);
       const data = await res.json();
 
-      const actorCheckin = data.find((item: any) => item.actor_id === 'actor123');
+      const actorCheckin = data.find((item: unknown) => item.actor_id === 'actor123');
       expect(actorCheckin).toBeDefined();
 
       // Detailed pain area should be masked to "비공개 (미공유)"
@@ -209,7 +209,7 @@ describe('Team Chiu OS Backend Contract Tests', () => {
       expect(actorCheckin.answers.pain_type).toBe('none');
 
       // Pain related risk flag title should be masked
-      const painFlag = actorCheckin.metrics.risk_flags.find((f: any) => f.id === 'pain');
+      const painFlag = actorCheckin.metrics.risk_flags.find((f: unknown) => f.id === 'pain');
       expect(painFlag).toBeDefined();
       expect(painFlag.title).toBe('통증 신호 (비공개)');
 

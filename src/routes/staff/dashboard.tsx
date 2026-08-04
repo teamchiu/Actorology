@@ -1,774 +1,508 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { firebaseService, type ActorHealthSummary, type ProductionCheckinSummary } from '../../services/firebaseService';
+import {
+  Activity,
+  CalendarDays,
+  ChevronDown,
+  LogOut,
+  ShieldAlert,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
+import { firebaseService } from '../../services/firebaseService';
+import type { ProductionCheckinSummary, ProductionSummary } from '../../types';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
-import { apiClient } from '../../api/apiClient';
-import { Activity, AlertTriangle, ClipboardList, LogOut, ShieldAlert, Target, Users } from 'lucide-react';
-import { ACTION_LEVELS } from '../../product/actorologySystem';
+import { SectionHeader } from '../../components/chiu/SceneReadyKit';
 
-function avg(values: number[]) {
-  if (values.length === 0) return 0;
-  return Math.round(values.reduce((sum, v) => sum + v, 0) / values.length);
+type StaffActorTone = 'ready' | 'watch' | 'focus' | 'empty';
+type BurdenKey = 'fatigue' | 'mental' | 'scene' | 'pain';
+
+function isMissingCheckin(item: ProductionCheckinSummary) {
+  return item.date === 'MISSING';
 }
 
-function actorCode(userId: string) {
-  if (userId.startsWith('ACT_')) return userId.toUpperCase();
-  return `ACT_${userId.slice(0, 6).toUpperCase()}`;
+function metricBurden(item: ProductionCheckinSummary, key: BurdenKey) {
+  const value = item.metrics.burden?.[key];
+  return Number.isFinite(value) ? value : 0;
 }
 
-function mapHealthSummary(raw: any): ActorHealthSummary | undefined {
-  if (!raw) return undefined;
-  return {
-    injuryCount: Number(raw.injury_count ?? raw.injuryCount ?? 0),
-    activeCarePlan: Boolean(raw.active_care_plan ?? raw.activeCarePlan ?? false),
-    activeCarePlanCount: Number(raw.active_care_plan_count ?? raw.activeCarePlanCount ?? 0),
-    baselineComplete: Boolean(raw.baseline_complete ?? raw.baselineComplete ?? false),
-    healthEventCount: Number(raw.health_event_count ?? raw.healthEventCount ?? 0),
-    rehabPhase: raw.rehab_phase ?? raw.rehabPhase,
-    lastTreatmentAt: raw.last_treatment_at ?? raw.lastTreatmentAt,
-    lastHealthEventAt: raw.last_health_event_at ?? raw.lastHealthEventAt,
-    riskAreas: Array.isArray(raw.risk_areas) ? raw.risk_areas : Array.isArray(raw.riskAreas) ? raw.riskAreas : [],
-    careStatus: raw.care_status ?? raw.careStatus ?? 'baseline',
-  };
+function sleepRecovery(item: ProductionCheckinSummary) {
+  const value = item.metrics.subscores?.sleepRecovery;
+  return Number.isFinite(value) ? value : 0;
 }
 
+function readiness(item: ProductionCheckinSummary) {
+  const value = item.metrics.readiness;
+  return Number.isFinite(value) ? value : 0;
+}
 
-// ─── Skeleton Tile ─────────────────────────────────────────────────────────────
-function SkeletonTile() {
+function isFocusCheckin(item: ProductionCheckinSummary) {
+  if (isMissingCheckin(item)) return false;
+  return item.metrics.actionLevel === 'Red' || item.metrics.actionLevel === 'Orange' || readiness(item) < 55;
+}
+
+function isWatchCheckin(item: ProductionCheckinSummary) {
+  if (isMissingCheckin(item)) return false;
+  return item.metrics.actionLevel === 'Yellow' || (readiness(item) >= 55 && readiness(item) < 75);
+}
+
+function actorName(item: ProductionCheckinSummary) {
+  if (item.actorName) return item.actorName;
+  if (item.actorEmail) return item.actorEmail.split('@')[0];
+  return `배우 ${item.userId.slice(0, 4).toUpperCase()}`;
+}
+
+function focusArea(item: ProductionCheckinSummary) {
+  if (isMissingCheckin(item)) return '오늘 체크인 없음';
+  const custom = item.answers.customFocusArea?.trim();
+  if (custom) return custom;
+  const area = item.answers.focusArea;
+  if (area && area !== 'General' && area !== 'none') return area;
+  return item.healthSummary?.riskAreas?.[0] || '전신';
+}
+
+function toneForActor(item: ProductionCheckinSummary): StaffActorTone {
+  if (isMissingCheckin(item)) return 'empty';
+  if (isFocusCheckin(item)) return 'focus';
+  if (isWatchCheckin(item)) return 'watch';
+  return 'ready';
+}
+
+function StaffActorRow({ item, onOpen }: { item: ProductionCheckinSummary; onOpen: () => void }) {
+  const tone = toneForActor(item);
+  const name = actorName(item);
+
   return (
-    <div style={{ borderRadius: 18, overflow: 'hidden', minHeight: 84 }}>
-      <div className="skeleton" style={{ height: '100%', minHeight: 84 }} />
-    </div>
+    <button type="button" className={`admin-actor-row staff-actor-row is-${tone}`} onClick={onOpen}>
+      <div className="admin-actor-row__avatar">{name.slice(0, 1)}</div>
+      <div>
+        <strong>{name}</strong>
+        <span>{focusArea(item)}</span>
+      </div>
+      <b>{isMissingCheckin(item) ? '미체크' : Math.round(readiness(item))}</b>
+    </button>
   );
 }
 
-// ─── Stat Tile with animated countup ──────────────────────────────────────────
-function StatTile({ label, value, color, sub }: { label: string; value: string | number; color: string; sub?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      style={{
-        background: 'var(--bg-card)',
-        padding: '18px 16px',
-        borderRadius: 18,
-        border: '1px solid var(--b-subtle)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{
-        position: 'absolute', top: -16, right: -16,
-        width: 60, height: 60, borderRadius: '50%',
-        background: color, opacity: 0.06, filter: 'blur(16px)',
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        fontFamily: "'Outfit', sans-serif",
-        fontSize: 30, fontWeight: 900, color,
-        fontVariantNumeric: 'tabular-nums',
-      }}>
-        {value}
-      </div>
-      <div style={{
-        fontFamily: "'Outfit', monospace",
-        fontSize: 9, fontWeight: 800,
-        color: 'var(--t-muted)',
-        marginTop: 6, letterSpacing: 0,
-      }}>
-        {label}
-      </div>
-      {sub && <div style={{ fontSize: 10, color, marginTop: 3, fontWeight: 700 }}>{sub}</div>}
-    </motion.div>
-  );
-}
 
-// ─── Gradient Progress Bar ─────────────────────────────────────────────────────
-function GroupAxisBar({ label, value, color, count }: { label: string; value: number; color: string; count: number }) {
-  return (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-        <span style={{
-          fontFamily: "'Outfit', monospace",
-          fontSize: 10, fontWeight: 800,
-          color: 'var(--t-muted)', letterSpacing: 0,
-        }}>
-          {label}
-        </span>
-        <span style={{ fontSize: 22, fontWeight: 900, color, fontVariantNumeric: 'tabular-nums' }}>
-          {count ? value : '--'}
-        </span>
-      </div>
-      <div className="metric-bar-track" style={{ height: 8 }}>
-        <motion.div
-          className="metric-bar-fill"
-          initial={{ width: 0 }}
-          animate={{ width: count ? `${value}%` : '0%' }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          style={{
-            background: `linear-gradient(90deg, ${color}88 0%, ${color} 100%)`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function actionGuidance(level: string) {
-  if (level === 'Red') return ACTION_LEVELS.Red;
-  if (level === 'Orange') return ACTION_LEVELS.Orange;
-  if (level === 'Yellow') return ACTION_LEVELS.Yellow;
-  return ACTION_LEVELS.Green;
-}
-
-const ACTION_LEVEL_LABELS = {
-  Green: '정상',
-  Yellow: '관리',
-  Orange: '주의',
-  Red: '우선확인',
-} as const;
-
-const CARE_STATUS_LABELS: Record<string, string> = {
-  baseline: '기준',
-  'active-care': '관리중',
-  rehab: '재활',
-  'history-watch': '이력관찰',
-};
-
-function numberFrom(value: unknown, fallback = 0) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
-}
-
-function actionLevelFrom(value: unknown, fallback: 'Green' | 'Yellow' | 'Orange' | 'Red'): 'Green' | 'Yellow' | 'Orange' | 'Red' {
-  return value === 'Green' || value === 'Yellow' || value === 'Orange' || value === 'Red'
-    ? value
-    : fallback;
-}
-
-function PriorityBrief({ priority, total }: { priority: ProductionCheckinSummary[]; total: number }) {
-  const top = priority.slice(0, 3);
-
-  return (
-    <section style={{
-      background: 'linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02))',
-      border: '1px solid var(--b-subtle)',
-      borderRadius: 22,
-      padding: 20,
-      marginBottom: 18,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <ShieldAlert size={16} color={top.length ? 'var(--c-moderate)' : 'var(--c-peak)'} />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.16em', margin: 0 }}>
-            오늘 관리 우선순위
-          </h2>
-        </div>
-        <span style={{
-          fontFamily: "'Outfit', monospace",
-          fontSize: 9,
-          fontWeight: 900,
-          color: 'var(--t-muted)',
-          letterSpacing: '0.12em',
-        }}>
-          확인 필요 {top.length}/{total}
-        </span>
-      </div>
-
-      {top.length === 0 ? (
-        <div style={{
-          minHeight: 74,
-          borderRadius: 16,
-          border: '1px solid rgba(0,242,96,0.13)',
-          background: 'rgba(0,242,96,0.045)',
-          padding: 16,
-          display: 'flex',
-          alignItems: 'center',
-          color: 'var(--t-secondary)',
-          fontSize: 13,
-          lineHeight: 1.55,
-        }}>
-          지금 즉시 우선 확인이 필요한 배우는 없습니다. 체크인을 유지하고, 고부하 장면 전 늦게 올라오는 컨디션 변화를 계속 확인하세요.
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {top.map((item) => {
-            const level = item.metrics.actionLevel ?? 'Yellow';
-            const guide = actionGuidance(level);
-            const levelColor = level === 'Red' ? 'var(--c-reset)' : level === 'Orange' ? '#FF8C00' : 'var(--c-moderate)';
-            const area = item.answers.focusArea && item.answers.focusArea !== 'General'
-              ? item.answers.focusArea
-              : item.healthSummary?.riskAreas?.[0] ?? 'General';
-
-            return (
-              <div key={item.id} style={{
-                borderRadius: 16,
-                border: `1px solid ${levelColor}24`,
-                borderLeft: `3px solid ${levelColor}`,
-                background: `${levelColor}0d`,
-                padding: '14px 15px',
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 900, color: 'var(--t-primary)', marginBottom: 4 }}>
-                      {actorCode(item.userId)}
-                    </div>
-                    <div style={{ fontSize: 10.5, color: 'var(--t-muted)', lineHeight: 1.5 }}>
-                      {area} · 컨디션 {Math.round(item.metrics.readiness)} · 위험 {Math.round(item.metrics.sceneRisk ?? 0)}
-                    </div>
-                  </div>
-                  <div style={{
-                    color: levelColor,
-                    fontSize: 10,
-                    fontWeight: 900,
-                    fontFamily: "'Outfit', monospace",
-                    letterSpacing: '0.12em',
-                    flexShrink: 0,
-                  }}>
-                    {ACTION_LEVEL_LABELS[level]}
-                  </div>
-                </div>
-                <div style={{ marginTop: 9, color: 'var(--t-secondary)', fontSize: 12, lineHeight: 1.55 }}>
-                  {guide.staffActionKo}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
-  );
-}
 
 export default function StaffDashboard() {
   const navigate = useNavigate();
-  const { user, profile, logout } = useAuthStore();
+  const { logout } = useAuthStore();
   const { activeProductionId, setActiveProductionId } = useSettingsStore();
+
+  const [productions, setProductions] = useState<ProductionSummary[]>([]);
+  const [productionsLoaded, setProductionsLoaded] = useState(false);
   const [checkins, setCheckins] = useState<ProductionCheckinSummary[]>([]);
-  const [loading, setLoading]   = useState(true);
-  const [error, setError]       = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [lastRefreshedAt, setLastRefreshedAt] = useState<Date | null>(null);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/', { replace: true });
+  };
 
   useEffect(() => {
+    let cancelled = false;
+
+    async function loadProductions() {
+      try {
+        const data = await firebaseService.getStaffProductions();
+        if (cancelled) return;
+        setProductions(data);
+
+        const currentIsActive = data.some((production) => production.id === activeProductionId);
+        const nextProductionId = currentIsActive ? activeProductionId : data[0]?.id || '';
+        if (nextProductionId && nextProductionId !== activeProductionId) {
+          await firebaseService.updateActiveProduction(nextProductionId);
+          if (!cancelled) setActiveProductionId(nextProductionId);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          const message = err instanceof Error ? err.message : '작품 목록을 불러오지 못했습니다.';
+          setError(message);
+        }
+      } finally {
+        if (!cancelled) setProductionsLoaded(true);
+      }
+    }
+
+    loadProductions();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProductionId, setActiveProductionId]);
+
+  useEffect(() => {
+    let cancelled = false;
+
     async function loadData() {
+      if (!productionsLoaded) return;
+      if (!productions.some((production) => production.id === activeProductionId)) {
+        setCheckins([]);
+        setLoading(false);
+        return;
+      }
       setLoading(true);
       setError('');
       try {
-        const apiResponse = await apiClient(`/api/staff/production/${activeProductionId}/checkins`);
-        const mappedData: ProductionCheckinSummary[] = apiResponse.map((apiItem: any) => {
-          const apiMetrics = apiItem.metrics ?? {};
-          const apiBurden = apiMetrics.burden ?? {};
-          const apiSubscores = apiMetrics.subscores ?? {};
-          const apiAnswers = apiItem.answers ?? {};
-          const readiness = numberFrom(apiMetrics.readiness, numberFrom(apiItem.scores?.recovery, 0));
-          const sceneRisk = numberFrom(apiMetrics.scene_risk, Math.max(0, 100 - readiness));
-          const strain = numberFrom(apiItem.scores?.strain, numberFrom(apiBurden.fatigue, 0));
-          let actionLevel: 'Green' | 'Yellow' | 'Orange' | 'Red' = 'Green';
-          if (apiItem.status === 'Focus' || readiness < 55) {
-            actionLevel = 'Red';
-          } else if (apiItem.status === 'Watch' || readiness < 75) {
-            actionLevel = 'Orange';
-          } else if (readiness < 85) {
-            actionLevel = 'Yellow';
-          }
-          actionLevel = actionLevelFrom(apiMetrics.action_level, actionLevel);
+        const data = await firebaseService.getProductionLatestCheckins(activeProductionId);
 
-          return {
-            id: apiItem.actor_id ?? apiItem.actor_code,
-            userId: apiItem.actor_id ?? apiItem.actor_code,
-            actorName: apiItem.actor_name || apiItem.actor_code,
-            actorEmail: apiItem.actor_email || '',
-            photoURL: apiItem.photo_url || '',
-            date: apiItem.last_checkin ? apiItem.last_checkin.slice(0, 10) : 'MISSING',
-            productionId: activeProductionId,
-            answers: {
-              sleepDuration: 3,
-              sleepQuality: 3,
-              sleepContinuity: 3,
-              wakeReadiness: 3,
-              energyLevel: 3,
-              perceivedRecovery: 3,
-              fatigue: 3,
-              muscleSoreness: 3,
-              jointStiffness: 3,
-              discomfortIntensity: 1,
-              mentalTension: 3,
-              moodStability: 3,
-              focusClarity: 3,
-              mentalFatigue: 3,
-              hydrationStatus: 3,
-              fuelingStatus: 3,
-              hydrationFuel: 3,
-              sceneDemand: 3,
-              sceneComplexity: 3,
-              illnessSignals: 1,
-              painNovelty: 1,
-              movementLimit: 1,
-              focusArea: apiAnswers.focus_area || 'General',
-              demandingScene: apiAnswers.demanding_scene || apiItem.context_sentence || 'Standard',
-              painType: apiAnswers.pain_type || 'none',
-              historyRelatedPain: numberFrom(apiAnswers.history_related_pain, 1),
-            },
-            metrics: {
-              date: apiItem.last_checkin ? apiItem.last_checkin.slice(0, 10) : 'MISSING',
-              readiness,
-              sceneRisk,
-              sceneStrain: numberFrom(apiMetrics.scene_strain, Number((sceneRisk * 0.21).toFixed(1))),
-              confidence: numberFrom(apiMetrics.confidence, 70),
-              actionLevel,
-              status: apiItem.status === 'MISSING' ? 'OK' : apiItem.status,
-              color: '',
-              labels: {
-                sleep: numberFrom(apiItem.scores?.sleep, numberFrom(apiSubscores.sleep_recovery, 0)),
-                load: strain,
-                scene: readiness,
-              },
-              subscores: {
-                sleepRecovery: numberFrom(apiSubscores.sleep_recovery, numberFrom(apiItem.scores?.sleep, 0)),
-                bodyReadiness: numberFrom(apiSubscores.body_readiness, readiness),
-                mentalReadiness: numberFrom(apiSubscores.mental_readiness, readiness),
-                strainReserve: numberFrom(apiSubscores.strain_reserve, Math.max(0, 100 - strain)),
-                sceneTolerance: numberFrom(apiSubscores.scene_tolerance, readiness),
-              },
-              burden: {
-                fatigue: numberFrom(apiBurden.fatigue, strain),
-                pain: numberFrom(apiBurden.pain, 0),
-                mental: numberFrom(apiBurden.mental, 0),
-                illness: numberFrom(apiBurden.illness, 0),
-                scene: numberFrom(apiBurden.scene, sceneRisk),
-              },
-              reportMetrics: [],
-              riskFlags: [],
-              inferredFields: [],
-              coachingMessage: '',
-              insight: '',
-              answers: {} as any,
-            },
-            createdAt: null,
-            healthSummary: mapHealthSummary(apiItem.health_summary),
-          };
-        });
-        setCheckins(mappedData);
+        if (!cancelled) {
+          setCheckins(data);
+          setLastRefreshedAt(new Date());
+        }
       } catch (err) {
-        console.error('[StaffDashboard] Failed:', err);
-        setError('배우 건강 신호를 불러오지 못했습니다. 스태프 권한과 Firestore 인덱스 배포 상태를 확인하세요.');
+        const message = err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.';
+        if (!cancelled) setError(message);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
+
     loadData();
-  }, [activeProductionId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProductionId, productions, productionsLoaded]);
 
-  const metrics      = checkins.map(item => item.metrics);
-  const highPain     = checkins.filter(item => (item.metrics.burden?.pain ?? 0) >= 55);
-  const highMental   = checkins.filter(item => (item.metrics.burden?.mental ?? 0) >= 55);
-  const highIllness  = checkins.filter(item => (item.metrics.burden?.illness ?? 0) >= 55);
-  const healthSummaries = checkins.map(item => item.healthSummary).filter((summary): summary is ActorHealthSummary => Boolean(summary));
-  const activeCareCount = healthSummaries.filter(summary => summary.activeCarePlan).length;
-  const rehabCount = healthSummaries.filter(summary => summary.careStatus === 'rehab').length;
-  const historyWatchCount = healthSummaries.filter(summary => summary.careStatus === 'history-watch').length;
-  const redAction    = checkins.filter(item => item.metrics.actionLevel === 'Red');
-  const orangeAction = checkins.filter(item => item.metrics.actionLevel === 'Orange');
-  const readinessAvg = avg(metrics.map(m => m.readiness));
-  const sleepAvg     = avg(metrics.map(m => m.subscores?.sleepRecovery ?? m.labels.sleep));
-  const bodyAvg      = avg(metrics.map(m => m.subscores?.bodyReadiness ?? 100 - m.labels.load));
-  const mentalAvg    = avg(metrics.map(m => m.subscores?.mentalReadiness ?? m.readiness));
-  const priority     = checkins
-    .filter(item => item.metrics.actionLevel === 'Red' || item.metrics.actionLevel === 'Orange' || item.metrics.status !== 'OK')
-    .sort((a, b) => (b.metrics.sceneRisk ?? 0) - (a.metrics.sceneRisk ?? 0))
-    .slice(0, 8);
-  const areaCounts = checkins.reduce<Record<string, number>>((acc, item) => {
-    const area = item.answers.focusArea && item.answers.focusArea !== 'General' ? item.answers.focusArea : '';
-    if (!area) return acc;
-    acc[area] = (acc[area] ?? 0) + 1;
-    return acc;
-  }, {});
-  const topAreas = Object.entries(areaCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const careAreaCounts = healthSummaries.reduce<Record<string, number>>((acc, summary) => {
-    summary.riskAreas.forEach((area) => {
-      acc[area] = (acc[area] ?? 0) + 1;
-    });
-    return acc;
-  }, {});
-  const topCareAreas = Object.entries(careAreaCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const productionIds = profile?.productionIds ?? (profile?.activeProductionId ? [profile.activeProductionId] : []);
-
-  const handleProductionChange = async (pid: string) => {
-    setActiveProductionId(pid);
-    if (user) await firebaseService.updateActiveProduction(user.uid, pid);
+  const handleProductionChange = async (nextProductionId: string) => {
+    const previousProductionId = activeProductionId;
+    setError('');
+    setActiveProductionId(nextProductionId);
+    try {
+      await firebaseService.updateActiveProduction(nextProductionId);
+    } catch (err) {
+      setActiveProductionId(previousProductionId);
+      setError(err instanceof Error ? err.message : '작품을 변경하지 못했습니다.');
+    }
   };
 
-  // ── Loading skeleton ──
-  if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', background: 'var(--bg-core)', color: '#fff', padding: '40px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
-          <div>
-            <div className="skeleton" style={{ width: 180, height: 20, borderRadius: 8, marginBottom: 10 }} />
-            <div className="skeleton" style={{ width: 120, height: 12, borderRadius: 6 }} />
-          </div>
-          <div className="skeleton" style={{ width: 80, height: 36, borderRadius: 10 }} />
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 24 }}>
-          <SkeletonTile /><SkeletonTile /><SkeletonTile /><SkeletonTile />
-        </div>
-        <div className="skeleton" style={{ height: 180, borderRadius: 20, marginBottom: 20 }} />
-        <div className="skeleton" style={{ height: 280, borderRadius: 20 }} />
-      </div>
-    );
-  }
+  const analytics = useMemo(() => {
+    const valid = checkins.filter((item) => !isMissingCheckin(item));
+    const topAreaCounts: Record<string, number> = {};
+    const trendData = valid.slice(-7).map((item) => Math.max(8, Math.round(readiness(item))));
+
+    let priorityCount = 0;
+    let fatigueHighCount = 0;
+    let recoveryLowCount = 0;
+    let tensionHighCount = 0;
+    const prioritySignals: ProductionCheckinSummary[] = [];
+
+    valid.forEach((item) => {
+      const fatigue = metricBurden(item, 'fatigue');
+      const mental = metricBurden(item, 'mental');
+      const scene = metricBurden(item, 'scene');
+      const recovery = sleepRecovery(item);
+
+      if (isFocusCheckin(item)) priorityCount += 1;
+      if (fatigue >= 70) fatigueHighCount += 1;
+      if (recovery > 0 && recovery <= 45) recoveryLowCount += 1;
+      if (mental >= 70) tensionHighCount += 1;
+      if (isFocusCheckin(item) && (fatigue >= 70 || mental >= 70 || scene >= 80 || recovery <= 45)) {
+        prioritySignals.push(item);
+      }
+
+      const area = focusArea(item);
+      if (area && area !== '전신' && area !== '오늘 체크인 없음') {
+        topAreaCounts[area] = (topAreaCounts[area] || 0) + 1;
+      }
+    });
+
+    const topAreas = Object.entries(topAreaCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4);
+
+    return {
+      total: checkins.length,
+      valid: valid.length,
+      priorityCount,
+      fatigueHighCount,
+      recoveryLowCount,
+      tensionHighCount,
+      prioritySignals: prioritySignals.slice(0, 4),
+      topAreas,
+      trendData,
+    };
+  }, [checkins]);
+
+  const priorityActors = useMemo(() => {
+    const missing = checkins.filter(isMissingCheckin);
+    const focus = checkins.filter(isFocusCheckin).sort((a, b) => readiness(a) - readiness(b));
+    const watch = checkins
+      .filter((item) => !isFocusCheckin(item) && isWatchCheckin(item))
+      .sort((a, b) => readiness(a) - readiness(b));
+
+    return [...missing, ...focus, ...watch].slice(0, 8);
+  }, [checkins]);
+
+  const healthHistoryActors = useMemo(() => checkins
+    .filter((item) => item.healthSummary?.baselineComplete || (item.healthSummary?.healthEventCount ?? 0) > 0)
+    .sort((a, b) => (b.healthSummary?.lastHealthEventAt ?? '').localeCompare(a.healthSummary?.lastHealthEventAt ?? ''))
+    .slice(0, 6), [checkins]);
+
+  const resetSuggestions = useMemo(() => {
+    if (analytics.valid === 0) return [];
+    const suggestions: string[] = [];
+    if (analytics.tensionHighCount > 0) suggestions.push('호흡 리셋');
+    if (analytics.fatigueHighCount > 0) suggestions.push('짧은 회복');
+    if (analytics.recoveryLowCount > 0) suggestions.push('수면 전환');
+    if (analytics.topAreas.some(([area]) => /허리|골반|등|Back|Pelvis/i.test(area))) {
+      suggestions.push('몸통 안정화');
+    }
+    return suggestions;
+  }, [analytics]);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-core)', color: '#fff', padding: '40px 20px 100px' }}>
+    <main className="chiu-screen with-top-nav">
+      <div className="chiu-page">
+        <SectionHeader
+          eyebrow="TEAM CHIU 현장 모니터"
+          title="오늘 현장 모니터"
+          action={
+            <button type="button" className="chiu-icon-btn" onClick={handleLogout} aria-label="로그아웃">
+              <LogOut size={17} />
+            </button>
+          }
+        />
 
-      {/* ── Header ── */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
-        <div>
-          <h1 style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: 22, fontWeight: 900,
-            letterSpacing: '-0.02em', margin: '0 0 6px',
-          }}>
-            배우 건강 모니터
-          </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="badge badge-live">
-              <motion.span
-                animate={{ opacity: [1, 0.3, 1] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--c-peak)', display: 'inline-block' }}
-              />
-              실시간
-            </span>
-            <span style={{ fontSize: 10, color: 'var(--t-muted)', fontWeight: 600 }}>{activeProductionId}</span>
-          </div>
-        </div>
-        <motion.button
-          whileTap={{ scale: 0.93 }}
-          onClick={() => logout()}
-          style={{
-            background: 'rgba(255, 94, 94, 0.07)',
-            border: '1px solid rgba(255, 94, 94, 0.18)',
-            color: '#FF6B6B',
-            borderRadius: 12, padding: '9px 14px',
-            fontFamily: "'Outfit', monospace",
-            fontSize: 10, fontWeight: 900,
-            display: 'flex', alignItems: 'center', gap: 6,
-            cursor: 'pointer',
-          }}
-        >
-          <LogOut size={12} /> 로그아웃
-        </motion.button>
-      </div>
-
-      {/* ── Error Banner ── */}
-      {error && (
-        <div style={{
-          background: 'rgba(255,51,102,0.06)',
-          border: '1px solid rgba(255,51,102,0.2)',
-          borderLeft: '3px solid var(--c-reset)',
-          borderRadius: 14, padding: 14, marginBottom: 20,
-          color: '#FF6B8A', fontSize: 12, lineHeight: 1.55,
-        }}>
-          {error}
-        </div>
-      )}
-
-      {/* ── Production Tabs ── */}
-      {productionIds.length > 1 && (
-        <div style={{ display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 20, paddingBottom: 2 }}>
-          {productionIds.map(pid => {
-            const selected = pid === activeProductionId;
-            return (
-              <button
-                key={pid}
-                onClick={() => handleProductionChange(pid)}
-                style={{
-                  flex: '0 0 auto', padding: '9px 14px', borderRadius: 12,
-                  border: `1px solid ${selected ? 'rgba(0,242,96,0.3)' : 'var(--b-mid)'}`,
-                  background: selected ? 'rgba(0,242,96,0.07)' : 'var(--bg-card)',
-                  color: selected ? 'var(--c-peak)' : 'var(--t-muted)',
-                  fontFamily: "'Outfit', monospace",
-                  fontSize: 10, fontWeight: 900, letterSpacing: '0.1em',
-                  cursor: 'pointer',
-                }}
-              >
-                {pid}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* ── KPI Grid ── */}
-      <PriorityBrief priority={priority} total={checkins.length} />
-
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 24 }}>
-        <StatTile label="평균 컨디션" value={checkins.length ? readinessAvg : '--'} color="var(--c-peak)" />
-        <StatTile label="체크인 수" value={checkins.length} color="var(--c-info)" />
-        <StatTile label="우선 확인" value={redAction.length} color="var(--c-reset)" sub={redAction.length > 0 ? '관리 검토 필요' : undefined} />
-        <StatTile label="관찰 필요" value={orangeAction.length} color="#FF8C00" />
-      </div>
-
-      {/* ── Group Axes ── */}
-      <section style={{
-        background: 'var(--bg-card)',
-        border: '1px solid var(--b-subtle)',
-        borderRadius: 22, padding: 20, marginBottom: 20,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
-          <Activity size={16} color="var(--c-peak)" />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>건강 축</h2>
-        </div>
-        <GroupAxisBar label="종합 컨디션" value={readinessAvg} color="var(--c-peak)" count={checkins.length} />
-        <GroupAxisBar label="수면/회복" value={sleepAvg} color="var(--c-info)" count={checkins.length} />
-        <GroupAxisBar label="신체 여력" value={bodyAvg} color="var(--c-moderate)" count={checkins.length} />
-        <GroupAxisBar label="정서/집중 여력" value={mentalAvg} color="var(--c-purple)" count={checkins.length} />
-      </section>
-
-      {/* ── Action Monitor ── */}
-      <section style={{
-        background: 'var(--bg-card)',
-        border: '1px solid var(--b-subtle)',
-        borderRadius: 22, padding: 20, marginBottom: 20,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18 }}>
-          <ClipboardList size={16} color="var(--c-info)" />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>장기 관리</h2>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 14 }}>
-          {[
-            ['관리중', activeCareCount, 'var(--c-info)'],
-            ['재활', rehabCount, 'var(--c-peak)'],
-            ['이력관찰', historyWatchCount, 'var(--c-moderate)'],
-          ].map(([label, value, color]) => (
-            <div key={label as string} style={{
-              minHeight: 62,
-              borderRadius: 14,
-              border: '1px solid var(--b-subtle)',
-              background: 'rgba(255,255,255,0.02)',
-              padding: '12px 10px',
-            }}>
-              <div style={{ fontSize: 20, fontWeight: 900, color: color as string, fontVariantNumeric: 'tabular-nums' }}>{value}</div>
-              <div style={{ marginTop: 5, fontFamily: "'Outfit', monospace", fontSize: 8.5, fontWeight: 900, color: 'var(--t-muted)', letterSpacing: 0 }}>
-                {label}
-              </div>
-            </div>
-          ))}
-        </div>
-        {topCareAreas.length > 0 ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {topCareAreas.map(([area, count]) => (
-              <span key={area} style={{
-                border: '1px solid rgba(255,255,255,0.08)',
-                background: 'rgba(255,255,255,0.025)',
-                borderRadius: 999,
-                padding: '7px 10px',
-                color: 'var(--t-secondary)',
-                fontSize: 10,
-                fontWeight: 800,
-              }}>
-                {area} <span style={{ color: 'var(--t-muted)' }}>{count}</span>
-              </span>
-            ))}
-          </div>
-        ) : (
-          <div style={{ color: 'var(--t-muted)', fontSize: 12, lineHeight: 1.55 }}>
-            이 프로덕션에 연결된 부상 이력이나 관리 계획 기록이 아직 없습니다.
+        {error && (
+          <div className="chiu-card pad" style={{ marginBottom: 14, color: 'var(--chiu-focus)', borderColor: 'rgba(239,57,53,0.28)' }}>
+            {error}
           </div>
         )}
-      </section>
 
-      <section style={{ marginBottom: 24 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-          <ShieldAlert size={16} color="var(--c-reset)" />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>위험 신호</h2>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {priority.length > 0 ? priority.map((item) => {
-            const level = item.metrics.actionLevel ?? (item.metrics.status === 'Focus' ? 'Orange' : 'Yellow');
-            const isRed = level === 'Red';
-            const levelColor = isRed ? 'var(--c-reset)' : level === 'Orange' ? '#FF8C00' : 'var(--c-moderate)';
-            const care = item.healthSummary;
+        {loading ? (
+          <div style={{ display: 'grid', gap: 12 }}>
+            <div className="skeleton" style={{ height: 44, borderRadius: 8 }} />
+            <div className="skeleton" style={{ height: 300, borderRadius: 8 }} />
+          </div>
+        ) : (
+          <div className="staff-bento-layout">
+            <div className="bento-left">
+              <section className="staff-panel glass-card staff-scene-panel">
+                <div className="staff-panel-header">
+                  <h2>작품 선택</h2>
+                  <Target size={15} color="var(--chiu-muted)" />
+                </div>
+                <div className="scene-selector-wrap">
+                  <select
+                    className="scene-selector"
+                    value={productions.some((production) => production.id === activeProductionId) ? activeProductionId : ''}
+                    onChange={(event) => void handleProductionChange(event.target.value)}
+                    disabled={productions.length === 0}
+                    aria-label="현재 운영 작품"
+                  >
+                    {productions.length === 0 && <option value="">활성 작품 없음</option>}
+                    {productions.map((production) => (
+                      <option key={production.id} value={production.id}>
+                        {production.title || production.id}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} />
+                </div>
+                <div style={{ marginTop: 8, fontSize: 13, color: 'var(--t-sub)' }}>
+                  체크 완료: <strong style={{ color: 'var(--t-ink)' }}>{analytics.valid}</strong> / {analytics.total}명
+                </div>
+                <div style={{ marginTop: 5, fontSize: 11, color: 'var(--t-muted)' }}>
+                  {lastRefreshedAt
+                    ? `최근 갱신 ${lastRefreshedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`
+                    : '작품을 선택하면 운영 기록을 불러옵니다.'}
+                </div>
+              </section>
 
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                style={{
-                  background: isRed ? 'rgba(255,51,102,0.05)' : 'rgba(255,140,0,0.05)',
-                  border: `1px solid ${isRed ? 'rgba(255,51,102,0.15)' : 'rgba(255,140,0,0.15)'}`,
-                  borderLeft: `3px solid ${levelColor}`,
-                  padding: '16px 18px',
-                  borderRadius: 16,
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-                  <div>
-                    <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 800, marginBottom: 4 }}>
-                      {actorCode(item.userId)}
-                    </div>
-                    <div style={{ fontSize: 10, color: 'var(--t-muted)', lineHeight: 1.5 }}>
-                      {item.date} · {item.answers.focusArea && item.answers.focusArea !== 'General' ? item.answers.focusArea : '부위 미지정'}
-                    </div>
+              <section className="staff-panel glass-card staff-alert-panel">
+                <div className="staff-panel-header">
+                  <h2>우선 확인 신호</h2>
+                  <ShieldAlert size={15} color="var(--chiu-muted)" />
+                </div>
+                {analytics.prioritySignals.length ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {analytics.prioritySignals.map((item) => {
+                      const fatigue = metricBurden(item, 'fatigue');
+                      const mental = metricBurden(item, 'mental');
+                      const recovery = sleepRecovery(item);
+                      return (
+                        <div key={item.id} className="breakdown-card" style={{ padding: 14 }}>
+                          <div className="breakdown-card-top" style={{ marginBottom: 12 }}>
+                            <strong>{actorName(item)}</strong>
+                          </div>
+                          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                            {fatigue >= 70 && <span className="visual-tag warn">⚠️ 피로 {fatigue}</span>}
+                            {mental >= 70 && <span className="visual-tag high">🧠 긴장 {mental}</span>}
+                            {recovery <= 45 && recovery > 0 && <span className="visual-tag warn">💤 회복저하</span>}
+                            {(item.metrics.burden?.scene || 0) >= 80 && <span className="visual-tag high">🎬 씬부담</span>}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontSize: 26, fontWeight: 900, color: levelColor,
-                      fontVariantNumeric: 'tabular-nums',
-                    }}>
-                      {Math.round(item.metrics.sceneRisk ?? (100 - item.metrics.readiness))}
-                    </div>
-                    <div style={{ fontFamily: "'Outfit', monospace", fontSize: 9, fontWeight: 800, color: levelColor, letterSpacing: '0.12em' }}>
-                      {ACTION_LEVEL_LABELS[level]}
-                    </div>
+                ) : (
+                  <p className="staff-footnote">현재 우선 확인 신호가 없습니다.</p>
+                )}
+              </section>
+            </div>
+
+            <div className="bento-right">
+              <section className="staff-panel glass-card staff-summary-panel">
+                <div className="staff-panel-header">
+                  <h2>내부 신호 요약</h2>
+                  <Activity size={15} color="var(--chiu-muted)" />
+                </div>
+                <div className="panel-metric-grid">
+                  <div className="chiu-metric-card compact">
+                    <div className="chiu-metric-card__label">🚨 우선 확인</div>
+                    <strong className="chiu-metric-card__value" style={{ color: analytics.priorityCount ? 'var(--sig-red)' : 'inherit' }}>{analytics.priorityCount}명</strong>
+                  </div>
+                  <div className="chiu-metric-card compact">
+                    <div className="chiu-metric-card__label">⚠️ 피로 상승</div>
+                    <strong className="chiu-metric-card__value" style={{ color: analytics.fatigueHighCount ? 'var(--sig-amber)' : 'inherit' }}>{analytics.fatigueHighCount}명</strong>
+                  </div>
+                  <div className="chiu-metric-card compact">
+                    <div className="chiu-metric-card__label">💤 회복 저하</div>
+                    <strong className="chiu-metric-card__value" style={{ color: analytics.recoveryLowCount ? 'var(--sig-amber)' : 'inherit' }}>{analytics.recoveryLowCount}명</strong>
+                  </div>
+                  <div className="chiu-metric-card compact">
+                    <div className="chiu-metric-card__label">🧠 긴장 상승</div>
+                    <strong className="chiu-metric-card__value" style={{ color: analytics.tensionHighCount ? 'var(--sig-red)' : 'inherit' }}>{analytics.tensionHighCount}명</strong>
                   </div>
                 </div>
-                <div style={{ marginTop: 10, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  {[
-                    ['컨디션', Math.round(item.metrics.readiness)],
-                    ['통증', Math.round(item.metrics.burden?.pain ?? 0)],
-                    ['정서', Math.round(item.metrics.burden?.mental ?? 0)],
-                    ['신뢰도', Math.round(item.metrics.confidence ?? 70)],
-                  ].map(([lbl, val]) => (
-                    <div key={lbl as string} style={{ fontSize: 10, color: 'var(--t-muted)' }}>
-                      <span style={{ fontWeight: 700 }}>{lbl}</span>{' '}
-                      <span style={{ color: 'var(--t-secondary)', fontVariantNumeric: 'tabular-nums' }}>{val}</span>
-                    </div>
-                  ))}
+              </section>
+
+              <section className="staff-panel glass-card staff-trend-panel">
+                <div className="staff-panel-header">
+                  <h2>오늘 준비도 분포</h2>
+                  <TrendingUp size={15} color="var(--chiu-muted)" />
                 </div>
-                {care && care.careStatus !== 'baseline' && (
-                  <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      background: 'rgba(255,255,255,0.025)',
-                      borderRadius: 999,
-                      padding: '5px 8px',
-                      color: 'var(--t-secondary)',
-                      fontSize: 9,
-                      fontWeight: 900,
-                      letterSpacing: '0.08em',
-                    }}>
-                      {CARE_STATUS_LABELS[care.careStatus] ?? care.careStatus}
-                    </span>
-                    {care.riskAreas.slice(0, 3).map(area => (
-                      <span key={area} style={{
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        background: 'rgba(255,255,255,0.02)',
-                        borderRadius: 999,
-                        padding: '5px 8px',
-                        color: 'var(--t-muted)',
-                        fontSize: 9,
-                        fontWeight: 800,
-                      }}>
-                        {area}
-                      </span>
+                {analytics.trendData.length ? (
+                  <div className="fatigue-trend-chart" style={{ marginTop: 'auto' }} role="img" aria-label={`오늘 준비도 ${analytics.trendData.map((value) => Math.round(value)).join(', ')}`}>
+                    {analytics.trendData.map((value, index) => (
+                      <div
+                        key={`${value}-${index}`}
+                        className="fatigue-trend-bar"
+                        aria-hidden="true"
+                        style={{
+                          height: `${Math.max(12, 120 * (value / 100))}px`,
+                          background: value < 55 ? 'var(--sig-red)' : value < 75 ? 'var(--sig-amber)' : 'var(--sig-green)',
+                        }}
+                        data-val={value.toFixed(0)}
+                      />
                     ))}
                   </div>
+                ) : (
+                  <p className="staff-footnote">오늘 표시할 기록이 없습니다.</p>
                 )}
-                {profile?.role === 'admin' && (
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/staff/actor/${encodeURIComponent(item.userId)}/health`)}
-                    style={{
-                      marginTop: 12,
-                      height: 34,
-                      borderRadius: 10,
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      background: 'rgba(255,255,255,0.025)',
-                      color: 'var(--t-secondary)',
-                      fontFamily: "'Outfit', monospace",
-                      fontSize: 9,
-                      fontWeight: 900,
-                      letterSpacing: '0.12em',
-                      cursor: 'pointer',
-                      padding: '0 12px',
-                    }}
-                  >
-                    건강 프로필
-                  </button>
+              </section>
+
+              <section className="staff-panel glass-card staff-actors-panel bento-full-row">
+                <div className="staff-panel-header">
+                  <h2>우선 확인 배우</h2>
+                  <Users size={15} color="var(--chiu-muted)" />
+                </div>
+                <div className="admin-actor-list">
+                  {priorityActors.map((item) => (
+                    <StaffActorRow
+                      key={item.userId}
+                      item={item}
+                      onOpen={() => navigate(`/staff/actor/${encodeURIComponent(item.userId)}`)}
+                    />
+                  ))}
+                  {!priorityActors.length && <p className="staff-footnote">현재 우선 확인 대상이 없습니다.</p>}
+                </div>
+              </section>
+
+              <section className="staff-panel glass-card staff-health-history-panel bento-full-row">
+                <div className="staff-panel-header">
+                  <h2>최근 건강 히스토리</h2>
+                  <CalendarDays size={15} color="var(--chiu-muted)" />
+                </div>
+                {healthHistoryActors.length ? (
+                  <div className="staff-dashboard-health-list">
+                    {healthHistoryActors.map((item) => (
+                      <button type="button" key={item.userId} onClick={() => navigate(`/staff/actor/${encodeURIComponent(item.userId)}`)}>
+                        <span className="admin-actor-row__avatar">{actorName(item).slice(0, 1)}</span>
+                        <span>
+                          <strong>{actorName(item)}</strong>
+                          <small>{item.healthSummary?.lastHealthEventAt ? `최근 기록 ${item.healthSummary.lastHealthEventAt}` : '초기 건강 상태 기록 완료'}</small>
+                        </span>
+                        <b>{item.healthSummary?.healthEventCount ?? 0}건</b>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="staff-footnote">공유된 건강 히스토리가 아직 없습니다.</p>
                 )}
-              </motion.div>
-            );
-          }) : (
-            <div style={{
-              padding: '24px 20px',
-              borderRadius: 16,
-              background: 'var(--bg-card)',
-              border: '1px solid var(--b-subtle)',
-              color: 'var(--t-muted)', fontSize: 12,
-              display: 'flex', alignItems: 'center', gap: 10,
-            }}>
-              <ShieldAlert size={14} />
-              최신 리포트에서 우선 확인 또는 관찰 필요 배우가 없습니다.
+              </section>
+
+              <section className="staff-panel glass-card staff-areas-panel">
+                <div className="staff-panel-header">
+                  <h2>반복 불편 부위</h2>
+                  <Users size={15} color="var(--chiu-muted)" />
+                </div>
+                {analytics.topAreas.length ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8 }}>
+                    {analytics.topAreas.map(([area, count]) => {
+                      const percent = Math.min(100, Math.round((count / Math.max(1, analytics.valid)) * 100));
+                      return (
+                        <div key={area}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 13 }}>
+                            <span>{area}</span>
+                            <strong style={{ color: 'var(--t-ink)' }}>{count}명</strong>
+                          </div>
+                          <div className="mini-gauge-track">
+                            <div className="mini-gauge-fill" style={{ width: `${percent}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="staff-footnote">반복적으로 올라온 부위가 아직 없습니다.</p>
+                )}
+              </section>
+
+              <section className="staff-panel glass-card staff-reset-panel">
+                <div className="staff-panel-header">
+                  <h2>회복 추천</h2>
+                  <Sparkles size={15} color="var(--chiu-muted)" />
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
+                  {analytics.valid === 0 ? (
+                    <p className="staff-footnote" style={{ margin: 0 }}>
+                      체크 데이터가 쌓이면 회복 추천이 표시됩니다.
+                    </p>
+                  ) : resetSuggestions.length === 0 ? (
+                    <p className="staff-footnote" style={{ margin: 0 }}>
+                      현재 추가 회복 조치가 필요하지 않습니다.
+                    </p>
+                  ) : (
+                    resetSuggestions.map((suggestion) => {
+                      let emoji = '✨';
+                      if (suggestion.includes('호흡')) emoji = '🌬️';
+                      else if (suggestion.includes('회복')) emoji = '🔋';
+                      else if (suggestion.includes('수면')) emoji = '💤';
+                      else if (suggestion.includes('몸통')) emoji = '🧘‍♂️';
+                      return (
+                        <span key={suggestion} className="visual-pill-btn is-informational">
+                          {emoji} {suggestion}
+                        </span>
+                      );
+                    })
+                  )}
+                </div>
+                <p className="staff-footnote" style={{ marginTop: 'auto', paddingTop: 16 }}>
+                  촬영 흐름 정리를 위한 내부 참고 신호입니다.
+                </p>
+              </section>
             </div>
-          )}
-        </div>
-      </section>
-
-      {/* ── Load Flags ── */}
-      <section style={{ marginBottom: 24 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <AlertTriangle size={16} color="var(--c-moderate)" />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>부담 신호</h2>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
-          <StatTile label="통증" value={highPain.length} color="var(--c-reset)" />
-          <StatTile label="마음" value={highMental.length} color="var(--c-purple)" />
-          <StatTile label="이상신호" value={highIllness.length} color="var(--c-moderate)" />
-        </div>
-      </section>
-
-      {/* ── Attention Zones ── */}
-      <section style={{ marginBottom: 30 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-          <Target size={16} color="var(--c-purple)" />
-          <h2 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>주의 부위</h2>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {topAreas.length > 0 ? topAreas.map(([area, count]) => (
-            <span key={area} style={{
-              padding: '6px 12px',
-              background: 'rgba(167,139,250,0.08)',
-              border: '1px solid rgba(167,139,250,0.2)',
-              borderRadius: 20,
-              fontFamily: "'Outfit', monospace",
-              fontSize: 10, fontWeight: 800, color: 'var(--c-purple)',
-              letterSpacing: '0.06em',
-            }}>
-              {area} · {count}
-            </span>
-          )) : (
-            <span style={{ fontSize: 12, color: 'var(--t-muted)' }}>기록된 통증 부위가 아직 없습니다.</span>
-          )}
-        </div>
-      </section>
-
-      {/* ── Set Summary ── */}
-      <div style={{
-        background: 'var(--bg-card)',
-        padding: '20px', borderRadius: 20,
-        border: '1px solid var(--b-subtle)',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <ClipboardList size={15} color="var(--t-muted)" />
-          <h3 style={{ fontFamily: "'Outfit', monospace", fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', margin: 0 }}>현장 요약</h3>
-        </div>
-        <p style={{ fontSize: 13, color: 'var(--t-secondary)', lineHeight: 1.65, margin: 0 }}>
-          {checkins.length > 0
-            ? `고부하 장면 전 우선 확인 ${redAction.length}명, 관찰 필요 ${orangeAction.length}명입니다. 프로덕션 평균 컨디션은 ${readinessAvg}점입니다.`
-            : '오늘 세션에 보고된 데이터가 아직 없습니다.'}
-        </p>
+          </div>
+        )}
       </div>
-
-      {/* ── Footer ── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 48, opacity: 0.12 }}>
-        <Users size={12} />
-        <div style={{ fontFamily: "'Outfit', monospace", fontSize: 9, fontWeight: 900, letterSpacing: '0.18em' }}>CHIU 운영 센터</div>
-      </div>
-    </div>
+    </main>
   );
 }

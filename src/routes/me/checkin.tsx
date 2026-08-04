@@ -1,769 +1,613 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, Moon, Zap, Activity, Brain, Shield, Target, Check } from 'lucide-react';
-import { useT, useI18nStore } from '../../i18n';
-import { calculateReadiness, getAdaptiveBranches, type DailyAnswers, type DayMetrics } from '../../utils/scienceEngine';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Activity, Battery, Brain, Check, ChevronLeft, Home, LockKeyhole, MapPin, Video, Zap } from 'lucide-react';
+import { calculateReadiness, sanitizeDailyCheckMetrics, type DailyAnswers, type DayMetrics } from '../../utils/scienceEngine';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useOfflineQueueStore } from '../../stores/useOfflineQueueStore';
+import { submitDailyCheck } from '../../services/checkinSubmission';
+import { getApiErrorDetails } from '../../api/apiClient';
+import { getTodayMetricsCache, getTodayStr, saveTodayMetricsCache } from '../../utils/storage';
+import { useI18nStore, useT } from '../../i18n';
 import { firebaseService } from '../../services/firebaseService';
-import { getTodayStr, saveTodayMetricsCache } from '../../utils/storage';
-import { BodySelector, BODY_PARTS } from '../../components/ui/BodySelector';
+import { createInitialCheckinAnswers } from '../../utils/checkinInitialState';
+import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
 
-type ScoreStepId = keyof Omit<DailyAnswers, 'focusArea' | 'demandingScene' | 'painType'>;
-type CheckinStep =
-  | { id: ScoreStepId; question: string; icon: ReactNode; type: 'score'; prefix: string; domain: string; domainColor: string; options?: Record<number, string> }
-  | { id: 'focusArea'; question: string; icon: ReactNode; type: 'body'; domain: string; domainColor: string }
-  | { id: 'painType'; question: string; icon: ReactNode; type: 'pain_select'; domain: string; domainColor: string }
-  | { id: 'demandingScene'; question: string; icon: ReactNode; type: 'text'; domain: string; domainColor: string };
+type StepId = 'perceivedRecovery' | 'fatigue' | 'mentalTension' | 'energyLevel' | 'focusArea' | 'sceneDemand';
 
-// Domain-specific color mapping
-const DOMAIN_COLORS: Record<string, string> = {
-  SLEEP:    '#38BDF8',  // sky blue
-  BODY:     '#F59E0B',  // amber
-  'BODY MAP': '#FF8C00',
-  MIND:     '#A78BFA',  // purple
-  RESERVE:  '#34D399',  // emerald
-  SCENE:    '#00F260',  // green
+interface DailyCheckStep {
+  id: StepId;
+  icon: ReactNode;
+  domainKey: string;
+  questionKey: string;
+  helperKey: string;
+  options: Array<{ value: number | string; labelKey: string }>;
+}
+
+const numericOptions = {
+  recovery: [
+    { value: 5, labelKey: 'daily_check.recovery.5' },
+    { value: 4, labelKey: 'daily_check.recovery.4' },
+    { value: 3, labelKey: 'daily_check.common.3' },
+    { value: 2, labelKey: 'daily_check.recovery.2' },
+    { value: 1, labelKey: 'daily_check.recovery.1' },
+  ],
+  burden: [
+    { value: 1, labelKey: 'daily_check.burden.1' },
+    { value: 2, labelKey: 'daily_check.burden.2' },
+    { value: 3, labelKey: 'daily_check.common.3' },
+    { value: 4, labelKey: 'daily_check.burden.4' },
+    { value: 5, labelKey: 'daily_check.burden.5' },
+  ],
+  energy: [
+    { value: 5, labelKey: 'daily_check.energy.5' },
+    { value: 4, labelKey: 'daily_check.energy.4' },
+    { value: 3, labelKey: 'daily_check.common.3' },
+    { value: 2, labelKey: 'daily_check.energy.2' },
+    { value: 1, labelKey: 'daily_check.energy.1' },
+  ],
 };
 
-const DOMAIN_LABELS: Record<string, { ko: string; en: string }> = {
-  SLEEP: { ko: '수면', en: 'Sleep' },
-  BODY: { ko: '몸 상태', en: 'Body' },
-  'BODY MAP': { ko: '부위', en: 'Body Map' },
-  MIND: { ko: '마음', en: 'Mind' },
-  RESERVE: { ko: '예비력', en: 'Reserve' },
-  SCENE: { ko: '장면 부담', en: 'Scene Load' },
-};
+const areaOptions = [
+  { value: 'General', labelKey: 'daily_check.area.none' },
+  { value: 'Neck', labelKey: 'checkin.body.neck' },
+  { value: 'Shoulders', labelKey: 'checkin.body.shoulders' },
+  { value: 'Lower Back', labelKey: 'checkin.body.back_low' },
+  { value: 'Pelvis', labelKey: 'checkin.body.pelvis' },
+  { value: 'Knees/Joints', labelKey: 'checkin.body.joints' },
+];
 
-const V7_COPY = {
-  ko: {
-    questions: {
-      hydrationStatus: '지금 수분 상태는 어떤가요?',
-      fuelingStatus: '오늘 촬영/훈련을 버틸 에너지 보충은 충분한가요?',
-      mentalFatigue: '생각이 평소보다 무겁거나 느리게 느껴지나요?',
-      painNovelty: '통증이나 불편감이 오늘 새로 생겼거나 평소보다 악화됐나요?',
-      movementLimit: '현재 불편감이 동작 범위나 반복 수행을 제한하나요?',
-      historyRelatedPain: '기존 부상/관리 부위와 관련된 불편감인가요?',
-      sceneComplexity: '오늘 장면의 반복, 기술, 환경 부담은 어느 정도인가요?',
-    },
-    options: {
-      hydration: {
-        5: '충분함 (갈증 거의 없음 / 소변색 양호)',
-        4: '대체로 충분함',
-        3: '보통',
-        2: '부족함 (갈증 또는 입마름)',
-        1: '매우 부족함 (어지러움/두통/짙은 소변 느낌)',
-      },
-      fueling: {
-        5: '충분함 (최근 식사/간식 좋음)',
-        4: '대체로 충분함',
-        3: '보통',
-        2: '부족함 (공복감/힘 빠짐)',
-        1: '매우 부족함 (버티기 어려움)',
-      },
-      mentalFatigue: {
-        5: '매우 심함 (판단/반응이 확실히 느림)',
-        4: '높음 (대사/큐 처리에 부담)',
-        3: '보통',
-        2: '낮음',
-        1: '없음 (머리가 맑음)',
-      },
-      painNovelty: {
-        5: '새롭고 뚜렷하게 악화됨',
-        4: '평소보다 악화됨',
-        3: '비슷하지만 신경 쓰임',
-        2: '평소 수준의 가벼운 불편감',
-        1: '새 통증 없음',
-      },
-      movementLimit: {
-        5: '동작 수행이 어렵거나 중단 필요',
-        4: '범위/속도/반복에 제한 큼',
-        3: '보통 제한',
-        2: '가벼운 제한',
-        1: '제한 없음',
-      },
-      historyRelatedPain: {
-        5: '같은 부위이며 재발 느낌이 강함',
-        4: '같거나 가까운 관리 부위',
-        3: '잘 모르겠음',
-        2: '관련은 약해 보임',
-        1: '기존 부상/관리 부위와 무관함',
-      },
-      sceneComplexity: {
-        5: '매우 높음 (반복+기술+환경 부담)',
-        4: '높음 (반복/액션/감정 소모 큼)',
-        3: '보통',
-        2: '낮음',
-        1: '매우 낮음',
-      },
-    },
-  },
-  en: {
-    questions: {
-      hydrationStatus: 'How is your hydration right now?',
-      fuelingStatus: 'Have you fueled enough for today\'s shoot or training load?',
-      mentalFatigue: 'Does your thinking feel heavier or slower than usual?',
-      painNovelty: 'Is today\'s pain or discomfort new, or worse than usual?',
-      movementLimit: 'Is discomfort limiting your range of motion or repeated work?',
-      historyRelatedPain: 'Is this related to a previous injury or managed area?',
-      sceneComplexity: 'How demanding are today\'s repetitions, technical actions, and environment?',
-    },
-    options: {
-      hydration: {
-        5: 'Well hydrated',
-        4: 'Mostly hydrated',
-        3: 'Average',
-        2: 'Low hydration',
-        1: 'Very low hydration',
-      },
-      fueling: {
-        5: 'Well fueled',
-        4: 'Mostly fueled',
-        3: 'Average',
-        2: 'Under-fueled',
-        1: 'Very under-fueled',
-      },
-      mentalFatigue: {
-        5: 'Very high (thinking/reacting clearly slower)',
-        4: 'High (cues and decisions feel harder)',
-        3: 'Moderate',
-        2: 'Low',
-        1: 'None (clear and sharp)',
-      },
-      painNovelty: {
-        5: 'New and clearly worse',
-        4: 'Worse than usual',
-        3: 'Similar but noticeable',
-        2: 'Mild usual discomfort',
-        1: 'No new pain',
-      },
-      movementLimit: {
-        5: 'Hard to perform or should stop',
-        4: 'Major limit to range, speed, or repeats',
-        3: 'Moderate limit',
-        2: 'Mild limit',
-        1: 'No limitation',
-      },
-      historyRelatedPain: {
-        5: 'Same area and strongly feels recurrent',
-        4: 'Same or nearby managed area',
-        3: 'Not sure',
-        2: 'Probably weakly related',
-        1: 'Not related to previous injury or care',
-      },
-      sceneComplexity: {
-        5: 'Very high (repetition + skill + environment)',
-        4: 'High (repetition, action, or emotion-heavy)',
-        3: 'Moderate',
-        2: 'Low',
-        1: 'Very low',
-      },
-    },
-  },
-} as const;
+function submissionErrorMessage(error: unknown, lang: 'ko' | 'en') {
+  const apiError = getApiErrorDetails(error);
+  if (apiError) {
+    if (apiError.status === 400 || apiError.code.startsWith('INVALID_DAILY_CHECK_')) {
+      return lang === 'ko'
+        ? '일부 답변을 확인하지 못했습니다. 이전 단계의 선택을 확인한 뒤 다시 저장해 주세요.'
+        : 'Some answers could not be verified. Review the earlier choices and save again.';
+    }
+    if (apiError.status === 403) {
+      return lang === 'ko'
+        ? '현재 프로덕션에 저장할 권한을 확인하지 못했습니다. 설정을 확인해 주세요.'
+        : 'Your permission for the current production could not be verified. Check Settings.';
+    }
+    if (apiError.status === 429) {
+      return lang === 'ko'
+        ? '짧은 시간에 요청이 많았습니다. 잠시 후 다시 저장해 주세요.'
+        : 'There were too many requests in a short time. Try saving again shortly.';
+    }
+  }
+  return lang === 'ko'
+    ? '저장 연결이 잠시 끊겼습니다. 답변은 화면에 남아 있으니 다시 저장해 주세요.'
+    : 'The save connection was interrupted. Your answers are still here; try saving again.';
+}
+
+function CompletionScreen({ queued, onDone }: { metrics: DayMetrics; queued: boolean; onDone: () => void }) {
+  const t = useT();
+  const lang = useI18nStore((state) => state.lang);
+  const shouldReduceMotion = useReducedMotion();
+  const enterTransform = shouldReduceMotion ? 'none' : 'translateY(8px)';
+  const settledTransform = 'translateY(0)';
+  const transition = { duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] as const };
+
+  return (
+    <main className="chiu-screen clinical-checkin-screen">
+      <div className="chiu-page clinical-complete">
+        <motion.section
+          className="checkin-state-card is-complete"
+          aria-live="polite"
+          initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.96, filter: shouldReduceMotion ? 'none' : 'blur(6px)' }}
+          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: shouldReduceMotion ? 0.16 : 0.35, ease: [0.23, 1, 0.32, 1] }}
+        >
+          <motion.div
+            className="checkin-state-icon"
+            initial={{ opacity: 0, transform: shouldReduceMotion ? 'none' : 'scale(0.95)' }}
+            animate={{ opacity: 1, transform: 'scale(1)' }}
+            transition={transition}
+          >
+            <Check size={25} />
+          </motion.div>
+          <motion.p className="clinical-kicker" initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
+            {t('daily_check.title')}
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
+            {t(queued ? 'daily_check.queued_title' : 'daily_check.complete_title')}
+          </motion.h1>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={transition}>
+            {queued
+              ? (lang === 'ko'
+                  ? '네트워크 연결이 원활하지 않아 기록을 암호화하여 안전하게 기기에 보관했습니다. 연결이 복구되면 즉시 자동 전송됩니다.'
+                  : t('daily_check.queued_body'))
+              : t('daily_check.complete_body')}
+          </motion.p>
+          <motion.button type="button" className="chiu-primary-btn" onClick={onDone} initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
+            <Home size={16} />
+            {t('daily_check.complete_cta')}
+          </motion.button>
+        </motion.section>
+      </div>
+    </main>
+  );
+}
+
+function TeamChiuLockedScreen({ onDone }: { onDone: () => void }) {
+  const lang = useI18nStore((state) => state.lang);
+
+  return (
+    <main className="chiu-screen clinical-checkin-screen">
+      <div className="chiu-page team-chiu-lock">
+        <section className="checkin-state-card is-locked">
+          <div className="checkin-state-icon" aria-hidden="true">
+            <LockKeyhole size={24} />
+          </div>
+          <p className="clinical-kicker">TEAM CHIU</p>
+          <h1>{lang === 'ko' ? '오늘 체크는 완료됐어요' : 'Today is locked'}</h1>
+          <p>
+            {lang === 'ko'
+              ? '오늘 기록은 안전하게 저장됐습니다. 데이터의 흐름을 지키기 위해 하루에 한 번만 체크할 수 있어요.'
+              : 'Today’s record is safely saved. To keep the trend reliable, check-in is available once per day.'}
+          </p>
+          <div className="checkin-state-note">{lang === 'ko' ? '내일 다시 체크할 수 있어요' : 'Check in again tomorrow'}</div>
+          <button type="button" className="chiu-primary-btn" onClick={onDone}>
+            <Home size={16} />
+            {lang === 'ko' ? '오늘 화면으로 이동' : 'Go to Today'}
+          </button>
+        </section>
+      </div>
+    </main>
+  );
+}
 
 export default function CheckinPage() {
   const navigate = useNavigate();
-  const t        = useT();
-  const { lang, setLang } = useI18nStore();
-  const { user, profile } = useAuthStore();
-  const { activeProductionId } = useSettingsStore();
-  const copy = V7_COPY[lang];
-  const optionSet = (name: keyof typeof copy.options) => copy.options[name] as Record<number, string>;
+  const shouldReduceMotion = useReducedMotion();
+  const t = useT();
+  const lang = useI18nStore((state) => state.lang);
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
+  const activeProductionId = useSettingsStore((state) => state.activeProductionId);
   const userRole = profile?.role || 'actor';
   const canSubmitActorCheckin = userRole === 'actor';
-  const nonActorRoute = userRole === 'admin' ? '/admin' : (userRole === 'staff' || userRole === 'trainer') ? '/staff' : '/me/today';
+  const nonActorRoute = userRole === 'admin' ? '/admin' : userRole === 'staff' || userRole === 'trainer' ? '/staff' : '/me/today';
 
-  const [step, setStep]               = useState(0);
-  const [selectedParts, setSelectedParts] = useState<string[]>([]);
-  const [sceneInput, setSceneInput]   = useState('');
-  const [submitting, setSubmitting]   = useState(false);
-  const [answers, setAnswers]         = useState<Partial<DailyAnswers>>({
-    focusArea: 'General',
-    demandingScene: 'Standard',
-  });
+  const assignedProductionIds = profile?.productionIds ?? [];
+  const productionId = [profile?.activeProductionId, activeProductionId]
+    .find((candidate): candidate is string => Boolean(candidate) && assignedProductionIds.includes(candidate as string))
+    ?? assignedProductionIds[0]
+    ?? profile?.activeProductionId
+    ?? activeProductionId;
+  const initialDraft = useMemo(() => {
+    const candidate = useCheckinDraftStore.getState().draft;
+    return candidate && candidate.actorId === user?.uid && candidate.productionId === productionId ? candidate : null;
+  }, [productionId, user?.uid]);
+  const [step, setStep] = useState(initialDraft?.step ?? 0);
+  const [answers, setAnswers] = useState<Partial<DailyAnswers>>(initialDraft?.answers ?? createInitialCheckinAnswers());
+  const [customFocusArea, setCustomFocusArea] = useState(initialDraft?.customFocusArea ?? '');
+  const [submitting, setSubmitting] = useState(false);
+  const [checkingLock, setCheckingLock] = useState(true);
+  const [todayLocked, setTodayLocked] = useState(false);
   const [completedMetrics, setCompletedMetrics] = useState<DayMetrics | null>(null);
+  const [queuedToday, setQueuedToday] = useState(false);
+  const [error, setError] = useState('');
+  // Apple §7 Spatial Consistency: track step direction for animation
+  const stepDirectionRef = useRef<1 | -1>(1);
+  const questionHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!checkingLock && !completedMetrics && !todayLocked && !queuedToday) {
+      questionHeadingRef.current?.focus();
+    }
+  }, [checkingLock, completedMetrics, queuedToday, step, todayLocked]);
+
+  useEffect(() => {
+    const hasDraft = step > 0 && !completedMetrics && !todayLocked;
+    const preventUnload = (event: BeforeUnloadEvent) => {
+      if (!hasDraft) return;
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', preventUnload);
+    return () => window.removeEventListener('beforeunload', preventUnload);
+  }, [completedMetrics, step, todayLocked]);
+
+  useEffect(() => {
+    if (!user || step === 0 || completedMetrics || todayLocked) return;
+    useCheckinDraftStore.getState().setDraft({
+      actorId: user.uid,
+      productionId,
+      step,
+      answers,
+      customFocusArea,
+    });
+  }, [answers, completedMetrics, customFocusArea, productionId, step, todayLocked, user]);
 
   useEffect(() => {
     if (!canSubmitActorCheckin) {
       navigate(nonActorRoute, { replace: true });
+      return;
     }
-  }, [canSubmitActorCheckin, navigate, nonActorRoute]);
+    if (profile?.consentVersion !== 'v1') {
+      navigate('/me/consent', { replace: true });
+    }
+  }, [canSubmitActorCheckin, navigate, nonActorRoute, profile?.consentVersion]);
 
-  const buildSteps = (source: Partial<DailyAnswers>): CheckinStep[] => {
-    const fastSteps: CheckinStep[] = [];
-    const add = (next: CheckinStep) => {
-      if (!fastSteps.some(existing => existing.id === next.id)) fastSteps.push(next);
+  useEffect(() => {
+    let cancelled = false;
+    async function checkTodayLock() {
+      if (!user || !canSubmitActorCheckin || profile?.consentVersion !== 'v1') {
+        if (!cancelled) setCheckingLock(false);
+        return;
+      }
+
+      const prodId = productionId;
+      try {
+        const hasPending = await useOfflineQueueStore.getState().hasPendingCheckin(user.uid, prodId, getTodayStr());
+        if (hasPending) {
+          if (!cancelled) {
+            setQueuedToday(true);
+            setCheckingLock(false);
+          }
+          return;
+        }
+      } catch {
+        // Continue with the authoritative server lock check when secure local
+        // storage is unavailable in a restricted browser.
+      }
+      const cachedToday = getTodayMetricsCache<DayMetrics>(prodId);
+      if (cachedToday) {
+        if (!cancelled) {
+          useCheckinDraftStore.getState().clearDraft();
+          setTodayLocked(true);
+          setCheckingLock(false);
+        }
+        return;
+      }
+
+      try {
+        const cloudToday = await firebaseService.getTodayCheckin(user.uid, getTodayStr());
+        if (!cancelled && cloudToday && cloudToday.productionId === prodId) {
+          useCheckinDraftStore.getState().clearDraft();
+          saveTodayMetricsCache(prodId, cloudToday.metrics);
+          setTodayLocked(true);
+          setCheckingLock(false);
+          return;
+        }
+      } catch {
+        // If the lock check cannot reach the server, allow the user to proceed.
+        // Submission still goes through the normal online/offline queue path.
+      }
+
+      if (!cancelled) setCheckingLock(false);
+    }
+
+    checkTodayLock();
+    return () => {
+      cancelled = true;
     };
+  }, [canSubmitActorCheckin, navigate, productionId, profile?.consentVersion, user]);
 
-    add({ id: 'sleepDuration', question: t('q_sleep_duration'), icon: <Moon size={22} />, type: 'score', prefix: 'lvl_sleep_duration_', domain: 'SLEEP', domainColor: DOMAIN_COLORS.SLEEP });
-    add({ id: 'sleepQuality', question: t('q_sleep'), icon: <Moon size={22} />, type: 'score', prefix: 'lvl_sleep_', domain: 'SLEEP', domainColor: DOMAIN_COLORS.SLEEP });
-    add({ id: 'perceivedRecovery', question: t('q_recovery'), icon: <Shield size={22} />, type: 'score', prefix: 'lvl_recovery_', domain: 'BODY', domainColor: DOMAIN_COLORS.BODY });
-    add({ id: 'fatigue', question: t('q_fatigue'), icon: <Activity size={22} />, type: 'score', prefix: 'lvl_fatigue_', domain: 'BODY', domainColor: DOMAIN_COLORS.BODY });
-    add({ id: 'muscleSoreness', question: t('q_soreness'), icon: <Shield size={22} />, type: 'score', prefix: 'lvl_soreness_', domain: 'BODY', domainColor: DOMAIN_COLORS.BODY });
-    add({ id: 'mentalTension', question: t('q_mental'), icon: <Brain size={22} />, type: 'score', prefix: 'lvl_mental_', domain: 'MIND', domainColor: DOMAIN_COLORS.MIND });
-    add({ id: 'illnessSignals', question: t('q_illness'), icon: <Shield size={22} />, type: 'score', prefix: 'lvl_illness_', domain: 'RESERVE', domainColor: DOMAIN_COLORS.RESERVE });
-    add({ id: 'sceneDemand', question: t('q_scene_demand'), icon: <Target size={22} />, type: 'score', prefix: 'lvl_scene_demand_', domain: 'SCENE', domainColor: DOMAIN_COLORS.SCENE });
+  const steps = useMemo<DailyCheckStep[]>(() => [
+    {
+      id: 'perceivedRecovery',
+      icon: <Battery size={20} />,
+      domainKey: 'daily_check.domain.recovery',
+      questionKey: 'daily_check.q.recovery',
+      helperKey: 'daily_check.helper',
+      options: numericOptions.recovery,
+    },
+    {
+      id: 'fatigue',
+      icon: <Zap size={20} />,
+      domainKey: 'daily_check.domain.fatigue',
+      questionKey: 'daily_check.q.fatigue',
+      helperKey: 'daily_check.helper',
+      options: numericOptions.burden,
+    },
+    {
+      id: 'mentalTension',
+      icon: <Brain size={20} />,
+      domainKey: 'daily_check.domain.tension',
+      questionKey: 'daily_check.q.tension',
+      helperKey: 'daily_check.helper',
+      options: numericOptions.burden,
+    },
+    {
+      id: 'energyLevel',
+      icon: <Activity size={20} />,
+      domainKey: 'daily_check.domain.energy',
+      questionKey: 'daily_check.q.energy',
+      helperKey: 'daily_check.helper',
+      options: numericOptions.energy,
+    },
+    {
+      id: 'focusArea',
+      icon: <MapPin size={20} />,
+      domainKey: 'daily_check.domain.area',
+      questionKey: 'daily_check.q.area',
+      helperKey: 'daily_check.area_helper',
+      options: areaOptions,
+    },
+    {
+      id: 'sceneDemand',
+      icon: <Video size={20} />,
+      domainKey: 'daily_check.domain.scene',
+      questionKey: 'daily_check.q.scene',
+      helperKey: 'daily_check.helper',
+      options: numericOptions.burden,
+    },
+  ], []);
 
-    const branches = getAdaptiveBranches(source);
-
-    if (branches.includes('sleep-depth')) {
-      add({ id: 'wakeReadiness', question: t('q_wake_readiness'), icon: <Activity size={22} />, type: 'score', prefix: 'lvl_wake_', domain: 'SLEEP', domainColor: DOMAIN_COLORS.SLEEP });
-      add({ id: 'sleepContinuity', question: t('q_sleep_continuity'), icon: <Moon size={22} />, type: 'score', prefix: 'lvl_sleep_continuity_', domain: 'SLEEP', domainColor: DOMAIN_COLORS.SLEEP });
-    }
-
-    if (branches.includes('body-depth')) {
-      add({ id: 'energyLevel', question: t('q_energy'), icon: <Zap size={22} />, type: 'score', prefix: 'lvl_energy_', domain: 'BODY', domainColor: DOMAIN_COLORS.BODY });
-      add({ id: 'jointStiffness', question: t('q_joint_stiffness'), icon: <Shield size={22} />, type: 'score', prefix: 'lvl_joint_', domain: 'BODY', domainColor: DOMAIN_COLORS.BODY });
-    }
-
-    if (branches.includes('pain-screen')) {
-      add({ id: 'focusArea', question: t('q_area'), icon: <Shield size={22} />, type: 'body', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'] });
-      add({ id: 'painType', question: lang === 'ko' ? '해당 부위의 통증 양상은 어떤가요?' : 'What kind of pain is present?', icon: <Shield size={22} />, type: 'pain_select', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'] });
-      add({ id: 'discomfortIntensity', question: t('q_discomfort'), icon: <Target size={22} />, type: 'score', prefix: 'lvl_discomfort_', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'] });
-      add({ id: 'painNovelty', question: copy.questions.painNovelty, icon: <Shield size={22} />, type: 'score', prefix: 'v7_pain_novelty_', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'], options: optionSet('painNovelty') });
-      add({ id: 'movementLimit', question: copy.questions.movementLimit, icon: <Activity size={22} />, type: 'score', prefix: 'v7_movement_limit_', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'], options: optionSet('movementLimit') });
-      add({ id: 'historyRelatedPain', question: copy.questions.historyRelatedPain, icon: <Shield size={22} />, type: 'score', prefix: 'v7_history_related_', domain: 'BODY MAP', domainColor: DOMAIN_COLORS['BODY MAP'], options: optionSet('historyRelatedPain') });
-    }
-
-    if (branches.includes('mind-depth')) {
-      add({ id: 'focusClarity', question: t('q_focus_clarity'), icon: <Brain size={22} />, type: 'score', prefix: 'lvl_focus_', domain: 'MIND', domainColor: DOMAIN_COLORS.MIND });
-      add({ id: 'moodStability', question: t('q_mood'), icon: <Brain size={22} />, type: 'score', prefix: 'lvl_mood_', domain: 'MIND', domainColor: DOMAIN_COLORS.MIND });
-      add({ id: 'mentalFatigue', question: copy.questions.mentalFatigue, icon: <Brain size={22} />, type: 'score', prefix: 'v7_mental_fatigue_', domain: 'MIND', domainColor: DOMAIN_COLORS.MIND, options: optionSet('mentalFatigue') });
-    }
-
-    const needsReserveDetail =
-      branches.includes('illness-screen') ||
-      (source.fatigue ?? 0) >= 4 ||
-      (source.perceivedRecovery ?? 5) <= 2 ||
-      (source.sceneDemand ?? 0) >= 4;
-
-    if (needsReserveDetail) {
-      add({ id: 'hydrationStatus', question: copy.questions.hydrationStatus, icon: <Shield size={22} />, type: 'score', prefix: 'v7_hydration_', domain: 'RESERVE', domainColor: DOMAIN_COLORS.RESERVE, options: optionSet('hydration') });
-      add({ id: 'fuelingStatus', question: copy.questions.fuelingStatus, icon: <Shield size={22} />, type: 'score', prefix: 'v7_fueling_', domain: 'RESERVE', domainColor: DOMAIN_COLORS.RESERVE, options: optionSet('fueling') });
-    }
-
-    if (branches.includes('scene-depth')) {
-      add({ id: 'sceneComplexity', question: copy.questions.sceneComplexity, icon: <Target size={22} />, type: 'score', prefix: 'v7_scene_complexity_', domain: 'SCENE', domainColor: DOMAIN_COLORS.SCENE, options: optionSet('sceneComplexity') });
-      add({ id: 'demandingScene', question: t('q_demanding'), icon: <Target size={22} />, type: 'text', domain: 'SCENE', domainColor: DOMAIN_COLORS.SCENE });
-    }
-
-    return fastSteps;
-  };
-
-  const steps = buildSteps(answers);
-
-  const handleChoice = (val: number) => {
-    const currentStepConfig = steps[step];
-    if (!currentStepConfig) return;
-    const newAnswers  = { ...answers, [currentStepConfig.id]: val };
-    setAnswers(newAnswers);
-    const nextSteps = buildSteps(newAnswers);
-    if (step < nextSteps.length - 1) setStep(step + 1);
-    else completeCheckin(newAnswers);
-  };
-
-  const handleBodyNext = () => {
-    const focusAreaString = selectedParts
-      .map(id => { const part = BODY_PARTS.find(p => p.id === id); return part ? t(part.labelKey) : id; })
-      .filter((v, i, a) => a.indexOf(v) === i)
-      .join(', ') || 'General';
-    setAnswers({ ...answers, focusArea: focusAreaString });
-    setStep(step + 1);
-  };
-
-  const handleSceneSubmit = () => {
-    completeCheckin({ ...answers, demandingScene: sceneInput.trim() || 'Standard' });
-  };
+  const currentStep = steps[step] ?? steps[steps.length - 1];
 
   const completeCheckin = async (finalAnswers: Partial<DailyAnswers>) => {
     if (!user || submitting || !canSubmitActorCheckin) return;
     setSubmitting(true);
-    
-    const metrics = calculateReadiness(finalAnswers);
+    setError('');
+
+    const optimisticMetrics = sanitizeDailyCheckMetrics(calculateReadiness(finalAnswers));
     const dateStr = getTodayStr();
-    const prodId = profile?.activeProductionId || activeProductionId;
-    saveTodayMetricsCache(prodId, metrics);
-    
+    const prodId = productionId;
+    const focusArea = finalAnswers.customFocusArea?.trim() || String(finalAnswers.focusArea || '').trim();
     const checkinPayload = {
       userId: user.uid,
       date: dateStr,
-      answers: metrics.answers,
-      metrics,
-      productionId: prodId
+      answers: {
+        perceivedRecovery: Number(finalAnswers.perceivedRecovery),
+        fatigue: Number(finalAnswers.fatigue),
+        mentalTension: Number(finalAnswers.mentalTension),
+        energyLevel: Number(finalAnswers.energyLevel),
+        focusArea,
+        customFocusArea: finalAnswers.customFocusArea?.trim() || undefined,
+        sceneDemand: Number(finalAnswers.sceneDemand),
+      },
+      productionId: prodId,
     };
 
-    if (!navigator.onLine) {
-      try {
-        await useOfflineQueueStore.getState().enqueue(checkinPayload);
-        setCompletedMetrics(metrics);
-      } catch (queueErr: any) {
-        console.error('[CheckinPage] Failed to queue checkin:', queueErr);
-        alert(lang === 'ko'
-          ? `오프라인 저장에 실패했습니다: ${queueErr.message || queueErr}`
-          : `Failed to save offline: ${queueErr.message || queueErr}`);
-      } finally {
-        setSubmitting(false);
-      }
-      return;
-    }
+    const complete = (metrics: DayMetrics, queued = false) => {
+      useCheckinDraftStore.getState().clearDraft();
+      setQueuedToday(queued);
+      setCompletedMetrics(metrics);
+    };
 
     try {
-      await firebaseService.saveCheckin(
-        user.uid,
-        dateStr,
-        metrics.answers,
-        metrics,
-        prodId
-      );
-      setCompletedMetrics(metrics);
-    } catch (err: any) {
-      console.error('[CheckinPage] Failed to save checkin, falling back to local queue:', err);
+      if (!navigator.onLine) {
+        await useOfflineQueueStore.getState().enqueue(checkinPayload);
+        complete(optimisticMetrics, true);
+      } else {
+        const response = await submitDailyCheck(checkinPayload);
+        saveTodayMetricsCache(prodId, response.metrics);
+        complete(response.metrics);
+      }
+    } catch (error) {
+      const apiError = getApiErrorDetails(error);
+      if (apiError && (apiError.status === 409 || apiError.code === 'DAILY_CHECK_ALREADY_EXISTS' || apiError.message === 'DAILY_CHECK_ALREADY_EXISTS')) {
+        useCheckinDraftStore.getState().clearDraft();
+        setTodayLocked(true);
+        return;
+      }
+
+      const canRetryLater = !apiError || apiError.status >= 500;
+      if (!canRetryLater) {
+        setError(submissionErrorMessage(error, lang));
+        return;
+      }
+
       try {
         await useOfflineQueueStore.getState().enqueue(checkinPayload);
-        setCompletedMetrics(metrics);
-      } catch (queueErr: any) {
-        console.error('[CheckinPage] Failed to queue after write error:', queueErr);
-        alert(lang === 'ko'
-          ? `체크인 저장에 실패했습니다. 다시 시도해 주세요. (${err.message || err})`
-          : `Failed to save checkin. Please try again. (${err.message || err})`);
+        complete(optimisticMetrics, true);
+      } catch {
+        setError(submissionErrorMessage(error, lang));
       }
     } finally {
       setSubmitting(false);
     }
   };
 
-const handleBack = () => {
-  if (step > 0) setStep(step - 1);
-  else navigate(-1);
-};
-
-const currentStepConfig = steps[step] ?? steps[steps.length - 1];
-const progressPercent = Math.round(((step + 1) / steps.length) * 100);
-const domainLabel = DOMAIN_LABELS[currentStepConfig?.domain ?? 'BODY']?.[lang] ?? currentStepConfig?.domain;
-
-if (!canSubmitActorCheckin) return null;
-
-if (completedMetrics) {
-  const subscores = completedMetrics.subscores ?? {
-    sleepRecovery: completedMetrics.labels.sleep,
-    bodyReadiness: 100 - completedMetrics.labels.load,
-    mentalReadiness: completedMetrics.readiness,
-    strainReserve: completedMetrics.readiness,
-    sceneTolerance: completedMetrics.labels.scene,
+  const handleChoice = (value: number | string) => {
+    setError('');
+    const nextAnswers = { ...answers, [currentStep.id]: value };
+    setAnswers(nextAnswers);
+    if (step < steps.length - 1) {
+      stepDirectionRef.current = 1;
+      setStep(step + 1);
+    }
   };
-  const sortedSubscores = Object.entries(subscores)
-    .sort((a, b) => a[1] - b[1])
-    .slice(0, 2);
 
-  const subscoreNames: Record<string, { ko: string; en: string }> = {
-    sleepRecovery: { ko: '수면 회복', en: 'Sleep Recovery' },
-    bodyReadiness: { ko: '신체 가용성', en: 'Body Capacity' },
-    mentalReadiness: { ko: '정서 가용성', en: 'Emotional Capacity' },
-    strainReserve: { ko: '부하 여유도', en: 'Load Reserve' },
-    sceneTolerance: { ko: '장면 대응력', en: 'Scene Tolerance' },
+  const handleAreaChoice = (value: string) => {
+    setError('');
+    setCustomFocusArea('');
+    setAnswers({ ...answers, focusArea: value, customFocusArea: undefined });
+    stepDirectionRef.current = 1;
+    setStep(step + 1);
   };
+
+  const handleCustomAreaSubmit = () => {
+    const nextArea = customFocusArea.trim();
+    if (!nextArea) return;
+    setError('');
+    setAnswers({ ...answers, focusArea: nextArea, customFocusArea: nextArea });
+    stepDirectionRef.current = 1;
+    setStep(step + 1);
+  };
+
+  const handleBack = () => {
+    setError('');
+    if (step > 0) { stepDirectionRef.current = -1; setStep(step - 1); }
+    else {
+      useCheckinDraftStore.getState().clearDraft();
+      navigate('/me/today');
+    }
+  };
+
+  if (!canSubmitActorCheckin) return null;
+  if (checkingLock) {
+    return (
+      <main className="chiu-screen clinical-checkin-screen" lang={lang}>
+        <div className="chiu-page clinical-complete">
+          <section className="checkin-state-card is-loading">
+            <div className="checkin-state-icon"><Activity size={24} /></div>
+            <p className="clinical-kicker">{t('daily_check.title')}</p>
+            <h1>{lang === 'ko' ? '오늘 기록을 확인하고 있어요' : 'Checking today’s record'}</h1>
+          </section>
+        </div>
+      </main>
+    );
+  }
+  if (todayLocked) return <TeamChiuLockedScreen onDone={() => navigate('/me/today', { replace: true })} />;
+  if (queuedToday && !completedMetrics) {
+    return (
+      <main className="chiu-screen clinical-checkin-screen" lang={lang}>
+        <div className="chiu-page clinical-complete">
+          <section className="checkin-state-card is-complete" role="status">
+            <div className="checkin-state-icon"><LockKeyhole size={24} /></div>
+            <p className="clinical-kicker">{t('daily_check.title')}</p>
+            <h1>{t('daily_check.queued_title')}</h1>
+            <p>{t('daily_check.queued_body')}</p>
+            <button type="button" className="chiu-primary-btn" onClick={() => navigate('/me/today')}>
+              <Home size={16} />{t('daily_check.complete_cta')}
+            </button>
+          </section>
+        </div>
+      </main>
+    );
+  }
+  if (completedMetrics) return <CompletionScreen metrics={completedMetrics} queued={queuedToday} onDone={() => navigate('/me/today')} />;
+
+  const isNumeric = currentStep.id !== 'focusArea';
+  // No visual default: an option is highlighted only after the actor chooses it.
+  const currentValue = answers[currentStep.id];
 
   return (
-    <div className="theme-light-chiu" style={{
-      minHeight: '100vh',
-      background: 'var(--bg-core)',
-      color: 'var(--t-primary)',
-      padding: '60px 24px 100px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }}>
-      <div style={{ maxWidth: 360, width: '100%', textAlign: 'center' }}>
-        <div style={{
-          width: 54, height: 54, borderRadius: '50%',
-          border: '2px solid var(--c-chiu-red)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'var(--c-chiu-red)', margin: '0 auto 32px',
-        }}>
-          <Check size={26} strokeWidth={2.5} />
-        </div>
-
-        <h2 style={{ fontSize: 22, fontWeight: 600, marginBottom: 12, letterSpacing: '-0.02em', color: 'var(--t-primary)' }}>
-          {lang === 'ko' ? '기록 완료' : 'Check-in Recorded'}
-        </h2>
-
-        <p style={{ fontSize: 13, color: 'var(--t-secondary)', lineHeight: 1.6, margin: '0 0 32px', wordBreak: 'keep-all' }}>
-          {lang === 'ko' 
-            ? '오늘의 건강 신호가 성공적으로 기록되었습니다. 전송된 정보는 TEAM CHIU 케어팀 외 다른 사람에게 공유되지 않으며, 안전하고 보호된 환경에서 어시스트를 받게 됩니다.'
-            : "Today's health signals have been successfully recorded. Your information is delivered securely to the TEAM CHIU care team for your on-set support."}
-        </p>
-
-        <div style={{
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--b-subtle)',
-          borderRadius: 'var(--r-lg)',
-          padding: '20px',
-          textAlign: 'left',
-          boxShadow: 'var(--shadow-subtle)',
-          marginBottom: 32,
-        }}>
-          <p style={{
-            fontSize: 10,
-            fontWeight: 800,
-            fontFamily: 'var(--font-mono)',
-            color: 'var(--t-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            margin: '0 0 14px'
-          }}>
-            {lang === 'ko' ? '오늘의 집중 케어 영역' : 'Focus Axes for Today'}
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {sortedSubscores.map(([key, val]) => {
-              const name = subscoreNames[key]?.[lang] ?? key;
-              return (
-                <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--t-primary)' }}>
-                    {name}
-                  </span>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--c-chiu-red)', fontFamily: 'var(--font-mono)' }}>
-                    {Math.round(val)}%
-                  </span>
-                </div>
-              );
-            })}
+    <main className="chiu-screen clinical-checkin-screen" lang={lang} style={{ position: 'relative' }}>
+      <div className="chiu-page clinical-checkin-flow">
+        <header className="clinical-checkin-top">
+          <button type="button" className="chiu-icon-btn" onClick={handleBack} aria-label={t('daily_check.back')}>
+            <ChevronLeft size={18} />
+          </button>
+          <div>
+            <p>{t(currentStep.domainKey)}</p>
+            <strong>{t('daily_check.title')}</strong>
           </div>
-        </div>
+          <span className="clinical-checkin-count">{step + 1}/{steps.length}</span>
+        </header>
 
-        <p style={{ fontSize: 11, color: 'var(--t-muted)', lineHeight: 1.55, margin: '0 0 40px', wordBreak: 'keep-all' }}>
-          {lang === 'ko'
-            ? '귀하의 모든 기록은 암호화되어 보관되며, 현장 제작진에게는 식별 가능한 개인 정보가 절대 노출되지 않습니다.'
-            : 'Your health records are secure and encrypted. Only anonymous summaries are shared with production.'}
-        </p>
-
-        <button
-          onClick={() => navigate('/me/today')}
-          className="chiu-btn-primary"
-          style={{ width: '100%' }}
+        {/* WHOOP-style segment progress bar */}
+        <div
+          className="segment-bar"
+          role="progressbar"
+          aria-label={`${step + 1} / ${steps.length}`}
+          aria-valuemin={1}
+          aria-valuemax={steps.length}
+          aria-valuenow={step + 1}
         >
-          {lang === 'ko' ? '확인 및 대시보드로 이동' : 'Proceed to Dashboard'}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-return (
-  <div className="theme-light-chiu" style={{
-    minHeight: '100vh',
-    position: 'relative',
-    overflowX: 'hidden',
-    paddingBottom: 80,
-    background: 'var(--bg-core)',
-    color: 'var(--t-primary)',
-  }}>
-    <div style={{ padding: '34px 20px 18px', display: 'grid', gridTemplateColumns: '44px 1fr 44px', alignItems: 'center', position: 'relative', zIndex: 10 }}>
-      <motion.button
-        whileTap={{ scale: 0.95 }}
-        onClick={handleBack}
-        style={{
-          width: 38,
-          height: 38,
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--b-subtle)',
-          borderRadius: 'var(--r-md)',
-          padding: 0,
-          cursor: 'pointer',
-          color: 'var(--t-primary)',
-          display: 'grid',
-          placeItems: 'center',
-          boxShadow: 'var(--shadow-subtle)',
-        }}
-        aria-label={lang === 'ko' ? '뒤로' : 'Back'}
-      >
-        <ChevronLeft size={18} />
-      </motion.button>
-
-      <div style={{ textAlign: 'center', lineHeight: 1 }}>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 12,
-          fontWeight: 700,
-          color: 'var(--t-primary)',
-        }}>
-          My Day
+          {steps.map((s, i) => (
+            <div
+              key={s.id}
+              className={`segment-slot ${i < step ? 'complete' : i === step ? 'active' : ''}`}
+            />
+          ))}
         </div>
-        <div style={{
-          marginTop: 4,
-          fontSize: 9,
-          fontWeight: 600,
-          color: 'var(--t-secondary)',
-        }}>
-          {lang === 'ko' ? '오늘의 몸 신호' : 'Daily body signal'}
-        </div>
-      </div>
 
-      <motion.button
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
-        style={{
-          width: 38,
-          height: 38,
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--b-subtle)',
-          borderRadius: 'var(--r-md)',
-          padding: 0,
-          fontFamily: 'var(--font-mono)',
-          fontSize: 11,
-          fontWeight: 700,
-          color: 'var(--t-primary)',
-          cursor: 'pointer',
-          justifySelf: 'end',
-          boxShadow: 'var(--shadow-subtle)',
-        }}
-      >
-        {lang === 'ko' ? 'EN' : 'KO'}
-      </motion.button>
-    </div>
+        {error && (
+          <div role="alert" className="chiu-card pad checkin-submit-error" style={{ marginBottom: 14, color: 'var(--chiu-focus)' }}>
+            <span>{error}</span>
+          </div>
+        )}
 
-    <div style={{ padding: '0 20px 24px', position: 'relative', zIndex: 10 }}>
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 10,
-      }}>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          fontWeight: 700,
-          color: 'var(--t-secondary)',
-        }}>
-          {step + 1} / {steps.length}
-        </span>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          fontWeight: 700,
-          color: 'var(--c-chiu-red)',
-        }}>
-          {progressPercent}%
-        </span>
-      </div>
-      <div className="chiu-progress-track">
-        <div className="chiu-progress-fill" style={{ width: `${progressPercent}%` }} />
-      </div>
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginTop: 10,
-      }}>
-        <span style={{
-          fontSize: 11,
-          fontWeight: 700,
-          color: 'var(--t-secondary)',
-        }}>
-          {domainLabel}
-        </span>
-        <span style={{
-          fontSize: 11,
-          fontWeight: 700,
-          color: 'var(--t-muted)',
-        }}>
-          {lang === 'ko' ? '차분히 기록 중' : 'Recording calmly'}
-        </span>
-      </div>
-    </div>
-
-    <div style={{ padding: '0 20px', position: 'relative', zIndex: 10 }}>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={step}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.25, ease: 'easeInOut' }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-            <div style={{
-              padding: '3px 8px',
-              border: '1px solid var(--b-mid)',
-              borderRadius: 'var(--r-sm)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: 10,
-              fontWeight: 700,
-              color: 'var(--t-secondary)',
-              textTransform: 'uppercase',
-              background: 'var(--bg-surface)',
-            }}>
-              {domainLabel}
+        <AnimatePresence mode="wait">
+          <motion.section
+            key={currentStep.id}
+            className="clinical-question premium-glass-card"
+            style={{ position: 'relative', overflow: 'hidden' }}
+            aria-live="polite"
+            initial={{ opacity: 0, transform: shouldReduceMotion ? 'none' : `translateX(${12 * stepDirectionRef.current}px)` }}
+            animate={{ opacity: 1, transform: 'translateX(0)' }}
+            exit={{ opacity: 0, transform: shouldReduceMotion ? 'none' : `translateX(${-12 * stepDirectionRef.current}px)` }}
+            transition={{ duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <div className="clinical-question-signal">
+              <div className="clinical-question-icon">{currentStep.icon}</div>
+              <span className="clinical-step-pill">{t(currentStep.domainKey)}</span>
             </div>
-          </div>
+            <h2 ref={questionHeadingRef} tabIndex={-1}>{t(currentStep.questionKey)}</h2>
+            <p>{t(currentStep.helperKey)}</p>
 
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 24,
-            fontWeight: 600,
-            lineHeight: 1.4,
-            margin: '0 0 28px',
-            color: 'var(--t-primary)',
-            wordBreak: 'keep-all',
-          }}>
-            {currentStepConfig.question}
-          </h2>
-
-          {currentStepConfig.type === 'score' && (
-            <>
-              {currentStepConfig.id === 'discomfortIntensity' && (
-                <div style={{
-                  marginBottom: 16,
-                  padding: '12px 14px',
-                  background: 'var(--bg-secondary)',
-                  border: '1px solid var(--b-subtle)',
-                  borderRadius: 'var(--r-md)',
-                }}>
-                  <p style={{ fontSize: 11, color: 'var(--t-secondary)', margin: 0 }}>
-                    {lang === 'ko' ? '선택 부위: ' : 'Selected areas: '}
-                    <span style={{ color: 'var(--c-chiu-red)', fontWeight: 700 }}>
-                      {selectedParts.length > 0
-                        ? selectedParts.map(id => t(BODY_PARTS.find(p => p.id === id)?.labelKey || id)).filter((v, i, a) => a.indexOf(v) === i).join(', ')
-                        : (lang === 'ko' ? '없음 (전신)' : 'None (Full body)')}
-                    </span>
-                  </p>
-                </div>
-              )}
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {[5, 4, 3, 2, 1].map((val, idx) => {
-                  const translationKey = `${currentStepConfig.prefix}${val}`;
-                  const label = currentStepConfig.options?.[val] ?? t(translationKey);
-
-                  return (
+            <div className="checkin-interactive-area">
+              <div className={isNumeric ? 'checkin-option-list' : 'checkin-chips-grid'}>
+                {currentStep.options.map((opt) => {
+                  const selected = currentValue === opt.value;
+                    return isNumeric ? (
                     <motion.button
-                      key={val}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
-                      whileTap={{ scale: 0.99 }}
-                      onClick={() => handleChoice(val)}
-                      className="chiu-option-card checkin-option"
+                      type="button"
+                      key={opt.value}
+                      className={`checkin-score-option ${selected ? 'is-selected' : ''}`}
+                      aria-pressed={selected}
+                      disabled={submitting}
+                      onClick={() => handleChoice(opt.value as number)}
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                      animate={selected ? { scale: [0.95, 1.02, 1] } : {}}
+                      transition={{ type: 'spring', damping: 20, stiffness: 300, duration: 0.25 }}
                     >
-                      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--t-primary)', lineHeight: 1.4, paddingRight: 12, wordBreak: 'keep-all' }}>
-                        {label}
-                      </span>
-                      <span style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: 'var(--t-secondary)',
-                      }}>
-                        {val}
-                      </span>
+                      <b>{opt.value}</b>
+                      <span>{t(opt.labelKey)}</span>
                     </motion.button>
+                  ) : (
+                    <button
+                      type="button"
+                      key={opt.value}
+                      className={`checkin-chip ${selected ? 'is-selected' : ''}`}
+                      aria-pressed={selected}
+                      disabled={submitting}
+                      onClick={() => handleAreaChoice(opt.value as string)}
+                    >
+                      {t(opt.labelKey)}
+                    </button>
                   );
                 })}
               </div>
-            </>
-          )}
 
-          {currentStepConfig.type === 'body' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <p style={{ fontSize: 12, color: 'var(--t-secondary)', marginTop: -8, lineHeight: 1.5, wordBreak: 'keep-all' }}>
-                {lang === 'ko' ? '오늘 근육통, 불편감, 통증이 느껴지는 신체 부위를 선택해 주세요. 없으면 다음 단계로 이동합니다.' : 'Select body parts with soreness or discomfort. Move forward if none.'}
-              </p>
-              <BodySelector selected={selectedParts} onChange={setSelectedParts} />
-              <motion.button
-                whileTap={{ scale: 0.99 }}
-                onClick={handleBodyNext}
-                className="chiu-btn-primary"
-                style={{ marginTop: 12 }}
-              >
-                {lang === 'ko' ? '선택 완료 및 다음 단계로' : 'Confirm & Next'}
-              </motion.button>
-            </div>
-          )}
+              {!isNumeric && (
+                <div className="checkin-custom-area">
+                  <label htmlFor="custom-focus-area">{t('daily_check.area.custom_label')}</label>
+                  <div>
+                    <input
+                      id="custom-focus-area"
+                      type="text"
+                      value={customFocusArea}
+                      onChange={(event) => setCustomFocusArea(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') handleCustomAreaSubmit();
+                      }}
+                      placeholder={t('daily_check.area.custom_placeholder')}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleCustomAreaSubmit}
+                      disabled={!customFocusArea.trim()}
+                    >
+                      {t('daily_check.area.custom_submit')}
+                    </button>
+                  </div>
+                </div>
+              )}
 
-          {currentStepConfig.type === 'pain_select' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <p style={{ fontSize: 12, color: 'var(--t-secondary)', marginTop: -8, marginBottom: 12, lineHeight: 1.5, wordBreak: 'keep-all' }}>
-                {lang === 'ko' ? '통증의 양상에 따라 촬영 현장 대응 가이드가 다르게 작동합니다.' : 'The response guide is determined by the specific type of discomfort.'}
-              </p>
-              {[
-                { id: 'soreness', labelKo: '근육통 / 뻐근함', labelEn: 'Soreness / Stiffness', descKo: '워밍업으로 움직임을 개선할 수 있는 근육의 피로감', descEn: 'Muscle fatigue that improves with on-set warm-up' },
-                { id: 'sharp', labelKo: '날카로운 통증 / 관절통', labelEn: 'Sharp Pain / Joint Pain', descKo: '찌르거나 꺾일 때의 날카로운 통증. 대체 동작 검토 권장', descEn: 'Sharp pain when moving. Alternating actions recommended' },
-                { id: 'numb', labelKo: '저림 / 신경성 느낌', labelEn: 'Numbness / Nerve Signal', descKo: '감각이 둔하거나 찌릿한 저림. 자세 및 신호 확인 필요', descEn: 'Numbness or nerve-like tingling. Direct assessment needed' },
-              ].map((item, idx) => {
-                const label = lang === 'ko' ? item.labelKo : item.labelEn;
-                const desc = lang === 'ko' ? item.descKo : item.descEn;
-                return (
-                  <motion.button
-                    key={item.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.03 }}
-                    whileTap={{ scale: 0.99 }}
-                    onClick={() => {
-                      setAnswers({ ...answers, painType: item.id });
-                      setStep(step + 1);
-                    }}
-                    className="chiu-option-card checkin-option"
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'flex-start',
-                      padding: '16px 20px',
-                      textAlign: 'left',
-                    }}
-                  >
-                    <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--t-primary)', marginBottom: 4 }}>
-                      {label}
-                    </span>
-                    <span style={{ fontSize: 11, color: 'var(--t-secondary)', lineHeight: 1.4 }}>
-                      {desc}
-                    </span>
-                  </motion.button>
-                );
-              })}
-            </div>
-          )}
-
-          {currentStepConfig.type === 'text' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <input
-                type="text"
-                value={sceneInput}
-                onChange={(e) => setSceneInput(e.target.value)}
-                placeholder={lang === 'ko' ? '예: 13번 계단 액션, 야외 추격, 감정 폭발 신' : 'e.g. Stair action, Chase scene, Emotional outburst'}
-                className="chiu-input"
-                onKeyDown={(e) => { if (e.key === 'Enter') handleSceneSubmit(); }}
-              />
-              <p style={{ fontSize: 11, color: 'var(--t-secondary)', margin: '0 2px', lineHeight: 1.5, wordBreak: 'keep-all' }}>
-                {lang === 'ko' ? '오늘 예정된 촬영 중 신체적/정서적 부담이 큰 장면이 있다면 자유롭게 기록해 주세요.' : 'Record any scheduled scenes that demand high physical or emotional load today.'}
-              </p>
-              <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
+              {isNumeric && step === steps.length - 1 && currentValue !== undefined && (
                 <button
+                  type="button"
+                  className="checkin-final-submit chiu-primary-btn"
+                  onClick={() => completeCheckin(answers)}
                   disabled={submitting}
-                  onClick={() => completeCheckin({ ...answers, demandingScene: 'Standard' })}
-                  className="chiu-btn-secondary"
-                  style={{ flex: 1 }}
                 >
-                  {lang === 'ko' ? '없음 / 건너뛰기' : 'Skip'}
+                  {submitting
+                    ? t('daily_check.saving')
+                    : t(error ? 'daily_check.retry' : 'daily_check.submit')}
                 </button>
-                <button
-                  disabled={submitting}
-                  onClick={handleSceneSubmit}
-                  className="chiu-btn-primary"
-                  style={{ flex: 1.6 }}
-                >
-                  {submitting ? (lang === 'ko' ? '저장 중...' : 'Saving...') : (lang === 'ko' ? '기록 완료' : 'Complete')}
-                </button>
-              </div>
+              )}
             </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  </div>
-);
+          </motion.section>
+        </AnimatePresence>
+      </div>
+    </main>
+  );
 }
-

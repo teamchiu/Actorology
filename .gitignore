@@ -23,6 +23,7 @@ ui-debug.log
 
 # Sensitive exports and local diagnostics
 -
+docs/qa/screenshots/
 auth_export*.json
 auth_latest.json
 *.zip

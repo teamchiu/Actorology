@@ -1,4 +1,5 @@
 import { useAuthStore } from '../stores/useAuthStore';
+import { getAppCheckToken } from '../firebase/config';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -17,6 +18,23 @@ export class ApiError extends Error {
   }
 }
 
+export interface ApiErrorDetails {
+  status: number;
+  code: string;
+  message: string;
+}
+
+export function getApiErrorDetails(error: unknown): ApiErrorDetails | null {
+  if (!error || typeof error !== 'object') return null;
+  const candidate = error as Partial<ApiErrorDetails>;
+  if (typeof candidate.status !== 'number') return null;
+  return {
+    status: candidate.status,
+    code: typeof candidate.code === 'string' ? candidate.code : 'API_ERROR',
+    message: typeof candidate.message === 'string' ? candidate.message : 'API_ERROR',
+  };
+}
+
 export const apiClient = async (endpoint: string, options: RequestInit = {}) => {
   const { user, isLocked } = useAuthStore.getState();
 
@@ -30,7 +48,7 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers as any,
+    ...(options.headers as Record<string, string>),
   };
 
   if (user) {
@@ -39,9 +57,17 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
     headers['Authorization'] = `Bearer ${token}`;
   }
 
+  const appCheckToken = await getAppCheckToken();
+  if (appCheckToken) {
+    headers['X-Firebase-AppCheck'] = appCheckToken;
+  }
+
+  const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const endpointForBaseUrl = normalizedEndpoint.replace(/^\/api(?=\/)/, '');
+  const endpointForProxy = normalizedEndpoint.startsWith('/api/') ? normalizedEndpoint : `/api${normalizedEndpoint}`;
   const requestUrl = BASE_URL && !BASE_URL.includes(window.location.host)
-    ? `${BASE_URL}${endpoint}`
-    : endpoint;
+    ? `${BASE_URL}${endpointForBaseUrl}`
+    : endpointForProxy;
 
   const response = await fetch(requestUrl, { ...options, headers });
 

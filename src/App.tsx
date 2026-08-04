@@ -1,146 +1,59 @@
-import { useEffect, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useAuthStore } from './stores/useAuthStore';
-import { useSettingsStore } from './stores/useSettingsStore';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
-// Routes
-import RitualFlow from './routes/me/flow';
-import CheckinPage from './routes/me/checkin';
-import TrendsPage from './routes/me/trends';
-import SettingsPage from './routes/me/settings';
-import MyHealthProfilePage from './routes/me/healthProfile';
-import StaffDashboard from './routes/staff/dashboard';
-import StaffActorDetailPage from './routes/staff/actorDetail';
-import StaffActorHealthProfile from './routes/staff/healthProfile';
-import StaffReportPage from './routes/staff/report';
-import AdminDashboard from './routes/admin/dashboard';
-import AdminMembersPage from './routes/admin/members';
 import { AuthScreen } from './components/auth/AuthScreen';
 import { AwaitingApproval } from './components/auth/AwaitingApproval';
-import BottomNav from './components/ui/BottomNav';
 import AdminTopNav from './components/ui/AdminTopNav';
+import BottomNav from './components/ui/BottomNav';
+import AppUpdatePrompt from './components/ui/AppUpdatePrompt';
 import { useOfflineSync } from './hooks/useOfflineSync';
+import { useAppLifecycle } from './hooks/useAppLifecycle';
+import { useAuthStore } from './stores/useAuthStore';
+import { useSettingsStore } from './stores/useSettingsStore';
+import { setPrivacyShield } from './utils/privacyShield';
 
-import { Lock } from 'lucide-react';
-
-const queryClient = new QueryClient();
+const RitualFlow = lazy(() => import('./routes/me/flow'));
+const ConsentScreen = lazy(() => import('./routes/me/consent'));
+const CheckinPage = lazy(() => import('./routes/me/checkin'));
+const TrendsPage = lazy(() => import('./routes/me/trends'));
+const SettingsPage = lazy(() => import('./routes/me/settings'));
+const MyHealthProfilePage = lazy(() => import('./routes/me/healthProfile'));
+const StaffDashboard = lazy(() => import('./routes/staff/dashboard'));
+const StaffActorDetailPage = lazy(() => import('./routes/staff/actorDetail'));
+const StaffActorHealthProfile = lazy(() => import('./routes/staff/healthProfile'));
+const StaffReportPage = lazy(() => import('./routes/staff/report'));
+const AdminMembersPage = lazy(() => import('./routes/admin/members'));
+const AdminControlCenterPage = lazy(() => import('./routes/admin/controlCenter'));
 
 function SystemBootLoader() {
   return (
-    <div style={{
-      minHeight: '100vh', width: '100vw',
-      background: '#0B0C10',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      padding: '24px', overflow: 'hidden', position: 'relative',
-      fontFamily: "'Courier New', Courier, monospace",
-      color: '#F3EFE9',
-    }}>
-      {/* Blueprint grid overlay */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(207, 74, 44, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(207, 74, 44, 0.03) 1px, transparent 1px)
-        `,
-        backgroundSize: '30px 30px',
-        pointerEvents: 'none',
-      }} />
-
-      {/* Noise texture overlay */}
-      <div className="noise-overlay" style={{ opacity: 0.08 }} />
-
-      <div style={{ textAlign: 'center', maxWidth: 320, zIndex: 2 }}>
-        {/* Spinning dashed loader */}
-        <div style={{ position: 'relative', marginBottom: 32, display: 'inline-block' }}>
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: '50%',
-              border: '3px dashed #CF4A2C',
-              borderTopColor: 'transparent',
-            }}
-          />
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#CF4A2C'
-          }}>
-            <Lock size={24} />
-          </div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{
-            background: '#2B2927',
-            color: '#F3EFE9',
-            padding: '4px 12px',
-            fontSize: 10,
-            fontWeight: 900,
-            letterSpacing: '0.2em',
-            borderRadius: 2,
-            display: 'inline-block',
-            marginBottom: 16,
-            textTransform: 'uppercase',
-            border: '1px solid rgba(255,255,255,0.15)',
-          }}
-        >
-          INITIALIZING CONNECTION...
-        </motion.div>
-
-        <h3 style={{ fontSize: 18, fontWeight: 900, margin: '0 0 12px', letterSpacing: '0.05em' }}>
-          시스템 연결 중...
-        </h3>
-        
-        <p style={{ fontSize: 11, color: 'rgba(243,239,233,0.5)', lineHeight: 1.6, margin: '0 0 32px' }}>
-          보안 토큰 유효성 및 액터로지 시스템 무결성을 확인하고 있습니다.
-        </p>
-
-        {/* Status log simulation */}
-        <div style={{
-          padding: '12px 16px',
-          background: 'rgba(255,255,255,0.02)',
-          border: '1.5px solid #2B2927',
-          borderRadius: 2,
-          textAlign: 'left',
-          fontSize: 9.5,
-          color: 'rgba(243,239,233,0.6)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 6,
-        }}>
-          <div style={{ color: '#00D97F' }}>[OK] STORAGE_KEY_DECRYPTED</div>
-          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-            <motion.div
-              animate={{ opacity: [0.3, 1, 0.3] }}
-              transition={{ duration: 1, repeat: Infinity }}
-              style={{ width: 4, height: 4, borderRadius: '50%', background: '#CF4A2C' }}
-            />
-            <span>ESTABLISHING_SECURE_AUTH_LINK...</span>
-          </div>
-        </div>
+    <div className="system-boot-loader">
+      <div className="system-boot-loader__ring" aria-hidden="true" />
+      <div className="system-boot-loader__key" aria-hidden="true">
+        <span>+</span>
+        <strong>연결</strong>
+      </div>
+      <p className="system-boot-loader__eyebrow">TEAM CHIU</p>
+      <h3>시스템 연결 중...</h3>
+      <p>보안 세션과 현장 데이터를 확인하고 있습니다.</p>
+      <div className="system-boot-loader__log">
+        <span>안전하게 연결하고 있습니다.</span>
       </div>
     </div>
   );
 }
 
 function routeForRole(role?: string) {
-  if (role === 'admin') return '/admin';
+  if (role === 'admin') return '/staff';
   if (role === 'staff' || role === 'trainer') return '/staff';
   return '/me/today';
 }
 
 function AuthGuard({ children, roles }: { children: ReactNode; roles: string[] }) {
-  const { user, profile, loading } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
+  const loading = useAuthStore((state) => state.loading);
 
   if (loading) return null;
   if (!user) return <Navigate to="/login" replace />;
@@ -153,28 +66,91 @@ function AuthGuard({ children, roles }: { children: ReactNode; roles: string[] }
   return <>{children}</>;
 }
 
+function NoProductionAccess() {
+  return (
+    <div className="production-access-empty">
+      <div>
+        <h2>프로덕션 접근 권한이 필요합니다.</h2>
+        <p>이 계정은 아직 참여 프로덕션에 배정되지 않았습니다. 관리자에게 프로덕션 멤버 등록을 요청해 주세요.</p>
+      </div>
+    </div>
+  );
+}
+
+function SessionLockScreen() {
+  const logout = useAuthStore((state) => state.logout);
+
+  useEffect(() => {
+    setPrivacyShield(false);
+    const buttonElement = document.getElementById('session-lock-action-btn');
+    buttonElement?.focus();
+  }, []);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const buttonElement = document.getElementById('session-lock-action-btn');
+      buttonElement?.focus();
+    }
+  };
+
+  return (
+    <div
+      className="session-lock-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="session-lock-title"
+      onKeyDown={handleKeyDown}
+    >
+      <div className="session-lock-card">
+        <div className="session-lock-mark" aria-hidden="true">+</div>
+        <p>개인정보 보호</p>
+        <h1 id="session-lock-title">화면이 잠겼어요</h1>
+        <span>다시 사용하려면 본인 확인이 필요합니다.</span>
+        <button
+          id="session-lock-action-btn"
+          type="button"
+          className="chiu-primary-btn"
+          onClick={() => logout()}
+        >
+          다시 로그인
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function AppShell() {
-  const { user, profile, loading } = useAuthStore();
-  const { theme, activeProductionId, setActiveProductionId } = useSettingsStore();
-  
-  // Initialize Zero-Trust Offline Synchronization
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
+  const loading = useAuthStore((state) => state.loading);
+  const isLocked = useAuthStore((state) => state.isLocked);
+
+  const theme = useSettingsStore((state) => state.theme);
+  const activeProductionId = useSettingsStore((state) => state.activeProductionId);
+  const setActiveProductionId = useSettingsStore((state) => state.setActiveProductionId);
+
   useOfflineSync();
+  useAppLifecycle();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   useEffect(() => {
-    if (profile?.role === 'admin') return;
     if (!profile?.activeProductionId) return;
+    if (profile.role === 'admin' || profile.role === 'staff' || profile.role === 'trainer') return;
     if (!profile.productionIds?.includes(activeProductionId) && activeProductionId !== profile.activeProductionId) {
       setActiveProductionId(profile.activeProductionId);
     }
   }, [profile?.role, profile?.activeProductionId, profile?.productionIds, activeProductionId, setActiveProductionId]);
 
   if (loading) return <SystemBootLoader />;
+  if (user && isLocked) return <SessionLockScreen />;
 
-  const hasProductionAccess = profile?.role === 'admin' || (!!profile?.activeProductionId && !!profile?.productionIds?.includes(profile.activeProductionId));
+  const userRole = profile?.role || 'actor';
+  const isOpsRole = userRole === 'admin' || userRole === 'staff' || userRole === 'trainer';
+  const hasProductionAccess = isOpsRole || (!!profile?.activeProductionId && !!profile?.productionIds?.includes(profile.activeProductionId));
   const defaultRoute = routeForRole(profile?.role);
 
   return (
@@ -182,57 +158,52 @@ function AppShell() {
       {!user ? (
         <AuthScreen />
       ) : profile?.status === 'pending' ? (
-        <div style={{ minHeight: '100vh', width: '100vw', background: '#050505', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <div className="pending-approval-shell">
           <AwaitingApproval />
         </div>
       ) : profile?.status === 'approved' && !hasProductionAccess ? (
-        <div style={{ minHeight: '100vh', width: '100vw', background: '#050505', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
-          <div style={{ maxWidth: 360 }}>
-            <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 12 }}>작품 접근 권한이 필요합니다</h2>
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>
-              이 계정은 아직 참여 작품에 배정되지 않았습니다. 관리자에게 작품 멤버 등록을 요청해 주세요.
-            </p>
-          </div>
-        </div>
+        <NoProductionAccess />
       ) : (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
           className="app-container"
         >
-          <div style={{ position: 'fixed', inset: 0, background: '#000', zIndex: -1 }} />
+          <div className="app-void-bg" />
 
-          <div style={{ maxWidth: 430, margin: '0 auto', minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-            {/* Admin/Staff Navigation */}
-            {(profile?.role === 'admin' || profile?.role === 'staff' || profile?.role === 'trainer') && <AdminTopNav />}
+          <div className="app-frame">
+            {isOpsRole && <AdminTopNav />}
 
-            <main style={{ flex: 1, paddingTop: (profile?.role === 'admin' || profile?.role === 'staff' || profile?.role === 'trainer') ? 60 : 0 }}>
-              <Routes>
-                {/* Actor Routes — also accessible by admin */}
-                <Route path="/me/today" element={<AuthGuard roles={['actor']}><RitualFlow /></AuthGuard>} />
-                <Route path="/me/checkin" element={<AuthGuard roles={['actor']}><CheckinPage /></AuthGuard>} />
-                <Route path="/me/trends" element={<AuthGuard roles={['actor']}><TrendsPage /></AuthGuard>} />
-                <Route path="/me/health" element={<AuthGuard roles={['actor']}><MyHealthProfilePage /></AuthGuard>} />
-                <Route path="/me/settings" element={<AuthGuard roles={['actor', 'staff', 'trainer', 'admin']}><SettingsPage /></AuthGuard>} />
+            <div className={isOpsRole ? 'app-main with-ops-nav' : 'app-main'}>
+              <Suspense fallback={<SystemBootLoader />}>
+                <Routes>
+                  <Route path="/me/today" element={<AuthGuard roles={['actor']}><RitualFlow /></AuthGuard>} />
+                  <Route path="/me/consent" element={<AuthGuard roles={['actor']}><ConsentScreen /></AuthGuard>} />
+                  <Route path="/me/checkin" element={<AuthGuard roles={['actor']}><CheckinPage /></AuthGuard>} />
+                  <Route path="/me/trends" element={<AuthGuard roles={['actor']}><TrendsPage /></AuthGuard>} />
+                  <Route path="/me/health" element={<AuthGuard roles={['actor']}><MyHealthProfilePage /></AuthGuard>} />
+                  <Route path="/me/settings" element={<AuthGuard roles={['actor', 'staff', 'trainer', 'admin']}><SettingsPage /></AuthGuard>} />
 
-                {/* Staff/Admin Routes */}
-                <Route path="/staff" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffDashboard /></AuthGuard>} />
-                <Route path="/staff/report" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffReportPage /></AuthGuard>} />
-                <Route path="/staff/actor/:actorId" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffActorDetailPage /></AuthGuard>} />
-                <Route path="/staff/actor/:actorId/health" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffActorHealthProfile /></AuthGuard>} />
-                <Route path="/admin" element={<AuthGuard roles={['admin']}><AdminDashboard /></AuthGuard>} />
-                <Route path="/admin/members" element={<AuthGuard roles={['admin']}><AdminMembersPage /></AuthGuard>} />
-                <Route path="/admin/settings" element={<AuthGuard roles={['admin']}><SettingsPage /></AuthGuard>} />
+                  <Route path="/staff" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffDashboard /></AuthGuard>} />
+                  <Route path="/staff/report" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffReportPage /></AuthGuard>} />
+                  <Route path="/staff/actor/:actorId" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><StaffActorDetailPage /></AuthGuard>} />
+                  <Route path="/staff/actor/:actorId/health" element={<AuthGuard roles={['admin']}><StaffActorHealthProfile /></AuthGuard>} />
+                  <Route path="/staff/members" element={<AuthGuard roles={['staff', 'trainer', 'admin']}><AdminMembersPage /></AuthGuard>} />
+                  <Route path="/admin" element={<AuthGuard roles={['admin']}><Navigate to="/staff" replace /></AuthGuard>} />
+                  <Route path="/admin/members" element={<AuthGuard roles={['admin']}><AdminMembersPage /></AuthGuard>} />
+                  <Route path="/admin/control-center" element={<AuthGuard roles={['admin']}><AdminControlCenterPage /></AuthGuard>} />
+                  <Route path="/admin/settings" element={<AuthGuard roles={['admin']}><SettingsPage /></AuthGuard>} />
 
-                {/* Redirects */}
-                <Route path="/login" element={<Navigate to="/" replace />} />
-                <Route path="/me" element={<Navigate to="/me/today" replace />} />
-                <Route path="/" element={<Navigate to={defaultRoute} replace />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </main>
+                  <Route path="/login" element={<Navigate to="/" replace />} />
+                  <Route path="/me" element={<Navigate to="/me/today" replace />} />
+                  <Route path="/" element={<Navigate to={defaultRoute} replace />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
+            </div>
 
-            {(profile?.role || 'actor') === 'actor' && <BottomNav />}
+            {userRole === 'actor' && <BottomNav />}
           </div>
         </motion.div>
       )}
@@ -242,11 +213,10 @@ function AppShell() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </QueryClientProvider>
+    <BrowserRouter>
+      <AppUpdatePrompt />
+      <AppShell />
+    </BrowserRouter>
   );
 }
 

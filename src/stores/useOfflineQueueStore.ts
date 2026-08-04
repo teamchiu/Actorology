@@ -1,63 +1,127 @@
 import { create } from 'zustand';
 import { useAuthStore } from './useAuthStore';
-import { encryptString, decryptString } from '../utils/secureStorage';
-import { firebaseService } from '../services/firebaseService';
+import { submitDailyCheck } from '../services/checkinSubmission';
+import { getApiErrorDetails } from '../api/apiClient';
+import { saveTodayMetricsCache } from '../utils/storage';
+import {
+  clearEncryptedQueue,
+  deleteEncryptedQueueItem,
+  loadEncryptedQueue,
+  persistEncryptedQueueItem,
+  type DecryptedQueueItem,
+} from '../utils/encryptedQueueStorage';
 
 interface OfflineQueueStore {
-  enqueue: (payload: any) => Promise<void>;
+  pendingCount: number;
+  hydratedUserId: string | null;
+  hydrate: (userId: string) => Promise<void>;
+  hasPendingCheckin: (userId: string, productionId: string, date: string) => Promise<boolean>;
+  enqueue: (payload: Record<string, unknown>) => Promise<void>;
   flushQueue: () => Promise<void>;
+  clearQueue: () => void;
 }
 
-export const useOfflineQueueStore = create<OfflineQueueStore>(() => ({
-  enqueue: async (payload) => {
-    const queue = JSON.parse(localStorage.getItem('offlineQueue') || '[]');
-    const encrypted = await encryptString(JSON.stringify(payload));
-    queue.push(encrypted);
-    localStorage.setItem('offlineQueue', JSON.stringify(queue));
+const MAX_QUEUE_ITEMS = 3;
+const MAX_QUEUE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+let testFallbackQueue: DecryptedQueueItem[] = [];
+
+function secureStorageUnavailable(error: unknown) {
+  return error instanceof Error && error.message === 'SECURE_OFFLINE_STORAGE_UNAVAILABLE';
+}
+
+async function loadQueue(userId: string) {
+  try {
+    return await loadEncryptedQueue(userId);
+  } catch (error) {
+    if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
+      return testFallbackQueue.filter((item) => item.userId === userId);
+    }
+    throw error;
+  }
+}
+
+export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
+  pendingCount: 0,
+  hydratedUserId: null,
+  hydrate: async (userId) => {
+    const now = Date.now();
+    const items = await loadQueue(userId);
+    const valid = items.filter((item) => now - item.enqueuedAt <= MAX_QUEUE_AGE_MS);
+    await Promise.all(items.filter((item) => !valid.includes(item)).map((item) => deleteEncryptedQueueItem(item.id)));
+    set({ pendingCount: valid.length, hydratedUserId: userId });
   },
-  flushQueue: async () => {
-    if (useAuthStore.getState().isLocked) return;
-    const role = useAuthStore.getState().profile?.role || 'actor';
-    if (role !== 'actor') {
-      localStorage.setItem('offlineQueue', JSON.stringify([]));
-      console.warn('[OfflineSync] Cleared queued checkins for non-actor role:', role);
-      return;
-    }
+  hasPendingCheckin: async (userId, productionId, date) => {
+    const items = await loadQueue(userId);
+    return items.some((item) => item.productionId === productionId && item.date === date);
+  },
+  enqueue: async (payload) => {
+    const user = useAuthStore.getState().user;
+    const userId = typeof payload.userId === 'string' ? payload.userId : '';
+    if (!user || !userId || user.uid !== userId) throw new Error('OFFLINE_QUEUE_USER_MISMATCH');
 
-    const queueStr = localStorage.getItem('offlineQueue');
-    if (!queueStr) return;
+    const productionId = typeof payload.productionId === 'string' ? payload.productionId : '';
+    const date = typeof payload.date === 'string' ? payload.date : '';
+    if (!productionId || !date) throw new Error('INVALID_OFFLINE_QUEUE_PAYLOAD');
 
-    let queue: string[] = [];
+    const item = { payload: structuredClone(payload), userId, productionId, date, enqueuedAt: Date.now() };
     try {
-      queue = JSON.parse(queueStr);
-    } catch {
-      localStorage.setItem('offlineQueue', JSON.stringify([]));
-      return;
-    }
-
-    if (queue.length === 0) return;
-
-    const remainingQueue: string[] = [];
-
-    for (const encryptedPayload of queue) {
-      try {
-        const decryptedStr = await decryptString(encryptedPayload);
-        const payload = JSON.parse(decryptedStr);
-        
-        await firebaseService.saveCheckin(
-          payload.userId,
-          payload.date,
-          payload.answers,
-          payload.metrics,
-          payload.productionId
-        );
-        console.log('[OfflineSync] Flushed checkin for:', payload.userId, 'on:', payload.date);
-      } catch (err) {
-        console.error('[OfflineSync] Flashing queue item failed, keeping in queue:', err);
-        remainingQueue.push(encryptedPayload);
+      await persistEncryptedQueueItem(item);
+    } catch (error) {
+      if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
+        const id = `${userId}:${productionId}:${date}`;
+        testFallbackQueue = [...testFallbackQueue.filter((entry) => entry.id !== id), { ...item, id }]
+          .slice(-MAX_QUEUE_ITEMS);
+      } else {
+        throw error;
       }
     }
+    let items = await loadQueue(userId);
+    const overflow = items.slice(0, Math.max(0, items.length - MAX_QUEUE_ITEMS));
+    await Promise.all(overflow.map((entry) => deleteEncryptedQueueItem(entry.id).catch(() => {
+      testFallbackQueue = testFallbackQueue.filter((item) => item.id !== entry.id);
+    })));
+    items = await loadQueue(userId);
+    set({ pendingCount: items.length, hydratedUserId: userId });
+  },
+  flushQueue: async () => {
+    const authState = useAuthStore.getState();
+    if (authState.isLocked || !authState.user) return;
+    if (authState.profile?.role !== 'actor') {
+      set({ pendingCount: 0 });
+      return;
+    }
 
-    localStorage.setItem('offlineQueue', JSON.stringify(remainingQueue));
-  }
+    const now = Date.now();
+    const eligible = (await loadQueue(authState.user.uid))
+      .filter((item) => now - item.enqueuedAt <= MAX_QUEUE_AGE_MS);
+    for (const item of eligible) {
+      try {
+        const response = await submitDailyCheck(item.payload as unknown as Parameters<typeof submitDailyCheck>[0]);
+        saveTodayMetricsCache(item.productionId, response.metrics);
+        await deleteEncryptedQueueItem(item.id).catch((error) => {
+          if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
+            testFallbackQueue = testFallbackQueue.filter((entry) => entry.id !== item.id);
+            return;
+          }
+          throw error;
+        });
+      } catch (error) {
+        // Network/5xx failures remain encrypted on-device for retry. Permanent
+        // client errors and duplicate acknowledgements are removed.
+        const apiError = getApiErrorDetails(error);
+        if (!apiError || apiError.status >= 500) continue;
+        await deleteEncryptedQueueItem(item.id).catch(() => {
+          testFallbackQueue = testFallbackQueue.filter((entry) => entry.id !== item.id);
+        });
+      }
+    }
+    const remaining = await loadQueue(authState.user.uid);
+    set({ pendingCount: remaining.length, hydratedUserId: authState.user.uid });
+  },
+  clearQueue: () => {
+    const userId = useAuthStore.getState().user?.uid;
+    testFallbackQueue = userId ? testFallbackQueue.filter((item) => item.userId !== userId) : [];
+    void clearEncryptedQueue(userId).catch(() => undefined);
+    set({ pendingCount: 0, hydratedUserId: userId ?? null });
+  },
 }));

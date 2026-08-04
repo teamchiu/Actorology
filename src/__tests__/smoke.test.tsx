@@ -2,118 +2,95 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
-// Phase 3 A-01: Mock Firebase Config to prevent side-effect onAuthStateChanged listeners
 vi.mock('../firebase/config', () => ({
   auth: { currentUser: null },
-  db: {} as any
+  db: {} as unknown,
+  getAppCheckToken: vi.fn(() => Promise.resolve(null)),
 }));
 
-// Also mock Auth SDK functions used by other components
 vi.mock('firebase/auth', () => ({
   onAuthStateChanged: vi.fn(() => () => {}),
-  signInAnonymously: vi.fn(),
   getAuth: vi.fn(() => ({})),
   connectAuthEmulator: vi.fn(),
 }));
 
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import React from 'react';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import App from '../App';
 import { useAuthStore } from '../stores/useAuthStore';
 
-// Note: RituaFlow uses useQuery and useMutation. 
-// MSW handlers in src/mocks/handlers.ts provide the responses.
+const startCheckPattern = /START CALLTIME CHECK|\uD604\uC7A5 \uB3C4\uCC29 \uCCB4\uD06C \uC2DC\uC791\uD558\uAE30|\uB370\uC77C\uB9AC \uCCB4\uD06C \uC2DC\uC791|\uC624\uB298 \uCCB4\uD06C\uC778 \uC2DC\uC791|\uB370\uC77C\uB9AC \uCCB4\uD06C \uAE30\uB85D\uD558\uAE30/i;
+const proceedPattern = /\uD655\uC778 \uD6C4 \uB300\uC2DC\uBCF4\uB4DC\uB85C \uC774\uB3D9|\uC624\uB298 \uD654\uBA74\uC73C\uB85C \uC774\uB3D9|Proceed to Dashboard|Go to Today/i;
 
 describe('E2E Ritual Smoke Test', () => {
   beforeEach(() => {
-    // Phase 3 A-01: Bypass real auth for regression smoke test
-    // We provide a dummy user and profile to satisfy App routing/guards
-    useAuthStore.setState({ 
-      user: { uid: 'smoke_actor', getIdToken: async () => 'smoke_token' } as any,
+    useAuthStore.setState({
+      user: { uid: 'smoke_actor', getIdToken: async () => 'smoke_token' } as unknown,
       profile: {
         role: 'actor',
         status: 'approved',
         activeProductionId: 'DEFAULT_PROD',
-        productionIds: ['DEFAULT_PROD']
+        productionIds: ['DEFAULT_PROD'],
+        consentVersion: 'v1',
       },
       isLocked: false,
-      loading: false
+      loading: false,
     });
   });
 
   it('should complete the daily ritual: Entry -> Checkin -> Today Dashboard', async () => {
-    console.log('Smoke Test: Rendering App...');
-    const { container } = render(<App />);
+    render(<App />);
 
-    console.log('Smoke Test: Waiting for START CALLTIME CHECK...');
-    // 1. Initial Load: Should show the EmptyState with START CALLTIME CHECK
     await waitFor(() => {
-      expect(screen.getByText(/START CALLTIME CHECK/i)).toBeDefined();
+      expect(screen.getByText(startCheckPattern)).toBeDefined();
     }, { timeout: 5000 });
 
-    console.log('Smoke Test: Found START CALLTIME CHECK. Clicking...');
-    // 2. Transition to Check-in page
-    const startBtn = screen.getByText(/START CALLTIME CHECK/i);
-    fireEvent.click(startBtn);
+    fireEvent.click(screen.getByText(startCheckPattern));
 
-    console.log('Smoke Test: Starting step loop...');
-    // 3. Robust step machine to complete all checkin questions
-    for (let step = 0; step < 15; step++) {
-      console.log(`Smoke Test: Loop step ${step}`);
-      // Wait a bit for transitions to render (AnimatePresence duration is 350ms)
-      await new Promise(resolve => setTimeout(resolve, 400));
+    const clickChoiceInQuestion = async (question: RegExp, choice: RegExp) => {
+      const heading = await screen.findByRole('heading', { name: question });
+      const section = heading.closest('section');
+      expect(section).not.toBeNull();
+      const option = within(section as HTMLElement).getByRole('button', { name: choice });
+      fireEvent.click(option);
+    };
 
-      const questionText = screen.queryByRole('heading', { level: 2 });
-      console.log(`Smoke Test: Current Question: "${questionText ? questionText.textContent : 'none'}"`);
+    const numericQuestions = [
+      /수면 후 몸이 얼마나 회복된 느낌인가요|How recovered/i,
+      /지금 피로감은 어느 정도인가요|How fatigued/i,
+      /지금 긴장 상태는 어느 정도인가요|mental/i,
+      /지금 에너지 상태는 어떤가요|energy/i,
+    ];
 
-      // If we see the syncing state or dashboard, break loop
-      if (screen.queryByText(/SYNCING_BIOMETRICS/i) || screen.queryByText(/CALLTIME READINESS REPORT/i)) {
-        console.log('Smoke Test: Transition back detected. Breaking loop.');
-        break;
-      }
-
-      // 3.1. Try clicking option '3' (mid intensity) by targeting CSS selector
-      const options = container.querySelectorAll('.checkin-option');
-      if (options.length > 0) {
-        console.log(`Smoke Test: Found ${options.length} options. Clicking option index 2 (score 3)...`);
-        fireEvent.click(options[2] || options[0]);
-        continue;
-      }
-
-      // 3.2. Try clicking body map next button if active
-      const bodyNextBtn = screen.queryByText(/선택 완료 및 다음 단계로/i);
-      if (bodyNextBtn) {
-        console.log('Smoke Test: Found body map next button. Clicking...');
-        fireEvent.click(bodyNextBtn);
-        continue;
-      }
-
-      // 3.3. Try clicking skip on scene input if active
-      const sceneSkipBtn = screen.queryByText(/없음 \/ 건너뛰기/i);
-      if (sceneSkipBtn) {
-        console.log('Smoke Test: Found scene skip button. Clicking...');
-        fireEvent.click(sceneSkipBtn);
-        continue;
-      }
-
-      // 3.4. Try clicking proceed button on completion screen if active
-      const proceedBtn = screen.queryByText(/확인 및 대시보드로 이동|Proceed to Dashboard/i);
-      if (proceedBtn) {
-        console.log('Smoke Test: Found proceed button. Clicking...');
-        fireEvent.click(proceedBtn);
-        continue;
-      }
-      
-      console.log('Smoke Test: No matching element found in this loop step.');
+    for (let step = 0; step < numericQuestions.length; step++) {
+      await clickChoiceInQuestion(numericQuestions[step], /3\s*보통|3\s*Average/i);
+      await waitFor(() => {
+        expect(screen.getByText(`${step + 2}/6`)).toBeInTheDocument();
+      });
     }
 
-    console.log('Smoke Test: Waiting for final health signal panel...');
-    // 4. Verify we are back on TodayDashboard and report is visible
+    const areaHeading = await screen.findByRole('heading', { name: /오늘 부담이 느껴지는 부위가 있나요|specific area/i });
+    const areaSection = areaHeading.closest('section');
+    expect(areaSection).not.toBeNull();
+    const customAreaInput = within(areaSection as HTMLElement).getByRole('textbox');
+    fireEvent.change(customAreaInput, { target: { value: 'Left ankle' } });
+    fireEvent.keyDown(customAreaInput, { key: 'Enter', code: 'Enter' });
     await waitFor(() => {
-      expect(screen.getByText(/\uC624\uB298\uC758 \uAC74\uAC15 \uC2E0\uD638|Today Health Signal/i)).toBeDefined();
+      expect(screen.getByText('6/6')).toBeInTheDocument();
+    });
+
+    await clickChoiceInQuestion(/오늘 예정된 촬영 부담은 어느 정도인가요|filming load/i, /3\s*보통|3\s*Average/i);
+
+    const submitBtn = await screen.findByRole('button', { name: /체크 완료·저장|Complete & save/i });
+    fireEvent.click(submitBtn);
+
+    const proceedBtn = await screen.findByRole('button', { name: proceedPattern });
+    fireEvent.click(proceedBtn);
+
+    await waitFor(() => {
+      expect(screen.getAllByText(/오늘 제출한 기록|Today's submitted record|Today/i).length).toBeGreaterThan(0);
     }, { timeout: 8000 });
 
-    console.log('Smoke Test: Completed!');
-    expect(screen.queryByText(/START CALLTIME CHECK/i)).toBeNull();
+    expect(screen.getAllByText('Left ankle').length).toBeGreaterThan(0);
+    expect(screen.queryByText(startCheckPattern)).toBeNull();
   }, 22000);
 });

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ShieldAlert, LogOut, Clock, Terminal, Zap } from 'lucide-react';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { firebaseService } from '../../services/firebaseService';
@@ -14,9 +13,10 @@ export function AwaitingApproval() {
     try {
       await firebaseService.syncUserProfile(user.uid, { status: 'approved' });
       window.location.reload();
-    } catch (err: any) {
-      console.error('[DevApprove] Failed:', err);
-      alert(`승인 처리에 실패했습니다: ${err.message || err}`);
+    } catch (err: unknown) {
+      const e = err as Error;
+      console.error('[DevApprove] Failed:', e);
+      alert(`승인 처리에 실패했습니다: ${e.message || err}`);
     } finally {
       setApproving(false);
     }
@@ -36,9 +36,7 @@ export function AwaitingApproval() {
       textAlign: 'center',
     }}>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <motion.div
-          animate={{ opacity: [0.62, 1, 0.62] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        <div
           className="tactile-panel"
           style={{
             width: 82,
@@ -49,7 +47,7 @@ export function AwaitingApproval() {
           }}
         >
           <Clock size={32} />
-        </motion.div>
+        </div>
       </div>
 
       <div>

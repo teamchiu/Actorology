@@ -8,7 +8,7 @@ const ajv = new Ajv({ strict: false });
 
 // ─── Helper ─────────────────────────────────────────────────────────────────
 function validate(schemaName: keyof typeof apiContract.definitions, data: unknown) {
-  // @ts-ignore
+  // @ts-expect-error - intentional test mock
   const schema = apiContract.definitions[schemaName];
   const fn = ajv.compile(schema);
   return { valid: fn(data), errors: fn.errors };

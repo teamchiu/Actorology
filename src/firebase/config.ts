@@ -1,7 +1,14 @@
 import { initializeApp } from 'firebase/app';
+import { getToken, initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from 'firebase/app-check';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
+
+declare global {
+  interface Window {
+    FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean | string;
+  }
+}
 
 // Standard Firebase config for team-chiu-os
 const firebaseConfig = {
@@ -17,6 +24,7 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
+export let appCheck: AppCheck | null = null;
 
 // VITE_USE_EMULATOR=true 일 때만 에뮬레이터에 연결
 // 프로덕션에서는 절대 에뮬레이터 연결 안 함
@@ -25,21 +33,48 @@ const useEmulator = !import.meta.env.PROD && import.meta.env.VITE_USE_EMULATOR =
 if (useEmulator) {
   try {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-  } catch (err: any) {
-    if (!err.message?.includes('already') && !err.code?.includes('config-failed')) {
-      console.warn('Auth emulator connection warning:', err);
+  } catch (err: unknown) {
+    const e = err as { message?: string; code?: string };
+    if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
+      console.warn('Auth emulator connection warning:', e);
     }
   }
 
   try {
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
-  } catch (err: any) {
-    if (!err.message?.includes('already') && !err.code?.includes('config-failed')) {
-      console.warn('Firestore emulator connection warning:', err);
+  } catch (err: unknown) {
+    const e = err as { message?: string; code?: string };
+    if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
+      console.warn('Firestore emulator connection warning:', e);
     }
   }
 
   console.info('[Firebase] 🔧 에뮬레이터 모드 (Auth: 9099, Firestore: 8080)');
 } else if (!import.meta.env.PROD) {
   console.info('[Firebase] ✅ 실제 Firebase 프로덕션에 연결');
+}
+
+const appCheckSiteKey = import.meta.env.VITE_FIREBASE_APP_CHECK_SITE_KEY;
+const appCheckDebugToken = import.meta.env.VITE_FIREBASE_APP_CHECK_DEBUG_TOKEN;
+
+if (typeof window !== 'undefined' && appCheckDebugToken && !import.meta.env.PROD) {
+  window.FIREBASE_APPCHECK_DEBUG_TOKEN = appCheckDebugToken === 'true' ? true : appCheckDebugToken;
+}
+
+if (typeof window !== 'undefined' && appCheckSiteKey && !useEmulator) {
+  appCheck = initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(appCheckSiteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
+}
+
+export async function getAppCheckToken() {
+  if (!appCheck) return null;
+  try {
+    const result = await getToken(appCheck, false);
+    return result.token || null;
+  } catch (error) {
+    console.warn('[Firebase] App Check token unavailable:', error);
+    return null;
+  }
 }

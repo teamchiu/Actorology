@@ -76,7 +76,7 @@ describe('[T-QA-01.3] Banned wording: user-visible actor strings', () => {
 
 describe('[T-QA-01.3] Status enum: only OK / Watch / Focus / MISSING allowed', () => {
   it('TodayResponse schema enforces status enum', () => {
-    // @ts-ignore
+    // @ts-expect-error - intentional test mock
     const todaySchema = apiContract.definitions.TodayResponse;
     const statusProp = todaySchema.properties.status;
     expect(statusProp.enum).toContain('OK');
@@ -88,7 +88,7 @@ describe('[T-QA-01.3] Status enum: only OK / Watch / Focus / MISSING allowed', (
   });
 
   it('StaffTodayLayerA schema enforces status enum', () => {
-    // @ts-ignore
+    // @ts-expect-error - intentional test mock
     const schema = apiContract.definitions.StaffTodayLayerA;
     const statusProp = schema.properties.status;
     expect(statusProp.enum).toContain('OK');
@@ -101,26 +101,26 @@ describe('[T-QA-01.3] Status enum: only OK / Watch / Focus / MISSING allowed', (
   });
 
   it('HARD FAIL: status value RED is rejected by TodayResponse schema', () => {
-    // @ts-ignore
+    // @ts-expect-error - intentional test mock
     const fn = ajv.compile(apiContract.definitions.TodayResponse);
     expect(fn({ status: 'RED' })).toBe(false);
   });
 
   it('HARD FAIL: status value 위험 is rejected by TodayResponse schema', () => {
-    // @ts-ignore
+    // @ts-expect-error - intentional test mock
     const fn = ajv.compile(apiContract.definitions.TodayResponse);
     expect(fn({ status: '위험' })).toBe(false);
   });
 
   it('HARD FAIL: status value 경고 is rejected by TodayResponse schema', () => {
-    // @ts-ignore
+    // @ts-expect-error - intentional test mock
     const fn = ajv.compile(apiContract.definitions.TodayResponse);
     expect(fn({ status: '경고' })).toBe(false);
   });
 });
 
 describe('[T-QA-01.3] Sterile error shape: error_code + message + request_id only', () => {
-  // @ts-ignore
+  // @ts-expect-error - intentional test mock
   const validateError = ajv.compile(apiContract.definitions.StandardError);
 
   it('accepts minimal sterile error', () => {

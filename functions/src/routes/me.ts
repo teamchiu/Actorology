@@ -1,0 +1,430 @@
+import { Router } from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import { FieldValue } from 'firebase-admin/firestore';
+import { db, localDateStr, currentWeekStartKst, isNonActorRole } from '../helpers';
+import { assertRateLimit, DAILY_CHECK_RATE_LIMIT, HEALTH_RECORD_RATE_LIMIT, GROWTH_RATE_LIMIT } from '../rateLimit';
+import {
+  normalizeDailyAnswers,
+  buildServerDailyMetrics,
+  applyPersonalHistory,
+  summarizeHealthRecord,
+  LEGACY_DAILY_CHECK_CONTRACT,
+  isWeeklyGrowthGoal,
+  normalizeMissionCompletions,
+  loadGrowthMissionHistory,
+  isGrowthMissionId,
+  pruneGrowthMissionHistory,
+} from '../scienceEngine';
+import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
+import type { RequesterProfile, GrowthMissionCompletion, GrowthMissionId, WeeklyGrowthGoal } from '../types';
+
+export const meRouter = Router();
+
+// GET /me/window
+meRouter.get('/me/window', (_req: Request, res: Response) => {
+  const calltime = new Date();
+  const anchorTime = new Date(calltime);
+  anchorTime.setUTCHours(1, 0, 0, 0); // 10:00 KST is 01:00 UTC
+  
+  const windowStart = new Date(anchorTime.getTime() - 12 * 3600 * 1000);
+  const windowEnd = new Date(anchorTime.getTime() + 12 * 3600 * 1000);
+
+  const toKSTISO = (d: Date) => {
+    const kst = new Date(d.getTime() + 9 * 3600 * 1000);
+    return kst.toISOString().replace('Z', '+09:00');
+  };
+
+  res.json({
+    window_id: `win_${anchorTime.getTime()}`,
+    anchor_at: toKSTISO(anchorTime),
+    window_start_at: toKSTISO(windowStart),
+    window_end_at: toKSTISO(windowEnd),
+    is_active: true
+  });
+});
+
+// POST /me/checkin
+meRouter.post('/me/checkin', (_req: Request, res: Response) => {
+  res.status(410).json({ error_code: 'LEGACY_CHECKIN_DISABLED', message: 'Use /me/daily-check.' });
+});
+
+// POST /me/daily-check
+meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+    if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
+      const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      next(err);
+      return;
+    }
+
+    const actorId = res.locals.uid;
+    const requestedProductionId = typeof req.body.productionId === 'string'
+      ? req.body.productionId.trim()
+      : '';
+    const productionId = requesterProfile.productionIds.includes(requestedProductionId)
+      ? requestedProductionId
+      : requesterProfile.productionIds[0];
+    if (!productionId) {
+      const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      next(err);
+      return;
+    }
+
+    const date = localDateStr();
+    const checkinRef = db().doc(`checkins/${actorId}_${date}`);
+    const respondWithExistingCheckin = (existing: FirebaseFirestore.DocumentData) => {
+      if (!existing?.metrics) {
+        throw new Error('DAILY_CHECK_EXISTING_RECORD_INVALID');
+      }
+      res.json({
+        success: true,
+        existing: true,
+        date: existing.date || date,
+        productionId: existing.productionId || productionId,
+        metrics: existing.metrics,
+      });
+    };
+
+    const existingBeforeRateLimit = await checkinRef.get();
+    if (existingBeforeRateLimit.exists) {
+      respondWithExistingCheckin(existingBeforeRateLimit.data() || {});
+      return;
+    }
+
+    await assertRateLimit('daily_check_actor', actorId, DAILY_CHECK_RATE_LIMIT);
+
+    const answers = normalizeDailyAnswers(req.body.answers || {});
+    const [historySnap, healthSnap] = await Promise.all([
+      db().collection('checkins')
+        .where('userId', '==', actorId)
+        .where('productionId', '==', productionId)
+        .orderBy('date', 'desc')
+        .limit(28)
+        .get(),
+      db().doc(`actor_health_records/${actorId}`).get(),
+    ]);
+    const healthSummary = summarizeHealthRecord(healthSnap.exists ? healthSnap.data() : null);
+    const metrics = applyPersonalHistory(
+      buildServerDailyMetrics(answers, date),
+      historySnap.docs.map((doc) => doc.data()).filter((item) => item.date !== date),
+      healthSummary,
+    );
+    const transactionResult: { existing?: FirebaseFirestore.DocumentData } = {};
+
+    await db().runTransaction(async (tx) => {
+      const existing = await tx.get(checkinRef);
+      if (existing.exists) {
+        transactionResult.existing = existing.data();
+        return;
+      }
+      tx.create(checkinRef, {
+        userId: actorId,
+        date,
+        answers,
+        metrics,
+        productionId,
+        ...LEGACY_DAILY_CHECK_CONTRACT,
+        createdAt: FieldValue.serverTimestamp(),
+        computedBy: 'server',
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    });
+
+    if ('existing' in transactionResult) {
+      respondWithExistingCheckin(transactionResult.existing || {});
+      return;
+    }
+
+    res.json({
+      success: true,
+      existing: false,
+      date,
+      productionId,
+      metrics,
+    });
+  } catch (e: unknown) {
+    next(e instanceof Error ? e : new Error('DAILY_CHECK_FAILED'));
+  }
+});
+
+// GET /me/growth
+meRouter.get('/me/growth', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+    if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
+      const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      throw err;
+    }
+
+    const weekStart = currentWeekStartKst();
+    const [snap, missionHistory] = await Promise.all([
+      db().doc(`actor_growth/${requesterProfile.uid}`).get(),
+      loadGrowthMissionHistory(requesterProfile.uid),
+    ]);
+    const data = snap.exists ? snap.data() || {} : {};
+    const isCurrentWeek = data.weekStart === weekStart;
+    res.json({
+      weekStart,
+      goal: isCurrentWeek && isWeeklyGrowthGoal(data.goal) ? data.goal : null,
+      missionCompletions: isCurrentWeek ? normalizeMissionCompletions(data.missionCompletions) : [],
+      missionHistory,
+    });
+  } catch (error) {
+    next(error instanceof Error ? error : new Error('GROWTH_LOAD_FAILED'));
+  }
+});
+
+// PUT /me/growth/goal
+meRouter.put('/me/growth/goal', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+    if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
+      const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      throw err;
+    }
+    if (!isWeeklyGrowthGoal(req.body.goal)) throw new Error('INVALID_GROWTH_GOAL');
+    await assertRateLimit('growth_actor', requesterProfile.uid, GROWTH_RATE_LIMIT);
+
+    const actorId = requesterProfile.uid;
+    const weekStart = currentWeekStartKst();
+    const ref = db().doc(`actor_growth/${actorId}`);
+    let missionCompletions: GrowthMissionCompletion[] = [];
+    await db().runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      const data = snap.exists ? snap.data() || {} : {};
+      missionCompletions = data.weekStart === weekStart
+        ? normalizeMissionCompletions(data.missionCompletions)
+        : [];
+      tx.set(ref, {
+        actorId,
+        weekStart,
+        goal: req.body.goal,
+        missionCompletions,
+        updatedAt: FieldValue.serverTimestamp(),
+      }, { merge: false });
+    });
+    const missionHistory = await loadGrowthMissionHistory(actorId);
+    res.json({ weekStart, goal: req.body.goal, missionCompletions, missionHistory });
+  } catch (error) {
+    next(error instanceof Error ? error : new Error('GROWTH_GOAL_SAVE_FAILED'));
+  }
+});
+
+// POST /me/growth/mission
+meRouter.post('/me/growth/mission', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+    if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
+      const err = new Error('FORBIDDEN');
+      (err as Error & { status?: number }).status = 403;
+      throw err;
+    }
+    if (!isGrowthMissionId(req.body.missionId)) throw new Error('INVALID_GROWTH_MISSION');
+    await assertRateLimit('growth_actor', requesterProfile.uid, GROWTH_RATE_LIMIT);
+
+    const actorId = requesterProfile.uid;
+    const weekStart = currentWeekStartKst();
+    const today = localDateStr();
+    const ref = db().doc(`actor_growth/${actorId}`);
+    let response: { weekStart: string; goal: WeeklyGrowthGoal | null; missionCompletions: GrowthMissionCompletion[] } = {
+      weekStart,
+      goal: null,
+      missionCompletions: [],
+    };
+
+    await db().runTransaction(async (tx) => {
+      const checkinRef = db().doc(`checkins/${actorId}_${today}`);
+      const [snap, checkinSnap] = await Promise.all([tx.get(ref), tx.get(checkinRef)]);
+      if (!checkinSnap.exists) {
+        const err = new Error('GROWTH_CHECKIN_REQUIRED');
+        (err as Error & { status?: number }).status = 409;
+        throw err;
+      }
+      const data = snap.exists ? snap.data() || {} : {};
+      const goal = data.weekStart === weekStart && isWeeklyGrowthGoal(data.goal) ? data.goal : null;
+      const current = data.weekStart === weekStart ? normalizeMissionCompletions(data.missionCompletions) : [];
+      const missionCompletions = [
+        ...current.filter((item) => item.date !== today),
+        { date: today, missionId: req.body.missionId as GrowthMissionId },
+      ].slice(-14);
+      tx.set(ref, {
+        actorId,
+        weekStart,
+        goal,
+        missionCompletions,
+        updatedAt: FieldValue.serverTimestamp(),
+      }, { merge: false });
+      tx.set(ref.collection('events').doc(today), {
+        actorId,
+        date: today,
+        missionId: req.body.missionId as GrowthMissionId,
+        goal,
+        completedAt: FieldValue.serverTimestamp(),
+      }, { merge: false });
+      response = { weekStart, goal, missionCompletions };
+    });
+
+    await pruneGrowthMissionHistory(actorId);
+    const missionHistory = await loadGrowthMissionHistory(actorId);
+    res.json({ ...response, missionHistory });
+  } catch (error) {
+    next(error instanceof Error ? error : new Error('GROWTH_MISSION_SAVE_FAILED'));
+  }
+});
+
+// GET /me/today
+meRouter.get('/me/today', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const actorId = res.locals.uid;
+    const snap = await db().collection(`actors/${actorId}/day_windows`)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .get();
+      
+    if (snap.empty) {
+      res.json({ status: 'OK', strain: 0 });
+      return;
+    }
+    const data = snap.docs[0].data();
+    res.json({
+      window_id: data.window_id,
+      status: data.status,
+      scores: data.scores,
+      context_sentence: data.context_sentence || '',
+      drivers_top3: data.drivers_top3 || [],
+      strain_source: 'SYSTEM'
+    });
+  } catch {
+    next(new Error('Internal Server Error'));
+  }
+});
+
+// GET /me/health-record
+meRouter.get('/me/health-record', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const actorId = res.locals.uid;
+    const snap = await db().doc(`actor_health_records/${actorId}`).get();
+    const record = snap.exists ? snap.data() || {} : null;
+    res.json({
+      actor_id: actorId,
+      record,
+      health_summary: summarizeHealthRecord(record),
+    });
+  } catch {
+    next(new Error('Internal Server Error'));
+  }
+});
+
+// PUT /me/health-record
+meRouter.put('/me/health-record', async (req: Request, res: Response, next: NextFunction) => {
+  const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+  if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
+    const err = new Error('FORBIDDEN');
+    (err as Error & { status?: number }).status = 403;
+    next(err);
+    return;
+  }
+
+  try {
+    const actorId = requesterProfile.uid;
+    await assertRateLimit('health_record_actor', actorId, HEALTH_RECORD_RATE_LIMIT);
+    const record = sanitizeHealthRecordBody(
+      req.body && typeof req.body === 'object' ? req.body : {},
+      actorId,
+      requesterProfile.productionIds,
+    );
+    const privateRecord = {
+      ...record,
+      updatedAt: FieldValue.serverTimestamp(),
+      updatedBy: actorId,
+    };
+    const batch = db().batch();
+    batch.set(db().doc(`actor_health_records/${actorId}`), privateRecord, { merge: false });
+    batch.set(db().doc(`actor_health_shared_views/${actorId}`), buildSharedHealthRecord(privateRecord), { merge: false });
+    batch.set(db().doc(`actor_health_admin_views/${actorId}`), buildAdminHealthRecord(privateRecord), { merge: false });
+    await batch.commit();
+    res.json({ success: true, actor_id: actorId, health_summary: summarizeHealthRecord(privateRecord) });
+  } catch (error) {
+    next(error instanceof Error ? error : new Error('HEALTH_RECORD_SAVE_FAILED'));
+  }
+});
+
+// GET /me/trends
+meRouter.get('/me/trends', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const actorId = res.locals.uid;
+    const snap = await db().collection(`actors/${actorId}/day_windows`)
+      .orderBy('timestamp', 'desc')
+      .limit(7)
+      .get();
+      
+    const statuses = snap.docs
+      .map(doc => doc.data().status as string)
+      .reverse();
+
+    res.json({ timeline_list: statuses });
+  } catch {
+    next(new Error('Internal Server Error'));
+  }
+});
+
+// POST /me/override
+meRouter.post('/me/override', (req: Request, res: Response) => {
+  res.json({ success: true, strain: req.body.strain || 10 });
+});
+
+// POST /me/active-production
+meRouter.post('/me/active-production', async (req: Request, res: Response, next: NextFunction) => {
+  const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
+  const productionId = typeof req.body?.productionId === 'string' ? req.body.productionId.trim() : '';
+  if (!requesterProfile || requesterProfile.status !== 'approved') {
+    const err = new Error('FORBIDDEN');
+    (err as Error & { status?: number }).status = 403;
+    next(err);
+    return;
+  }
+  const isTeamChiu = isNonActorRole(requesterProfile);
+  const hasProductionAccess = requesterProfile.role === 'admin' || requesterProfile.productionIds.includes(productionId);
+  if (!productionId || !hasProductionAccess) {
+    const err = new Error('PRODUCTION_ACCESS_DENIED');
+    (err as Error & { status?: number }).status = 403;
+    next(err);
+    return;
+  }
+
+  try {
+    const productionSnap = await db().doc(`productions/${productionId}`).get();
+    if (!productionSnap.exists || productionSnap.data()?.status === 'archived') {
+      const err = new Error('PRODUCTION_NOT_FOUND');
+      (err as Error & { status?: number }).status = 404;
+      next(err);
+      return;
+    }
+    const batch = db().batch();
+    batch.update(db().doc(`users/${requesterProfile.uid}`), {
+      activeProductionId: productionId,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    if (isTeamChiu) {
+      const accessRef = db().collection('operational_access_logs').doc();
+      batch.set(accessRef, {
+        actorUid: requesterProfile.uid,
+        actorRole: requesterProfile.role,
+        action: 'production.switch',
+        productionId,
+        requestId: String(res.locals.requestId || ''),
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    }
+    await batch.commit();
+    res.json({ ok: true, activeProductionId: productionId });
+  } catch (error) {
+    console.error('Failed to update active production:', error);
+    next(error as Error);
+  }
+});

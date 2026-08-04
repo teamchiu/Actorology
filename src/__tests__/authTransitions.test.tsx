@@ -8,7 +8,7 @@ import { AuthScreen } from '../components/auth/AuthScreen';
 // Mock Firebase Config
 vi.mock('../firebase/config', () => ({
   auth: { currentUser: null },
-  db: {} as any
+  db: {} as unknown
 }));
 
 // Mock Auth Store actions
@@ -35,15 +35,15 @@ describe('AuthScreen Transitions and Intermediate Cards', () => {
     render(<AuthScreen />);
 
     // Verify landing page content
-    expect(screen.getByText(/TEAM CHIU/i)).toBeInTheDocument();
-    expect(screen.getByText(/접속하기/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/TEAM CHIU/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: '본인 확인' })).toBeInTheDocument();
 
     // Go to login form
-    fireEvent.click(screen.getByText(/접속하기/i));
+    fireEvent.click(screen.getByRole('button', { name: '본인 확인' }));
     
     // Verify login form elements (use waitFor since state updates are async)
     await waitFor(() => {
-      expect(screen.getByText(/로그인/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/로그인/i).length).toBeGreaterThan(0);
       expect(screen.getByPlaceholderText(/이메일 입력/i)).toBeInTheDocument();
     });
   });
@@ -64,19 +64,13 @@ describe('AuthScreen Transitions and Intermediate Cards', () => {
     // Submit
     fireEvent.click(screen.getByText(/본인 확인/i));
 
-    // Wait for the full-screen error card to show up
+    // Wait for the error to show up
     await waitFor(() => {
-      expect(screen.getByText('비밀번호가 맞지 않습니다. 다시 확인해주세요.')).toBeInTheDocument();
-      expect(screen.getByText('접근 확인')).toBeInTheDocument();
+      expect(screen.getByText('이메일 또는 비밀번호가 맞지 않습니다.')).toBeInTheDocument();
     });
 
-    // Click retry to go back to form
-    expect(screen.getByText('본인 확인')).toBeInTheDocument();
-
-    // Form should be visible again
-    await waitFor(() => {
-      expect(screen.getByPlaceholderText(/이메일 입력/i)).toBeInTheDocument();
-    });
+    // Form should be visible
+    expect(screen.getByPlaceholderText(/이메일 입력/i)).toBeInTheDocument();
   });
 
   it('displays IDENTITY NOT FOUND error card and allows navigating to register', async () => {
@@ -95,18 +89,60 @@ describe('AuthScreen Transitions and Intermediate Cards', () => {
     // Submit
     fireEvent.click(screen.getByText(/본인 확인/i));
 
-    // Wait for the full-screen error card to show up
+    // Wait for the error to show up
     await waitFor(() => {
-      expect(screen.getByText('등록된 계정이 없습니다. 먼저 신규가입을 진행해주세요.')).toBeInTheDocument();
+      expect(screen.getByText('등록된 계정이 없습니다. 먼저 접근 요청을 진행해 주세요.')).toBeInTheDocument();
     });
 
-    // Click register button on the error card
-    fireEvent.click(screen.getAllByText('신규가입')[0]);
+    // Click register button (ModeButton)
+    fireEvent.click(screen.getByText('접근 요청'));
 
     // Sign up form should be visible
     await waitFor(() => {
-      expect(screen.getByText('프로필 생성')).toBeInTheDocument();
       expect(screen.getByPlaceholderText(/이름 입력/i)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/프로덕션명 입력/i)).toBeInTheDocument();
+    });
+  });
+
+  it('displays EMAIL ALREADY IN USE error and transitions to login mode when signing up with existing email', async () => {
+    window.history.pushState({}, '', '/');
+    mockSignUp.mockRejectedValue({ code: 'auth/email-already-in-use', message: 'Email already in use' });
+
+    const { container } = render(<AuthScreen />);
+
+    // Go to login form, then click register to go to sign up form
+    fireEvent.click(screen.getByRole('button', { name: '본인 확인' }));
+    await waitFor(() => {
+      expect(screen.getByText('접근 요청')).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByText('접근 요청'));
+
+    // Fill form
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/이름 입력/i)).toBeInTheDocument();
+    });
+    fireEvent.change(screen.getByPlaceholderText(/이름 입력/i), { target: { value: 'Test User' } });
+    fireEvent.change(screen.getByPlaceholderText(/프로덕션명 입력/i), { target: { value: 'Test Prod' } });
+    fireEvent.click(screen.getByRole('button', { name: 'TEAM CHIU' }));
+    fireEvent.change(screen.getByPlaceholderText(/이메일 입력/i), { target: { value: 'existing@example.com' } });
+    fireEvent.change(screen.getByPlaceholderText(/비밀번호 입력/i), { target: { value: 'password123' } });
+
+    // Submit
+    const submitBtn = container.querySelector('.auth-primary-btn');
+    expect(submitBtn).toBeInTheDocument();
+    fireEvent.click(submitBtn!);
+
+    // Wait for the transition to login mode and the error to show up
+    await waitFor(() => {
+      expect(mockSignUp).toHaveBeenCalledWith(
+        'existing@example.com',
+        'password123',
+        'Test User',
+        'Test Prod',
+        'staff',
+      );
+      expect(screen.getByText('이미 가입된 이메일입니다. 로그인으로 접속해 주세요.')).toBeInTheDocument();
+      expect(screen.getByText('본인 확인')).toBeInTheDocument();
     });
   });
 });

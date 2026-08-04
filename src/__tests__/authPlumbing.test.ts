@@ -8,7 +8,7 @@ const mockFetch = vi.fn(() =>
     ok: true,
     json: () => Promise.resolve({ success: true }),
   })
-) as any;
+) as unknown;
 globalThis.fetch = mockFetch;
 
 describe('A-01 Auth Plumbing: apiClient headers', () => {
@@ -24,7 +24,7 @@ describe('A-01 Auth Plumbing: apiClient headers', () => {
       getIdToken: vi.fn().mockResolvedValue('fake_token_abc_123'),
     };
 
-    useAuthStore.setState({ user: mockUser as any });
+    useAuthStore.setState({ user: mockUser as unknown });
 
     await apiClient('/api/test');
 
@@ -54,64 +54,20 @@ describe('A-01 Auth Plumbing: apiClient headers', () => {
     await expect(apiClient('/api/test')).rejects.toThrow('NETWORK_SHUTDOWN_LOCKED');
   });
 
-  describe('signIn pre-flight email check', () => {
-    it('throws auth/user-not-found error if check-email returns exists: false', async () => {
-      mockFetch.mockResolvedValueOnce({
-        ok: true,
-        json: () => Promise.resolve({ exists: false }),
-      });
-
-      try {
-        await useAuthStore.getState().signIn('nonexistent@example.com', 'password123');
-        expect.fail('Should have thrown user-not-found error');
-      } catch (err: any) {
-        expect(err.message).toBe('User not found');
-        expect(err.code).toBe('auth/user-not-found');
-      }
-
-      // Verify fetch was called with correct parameters
-      const checkEmailCall = mockFetch.mock.calls.find(c => c[0].includes('/auth/check-email'));
-      expect(checkEmailCall).toBeDefined();
-      expect(JSON.parse(checkEmailCall[1].body)).toEqual({ email: 'nonexistent@example.com' });
-    });
-
-    it('proceeds to firebase signInWithEmailAndPassword if check-email returns exists: true', async () => {
-      mockFetch.mockResolvedValueOnce({
-        ok: true,
-        json: () => Promise.resolve({ exists: true }),
-      });
-
+  describe('enumeration-safe sign in', () => {
+    it('uses Firebase directly without probing whether the email exists', async () => {
       const { signInWithEmailAndPassword: mockFirebaseSignIn } = await import('firebase/auth');
-      vi.mocked(mockFirebaseSignIn).mockResolvedValueOnce({} as any);
-
-      await useAuthStore.getState().signIn('existing@example.com', 'password123');
-
-      // Verify firebase sign in was called
-      expect(mockFirebaseSignIn).toHaveBeenCalledWith(expect.any(Object), 'existing@example.com', 'password123');
-    });
-
-    it('continues with Firebase sign-in if check-email is unavailable', async () => {
-      mockFetch.mockResolvedValueOnce({
-        ok: false,
-        json: () => Promise.resolve({ error: 'functions unavailable' }),
-      });
-
-      const { signInWithEmailAndPassword: mockFirebaseSignIn } = await import('firebase/auth');
-      vi.mocked(mockFirebaseSignIn).mockResolvedValueOnce({} as any);
+      vi.mocked(mockFirebaseSignIn).mockResolvedValueOnce({} as unknown);
 
       await useAuthStore.getState().signIn('existing@example.com', 'password123');
 
       expect(mockFirebaseSignIn).toHaveBeenCalledWith(expect.any(Object), 'existing@example.com', 'password123');
+      expect(mockFetch).not.toHaveBeenCalled();
     });
 
-    it('maps Firebase invalid credentials to a combined login error when check-email is unavailable', async () => {
-      mockFetch.mockResolvedValueOnce({
-        ok: false,
-        json: () => Promise.resolve({ error: 'functions unavailable' }),
-      });
-
+    it.each(['auth/invalid-credential', 'auth/user-not-found'])('maps %s to the same generic login error', async (code) => {
       const { signInWithEmailAndPassword: mockFirebaseSignIn } = await import('firebase/auth');
-      vi.mocked(mockFirebaseSignIn).mockRejectedValueOnce({ code: 'auth/invalid-credential' });
+      vi.mocked(mockFirebaseSignIn).mockRejectedValueOnce({ code });
 
       await expect(useAuthStore.getState().signIn('existing@example.com', 'bad-password'))
         .rejects

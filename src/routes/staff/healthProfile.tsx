@@ -21,7 +21,7 @@ import type {
   InjuryHistoryEntry,
   RehabProgressEntry,
   TreatmentLogEntry,
-} from '../../services/firebaseService';
+} from '../../types';
 
 type HealthPayload = Omit<ActorHealthRecord, 'actorId' | 'updatedAt'>;
 
@@ -208,8 +208,9 @@ export default function StaffActorHealthProfile() {
           rehabProgress: nextRecord.rehabProgress ?? [],
         });
         setSummary(response.health_summary ?? null);
-      } catch (err: any) {
-        if (!cancelled) setError(err?.message || '배우 건강 프로필을 불러오지 못했습니다.');
+      } catch (err: unknown) {
+        const e = err as Error;
+        if (!cancelled) setError(e?.message || '배우 건강 프로필을 불러오지 못했습니다.');
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -228,8 +229,9 @@ export default function StaffActorHealthProfile() {
       });
       setSummary(response.health_summary ?? summary);
       setSavedAt(new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }));
-    } catch (err: any) {
-      setError(err?.message || '배우 건강 프로필을 저장하지 못했습니다.');
+    } catch (err: unknown) {
+      const e = err as Error;
+      setError(e?.message || '배우 건강 프로필을 저장하지 못했습니다.');
     } finally {
       setSaving(false);
     }
@@ -265,16 +267,16 @@ export default function StaffActorHealthProfile() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: 'var(--bg-core)', padding: '38px 20px 100px', color: '#fff' }}>
+      <main style={{ minHeight: '100vh', background: 'var(--bg-core)', padding: '38px 20px 100px', color: '#fff' }}>
         <div className="skeleton" style={{ height: 80, borderRadius: 18, marginBottom: 14 }} />
         <div className="skeleton" style={{ height: 220, borderRadius: 18, marginBottom: 14 }} />
         <div className="skeleton" style={{ height: 220, borderRadius: 18 }} />
-      </div>
+      </main>
     );
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-core)', color: 'var(--t-primary)', padding: '84px 18px 110px' }}>
+    <main style={{ minHeight: '100vh', background: 'var(--bg-core)', color: 'var(--t-primary)', padding: '84px 18px 110px' }}>
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 18 }}>
         <button
           type="button"
@@ -430,7 +432,7 @@ export default function StaffActorHealthProfile() {
           </button>
         </div>
       </Panel>
-    </div>
+    </main>
   );
 }
 
@@ -482,7 +484,7 @@ const addButtonStyle: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'center',
   gap: 8,
-  fontFamily: "'Outfit', monospace",
+  fontFamily: 'var(--font-mono)',
   fontSize: 10,
   fontWeight: 900,
   letterSpacing: '0.08em',
@@ -500,7 +502,7 @@ const deleteButtonStyle: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'center',
   gap: 7,
-  fontFamily: "'Outfit', monospace",
+  fontFamily: 'var(--font-mono)',
   fontSize: 9,
   fontWeight: 900,
   letterSpacing: '0.08em',

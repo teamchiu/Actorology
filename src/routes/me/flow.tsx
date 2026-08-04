@@ -1,25 +1,24 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import TodayDashboard from '../../components/dashboard/TodayDashboard';
 import { getTodayMetricsCache, getTodayStr } from '../../utils/storage';
 import { firebaseService } from '../../services/firebaseService';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
+import { useI18nStore } from '../../i18n';
 import type { DayMetrics } from '../../utils/scienceEngine';
 
 export default function RitualFlow() {
   const { user } = useAuthStore();
   const { activeProductionId } = useSettingsStore();
+  const lang = useI18nStore((state) => state.lang);
   const [loading, setLoading] = useState(true);
   const [todayData, setTodayData] = useState<DayMetrics | null>(null);
   const [history, setHistory] = useState<DayMetrics[]>([]);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      if (loading) {
-        console.warn('[RitualFlow] Data sync timed out, showing fallback.');
-        setLoading(false);
-      }
+      console.warn('[RitualFlow] Data sync timed out, showing fallback.');
+      setLoading(false);
     }, 5000);
 
     async function initData() {
@@ -30,13 +29,14 @@ export default function RitualFlow() {
         if (cachedToday) {
           setTodayData(cachedToday);
         }
+
         const cloudToday = await firebaseService.getTodayCheckin(user.uid, todayStr);
-        
         if (cloudToday && cloudToday.productionId === activeProductionId) {
           setTodayData(cloudToday.metrics);
         }
-        const recent = await firebaseService.getRecentCheckins(user.uid, activeProductionId, 14);
-        setHistory(recent);
+
+        const recent = await firebaseService.getRecentCheckins(user.uid, activeProductionId, 28);
+        setHistory(recent.filter((day) => Number.isFinite(day.readiness)).sort((a, b) => a.date.localeCompare(b.date)));
       } catch (err) {
         console.error('[RitualFlow] Init failed:', err);
       } finally {
@@ -51,20 +51,18 @@ export default function RitualFlow() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#000' }}>
-        <motion.div
-          animate={{ opacity: [0.3, 1, 0.3] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          style={{ fontSize: 10, fontWeight: 900, color: 'rgba(191,90,242,0.8)', letterSpacing: '0.4em' }}
+      <div className="chiu-screen" style={{ display: 'grid', placeItems: 'center' }}>
+        <div
+          style={{ fontSize: 11, fontWeight: 900, color: 'var(--chiu-red)' }}
         >
-          SYNCING_BIOMETRICS...
-        </motion.div>
+          {lang === 'ko' ? '기록을 불러오는 중' : 'Loading records'}
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#050505' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--chiu-paper)' }}>
       <TodayDashboard today={todayData} history={history} />
     </div>
   );

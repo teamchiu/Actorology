@@ -6,6 +6,11 @@ export const useOfflineSync = () => {
   const isLocked = useAuthStore((state) => state.isLocked);
   const user = useAuthStore((state) => state.user);
   const flushQueue = useOfflineQueueStore((state) => state.flushQueue);
+  const hydrate = useOfflineQueueStore((state) => state.hydrate);
+
+  useEffect(() => {
+    if (user) void hydrate(user.uid);
+  }, [hydrate, user]);
 
   useEffect(() => {
     // Attempt flush when app becomes online
