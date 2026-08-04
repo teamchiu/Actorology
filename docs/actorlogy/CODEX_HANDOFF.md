@@ -1,3 +1,28 @@
+<!-- ACTORLOGY_STEP_2A_DATA_CONTRACT_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2A
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-005_v1.0.0_Step-2A-Canonical-Runtime-Data-Contract.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a Step 2A local branch;
+3. reconcile the Manifest for this authorization;
+4. design one authoritative transport-neutral Runtime Data Contract;
+5. generate Client and Functions type-only adapters;
+6. implement validators and synthetic fixtures;
+7. verify Master Registry references;
+8. generate documentation and deterministic artifacts;
+9. run validation, unit tests, lint and builds;
+10. create reviewed local commits;
+11. issue the Step 2A final gate.
+
+Runtime UI, Firebase Writes, Rules, Endpoint behavior, Migration, Deploy,
+Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_1_DOC_GOVERNANCE_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 1 DOCUMENTATION CORRECTION

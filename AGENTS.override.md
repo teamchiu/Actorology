@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2A_DATA_CONTRACT_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2A
+
+## Current Authorized Phase
+
+`STEP 2A — Canonical Runtime Data Contract`
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-005_v1.0.0_Step-2A-Canonical-Runtime-Data-Contract.md`
+
+Codex is authorized to create transport-neutral runtime schemas, generated
+type-only adapters, validators, synthetic fixtures, documentation, tests,
+manifest updates and reviewed local commits.
+
+For Step 2A only, this block supersedes conflicting repository-level
+restrictions that prohibit the specific contract, validation, test, branch,
+manifest and local commit work authorized above.
+
+Step 2A does not authorize Runtime UI integration, Firestore or Rules changes,
+Functions Endpoint changes, migration, deploy, push or production access.
+
 <!-- ACTORLOGY_STEP_1_DOC_GOVERNANCE_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 1 DOCUMENTATION CORRECTION
