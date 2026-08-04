@@ -13,12 +13,9 @@ import { useI18nStore, useT } from '../../i18n';
 import { firebaseService } from '../../services/firebaseService';
 import { createInitialCheckinAnswers } from '../../utils/checkinInitialState';
 import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
+import { checkinSlideTransform } from '../../utils/checkinMotion';
 
 type StepId = 'perceivedRecovery' | 'fatigue' | 'mentalTension' | 'energyLevel' | 'focusArea' | 'sceneDemand';
-
-export function checkinSlideTransform(direction: number, reducedMotion: boolean) {
-  return reducedMotion ? 'none' : `translateX(${12 * direction}px)`;
-}
 
 interface DailyCheckStep {
   id: StepId;

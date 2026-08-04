@@ -14,7 +14,7 @@ export default function TrendsPage() {
   const { user, profile } = useAuthStore();
   const { activeProductionId } = useSettingsStore();
   const [history, setHistory] = useState<DayMetrics[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(user));
   const [error, setError] = useState('');
   const [period, setPeriod] = useState<7 | 14 | 28>(28);
 
@@ -24,8 +24,7 @@ export default function TrendsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    if (!user) { setLoading(false); return; }
-    setLoading(true);
+    if (!user) return;
     firebaseService.getRecentCheckins(user.uid, activeProductionId, 90)
       .then((data) => { if (!cancelled) setHistory(data.filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.date))); })
       .catch(() => { if (!cancelled) setError(lang === 'ko' ? '기록을 불러오지 못했습니다.' : 'Could not load records.'); })

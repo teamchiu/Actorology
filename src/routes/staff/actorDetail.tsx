@@ -17,7 +17,6 @@ export default function StaffActorDetailPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     firebaseService.getProductionLatestCheckins(activeProductionId)
       .then((items) => { if (!cancelled) setRecord(items.find((item) => item.userId === decodedActorId) || null); })
       .catch(() => { if (!cancelled) setError('배우의 제출 기록을 불러오지 못했습니다.'); })

@@ -18,7 +18,6 @@ export default function StaffReportPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const request = period === 'daily'
       ? firebaseService.getProductionLatestCheckins(activeProductionId)
       : firebaseService.getWeeklyCheckins(activeProductionId);
