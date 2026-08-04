@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_1_DOC_GOVERNANCE_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 1 DOCUMENTATION CORRECTION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-004_v1.0.0_Step-1-Documentation-Governance-Correction.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a local documentation correction branch;
+3. register HUMAN-APPROVAL-003 in the Manifest;
+4. calculate final SHA-256 values for AGENTS.override.md and CODEX_HANDOFF.md;
+5. update spec-manifest.json;
+6. correct the Missing Code count to 14 in the relevant acceptance record;
+7. run full document existence and SHA-256 audit;
+8. create local documentation commits;
+9. issue the correction final gate.
+
+Registry, Runtime, Firebase, Rules, Endpoint, Migration, Deploy, Push and
+Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_1_MASTER_REGISTRY_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 1

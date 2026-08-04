@@ -1,3 +1,31 @@
+<!-- ACTORLOGY_STEP_1_DOC_GOVERNANCE_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 1 DOCUMENTATION CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-004_v1.0.0_Step-1-Documentation-Governance-Correction.md`
+
+Codex is authorized only to correct the Step 1 document manifest,
+document hashes, approval traceability, and the documented Missing Code count.
+
+Authorized:
+
+- local documentation correction branch;
+- approved documentation file changes;
+- manifest and SHA-256 validation;
+- reviewed local documentation commits.
+
+Not authorized:
+
+- Registry source or adapter changes;
+- Runtime UI or Endpoint changes;
+- Firebase, Firestore, Storage Rules, Migration, Deploy, Push or
+  Production access.
+
+For this narrow correction only, this is the most specific active
+repository-level instruction.
+
 <!-- ACTORLOGY_STEP_1_MASTER_REGISTRY_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 1
