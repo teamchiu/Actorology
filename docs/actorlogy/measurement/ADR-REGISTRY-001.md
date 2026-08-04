@@ -41,8 +41,8 @@ compare them. No generated timestamp is used.
 ## Export policy
 
 `artifacts/measurement/master-registry.amr-1.0-draft.json` contains only the
-deterministic registry contract and metadata. It contains no actor, staff,
-production, authentication, Firebase, or environment data.
+deterministic registry metadata, not the registry collections. It contains no
+actor, staff, production, authentication, Firebase, or environment data.
 
 ## Consequences and boundaries
 

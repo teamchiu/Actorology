@@ -32,7 +32,7 @@ export async function buildRegistryOutputs() {
     loadRegistrySource(),
     readFile(typesPath, 'utf8'),
   ])
-  const json = `${JSON.stringify(registry, null, 2)}\n`
+  const metadataJson = `${JSON.stringify(registry.metadata, null, 2)}\n`
   const types = `// GENERATED from shared/measurement-registry/types.ts. Do not edit.\n${sharedTypes}`
   const adapter = `// GENERATED from shared/measurement-registry/master-registry.json. Do not edit.\nimport type { MasterRegistry } from './types.generated'\n\nexport const masterRegistry = ${JSON.stringify(registry, null, 2)} as const satisfies MasterRegistry\n`
   const metadata = registry.metadata
@@ -60,7 +60,7 @@ export async function buildRegistryOutputs() {
     [path.join(root, 'src', 'measurement', 'masterRegistry.generated.ts'), adapter],
     [path.join(root, 'functions', 'src', 'measurement', 'types.generated.ts'), types],
     [path.join(root, 'functions', 'src', 'measurement', 'masterRegistry.generated.ts'), adapter],
-    [path.join(root, 'artifacts', 'measurement', 'master-registry.amr-1.0-draft.json'), json],
+    [path.join(root, 'artifacts', 'measurement', 'master-registry.amr-1.0-draft.json'), metadataJson],
   ])
   for (const [name, contents] of Object.entries(docs)) {
     outputs.set(path.join(root, 'docs', 'actorlogy', 'measurement', name), contents)
