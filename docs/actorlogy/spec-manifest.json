@@ -216,6 +216,16 @@
       "sha256": "b787379c656bd19be428d355a90111b1aed1daf32817c4407687ee11a2bc12a1"
     },
     {
+      "document_id": "HUMAN-APPROVAL-006",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-006_v1.0.0_Step-2A-Contract-Correction.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "067d98a19407dc5869025647f227ba5992206f3195fdf61aaa2d6bce2da372a6"
+    },
+    {
       "document_id": "OWNER-DECISION-001",
       "version": "1.0.0",
       "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
@@ -233,7 +243,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "0afcf3a31904c110c38619d2ef36cfcebfa0f7df1c62aeeec29401d1303027fa"
+      "sha256": "552487948403db1080940fdb4406752c39381d54d46e71e024acfe783a341bd8"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -333,7 +343,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "948b4d9f5f22f63da76fa7731e902c07c460a3ad681226ba30764f56c4929952"
+      "sha256": "c4364d7942465a92ffc79ffb714a8ac1c7f453d7e257aecf90895e307e93b3a0"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",

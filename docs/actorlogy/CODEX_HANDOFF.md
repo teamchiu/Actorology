@@ -1,3 +1,33 @@
+<!-- ACTORLOGY_STEP_2A_CONTRACT_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2A CONTRACT CORRECTION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-006_v1.0.0_Step-2A-Contract-Correction.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a local correction branch;
+3. reconcile the Manifest;
+4. standardize ACRDC identifiers;
+5. add authorization flags;
+6. add Idempotency and full Server Verification contracts;
+7. expand Field Authority;
+8. close Body Region codes and policies;
+9. complete Support Request semantics;
+10. complete independent fixture coverage;
+11. verify expected error rules;
+12. complete documentation;
+13. regenerate type-only adapters and artifacts;
+14. run validation, drift, tests and builds;
+15. create reviewed local commits;
+16. issue the correction final gate.
+
+Runtime UI, Firebase Writes, Rules, Endpoint behavior, Migration, Deploy,
+Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2A_DATA_CONTRACT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2A

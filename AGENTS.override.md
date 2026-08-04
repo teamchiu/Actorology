@@ -1,3 +1,24 @@
+<!-- ACTORLOGY_STEP_2A_CONTRACT_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2A CONTRACT CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-006_v1.0.0_Step-2A-Contract-Correction.md`
+
+Official contract identifiers:
+
+- ACRDC-001
+- ACRDC-0.1-DRAFT
+
+Codex is authorized only to correct the static Step 2A Contract, schemas,
+validators, fixtures, generated adapters, documentation, tests and Manifest.
+
+For this correction, this is the most specific active repository-level instruction.
+
+Runtime integration, Firestore, Rules, Endpoint behavior, Migration, Deploy,
+Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2A_DATA_CONTRACT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2A
