@@ -215,6 +215,12 @@ onAuthStateChanged(auth, async (user) => {
             const updatedProfile = snapshot.data();
             const currentProfile = useAuthStore.getState().profile;
 
+            if (currentProfile?.consentVersion === 'v1' && updatedProfile.consentVersion !== 'v1') {
+              clearActorSessionCaches(user.uid);
+              useCheckinDraftStore.getState().clearDraft();
+              void useOfflineQueueStore.getState().clearQueueForUser(user.uid);
+            }
+
             // Only update state if profile fields have changed to avoid endless renders
             if (
               !currentProfile ||
