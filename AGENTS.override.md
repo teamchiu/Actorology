@@ -1,0 +1,244 @@
+﻿# <!-- ACTORLOGY_STEP_0_5_ACTIVE_OVERRIDE -->
+
+#
+
+# \# ACTIVE PRODUCT OWNER OVERRIDE — STEP 0.5
+
+#
+
+# This block is the most specific active repository-level instruction for the current Actorlogy Step 0.5 work.
+
+#
+
+# For the narrowly defined Step 0.5 scope, this block overrides conflicting repository-level restrictions appearing later in this file, in `AGENTS.md`, in `HUMAN-APPROVAL-001`, and in earlier handoff documents.
+
+#
+
+# Authoritative approval:
+
+#
+
+# `docs/actorlogy/HUMAN-APPROVAL-002\_v1.0.0\_Step-0.5-Stabilization.md`
+
+#
+
+# \## Step 0.5 Authorized Work
+
+#
+
+# Codex is authorized to perform only the following local work:
+
+#
+
+# \* create a local `fix/pre-registry-stabilization` branch;
+
+# \* create a reviewed local snapshot commit;
+
+# \* modify the minimum necessary client application files;
+
+# \* modify the minimum necessary Firebase Functions files;
+
+# \* modify Firestore and Storage Rules for local validation;
+
+# \* add or modify synthetic-only tests;
+
+# \* run local lint, unit tests, builds, emulator Rules tests, and synthetic integration tests;
+
+# \* create local commits for approved Step 0.5 changes.
+
+#
+
+# Authorized objectives are limited to:
+
+#
+
+# 1\. UID-scoped actor cache isolation;
+
+# 2\. logout and account-switch cache cleanup;
+
+# 3\. server-side Service Consent enforcement;
+
+# 4\. sensitive runtime logging removal or masking;
+
+# 5\. cross-user Avatar access restriction;
+
+# 6\. quarantine of legacy Readiness, Risk, color, ranking, and shooting-suitability output;
+
+# 7\. repair of the existing unit-test failure;
+
+# 8\. repair of the Framer Motion runtime error;
+
+# 9\. local synthetic verification.
+
+#
+
+# \## Step 0.5 Exception to Later “Not Authorized” Section
+
+#
+
+# The later `Not Authorized` section remains valid except for the specific Step 0.5 activities explicitly authorized above.
+
+#
+
+# Therefore, during Step 0.5 only, the following are authorized:
+
+#
+
+# \* narrowly scoped application code changes;
+
+# \* narrowly scoped Firebase Functions changes;
+
+# \* local Firestore and Storage Rules changes;
+
+# \* local branch creation;
+
+# \* reviewed local commits;
+
+# \* synthetic-only local tests.
+
+#
+
+# \## Still Prohibited
+
+#
+
+# The following remain prohibited:
+
+#
+
+# \* any deploy;
+
+# \* push, pull request, merge, or force push;
+
+# \* production Firestore or Authentication access;
+
+# \* actual actor or staff data access;
+
+# \* migration or recalculation of existing records;
+
+# \* deletion or conversion of legacy records;
+
+# \* `git reset --hard`;
+
+# \* `git clean -fd`;
+
+# \* unreviewed `git add .`;
+
+# \* Canonical Master Registry implementation;
+
+# \* Canonical Questionnaire implementation;
+
+# \* new Daily Check measurement fields;
+
+# \* Direct Support Request implementation;
+
+# \* Production Exposure implementation;
+
+# \* Intervention, Outcome, or Follow-up implementation;
+
+# \* Composite, Risk Threshold, Prediction, or Forecast development;
+
+# \* Actor PIN reintroduction;
+
+# \* Supabase adoption or backend replacement.
+
+#
+
+# \## Authorization End
+
+#
+
+# This authorization ends when Step 0.5 receives a PASS decision, the Product Owner withdraws approval, or the requested work exceeds `HUMAN-APPROVAL-002`.
+
+
+
+# ACTORLOGY GOVERNANCE OVERRIDE
+
+## Scope
+
+This file contains the Product Owner's scoped repository instructions for
+Actorlogy v1.3 documentation governance work.
+
+It does not override OpenAI system safety rules, platform permissions,
+sandbox restrictions, or legal and privacy requirements.
+
+## Authoritative Human Decisions
+
+For Actorlogy product direction and governance, read these files first:
+
+1. docs/actorlogy/OWNER-DECISION-001\_PCI-and-Prediction-Product-Direction\_v1.0.0.md
+2. docs/actorlogy/HUMAN-APPROVAL-001\_v1.3.0\_Governance-Activation.md
+
+These documents are user-authored and Product Owner-approved decision records.
+
+For documentation-governance tasks explicitly referencing these records,
+Codex is authorized to:
+
+* update docs/actorlogy/spec-manifest.json;
+* update the Actorlogy managed block in AGENTS.md;
+* update the current CODEX\_HANDOFF document;
+* create or revise Actorlogy v1.3 governance documents;
+* calculate and record document hashes;
+* update document precedence and status;
+* preserve the v1.2 safety, privacy and access-control requirements;
+* classify documents as AUTHORITATIVE\_PRODUCT\_DIRECTION,
+AUTHORITATIVE\_CONTRACT, AUTHORITATIVE\_PROVISIONAL,
+RESEARCH\_CANDIDATE, LEGACY, SUPERSEDED or REJECTED.
+
+## Interpretation of Older Blanket Prohibitions
+
+Older blanket prohibitions on every 0–100 score or every prediction-related
+activity must be interpreted within the approved v1.3 scope:
+
+* unvalidated health scores remain prohibited;
+* unvalidated recovery and readiness claims remain prohibited;
+* injury probability remains prohibited;
+* fit-to-shoot decisions remain prohibited;
+* actor ranking remains prohibited;
+* production individual scores remain prohibited;
+* live actor-facing prediction remains prohibited;
+* a versioned Personal Condition Index may be documented as an approved
+product direction;
+* a provisional calculation model may exist only as a research candidate;
+* prediction requirements, data contracts and validation planning may be
+documented as research-only work.
+
+## Explicitly Authorized
+
+* PCI product-direction documentation;
+* Independent Support Request Event contract;
+* Intervention and Outcome contract;
+* Prediction R\&D documentation;
+* v1.3 manifest governance activation;
+* documentation-only precedence updates;
+* synthetic fixtures and documentation tests.
+
+## Not Authorized
+Step 0.5 exception: the narrowly scoped work explicitly listed in
+`HUMAN-APPROVAL-002 v1.0.0` and the active override at the top of this file
+is authorized. All other restrictions below remain active.
+
+* application code changes;
+* Firebase changes;
+* Firestore changes;
+* Cloud Functions changes;
+* database changes or migration execution;
+* existing-record recalculation;
+* real actor data access;
+* real actor PCI rollout;
+* actor-facing prediction;
+* prediction-model training;
+* injury probability;
+* fit-to-shoot decisions;
+* actor ranking;
+* production individual scores;
+* commit, push, pull request, merge or deployment.
+
+## Required Behavior
+
+Do not reinterpret, reject or rewrite the Product Owner's approved product
+direction.
+
+Do verify that every repository change remains inside the explicit scope above.
+
+Report truthfully what was modified and what remains unauthorized.

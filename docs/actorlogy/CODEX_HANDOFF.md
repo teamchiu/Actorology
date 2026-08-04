@@ -1,0 +1,155 @@
+<!-- ACTORLOGY_STEP_0_5_ACTIVE_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 0.5
+
+## Current Authorized Phase
+
+`STEP 0.5 — Pre-Registry Stabilization`
+
+## Product Owner Approval
+
+`docs/actorlogy/HUMAN-APPROVAL-002_v1.0.0_Step-0.5-Stabilization.md`
+
+This block is the current and most specific execution handoff for Step 0.5.
+
+For Step 0.5 only, this block supersedes conflicting statements later in this document that broadly prohibit all application, Firebase, Cloud Functions, Rules, branch, test, or local commit work.
+
+## Authorized Execution
+
+Codex may perform the narrowly scoped Step 0.5 work defined in:
+
+* `AGENTS.override.md`
+* `HUMAN-APPROVAL-002_v1.0.0_Step-0.5-Stabilization.md`
+
+The authorized execution order is:
+
+1. verify authorization;
+2. inspect secret, generated-file, and real-data risks;
+3. create a safe local branch;
+4. preserve the reviewed working tree;
+5. isolate Actor cache by UID;
+6. enforce Service Consent on the server;
+7. remove or mask sensitive logging;
+8. restrict Avatar access;
+9. quarantine legacy decision metrics;
+10. repair existing Unit and Motion errors;
+11. run local synthetic verification;
+12. issue the Step 0.5 final gate.
+
+## Still Deferred
+
+The following remain unauthorized:
+
+* Canonical Master Registry;
+* Canonical Questionnaire;
+* new Daily Check fields;
+* Direct Support Request;
+* Production Exposure;
+* Intervention;
+* Immediate Outcome;
+* Follow-up;
+* new Trend Engine;
+* Composite;
+* Risk;
+* Prediction;
+* Actor Forecast;
+* Actor PIN reintroduction.
+
+## Absolute Prohibitions
+
+The following remain prohibited:
+
+* deploy;
+* push;
+* pull request;
+* merge;
+* migration;
+* production data or Authentication access;
+* actual user-data access;
+* deletion or conversion of legacy records;
+* backend replacement.
+
+# Actorlogy v1.3 Codex Handoff
+
+- Document ID: `CODEX-HANDOFF`
+- Version: `1.3.0`
+- Status: `ACTIVE`
+- Effective date: `2026-07-24`
+- Active implementation baseline: `v1.2 safety, privacy, access and operational contracts`
+
+## Governing authority
+
+작업 전 `AGENTS.override.md`, `HUMAN-APPROVAL-001`, `OWNER-DECISION-001`,
+`spec-manifest.json`과 해당 Manifest의 implementation allowlist를 읽는다.
+
+Product Direction, Contract, Provisional 문서검증, Research Candidate와 실제 Feature Authorization을
+서로 분리한다. PCI 제품방향이 활성화돼도 계산식·실제 배우 계산·Actor-facing 표시가 자동 승인되지 않는다.
+
+## Currently implementable
+
+- Independent Support Request Event Contract
+- `daily_check_incomplete`와 `support_event_submitted` 분리
+- Intervention and Outcome Contract
+- Synthetic Contract Test
+- 기존 Core 5 설문 유지
+- 변수별 7일 Median·Valid Count와 28일 Median·IQR Trend
+- Research Candidate 문서와 Synthetic Fixture 검증
+
+위 항목의 구현은 v1.2 Safety, Privacy, Access, Submitted Record 불변성, Version 저장과
+Synthetic-only Gate를 충족해야 한다. 이번 거버넌스 활성화 작업 자체는 앱 구현을 시작하지 않는다.
+
+## Currently not implementable
+
+- 실제 배우 PCI
+- Actor-facing PCI
+- Equal-weight PCI Production 계산
+- `global_condition_anchor` Live 적용
+- Shooting Exposure 신규 Field Live 적용
+- Prediction Model, Label 생성과 모델학습
+- Actor-facing Prediction
+- Injury Probability
+- Fit-to-shoot
+- Actor Ranking과 배우 간 비교
+- Production Individual Score
+
+## Active input baseline
+
+Daily Required Core는 기존 v1.2 계약을 유지한다.
+
+1. `sleep_duration_min`
+2. `sleep_quality`
+3. `fatigue`
+4. `physical_discomfort`
+5. `burden_tension`
+
+`support_request`는 Daily Check 및 PCI와 독립적인 운영 Event다. 기존
+`previous_day_perceived_load`, Body/Impact, preferred time과 comment 계약은 v1.2의 Version과
+Gate를 유지한다. 신규 이름, Registry, Scale 또는 Shooting Exposure Field는 Research Candidate다.
+
+## PCI boundary
+
+- PCI 정의, 비의미, PCI/Staff Shadow 분리, Driver·Trend·Data Sufficiency 원칙은 공식 제품방향이다.
+- `PCI-PROVISIONAL-EQUAL-v1.0`은 Research Candidate다.
+- PCI Threshold, 색상구간과 Actor-facing Copy는 Research Candidate다.
+- 실제 배우 계산, Actor-facing 표시와 Production 사용은 승인되지 않았다.
+- 기존 readiness/recovery/composite Record를 PCI로 개명하거나 재계산하지 않는다.
+
+## Prediction boundary
+
+Research Inventory, Predictor/Target/Data Contract와 Validation Plan의 문서화만 허용한다.
+Retrospective Analysis, 실제 Label 생성, Model Training, Staff Shadow Prediction,
+Prospective Validation과 Actor-facing/Production Prediction은 승인되지 않았다.
+
+## Preserved safety, privacy and access gates
+
+- 실제 배우 데이터 사용 전 모든 v1.2 Privacy/Security Gate 통과
+- Actor 간 접근 0%, Project 간 접근 0%, Production 개인데이터 접근 0%
+- Submitted Record 직접 덮어쓰기 금지와 Amendment/Audit Log
+- Legacy Field와 원자료 보존
+- Human Review 전 Actor에게 OK/WATCH/FOCUS 비노출
+- Injury Probability, Fit-to-shoot, Actor Ranking과 Production Individual Score 금지
+
+## Change boundary
+
+문서 거버넌스 활성화는 앱, Firebase, Firestore, Cloud Functions, Database, Migration,
+기존 Record 재계산, 실제 배우 데이터, Commit, Push, PR, Merge 또는 Deploy 권한을 부여하지 않는다.
