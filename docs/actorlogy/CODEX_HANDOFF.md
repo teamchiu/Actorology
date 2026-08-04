@@ -1,3 +1,35 @@
+<!-- ACTORLOGY_STEP_1_MASTER_REGISTRY_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 1
+
+## Current Phase
+
+`STEP 1 — Canonical Master Registry`
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-003_v1.0.0_Step-1-Master-Registry.md`
+
+## Authorized Execution
+
+1. Verify Step 1 authorization.
+2. Create a Step 1 local branch.
+3. Design one runtime-neutral Master Registry source.
+4. Implement Construct, Question, Version, Missing, Access, Alias and
+   Traceability registries.
+5. Add validators and tests.
+6. Generate Registry documentation.
+7. Run lint, unit tests, frontend build and Functions build.
+8. Create reviewed local commits.
+9. Issue the Step 1 final gate.
+
+## Deferred
+
+Runtime Questionnaire integration, Firestore changes, Rules changes,
+Endpoint behavior changes, Migration, Support Request, Exposure,
+Intervention, Outcome, Follow-up, Trend, Composite, Risk, Prediction,
+Deploy, Push and Production access remain unauthorized.
+
 <!-- ACTORLOGY_STEP_0_5_ACTIVE_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 0.5

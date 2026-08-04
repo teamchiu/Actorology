@@ -1,4 +1,44 @@
-﻿# <!-- ACTORLOGY_STEP_0_5_ACTIVE_OVERRIDE -->
+<!-- ACTORLOGY_STEP_1_MASTER_REGISTRY_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 1
+
+## Current Authorized Phase
+
+`STEP 1 — Canonical Master Registry`
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-003_v1.0.0_Step-1-Master-Registry.md`
+
+For the narrowly defined Step 1 scope, this is the most specific active
+repository-level instruction.
+
+Codex is authorized to:
+
+- create a local Step 1 branch;
+- create Canonical Registry sources, validators, documentation, and tests;
+- add runtime-neutral shared types and Registry adapters;
+- run local Registry validation, lint, unit tests and builds;
+- create reviewed local commits.
+
+For Step 1 only, this block supersedes conflicting repository-level
+restrictions that prohibit the specific Registry, validation, test, branch
+and local commit work authorized above.
+
+Step 1 does not authorize:
+
+- Runtime UI changes;
+- Firestore schema or Rules changes;
+- Storage Rules changes;
+- Cloud Functions endpoint behavior changes;
+- migration or backfill;
+- Support Request, Exposure, Intervention, Outcome or Follow-up implementation;
+- Composite, Risk or Prediction implementation;
+- deploy, push, pull request, merge or production access.
+
+All restrictions unrelated to Step 1 remain active.
+
+# <!-- ACTORLOGY_STEP_0_5_ACTIVE_OVERRIDE -->
 
 #
 
