@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "CONTROL_RANGE_MISMATCH",
+    "expectedRule": "AMR_CONTROL_RANGE",
+    "description": "Synthetic rejection for AMR_CONTROL_RANGE."
+  },
+  "mutation": {
+    "type": "CONTROL_RANGE",
+    "questionId": "ASDC-FAT-01",
+    "value": 11
+  }
+}

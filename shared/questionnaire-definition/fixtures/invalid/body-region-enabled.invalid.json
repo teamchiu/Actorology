@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "BODY_REGION_CONTROL_ENABLED",
+    "expectedRule": "BODY_REGION_BLOCKED",
+    "description": "Synthetic rejection for BODY_REGION_BLOCKED."
+  },
+  "mutation": {
+    "type": "ENABLE_BODY",
+    "questionId": "ASDC-PHY-02"
+  }
+}

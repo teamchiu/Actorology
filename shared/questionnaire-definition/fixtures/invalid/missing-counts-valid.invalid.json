@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "MISSING_VALID_RESPONSE_FORBIDDEN",
+    "expectedRule": "MISSING_NOT_VALID_RESPONSE",
+    "description": "Synthetic rejection for MISSING_NOT_VALID_RESPONSE."
+  },
+  "mutation": {
+    "type": "MISSING_COUNTS_VALID",
+    "missingCode": "DK_DONT_KNOW"
+  }
+}

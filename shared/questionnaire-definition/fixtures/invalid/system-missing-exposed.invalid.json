@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SYSTEM_MISSING_EXPOSED",
+    "expectedRule": "SYSTEM_MISSING_NOT_ACTOR_VISIBLE",
+    "description": "Synthetic rejection for SYSTEM_MISSING_NOT_ACTOR_VISIBLE."
+  },
+  "mutation": {
+    "type": "EXPOSE_SYSTEM_MISSING",
+    "missingCode": "TE_TECHNICAL_ERROR"
+  }
+}

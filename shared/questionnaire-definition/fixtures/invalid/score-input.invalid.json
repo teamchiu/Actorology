@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SCORE_INPUT_FORBIDDEN",
+    "expectedRule": "NO_SCORE_INPUT",
+    "description": "Synthetic rejection for NO_SCORE_INPUT."
+  },
+  "mutation": {
+    "type": "SCORE_INPUT",
+    "questionId": "ASDC-FAT-01"
+  }
+}

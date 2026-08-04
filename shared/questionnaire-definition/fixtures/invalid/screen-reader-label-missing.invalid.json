@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SCREEN_READER_LABEL_MISSING",
+    "expectedRule": "SCREEN_READER_LABEL_REQUIRED",
+    "description": "Synthetic rejection for SCREEN_READER_LABEL_REQUIRED."
+  },
+  "mutation": {
+    "type": "REMOVE_SR_LABEL",
+    "questionId": "ASDC-FAT-01"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "VISIBILITY_RULE_UNSUPPORTED",
+    "expectedRule": "REGISTERED_VISIBILITY_RULE",
+    "description": "Synthetic rejection for REGISTERED_VISIBILITY_RULE."
+  },
+  "mutation": {
+    "type": "UNKNOWN_VISIBILITY",
+    "questionId": "ASDC-FAT-01"
+  }
+}

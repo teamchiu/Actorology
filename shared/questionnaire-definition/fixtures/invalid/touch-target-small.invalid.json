@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "TOUCH_TARGET_TOO_SMALL",
+    "expectedRule": "TOUCH_TARGET_MINIMUM_44",
+    "description": "Synthetic rejection for TOUCH_TARGET_MINIMUM_44."
+  },
+  "mutation": {
+    "type": "SMALL_TOUCH_TARGET",
+    "questionId": "ASDC-FAT-01",
+    "value": 32
+  }
+}

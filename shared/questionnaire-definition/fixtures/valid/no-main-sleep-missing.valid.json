@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Synthetic no-main-sleep explicit missingness scenario."
+  },
+  "scenario": {
+    "locale": "ko",
+    "document": {
+      "kind": "CLIENT_SUBMISSION",
+      "contractId": "ACRDC-001",
+      "contractVersion": "ACRDC-0.1-DRAFT",
+      "registryVersion": "AMR-1.0-DRAFT",
+      "submissionId": "synthetic_questionnaire_no-main-sleep",
+      "requestedProjectId": "synthetic_project_questionnaire",
+      "productionDayKey": "2026-08-04",
+      "questionnaireVersion": "ASDC-Q-0.1",
+      "idempotencyKey": "questionnaire-no-main-sleep-0001",
+      "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+      "responses": [
+        {
+          "questionId": "ASDC-SLP-01",
+          "fieldName": "sleep_duration_min",
+          "responseState": "MISSING",
+          "missingCode": "SL_NO_MAIN_SLEEP"
+        },
+        {
+          "questionId": "ASDC-SLP-02",
+          "fieldName": "sleep_quality",
+          "responseState": "MISSING",
+          "missingCode": "SL_NO_MAIN_SLEEP"
+        }
+      ]
+    }
+  }
+}

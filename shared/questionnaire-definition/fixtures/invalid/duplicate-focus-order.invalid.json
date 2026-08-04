@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "FOCUS_ORDER_DUPLICATE",
+    "expectedRule": "FOCUS_ORDER_UNIQUE",
+    "description": "Synthetic rejection for FOCUS_ORDER_UNIQUE."
+  },
+  "mutation": {
+    "type": "DUPLICATE_FOCUS_ORDER",
+    "questionId": "ASDC-FAT-01",
+    "value": 1
+  }
+}

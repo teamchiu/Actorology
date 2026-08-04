@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "DISPLAY_ORDER_DUPLICATE",
+    "expectedRule": "DISPLAY_ORDER_UNIQUE",
+    "description": "Synthetic rejection for DISPLAY_ORDER_UNIQUE."
+  },
+  "mutation": {
+    "type": "DUPLICATE_DISPLAY_ORDER",
+    "questionId": "ASDC-FAT-01",
+    "value": 1
+  }
+}

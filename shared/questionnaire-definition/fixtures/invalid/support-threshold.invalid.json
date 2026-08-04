@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SUPPORT_THRESHOLD_DEPENDENCY",
+    "expectedRule": "SUPPORT_ALWAYS_INDEPENDENT",
+    "description": "Synthetic rejection for SUPPORT_ALWAYS_INDEPENDENT."
+  },
+  "mutation": {
+    "type": "SUPPORT_THRESHOLD",
+    "questionId": "ASDC-SUP-01"
+  }
+}

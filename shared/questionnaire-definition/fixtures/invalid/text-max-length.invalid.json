@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "TEXT_MAX_LENGTH_MISMATCH",
+    "expectedRule": "ACRDC_TEXT_MAX_LENGTH",
+    "description": "Synthetic rejection for ACRDC_TEXT_MAX_LENGTH."
+  },
+  "mutation": {
+    "type": "TEXT_MAX",
+    "questionId": "ASDC-SUP-03",
+    "value": 501
+  }
+}

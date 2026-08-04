@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "UNKNOWN_QUESTION",
+    "expectedRule": "MASTER_REGISTRY_QUESTION",
+    "description": "Synthetic rejection for MASTER_REGISTRY_QUESTION."
+  },
+  "mutation": {
+    "type": "ADD_UNKNOWN_QUESTION"
+  }
+}

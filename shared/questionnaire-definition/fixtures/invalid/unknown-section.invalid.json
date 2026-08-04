@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "UNKNOWN_SECTION",
+    "expectedRule": "SECTION_REFERENCE",
+    "description": "Synthetic rejection for SECTION_REFERENCE."
+  },
+  "mutation": {
+    "type": "UNKNOWN_SECTION",
+    "questionId": "ASDC-FAT-01"
+  }
+}

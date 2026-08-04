@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "FOCUS_ORDER_MISMATCH",
+    "expectedRule": "DISPLAY_FOCUS_ALIGNMENT",
+    "description": "Synthetic rejection for DISPLAY_FOCUS_ALIGNMENT."
+  },
+  "mutation": {
+    "type": "FOCUS_MISMATCH",
+    "questionId": "ASDC-FAT-01",
+    "value": 99
+  }
+}

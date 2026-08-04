@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "LOCALIZATION_MISSING",
+    "expectedRule": "KO_EN_REQUIRED",
+    "description": "Synthetic rejection for KO_EN_REQUIRED."
+  },
+  "mutation": {
+    "type": "DELETE_LOCALIZATION_LOCALE",
+    "key": "question.ASDC-FAT-01.wording",
+    "locale": "ko"
+  }
+}
