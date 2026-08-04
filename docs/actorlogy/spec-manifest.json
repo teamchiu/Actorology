@@ -206,6 +206,16 @@
       "sha256": "3594ba85cd58a11c9b69c67291dd6d5a062e1c48224b0120545589950c0014cb"
     },
     {
+      "document_id": "HUMAN-APPROVAL-005",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-005_v1.0.0_Step-2A-Canonical-Runtime-Data-Contract.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "b787379c656bd19be428d355a90111b1aed1daf32817c4407687ee11a2bc12a1"
+    },
+    {
       "document_id": "OWNER-DECISION-001",
       "version": "1.0.0",
       "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
@@ -223,7 +233,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "038578fe5fc2b5a97f606742fe6d1aef674b6a97afe30539ba6fa4af075fab22"
+      "sha256": "0afcf3a31904c110c38619d2ef36cfcebfa0f7df1c62aeeec29401d1303027fa"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -323,7 +333,27 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "c0b253e2c770ebbf60fbfc77a6e499796ce3cc40e205fd95bfb0158df8b696fe"
+      "sha256": "948b4d9f5f22f63da76fa7731e902c07c460a3ad681226ba30764f56c4929952"
+    },
+    {
+      "document_id": "RUNTIME-DATA-CONTRACT-001",
+      "version": "0.1.0-draft",
+      "path": "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "ac270cbb846114a3f65974604969f58656605c42fba6cdecf8aba4acae539f8a"
+    },
+    {
+      "document_id": "RUNTIME-DATA-CONTRACT-DOC",
+      "version": "0.1.0-draft",
+      "path": "docs/actorlogy/runtime-contract/CANONICAL_RUNTIME_DATA_CONTRACT.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 5,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "1c67b6ea614fbd5bcebe52556aa27e8d84a3db0b37a5f3ce7ce0433e83dcadd4"
     },
     {
       "document_id": "QUESTIONNAIRE",
