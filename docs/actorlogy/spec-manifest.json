@@ -396,6 +396,166 @@
       "sha256": "6b4839ac047ddc6b92fb1f41941c610a1d4a98ca1e7b226959b412f63106a91b"
     },
     {
+      "document_id": "ARRA-001",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "shared/runtime-read-adapter/runtime-read-adapter.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8"
+    },
+    {
+      "document_id": "ARRA-ADR-001",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/ADR-READ-ADAPTER-001.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "73e0296a3e46b18ff9805eb3c4d4f18387e49db4aacb8490a831369fd63b0506"
+    },
+    {
+      "document_id": "ARRA-OVERVIEW",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/READ_ADAPTER_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c7cec41bbcd8b2fb050e9995884d7d6f6fcd46283dabf78d04dce850cb435783"
+    },
+    {
+      "document_id": "ARRA-INPUT-CONTRACT",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/INPUT_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7aaf6f66e43650edd8c1a198354f2fa2816553e7d8f6e5aca58a41cb60513f60"
+    },
+    {
+      "document_id": "ARRA-QUESTIONNAIRE-VIEW-MODEL",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/QUESTIONNAIRE_VIEW_MODEL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "178bbd505cf495603b5dc28507cd624d8245ccf0bb1e238e52407e7fccd4427a"
+    },
+    {
+      "document_id": "ARRA-CONTROL-MAPPING",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/CONTROL_MAPPING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "07dde078d34714ccc414e0d75d4862a92045e0c170d92a2a46de4d9638d138b1"
+    },
+    {
+      "document_id": "ARRA-LOCALIZATION-RESOLUTION",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/LOCALIZATION_RESOLUTION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "aa73186b062950e69454ecc7b202d880411347aab2c7f410dbc6bd0dae851289"
+    },
+    {
+      "document_id": "ARRA-MISSING-OPTION-MAPPING",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/MISSING_OPTION_MAPPING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a149894073e2f09a0113e764c7b357423a995c28f67d0ca823efafb5917c0aab"
+    },
+    {
+      "document_id": "ARRA-BODY-REGION-BLOCKED",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/BODY_REGION_BLOCKED_STATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ce376eb8284e763c88534ba12b2e28d48b863d99ab7fd160f2cb07fe8b954684"
+    },
+    {
+      "document_id": "ARRA-SUPPORT-REQUEST-MAPPING",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/SUPPORT_REQUEST_MAPPING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5339c8fac6db2133c22b45ce6f006a9b8bec5d9aee6e8fa7728f6e4d746809ec"
+    },
+    {
+      "document_id": "ARRA-ACCESSIBILITY-MAPPING",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/ACCESSIBILITY_MAPPING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e2880194b90205311dea9180ecb71f3147b80fd6e5e5456036e9dbc7d28a6dfc"
+    },
+    {
+      "document_id": "ARRA-LOCAL-COMPLETION",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/LOCAL_COMPLETION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "baba6b06aaf2c355a64594f6a737b5f91600d16fb09e81f733b734225e8d6dba"
+    },
+    {
+      "document_id": "ARRA-ERROR-CONTRACT",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/ERROR_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ec85d4ea20526e8ab1c7950fed6608b6a02e3dbe76e8e81ad4b6e074bbc16b5a"
+    },
+    {
+      "document_id": "ARRA-SYNTHETIC-READ-SCENARIOS",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/SYNTHETIC_READ_SCENARIOS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bbb9bcc7702c6697a6c4a65d86ff834d2c61e22ed9f35c366cc010b511deab03"
+    },
+    {
+      "document_id": "ARRA-RUNTIME-IMPORT-BOUNDARY",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/RUNTIME_IMPORT_BOUNDARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6b060b5fc07a9c810245c9cb6c84b66ea3f559698409d805c460a86a56696251"
+    },
+    {
+      "document_id": "ARRA-STEP-2C-LIMITATIONS",
+      "version": "ARRA-0.1-DRAFT",
+      "path": "docs/actorlogy/runtime-read-adapter/STEP-2C-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9825cfe763e7d623ebcdc6ae7201a91c72ce27440b2511bb70c06ada7b2f0e02"
+    },
+    {
       "document_id": "OWNER-DECISION-001",
       "version": "1.0.0",
       "path": "docs/actorlogy/OWNER-DECISION-001_PCI-and-Prediction-Product-Direction_v1.0.0.md",
