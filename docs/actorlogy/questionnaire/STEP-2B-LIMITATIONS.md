@@ -10,6 +10,6 @@
 
 Step 2B produces a static questionnaire definition only. It does not change the Master Registry, ACRDC, runtime UI, Firestore schema or Rules, Storage Rules, Functions endpoints, Firebase configuration, migration, deployment, push, production access, or real-user data. Body Region answered input remains blocked because the approved ABR code list is empty.
 
-## Governance count discrepancy
+## Canonical question count clarification
 
-HUMAN-APPROVAL-007 describes 11 ASDC questions. AMR-001 contains 10 questions under ASDC-Q-0.1 and one under APEX-Q-0.1. AQD preserves the authoritative Registry split. Product Owner correction or clarification is required before an unconditional Step 2C eligibility decision.
+HUMAN-APPROVAL-008 confirms 11 canonical questions in total: 10 questions under ASDC-Q-0.1 and one question under APEX-Q-0.1. AQD preserves this authoritative Registry split, creates no new question, and does not reclassify APEX.

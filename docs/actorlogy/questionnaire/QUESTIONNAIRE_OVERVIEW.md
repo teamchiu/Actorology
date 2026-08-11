@@ -8,4 +8,4 @@
 - Morning questionnaire: `ASDC-Q-0.1`
 - Exposure questionnaire: `APEX-Q-0.1`
 
-AQD separates Morning and Exposure definitions and preserves exact AMR question/field pairs. The approval narrative calls for 11 ASDC items, while the authoritative AMR contains **10 ASDC items plus 1 APEX item**. AQD tracks the Registry exactly and does not reclassify APEX. All constructs remain **REQUIRES VALIDATION**.
+AQD separates Morning and Exposure definitions and preserves exact AMR question/field pairs. HUMAN-APPROVAL-008 confirms **11 canonical questions in total: 10 ASDC items plus 1 APEX item**. AQD tracks the Registry exactly and does not reclassify APEX. All constructs remain **REQUIRES VALIDATION**.

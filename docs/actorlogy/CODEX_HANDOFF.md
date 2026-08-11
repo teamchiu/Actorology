@@ -1,3 +1,24 @@
+<!-- ACTORLOGY_STEP_2B_COUNT_CLARIFICATION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2B COUNT CLARIFICATION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-008_v1.0.0_Step-2B-Question-Count-Clarification.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. correct the Step 2B question-count wording;
+3. register HUMAN-APPROVAL-008;
+4. reconcile document hashes;
+5. run manifest integrity audit;
+6. verify AMR, ACRDC and AQD are unchanged;
+7. create reviewed local documentation commit;
+8. issue the Step 2B final acceptance gate.
+
+No functional implementation changes are authorized.
+
 <!-- ACTORLOGY_STEP_2B_QUESTIONNAIRE_DEFINITION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2B

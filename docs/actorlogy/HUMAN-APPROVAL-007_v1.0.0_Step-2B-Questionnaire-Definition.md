@@ -104,8 +104,8 @@ Required·Optional 상태, 조건부 표시, Missing 선택, Validation Message,
 
 1. 단일 Authoritative Questionnaire Definition
 2. AMR와 ACRDC Version 연결
-3. ASDC-Q-0.1 질문 11개 추적
-4. APEX-Q-0.1 Draft 추적
+3. Canonical Question 총 11개 추적
+4. ASDC-Q-0.1 Morning Questionnaire 10개 및 APEX-Q-0.1 Exposure Questionnaire Draft 1개 추적
 5. Question ID·Field Pair 일치
 6. Question 중복 없음
 7. Section과 Order 중복 없음

@@ -1,3 +1,22 @@
+<!-- ACTORLOGY_STEP_2B_COUNT_CLARIFICATION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B COUNT CLARIFICATION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-008_v1.0.0_Step-2B-Question-Count-Clarification.md`
+
+Official questionnaire count:
+
+- ASDC-Q-0.1 = 10 questions
+- APEX-Q-0.1 = 1 question
+- Total canonical questions = 11
+
+This authorization permits documentation and manifest correction only.
+
+AMR, ACRDC, AQD, Runtime, Firebase, Rules, Endpoint and Migration changes
+remain prohibited.
+
 <!-- ACTORLOGY_STEP_2B_QUESTIONNAIRE_DEFINITION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B

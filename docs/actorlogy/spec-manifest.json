@@ -233,7 +233,17 @@
       "precedence_rank": 1,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "9c48af7c0e51ee6aecd34917126f025dfc2a7f04a24c89d5c3db2cd2df008bbc"
+      "sha256": "afa7e4d85a9623df69fe866cd2c7549fdd074c7c84489d5ec1e84bcad4d0de1d"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-008",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-008_v1.0.0_Step-2B-Question-Count-Clarification.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "99dda2da26e6384a036630d48d609b1cb14c862d268acd61eb507a026c3fc10d"
     },
     {
       "document_id": "AQD-001",
@@ -333,7 +343,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "c9c8e812f7a266eadc34e2ad6a5a8ea18ca5f3ca8742383d2db2050c5931ae91"
+      "sha256": "10e4466229af98a8a0ca969f554c9819888e92ac23f58be65ae8300cbe378bde"
     },
     {
       "document_id": "AQD-SECTION-ORDER",
@@ -353,7 +363,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "5dba48668f655d7ec682ab429aa9807dbcc6ad93ec20d221881bae4ac0e5b1c3"
+      "sha256": "8d02909e5ebcff67e1eb5fc0a03100a71577c01696c5601b6739b4852bf7c93a"
     },
     {
       "document_id": "AQD-SYNTHETIC-SCENARIOS",
@@ -393,7 +403,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d25f5fefaea38df6feab4c2ef9e3784a66ab26d972638e16878d3bdcf0ca1ae8"
+      "sha256": "2c003ad06222fdf0d91b00d2e175291f748f3354268040d9239da865d979cc5a"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -493,7 +503,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "c8c0e7002bff68f0e18a84e20ce5ae9008d35ac12b9d0af4baca132640ab2267"
+      "sha256": "cf27e68260bbffdf44b23cd3e611b3c3741d8458cbd32d866b8f87c51e08fb9d"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
