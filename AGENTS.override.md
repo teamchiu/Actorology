@@ -1,3 +1,25 @@
+<!-- ACTORLOGY_STEP_2C_READ_ONLY_ADAPTER_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2C
+
+## Current Authorized Phase
+
+`STEP 2C — Read-only Questionnaire Runtime Adapter`
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-009_v1.0.0_Step-2C-Read-Only-Runtime-Adapter.md`
+
+Codex is authorized to create a pure read-only AQD-to-ViewModel adapter,
+synthetic read scenarios, validators, tests, documentation, deterministic
+artifacts, Manifest updates and reviewed local commits.
+
+For Step 2C only, this block supersedes conflicting repository-level
+restrictions that prohibit the narrowly defined adapter and validation work.
+
+Runtime UI integration, Firebase access, Submit behavior, Endpoint changes,
+Migration, Deploy, Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2B_COUNT_CLARIFICATION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B COUNT CLARIFICATION

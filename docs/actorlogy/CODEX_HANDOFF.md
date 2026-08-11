@@ -1,3 +1,28 @@
+<!-- ACTORLOGY_STEP_2C_READ_ONLY_ADAPTER_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2C
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-009_v1.0.0_Step-2C-Read-Only-Runtime-Adapter.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create Step 2C local branch;
+3. reconcile Manifest;
+4. define one pure Read-only Runtime Adapter Contract;
+5. transform AQD into deterministic Questionnaire ViewModels;
+6. preserve localization, missingness, accessibility and blocked states;
+7. add synthetic read scenarios and validators;
+8. verify no Runtime consumer imports the adapter;
+9. run drift, tests, lint and builds;
+10. create reviewed local commits;
+11. issue Step 2C final gate.
+
+Runtime UI, Firebase Read/Write, Rules, Endpoint behavior, Submission,
+Migration, Deploy, Push and Production access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2B_COUNT_CLARIFICATION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2B COUNT CLARIFICATION
