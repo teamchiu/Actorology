@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2B_EXPORTER_DRIFT_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2B EXPORTER DRIFT CORRECTION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-010_v1.0.0_Step-2B-Questionnaire-Exporter-Drift-Correction.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a local documentation-generator correction branch;
+3. identify the exact source of the two questionnaire document drifts;
+4. correct the exporter without changing frozen AQD meaning;
+5. regenerate only the affected questionnaire documents;
+6. verify deterministic export and zero questionnaire drift;
+7. verify AMR, ACRDC, AQD and ARRA remain unchanged;
+8. reconcile Manifest hashes;
+9. create reviewed local commits;
+10. issue the final acceptance gate.
+
+No Runtime or product behavior change is authorized.
+
 <!-- ACTORLOGY_STEP_2C_READ_ONLY_ADAPTER_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2C

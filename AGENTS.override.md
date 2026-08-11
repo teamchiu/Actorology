@@ -1,3 +1,23 @@
+<!-- ACTORLOGY_STEP_2B_EXPORTER_DRIFT_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B EXPORTER DRIFT CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-010_v1.0.0_Step-2B-Questionnaire-Exporter-Drift-Correction.md`
+
+Authorized work is limited to reconciling the frozen Step 2B questionnaire
+documentation generator with the approved documentation.
+
+Official count:
+
+- ASDC-Q-0.1 = 10
+- APEX-Q-0.1 = 1
+- Total canonical questions = 11
+
+AMR, ACRDC, AQD, ARRA, Runtime, Firebase, Rules, Endpoints and Migration
+remain frozen and prohibited.
+
 <!-- ACTORLOGY_STEP_2C_READ_ONLY_ADAPTER_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2C
