@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "QUESTIONNAIRE_NOT_FOUND",
+    "expectedRule": "FROZEN_QUESTIONNAIRE_VERSION",
+    "description": "Synthetic rejection for FROZEN_QUESTIONNAIRE_VERSION."
+  },
+  "input": {
+    "questionnaireVersion": "UNKNOWN-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "LOCALIZATION_MISSING",
+    "expectedRule": "EXACT_LOCALE_COPY_REQUIRED",
+    "description": "Synthetic rejection for EXACT_LOCALE_COPY_REQUIRED."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "DELETE_LOCALIZATION",
+    "key": "question.ASDC-FAT-01.wording",
+    "locale": "ko"
+  }
+}

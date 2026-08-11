@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Actor-selectable optional missing code.",
+    "assertions": {
+      "completionState": "READY_FOR_SUBMISSION"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": [
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "MISSING",
+        "missingCode": "DK_DONT_KNOW"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Separate APEX draft ViewModel.",
+    "assertions": {
+      "questionCount": 1,
+      "status": "DRAFT_NOT_RUNTIME_AUTHORIZED"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "APEX-Q-0.1",
+    "locale": "en",
+    "localResponses": []
+  }
+}

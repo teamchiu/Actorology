@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "System missing codes are absent from Actor ViewModel.",
+    "assertions": {
+      "systemMissingAbsent": true
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": []
+  }
+}

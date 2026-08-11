@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Current AMR zero-required boundary.",
+    "assertions": {
+      "requiredCount": 0,
+      "completionState": "READY_FOR_SUBMISSION"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": [
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "ANSWERED",
+        "value": 3
+      }
+    ]
+  }
+}

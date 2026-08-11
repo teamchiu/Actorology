@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "BODY_REGION_CONTROL_ENABLED",
+    "expectedRule": "BODY_REGION_CONTROL_DISABLED",
+    "description": "Synthetic rejection for BODY_REGION_CONTROL_DISABLED."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "BODY_CONTROL_ENABLED",
+    "questionId": "ASDC-PHY-02"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "English Morning empty ViewModel.",
+    "assertions": {
+      "questionCount": 10,
+      "completionState": "NOT_STARTED",
+      "locale": "en"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": []
+  }
+}

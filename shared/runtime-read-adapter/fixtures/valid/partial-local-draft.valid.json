@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Partial synthetic local draft.",
+    "assertions": {
+      "completionState": "READY_FOR_SUBMISSION"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "responseState": "ANSWERED",
+        "value": 420
+      },
+      {
+        "questionId": "ASDC-SLP-02",
+        "fieldName": "sleep_quality",
+        "responseState": "ANSWERED",
+        "value": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SCORE_HOOK_DETECTED",
+    "expectedRule": "NO_SCORE_READINESS_RISK_HOOK",
+    "description": "Synthetic rejection for NO_SCORE_READINESS_RISK_HOOK."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [],
+    "risk": 0
+  }
+}

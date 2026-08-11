@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "FROZEN_SOURCE_VERSION_MISMATCH",
+    "expectedRule": "AMR_ACRDC_AQD_VERSION_PIN",
+    "description": "Synthetic rejection for AMR_ACRDC_AQD_VERSION_PIN."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "AMR_VERSION",
+    "value": "AMR-9.9"
+  }
+}

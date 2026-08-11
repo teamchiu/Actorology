@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "FOCUS_ORDER_INVALID",
+    "expectedRule": "FOCUS_ORDER_UNIQUE_ALIGNED",
+    "description": "Synthetic rejection for FOCUS_ORDER_UNIQUE_ALIGNED."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "DUPLICATE_FOCUS",
+    "questionId": "ASDC-FAT-01",
+    "value": 1
+  }
+}

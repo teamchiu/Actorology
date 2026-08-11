@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "INVALID_LOCAL_RESPONSE",
+    "expectedRule": "INPUT_DATA_MINIMIZATION",
+    "description": "Synthetic rejection for INPUT_DATA_MINIMIZATION."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [],
+    "serverState": "SAVED"
+  }
+}

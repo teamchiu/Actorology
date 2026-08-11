@@ -33,7 +33,11 @@
     "questionnaire:export": "node scripts/questionnaire-export.mjs && node scripts/questionnaire-fixtures.mjs",
     "questionnaire:check-drift": "node scripts/questionnaire-export.mjs --check && node scripts/questionnaire-fixtures.mjs --check",
     "questionnaire:validate": "node scripts/questionnaire-validate.mjs",
-    "questionnaire:test-fixtures": "node scripts/questionnaire-fixture-test.mjs"
+    "questionnaire:test-fixtures": "node scripts/questionnaire-fixture-test.mjs",
+    "read-adapter:export": "node scripts/runtime-read-adapter-export.mjs && node scripts/runtime-read-adapter-fixtures.mjs",
+    "read-adapter:check-drift": "node scripts/runtime-read-adapter-export.mjs --check && node scripts/runtime-read-adapter-fixtures.mjs --check",
+    "read-adapter:validate": "node scripts/runtime-read-adapter-validate.mjs",
+    "read-adapter:test-fixtures": "node scripts/runtime-read-adapter-fixture-test.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",

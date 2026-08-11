@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "English synthetic complete local draft.",
+    "assertions": {
+      "completionState": "COMPLETED_LOCALLY_NOT_SUBMITTED",
+      "locale": "en"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "responseState": "ANSWERED",
+        "value": 480
+      },
+      {
+        "questionId": "ASDC-SLP-02",
+        "fieldName": "sleep_quality",
+        "responseState": "ANSWERED",
+        "value": 4
+      },
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "ANSWERED",
+        "value": 3
+      },
+      {
+        "questionId": "ASDC-PHY-01",
+        "fieldName": "physical_discomfort_current",
+        "responseState": "ANSWERED",
+        "value": 2
+      },
+      {
+        "questionId": "ASDC-PSY-01",
+        "fieldName": "shooting_related_burden",
+        "responseState": "ANSWERED",
+        "value": 1
+      },
+      {
+        "questionId": "ASDC-GLB-01",
+        "fieldName": "global_condition_anchor",
+        "responseState": "ANSWERED",
+        "value": 7
+      },
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "YES"
+      },
+      {
+        "questionId": "ASDC-SUP-02",
+        "fieldName": "preferred_support_timing",
+        "responseState": "ANSWERED",
+        "value": "AFTER_SHOOT"
+      },
+      {
+        "questionId": "ASDC-SUP-03",
+        "fieldName": "support_request_note",
+        "responseState": "ANSWERED",
+        "value": "Synthetic local note."
+      }
+    ]
+  }
+}

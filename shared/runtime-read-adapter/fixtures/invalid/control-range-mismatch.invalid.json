@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "CONTROL_CONTRACT_MISMATCH",
+    "expectedRule": "AQD_AMR_CONTROL_PARITY",
+    "description": "Synthetic rejection for AQD_AMR_CONTROL_PARITY."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "CONTROL_RANGE",
+    "questionId": "ASDC-FAT-01",
+    "value": 11
+  }
+}

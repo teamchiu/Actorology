@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "PRODUCTION_VISIBILITY_VIOLATION",
+    "expectedRule": "PRODUCTION_VISIBILITY_FALSE",
+    "description": "Synthetic rejection for PRODUCTION_VISIBILITY_FALSE."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  },
+  "mutation": {
+    "type": "PRODUCTION_VISIBLE",
+    "questionId": "ASDC-FAT-01"
+  }
+}

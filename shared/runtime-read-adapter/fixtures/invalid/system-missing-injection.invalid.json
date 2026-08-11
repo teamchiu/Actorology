@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SYSTEM_MISSING_EXPOSED",
+    "expectedRule": "ACTOR_SELECTABLE_MISSING_ONLY",
+    "description": "Synthetic rejection for ACTOR_SELECTABLE_MISSING_ONLY."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_duration_min",
+        "responseState": "MISSING",
+        "missingCode": "TE_TECHNICAL_ERROR"
+      }
+    ]
+  }
+}
