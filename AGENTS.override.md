@@ -1,3 +1,17 @@
+<!-- ACTORLOGY_SHADOW_COMPATIBILITY_GATE_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — SHADOW COMPATIBILITY GATE
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-011_v1.0.0_Shadow-Compatibility-Gate.md`
+
+Codex may perform synthetic, read-only compatibility analysis between the
+legacy Daily Check contract and the frozen canonical stack.
+
+AMR, ACRDC, AQD, ARRA, Runtime UI, Firestore, Rules, Endpoint behavior,
+Migration, Deploy, Push and Production data access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2B_EXPORTER_DRIFT_CORRECTION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2B EXPORTER DRIFT CORRECTION

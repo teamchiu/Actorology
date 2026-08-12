@@ -1,3 +1,28 @@
+<!-- ACTORLOGY_SHADOW_COMPATIBILITY_GATE_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — SHADOW COMPATIBILITY GATE
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-011_v1.0.0_Shadow-Compatibility-Gate.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a local Shadow Compatibility branch;
+3. reconcile Manifest;
+4. inspect legacy Daily Check contract read-only;
+5. build a synthetic dual-path comparison harness;
+6. classify field and semantic compatibility;
+7. identify information loss and unsafe mappings;
+8. verify legacy composite isolation;
+9. produce migration-readiness evidence without migrating;
+10. run tests and builds;
+11. create reviewed local commits;
+12. issue the Shadow Compatibility final gate.
+
+Write migration remains unauthorized.
+
 <!-- ACTORLOGY_STEP_2B_EXPORTER_DRIFT_CORRECTION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2B EXPORTER DRIFT CORRECTION
