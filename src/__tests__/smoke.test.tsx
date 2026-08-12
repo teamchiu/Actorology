@@ -14,7 +14,7 @@ vi.mock('firebase/auth', () => ({
   connectAuthEmulator: vi.fn(),
 }));
 
-import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import App from '../App';
 import { useAuthStore } from '../stores/useAuthStore';
 
@@ -23,6 +23,7 @@ const proceedPattern = /\uD655\uC778 \uD6C4 \uB300\uC2DC\uBCF4\uB4DC\uB85C \uC77
 
 describe('E2E Ritual Smoke Test', () => {
   beforeEach(() => {
+    window.history.replaceState({}, '', '/me/today');
     useAuthStore.setState({
       user: { uid: 'smoke_actor', getIdToken: async () => 'smoke_token' } as unknown,
       profile: {
@@ -40,45 +41,35 @@ describe('E2E Ritual Smoke Test', () => {
   it('should complete the daily ritual: Entry -> Checkin -> Today Dashboard', async () => {
     render(<App />);
 
-    await waitFor(() => {
-      expect(screen.getByText(startCheckPattern)).toBeDefined();
-    }, { timeout: 5000 });
+    expect(await screen.findByRole('heading', { name: /^(Today|오늘)$/i })).toBeInTheDocument();
+    const startButton = await screen.findByRole('button', { name: startCheckPattern });
+    fireEvent.click(startButton);
 
-    fireEvent.click(screen.getByText(startCheckPattern));
-
-    const clickChoiceInQuestion = async (question: RegExp, choice: RegExp) => {
-      const heading = await screen.findByRole('heading', { name: question });
-      const section = heading.closest('section');
-      expect(section).not.toBeNull();
-      const option = within(section as HTMLElement).getByRole('button', { name: choice });
-      fireEvent.click(option);
+    let previousQuestion = '';
+    const clickChoiceAtStep = async (step: number, choice: RegExp) => {
+      expect(await screen.findByRole('progressbar', { name: `${step} / 6` })).toBeInTheDocument();
+      let currentQuestion = '';
+      await waitFor(() => {
+        const headings = screen.getAllByRole('heading', { level: 2 });
+        expect(headings).toHaveLength(1);
+        currentQuestion = headings[0].textContent ?? '';
+        expect(currentQuestion).not.toBe(previousQuestion);
+      });
+      previousQuestion = currentQuestion;
+      fireEvent.click(screen.getByRole('button', { name: choice }));
     };
 
-    const numericQuestions = [
-      /수면 후 몸이 얼마나 회복된 느낌인가요|How recovered/i,
-      /지금 피로감은 어느 정도인가요|How fatigued/i,
-      /지금 긴장 상태는 어느 정도인가요|mental/i,
-      /지금 에너지 상태는 어떤가요|energy/i,
-    ];
-
-    for (let step = 0; step < numericQuestions.length; step++) {
-      await clickChoiceInQuestion(numericQuestions[step], /3\s*보통|3\s*Average/i);
-      await waitFor(() => {
-        expect(screen.getByText(`${step + 2}/6`)).toBeInTheDocument();
-      });
+    for (let step = 1; step <= 4; step++) {
+      await clickChoiceAtStep(step, /3\s*보통|3\s*Average/i);
     }
 
-    const areaHeading = await screen.findByRole('heading', { name: /오늘 부담이 느껴지는 부위가 있나요|specific area/i });
-    const areaSection = areaHeading.closest('section');
-    expect(areaSection).not.toBeNull();
-    const customAreaInput = within(areaSection as HTMLElement).getByRole('textbox');
+    expect(await screen.findByRole('progressbar', { name: '5 / 6' })).toBeInTheDocument();
+    const customAreaInput = await screen.findByRole('textbox', { name: /예시에 없는 부위|Not listed above/i });
+    previousQuestion = screen.getByRole('heading', { level: 2 }).textContent ?? '';
     fireEvent.change(customAreaInput, { target: { value: 'Left ankle' } });
     fireEvent.keyDown(customAreaInput, { key: 'Enter', code: 'Enter' });
-    await waitFor(() => {
-      expect(screen.getByText('6/6')).toBeInTheDocument();
-    });
 
-    await clickChoiceInQuestion(/오늘 예정된 촬영 부담은 어느 정도인가요|filming load/i, /3\s*보통|3\s*Average/i);
+    await clickChoiceAtStep(6, /3\s*보통|3\s*Average/i);
 
     const submitBtn = await screen.findByRole('button', { name: /체크 완료·저장|Complete & save/i });
     fireEvent.click(submitBtn);
@@ -86,9 +77,9 @@ describe('E2E Ritual Smoke Test', () => {
     const proceedBtn = await screen.findByRole('button', { name: proceedPattern });
     fireEvent.click(proceedBtn);
 
-    await waitFor(() => {
-      expect(screen.getAllByText(/오늘 제출한 직접 응답|Today's direct responses|Today/i).length).toBeGreaterThan(0);
-    }, { timeout: 8000 });
+    expect(await screen.findByRole('heading', {
+      name: /오늘 제출한 직접 응답|Today's direct responses/i,
+    }, { timeout: 8000 })).toBeInTheDocument();
 
     expect(screen.getAllByText('Left ankle').length).toBeGreaterThan(0);
     expect(screen.queryByText(startCheckPattern)).toBeNull();
