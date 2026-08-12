@@ -266,6 +266,16 @@
       "sha256": "ebcdc59cfb663d54a7c928fa18f725e4dbebd0869af1c936e56adb9b0b24025f"
     },
     {
+      "document_id": "HUMAN-APPROVAL-011",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-011_v1.0.0_Shadow-Compatibility-Gate.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "4aad9752017a2a7678ddafd326f295196b98e534da474dd92bcaaf311dc1ff67"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -583,7 +593,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "2cdc05ab21155922713e8434e0a25cb52350f468734842ddf26e2481db344b50"
+      "sha256": "5af0a6fbdf977bb35a07e35e2f8f9ac82616204a7f382276eaa5f7ab0d10e929"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -683,7 +693,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "a31c396a3da5d3ebf9a2d3bc64f86661243f27986af180b8a7c807fc519c210f"
+      "sha256": "d6b8b6fe5744fcf3503c5ac649f605f0f19bd060fdbe33bf8c88126dff034f65"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -1119,6 +1129,186 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "0a264f7b79d6f1b170528ba0444d48c986d3203a706cd6d99fd28e8dd0211183"
+    },
+    {
+      "document_id": "SHADOW-COMPATIBILITY-SOURCE",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "shared/shadow-compatibility/shadow-compatibility.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a"
+    },
+    {
+      "document_id": "SHADOW-COMPATIBILITY-OVERVIEW",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/SHADOW_COMPATIBILITY_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2727144e11873affb173f674d1a421fce1c87172eeb68ac812fff8f8885af7b4"
+    },
+    {
+      "document_id": "SHADOW-LEGACY-CONTRACT-INVENTORY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/LEGACY_CONTRACT_INVENTORY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "43e12438e026e86a838c7e764c8d37dcb1a702cbe3911478f4fb05c8ebe61e95"
+    },
+    {
+      "document_id": "SHADOW-CANONICAL-TARGET-INVENTORY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/CANONICAL_TARGET_INVENTORY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8c8c84231cc77871398fb461697aab200f864722d3f0a6a9fd1cb3de73dab80a"
+    },
+    {
+      "document_id": "SHADOW-FIELD-COMPATIBILITY-MATRIX",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/FIELD_COMPATIBILITY_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4e2b05946963454b514ac5004d490627edc57369eca3ba215391e144c39b919e"
+    },
+    {
+      "document_id": "SHADOW-QUESTION-COMPATIBILITY-MATRIX",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/QUESTION_COMPATIBILITY_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6114446a24367f8a473d831863b0b5bbaeeea6886ef460a04b92c3e92fab451d"
+    },
+    {
+      "document_id": "SHADOW-MISSINGNESS-COMPATIBILITY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/MISSINGNESS_COMPATIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5260912c3886ce4de5bd6b43aa7015badc2dd97c2d1d627aa93df0b7bb6d11df"
+    },
+    {
+      "document_id": "SHADOW-SEMANTIC-DIFFERENCES",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/SEMANTIC_DIFFERENCES.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "94dda784985319f8db9929e2e2a38c149a8ba79a09fc9c4d488f5a480b6ed099"
+    },
+    {
+      "document_id": "SHADOW-INFORMATION-LOSS-REGISTER",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/INFORMATION_LOSS_REGISTER.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "84ae2394209e2c0199f81d5362549291c8eb604d5409eda9d78a58141ba68b4c"
+    },
+    {
+      "document_id": "SHADOW-LEGACY-COMPOSITE-ISOLATION",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/LEGACY_COMPOSITE_ISOLATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2e24987eb00055f7eea7a3dc677c9e7a70f1a45dfdd32d91bb7eceda499aebaf"
+    },
+    {
+      "document_id": "SHADOW-SUPPORT-COMPATIBILITY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/SUPPORT_COMPATIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b912cca3c3570f3dacf1d2063456ff969f68ea579099d6d7c96e3055947ab5bf"
+    },
+    {
+      "document_id": "SHADOW-BODY-REGION-COMPATIBILITY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/BODY_REGION_COMPATIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "71bb1f07a00ea80d5c00ba697b422df7c1375f9a7e9ddf3630c88e66d528cfd2"
+    },
+    {
+      "document_id": "SHADOW-IDENTITY-CONSENT-COMPATIBILITY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/IDENTITY_AND_CONSENT_COMPATIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9a170e94a9414f7bb0b50b278777e78a4d45da18467dc7da120ebc8c6e45d80c"
+    },
+    {
+      "document_id": "SHADOW-IDEMPOTENCY-COMPATIBILITY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/IDEMPOTENCY_COMPATIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9465939d97810808d30813f573d7bab1afadd2768422ec28cfcaf9c77efce75b"
+    },
+    {
+      "document_id": "SHADOW-SYNTHETIC-SCENARIOS",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/SYNTHETIC_SHADOW_SCENARIOS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "60637e15e8cb75148bd2c25368ec491415e8d6a5c8fe3f1ffc6b135b4741a78e"
+    },
+    {
+      "document_id": "SHADOW-MIGRATION-READINESS-SUMMARY",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/MIGRATION_READINESS_SUMMARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "dffca546d31c8229cdc99707f818419c7c9a700ba4c0e117f7831cb6be6392ed"
+    },
+    {
+      "document_id": "SHADOW-STEP-2D-PRECONDITIONS",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/STEP-2D-PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "66278123172b5cdda9314311cd2da22ae2bd1629cfeffb8ba0283b14718fbcde"
+    },
+    {
+      "document_id": "SHADOW-GATE-LIMITATIONS",
+      "version": "ASCG-0.1-DRAFT",
+      "path": "docs/actorlogy/shadow-compatibility/SHADOW_GATE_LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "21b17c15f1d58a63027f5eb88aa4debd77a53a942a35fedc41986f72682c851d"
     }
   ],
   "proposal_archive": {
