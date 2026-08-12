@@ -1539,6 +1539,206 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "319e7998a97de5b54faf9e4b22cedefcefa9c87266e6f075f8b411bf5e506f76"
+    },
+    {
+      "document_id": "AWPIR-SOURCE",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "shared/write-path-implementation-review/write-path-implementation-review.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ecf6db4842cf212719008f6bfa8a53d325e9df91657f4358e74ab5d757917296"
+    },
+    {
+      "document_id": "AWPIR-BODY-REGION-GATE",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/BODY_REGION_IMPLEMENTATION_GATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3f57bde140f3411987c0ad1035b8b4c65cddc94a2f093a6ab39c45dec6f25c6f"
+    },
+    {
+      "document_id": "AWPIR-E2E-TEST-PLAN",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/E2E_TEST_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c0c7a1f083c7023c1c63596a05130926f1bfbac80275d18614d2b8891cd2d91a"
+    },
+    {
+      "document_id": "AWPIR-EMULATOR-TEST-PLAN",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/EMULATOR_TEST_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2a196e5930885eb9d79b8bb826276cfe46da4af9f9eb872503c4745c9c1d6b6b"
+    },
+    {
+      "document_id": "AWPIR-EXISTING-WRITE-PATH",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/EXISTING_WRITE_PATH.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1be664f5666f99359161c5f6c0493fc8cc1fdd7dfc59e98154bb0e85b29d469d"
+    },
+    {
+      "document_id": "AWPIR-FEATURE-GATE-DESIGN",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/FEATURE_GATE_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "86d75bf79f95cbdd63c841b1dd5bd848e6d589f99a50cdd84acac597c6bb71d5"
+    },
+    {
+      "document_id": "AWPIR-FIRESTORE-CANDIDATE-DESIGN",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/FIRESTORE_CANDIDATE_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "109944173d3d6785ae333da389d4699f3c27c77a1f6b16f72d1b33580d7e37a3"
+    },
+    {
+      "document_id": "AWPIR-FUNCTIONS-SCOPE",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/FUNCTIONS_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "841baf266df8f8ded2eb2b76b2be4c1caaa8abac9b30a4bf45de24bb14ad96bb"
+    },
+    {
+      "document_id": "AWPIR-IDEMPOTENCY-GAP",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/IDEMPOTENCY_GAP_ANALYSIS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "491b6b9ba18a8f7d900d9a6433a2e34bd5a0ba44bee3f5e06a947a9a054966d7"
+    },
+    {
+      "document_id": "AWPIR-ALLOWLIST-CANDIDATE",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/IMPLEMENTATION_ALLOWLIST_CANDIDATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1d52680daef52acb1276693b19831c8ced24aa43b361b9fae1bb2b1d944ca53b"
+    },
+    {
+      "document_id": "AWPIR-FILE-MATRIX",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/IMPLEMENTATION_FILE_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c549eb39e5de73db97fe83f235f23d95f290b23c9fa1dca3131aa422171d03ff"
+    },
+    {
+      "document_id": "AWPIR-IMPLEMENTATION-PRECONDITIONS",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/IMPLEMENTATION_PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "dca45466271141f338d4b2e752024275b411be792ff971bc57b1562f473a70f0"
+    },
+    {
+      "document_id": "AWPIR-OVERVIEW",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/IMPLEMENTATION_REVIEW_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fdad0bdf54c5db7008b3416b83630e964f4baebd6fc220f90a5e2f027f276868"
+    },
+    {
+      "document_id": "AWPIR-PROPOSED-ARCHITECTURE",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/PROPOSED_IMPLEMENTATION_ARCHITECTURE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "487c3dfb9f4fc9f51ba949b82514949201cc345a1dd9c70a7d40e7f839d31521"
+    },
+    {
+      "document_id": "AWPIR-ROLLBACK-RECONCILIATION",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/ROLLBACK_RECONCILIATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "abea7c3440de92c102e2b56387dc669866d9edfed822e58df3d350b330a5b6bb"
+    },
+    {
+      "document_id": "AWPIR-RULES-IMPACT",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/RULES_IMPACT_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "90965ff13da37b0f2f90db8d7c13fa78a1ec7fac378e4ea13b360948c6136713"
+    },
+    {
+      "document_id": "AWPIR-SECURITY-BOUNDARIES",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/SECURITY_BOUNDARY_INVENTORY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0df4d878c2b9460a027472e97ab38e3eedb0d608556e8334233f669f80b1829e"
+    },
+    {
+      "document_id": "AWPIR-STEP-2E-LIMITATIONS",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/STEP-2E-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "78957acf6dd013619c1678b1715646994dfd6f67509a1504eb255472c3093575"
+    },
+    {
+      "document_id": "AWPIR-SUPPORT-DECISION",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/SUPPORT_IMPLEMENTATION_DECISION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0efe8cd0af3838718e9d50cf2197b94abba76f5d3bf251a32d03497020eac502"
+    },
+    {
+      "document_id": "AWPIR-THREAT-REVIEW",
+      "version": "AWPIR-0.1-DRAFT",
+      "path": "docs/actorlogy/write-path-implementation-review/THREAT_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "71d86df7dba928605f0802a0fe288cb0953fc9a3eab2faea9c892ef84c1edfbb"
     }
   ],
   "proposal_archive": {

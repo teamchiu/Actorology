@@ -46,7 +46,11 @@
     "migration-design:validate": "node scripts/write-migration-design-validate.mjs",
     "migration-design:export": "node scripts/write-migration-design-export.mjs && node scripts/write-migration-design-fixtures.mjs",
     "migration-design:check-drift": "node scripts/write-migration-design-export.mjs --check && node scripts/write-migration-design-fixtures.mjs --check",
-    "migration-design:test-fixtures": "node scripts/write-migration-design-fixture-test.mjs"
+    "migration-design:test-fixtures": "node scripts/write-migration-design-fixture-test.mjs",
+    "write-review:inventory": "node scripts/write-path-review-inventory.mjs",
+    "write-review:validate": "node scripts/write-path-review-validate.mjs",
+    "write-review:report": "node scripts/write-path-review-report.mjs",
+    "write-review:check-drift": "node scripts/write-path-review-export.mjs --check"
   },
   "dependencies": {
     "firebase": "^12.11.0",

@@ -1,0 +1,1227 @@
+{
+  "metadata": {
+    "reviewId": "AWPIR-001",
+    "reviewVersion": "AWPIR-0.1-DRAFT",
+    "writeMigrationDesign": "AWMD-0.1-DRAFT",
+    "status": "IMPLEMENTATION_AUTHORIZATION_REVIEW",
+    "baselineCommit": "f42a049",
+    "branch": "review/write-path-implementation-v0.1",
+    "reviewDate": "2026-08-12",
+    "implementationAuthorized": false,
+    "runtimeWriteAuthorized": false,
+    "rulesChangeAuthorized": false,
+    "emulatorWriteAuthorized": false,
+    "productionWriteAuthorized": false,
+    "deploymentAuthorized": false,
+    "migrationAuthorized": false,
+    "backfillAuthorized": false,
+    "productionDataAccessAuthorized": false
+  },
+  "requiredNotices": [
+    "REVIEW ONLY",
+    "IMPLEMENTATION NOT AUTHORIZED",
+    "PRODUCTION WRITE NOT AUTHORIZED",
+    "DEPLOYMENT NOT AUTHORIZED",
+    "MIGRATION NOT AUTHORIZED"
+  ],
+  "frozenSources": {
+    "AMR": {
+      "path": "shared/measurement-registry/master-registry.json",
+      "sha256": "e6746dc3530a8d13574f1b5a98c893de08618cf3577d077b774e55a79501cbfa"
+    },
+    "ACRDC": {
+      "path": "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json",
+      "sha256": "89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581"
+    },
+    "AQD": {
+      "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
+      "sha256": "7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193"
+    },
+    "ARRA": {
+      "path": "shared/runtime-read-adapter/runtime-read-adapter.v0.1.json",
+      "sha256": "585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8"
+    },
+    "SHADOW": {
+      "path": "shared/shadow-compatibility/shadow-compatibility.v0.1.json",
+      "sha256": "b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a"
+    },
+    "AWMD": {
+      "path": "shared/write-migration-design/write-migration-design.v0.1.json",
+      "sha256": "bdcf4b3b1423446674754c3639031a19496265315f14f457bf2f374fe9601b9c"
+    }
+  },
+  "existingWritePath": [
+    {
+      "order": 1,
+      "stage": "Actor UI",
+      "filePath": "src/routes/me/checkin.tsx",
+      "symbol": "CheckinPage / completeCheckin",
+      "responsibility": "Collect six legacy Daily Check answers, calculate optimistic legacy metrics, and submit or queue.",
+      "inputType": "Partial<DailyAnswers>",
+      "outputType": "UI completion, locked, queued, or error state",
+      "authority": "CLIENT_UNTRUSTED",
+      "sideEffect": "Updates React state, local draft/cache, or encrypted offline queue.",
+      "testCoverage": "src/__tests__/secure.test.ts; exact encrypted offline queue behavior test NOT_FOUND"
+    },
+    {
+      "order": 2,
+      "stage": "Client Form State",
+      "filePath": "src/stores/useCheckinDraftStore.ts",
+      "symbol": "useCheckinDraftStore",
+      "responsibility": "Hold actor-scoped draft answers and step state.",
+      "inputType": "CheckinDraft",
+      "outputType": "Persisted draft state",
+      "authority": "CLIENT_UNTRUSTED",
+      "sideEffect": "Local browser storage only.",
+      "testCoverage": "NOT_FOUND"
+    },
+    {
+      "order": 3,
+      "stage": "Submission Function",
+      "filePath": "src/services/checkinSubmission.ts",
+      "symbol": "submitDailyCheck",
+      "responsibility": "Remove client userId from transport and serialize date, productionId, and answers.",
+      "inputType": "DailyCheckSubmission",
+      "outputType": "Promise<DailyCheckSubmissionResponse>",
+      "authority": "CLIENT_TRANSPORT",
+      "sideEffect": "Calls API client.",
+      "testCoverage": "src/__tests__/secure.test.ts; src/__tests__/authPlumbing.test.ts"
+    },
+    {
+      "order": 4,
+      "stage": "API Client",
+      "filePath": "src/api/apiClient.ts",
+      "symbol": "apiClient",
+      "responsibility": "Attach Firebase ID token and optional App Check token, then fetch the protected endpoint.",
+      "inputType": "endpoint string + RequestInit",
+      "outputType": "Parsed JSON or ApiError",
+      "authority": "CLIENT_TRANSPORT",
+      "sideEffect": "HTTPS request.",
+      "testCoverage": "src/__tests__/authPlumbing.test.ts"
+    },
+    {
+      "order": 5,
+      "stage": "Functions Route",
+      "filePath": "functions/src/index.ts",
+      "symbol": "api / app.use(meRouter)",
+      "responsibility": "Expose Express app through Firebase Functions and mount protected routes.",
+      "inputType": "HTTPS request",
+      "outputType": "HTTPS response",
+      "authority": "SERVER_BOUNDARY",
+      "sideEffect": "Dispatches protected request.",
+      "testCoverage": "src/__tests__/secure.test.ts"
+    },
+    {
+      "order": 6,
+      "stage": "Authentication",
+      "filePath": "functions/src/middleware.ts",
+      "symbol": "setupAuthMiddleware",
+      "responsibility": "Verify Firebase ID token and resolve requester profile from verified uid.",
+      "inputType": "Authorization Bearer token",
+      "outputType": "res.locals.uid, role, requesterProfile",
+      "authority": "SERVER_AUTHORITY",
+      "sideEffect": "Firebase Auth verification and user profile read.",
+      "testCoverage": "src/__tests__/secure.test.ts; src/__tests__/authPlumbing.test.ts"
+    },
+    {
+      "order": 7,
+      "stage": "Approval / Membership",
+      "filePath": "functions/src/routes/me.ts",
+      "symbol": "POST /me/daily-check lines 55-73",
+      "responsibility": "Require approved actor role and membership in requested production.",
+      "inputType": "RequesterProfile + untrusted productionId",
+      "outputType": "verified actorId + productionId or 403",
+      "authority": "SERVER_AUTHORITY",
+      "sideEffect": "None after middleware profile read.",
+      "testCoverage": "src/__tests__/secure.test.ts"
+    },
+    {
+      "order": 8,
+      "stage": "Consent",
+      "filePath": "functions/src/serviceConsent.ts",
+      "symbol": "validateRequiredServiceConsent",
+      "responsibility": "Require accepted, current, non-revoked daily_check_privacy consent.",
+      "inputType": "Consent document data",
+      "outputType": "ServiceConsentErrorCode | null",
+      "authority": "SERVER_AUTHORITY",
+      "sideEffect": "None; route reads consent document.",
+      "testCoverage": "src/__tests__/serviceConsent.test.ts; src/__tests__/secure.test.ts"
+    },
+    {
+      "order": 9,
+      "stage": "Request Validation",
+      "filePath": "functions/src/scienceEngine.ts",
+      "symbol": "normalizeDailyAnswers",
+      "responsibility": "Validate six legacy answer fields and optional demandingScene.",
+      "inputType": "unknown request answers",
+      "outputType": "DirectDailyAnswers or error",
+      "authority": "SERVER_VALIDATION",
+      "sideEffect": "None.",
+      "testCoverage": "src/__tests__/secure.test.ts; exact normalizeDailyAnswers unit test NOT_FOUND"
+    },
+    {
+      "order": 10,
+      "stage": "Firestore Write",
+      "filePath": "functions/src/routes/me.ts",
+      "symbol": "POST /me/daily-check transaction / tx.create",
+      "responsibility": "Read for duplicate, compute legacy metrics, then create one server-owned legacy check-in record.",
+      "inputType": "verified identity, normalized answers, legacy metrics",
+      "outputType": "created or existing check-in",
+      "authority": "SERVER_WRITE_OWNER",
+      "sideEffect": "Reads history/health/rate-limit documents and creates checkins/{actorId}_{date}.",
+      "testCoverage": "src/__tests__/secure.test.ts (static); emulator coverage NOT_FOUND"
+    },
+    {
+      "order": 11,
+      "stage": "Response",
+      "filePath": "functions/src/routes/me.ts",
+      "symbol": "respondWithExistingCheckin / res.json",
+      "responsibility": "Return success, existing flag, server date, productionId, and legacy metrics.",
+      "inputType": "created or existing legacy record",
+      "outputType": "DailyCheckSubmissionResponse-compatible JSON",
+      "authority": "SERVER_RESPONSE",
+      "sideEffect": "HTTP response.",
+      "testCoverage": "src/__tests__/secure.test.ts"
+    },
+    {
+      "order": 12,
+      "stage": "UI State",
+      "filePath": "src/routes/me/checkin.tsx",
+      "symbol": "complete / error branches",
+      "responsibility": "Cache metrics, clear draft, show completion/queue/lock/error state.",
+      "inputType": "response or ApiError",
+      "outputType": "React UI state",
+      "authority": "CLIENT_PRESENTATION",
+      "sideEffect": "Local cache, draft and queue mutation.",
+      "testCoverage": "src/__tests__/secure.test.ts; src/__tests__/launchBlockers.test.ts"
+    }
+  ],
+  "exactEntryPoint": {
+    "clientSubmitFunction": "src/services/checkinSubmission.ts#submitDailyCheck",
+    "apiEndpoint": "POST /api/me/daily-check (proxy) or POST {VITE_API_BASE_URL}/me/daily-check",
+    "functionsRoute": "functions/src/routes/me.ts#meRouter.post('/me/daily-check')",
+    "handler": "Inline async Express route handler at functions/src/routes/me.ts:53",
+    "serviceLayer": "NOT_FOUND",
+    "firestoreWriteCall": "functions/src/routes/me.ts:127-144 db().runTransaction; tx.create(checkinRef, record)",
+    "collectionDocumentPath": "checkins/${actorId}_${localDateStr()}",
+    "serverTimestamp": "FieldValue.serverTimestamp() for createdAt and updatedAt",
+    "actorIdentityResolution": "Verified Firebase ID token uid in setupAuthMiddleware -> res.locals.uid",
+    "projectIdentityResolution": "req.body.productionId trimmed then checked against requesterProfile.productionIds",
+    "clientDateAuthority": "Ignored; server localDateStr() is used",
+    "firestoreDataInspectionPerformed": false
+  },
+  "securityBoundaries": [
+    {
+      "boundary": "Firebase Authentication",
+      "status": "IMPLEMENTED",
+      "evidence": "setupAuthMiddleware verifies Bearer token with admin.auth().verifyIdToken and derives uid."
+    },
+    {
+      "boundary": "Actor role verification",
+      "status": "IMPLEMENTED",
+      "evidence": "daily-check handler requires requesterProfile.role === actor."
+    },
+    {
+      "boundary": "Approval verification",
+      "status": "IMPLEMENTED",
+      "evidence": "daily-check handler requires requesterProfile.status === approved."
+    },
+    {
+      "boundary": "Project membership",
+      "status": "IMPLEMENTED",
+      "evidence": "requested productionId must be included in server-loaded productionIds."
+    },
+    {
+      "boundary": "Service consent",
+      "status": "IMPLEMENTED",
+      "evidence": "route reads the versioned consent document and validateRequiredServiceConsent requires accepted daily_check_privacy."
+    },
+    {
+      "boundary": "Consent version",
+      "status": "IMPLEMENTED",
+      "evidence": "document id and consentVersion must equal REQUIRED_SERVICE_CONSENT_VERSION v1."
+    },
+    {
+      "boundary": "App Check source",
+      "status": "PARTIAL",
+      "evidence": "client token and server verification exist, but enforcement depends on REQUIRE_APP_CHECK or FUNCTIONS_REQUIRE_APP_CHECK environment configuration."
+    },
+    {
+      "boundary": "Rate limiting",
+      "status": "IMPLEMENTED",
+      "evidence": "assertRateLimit daily_check_actor uses actor-scoped Firestore transaction; existing duplicate response occurs before limit."
+    },
+    {
+      "boundary": "Request size / shape",
+      "status": "PARTIAL",
+      "evidence": "Express JSON limit is 64kb and answer fields are normalized, but top-level additional properties and client date are not rejected and ACRDC is not used."
+    }
+  ],
+  "idempotencyInventory": [
+    {
+      "element": "request id",
+      "status": "PARTIAL",
+      "evidence": "A random server requestId is created for tracing only; it is not accepted or stored as an idempotency key."
+    },
+    {
+      "element": "record id",
+      "status": "IMPLEMENTED",
+      "evidence": "Legacy record id is deterministic actorId_serverDate."
+    },
+    {
+      "element": "actor/day unique key",
+      "status": "IMPLEMENTED",
+      "evidence": "checkins/{actorId}_{date} provides one legacy record per actor/server day across all projects."
+    },
+    {
+      "element": "duplicate suppression",
+      "status": "IMPLEMENTED",
+      "evidence": "Pre-read and transactional re-read return the existing record without another create."
+    },
+    {
+      "element": "retry safety",
+      "status": "PARTIAL",
+      "evidence": "Same actor/day returns the prior legacy record, but mutated payload is not conflict-checked and project/questionnaire/key are outside scope."
+    },
+    {
+      "element": "Firestore transaction",
+      "status": "IMPLEMENTED",
+      "evidence": "runTransaction rechecks the record before creation."
+    },
+    {
+      "element": "create vs set/update",
+      "status": "IMPLEMENTED",
+      "evidence": "Active route uses tx.create; latent direct client writer is not the active submit path."
+    },
+    {
+      "element": "conflict detection",
+      "status": "PARTIAL",
+      "evidence": "Existence is detected, but same key with changed payload is acknowledged as existing instead of a canonical conflict."
+    }
+  ],
+  "canonicalIdempotencyGap": [
+    {
+      "element": "authenticatedActorId",
+      "status": "PRESENT",
+      "gap": "Verified server uid is available."
+    },
+    {
+      "element": "verifiedProjectId",
+      "status": "PRESENT_NOT_KEYED",
+      "gap": "Membership is verified, but project is absent from record/idempotency key."
+    },
+    {
+      "element": "productionDayKey",
+      "status": "PARTIAL",
+      "gap": "Server KST date exists; versioned production-day resolution is absent."
+    },
+    {
+      "element": "questionnaireVersion",
+      "status": "NOT_FOUND",
+      "gap": "No client field, server pin, or key component in the legacy endpoint."
+    },
+    {
+      "element": "idempotencyKey",
+      "status": "NOT_FOUND",
+      "gap": "No logical submission key or payload fingerprint conflict check."
+    }
+  ],
+  "proposedArchitecture": {
+    "flow": [
+      "Existing Client",
+      "Existing POST /me/daily-check Endpoint",
+      "Existing Authentication + Approval + Membership + Consent",
+      "Server Authority Adapter",
+      "ACRDC Canonical Validation",
+      "Canonical Five-Element Idempotency Gate",
+      "Canonical Write Coordinator",
+      "Emulator-only Canonical Store"
+    ],
+    "decision": "Extend the existing endpoint behind server-owned default-off gates without changing its public response contract. Preserve the legacy write as the only authority. A separately authorized emulator-only implementation may evaluate a canonical candidate after authority verification; it must refuse non-emulator projects and must not activate dual write, canonical read, or production storage.",
+    "legacyWriteRemoved": false,
+    "productionCanonicalStoreEnabled": false,
+    "implementationPerformed": false
+  },
+  "featureGates": [
+    {
+      "name": "canonicalWriteEnabled",
+      "default": false,
+      "serverBoundary": "NEW_FILE_CANDIDATE functions/src/writePath/featureGates.ts",
+      "clientMutable": false
+    },
+    {
+      "name": "dualWriteEnabled",
+      "default": false,
+      "serverBoundary": "NEW_FILE_CANDIDATE functions/src/writePath/featureGates.ts",
+      "clientMutable": false
+    },
+    {
+      "name": "canonicalReadEnabled",
+      "default": false,
+      "serverBoundary": "NEW_FILE_CANDIDATE functions/src/writePath/featureGates.ts",
+      "clientMutable": false
+    },
+    {
+      "name": "productionCanonicalWriteEnabled",
+      "default": false,
+      "serverBoundary": "NEW_FILE_CANDIDATE functions/src/writePath/featureGates.ts",
+      "clientMutable": false
+    }
+  ],
+  "implementationFileMatrix": [
+    {
+      "classification": "ALLOW_IMPLEMENTATION_CANDIDATE",
+      "filePath": "functions/src/routes/me.ts",
+      "symbol": "POST /me/daily-check",
+      "changePurpose": "Invoke a default-off coordinator after existing authority checks while preserving legacy contract.",
+      "changeType": "MINIMAL_EXISTING_HANDLER_EXTENSION",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Remove gated call; legacy path remains."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/featureGates.ts",
+      "symbol": "getCanonicalWriteFeatureGates",
+      "changePurpose": "Server-owned default-false flags plus hard emulator/project guard.",
+      "changeType": "SERVER_CONFIGURATION_BOUNDARY",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "All false disables candidate."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/serverAuthorityGate.ts",
+      "symbol": "buildVerifiedCanonicalAuthority",
+      "changePurpose": "Derive actor/project/consent/version/timestamps from verified server context.",
+      "changeType": "SERVER_AUTHORITY",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Candidate write refuses before legacy behavior changes."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/canonicalValidator.ts",
+      "symbol": "validateCanonicalSubmission",
+      "changePurpose": "Validate exact ACRDC and reject server-owned/outcome fields.",
+      "changeType": "VALIDATION",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Candidate disabled; no record rewrite."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/canonicalIdempotency.ts",
+      "symbol": "resolveCanonicalIdempotency",
+      "changePurpose": "Scope key by actor, project, day, questionnaire version and idempotency key with payload digest.",
+      "changeType": "IDEMPOTENCY",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Retain records; disable new candidate attempts."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/canonicalWriteCoordinator.ts",
+      "symbol": "coordinateEmulatorCanonicalWrite",
+      "changePurpose": "Coordinate validation, idempotency and emulator-only transaction without changing legacy authority.",
+      "changeType": "COORDINATOR",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Disable gate; operator reviews candidate state."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/auditEvent.ts",
+      "symbol": "buildPrivacySafeWriteAuditEvent",
+      "changePurpose": "Emit codes and hashes only; exclude raw answers, support note and identity attributes.",
+      "changeType": "AUDIT",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": false,
+      "rollbackImpact": "Disable candidate audit emission without deleting prior events."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/reconciliation.ts",
+      "symbol": "classifyCanonicalReconciliation",
+      "changePurpose": "Return operator-reviewed reconciliation state; no destructive correction.",
+      "changeType": "RECONCILIATION",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": false,
+      "rollbackImpact": "Preserve evidence; manual review only."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/types.ts",
+      "symbol": "CanonicalWriteCandidate types",
+      "changePurpose": "Isolate candidate types from legacy DirectDailyAnswers.",
+      "changeType": "TYPE_BOUNDARY",
+      "riskLevel": "MEDIUM",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "Remove unused candidate types."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts",
+      "symbol": "emulator suite",
+      "changePurpose": "Synthetic emulator security, idempotency and gate tests.",
+      "changeType": "EMULATOR_TEST",
+      "riskLevel": "LOW",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": false,
+      "rollbackImpact": "Test-only."
+    },
+    {
+      "classification": "NEW_FILE_CANDIDATE",
+      "filePath": "e2e/write-path/canonical-write-off.spec.ts",
+      "symbol": "browser E2E suite",
+      "changePurpose": "Verify default-off and legacy preservation.",
+      "changeType": "E2E_TEST",
+      "riskLevel": "LOW",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Test-only."
+    },
+    {
+      "classification": "ALLOW_IMPLEMENTATION_CANDIDATE",
+      "filePath": "firestore.rules",
+      "symbol": "future canonical collection matches",
+      "changePurpose": "Only if direct actor/TEAM CHIU candidate reads are separately authorized; deny production and cross-scope access.",
+      "changeType": "RULES_CANDIDATE",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": true,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "Restore default deny for candidate collections."
+    },
+    {
+      "classification": "READ_ONLY_DEPENDENCY",
+      "filePath": "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json",
+      "symbol": "ACRDC-001",
+      "changePurpose": "Pinned validation contract.",
+      "changeType": "READ_ONLY",
+      "riskLevel": "LOW",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "None."
+    },
+    {
+      "classification": "READ_ONLY_DEPENDENCY",
+      "filePath": "shared/measurement-registry/master-registry.json",
+      "symbol": "AMR-001",
+      "changePurpose": "Pinned question/field pairs.",
+      "changeType": "READ_ONLY",
+      "riskLevel": "LOW",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "None."
+    },
+    {
+      "classification": "READ_ONLY_DEPENDENCY",
+      "filePath": "shared/write-migration-design/write-migration-design.v0.1.json",
+      "symbol": "AWMD-001",
+      "changePurpose": "Pinned migration and rollback policy.",
+      "changeType": "READ_ONLY",
+      "riskLevel": "LOW",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "None."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "src/routes/me/checkin.tsx",
+      "symbol": "CheckinPage / completeCheckin",
+      "changePurpose": "Do not change Actor runtime in the first authorization candidate.",
+      "changeType": "PROHIBITED_RUNTIME",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "N/A."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "src/services/checkinSubmission.ts",
+      "symbol": "submitDailyCheck",
+      "changePurpose": "Do not change the existing client public submission contract.",
+      "changeType": "PROHIBITED_RUNTIME",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "N/A."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "functions/src/index.ts",
+      "symbol": "api",
+      "changePurpose": "No new public endpoint or Functions export for first implementation.",
+      "changeType": "PROHIBITED_PUBLIC_BOUNDARY",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": true,
+      "requiresE2E": true,
+      "rollbackImpact": "N/A."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "shared/**",
+      "symbol": "all frozen sources",
+      "changePurpose": "Frozen sources cannot change under implementation authorization.",
+      "changeType": "PROHIBITED_FROZEN_SOURCE",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "N/A."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "storage.rules",
+      "symbol": "all",
+      "changePurpose": "No Storage dependency is required for canonical write candidate.",
+      "changeType": "PROHIBITED_RULES",
+      "riskLevel": "HIGH",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "N/A."
+    },
+    {
+      "classification": "PROHIBITED",
+      "filePath": "firebase.json / .firebaserc / src/firebase/**",
+      "symbol": "Firebase configuration",
+      "changePurpose": "No Firebase environment or project changes.",
+      "changeType": "PROHIBITED_CONFIG",
+      "riskLevel": "CRITICAL",
+      "requiresRulesChange": false,
+      "requiresEmulatorTest": false,
+      "requiresE2E": false,
+      "rollbackImpact": "N/A."
+    }
+  ],
+  "functionsScope": {
+    "decision": "EXISTING_ENDPOINT_GATED_EXTENSION",
+    "adr": "Preserve POST /me/daily-check and its response. Place the candidate call after existing authentication, role, approval, membership and consent checks. Canonical validation and idempotency live in isolated new modules. The coordinator may target only a demo-* Firebase project with FIRESTORE_EMULATOR_HOST present. Legacy tx.create remains authoritative and is never removed or replaced. No new public or internal endpoint is introduced in the first candidate.",
+    "authorityGate": "functions/src/writePath/serverAuthorityGate.ts",
+    "acrdcValidation": "functions/src/writePath/canonicalValidator.ts",
+    "idempotencyGate": "functions/src/writePath/canonicalIdempotency.ts",
+    "coordinator": "functions/src/writePath/canonicalWriteCoordinator.ts",
+    "auditEvent": "functions/src/writePath/auditEvent.ts",
+    "legacyCompatibility": "Existing functions/src/routes/me.ts tx.create remains unchanged and authoritative."
+  },
+  "firestoreCandidateDesign": {
+    "collection": "__emulator_canonical_daily_checks",
+    "recordPath": "__emulator_canonical_daily_checks/{opaqueServerRecordId}",
+    "idempotencyCollection": "__emulator_canonical_idempotency",
+    "idempotencyPath": "__emulator_canonical_idempotency/{sha256(authenticatedActorId|verifiedProjectId|productionDayKey|questionnaireVersion|idempotencyKey)}",
+    "writeOwnership": "SERVER_ONLY_ADMIN_SDK_AFTER_ALL_GATES",
+    "serverOnlyWrite": true,
+    "actorRead": "DENY_BY_DEFAULT; separately authorize actor-own read only through a server endpoint or rules-scoped view.",
+    "teamChiuScopedRead": "DENY_BY_DEFAULT; separately authorize approved staff/trainer/admin with verified project membership and a minimum-field view.",
+    "productionRead": false,
+    "environmentGuard": "Require FIRESTORE_EMULATOR_HOST and GCLOUD_PROJECT or GOOGLE_CLOUD_PROJECT beginning demo-; otherwise fail closed.",
+    "rulesDecision": "RULES_CHANGE_REQUIRED",
+    "rulesDecisionReason": "Current default deny safely blocks direct reads and writes, while Admin SDK can write. The candidate actor/TEAM CHIU read requirements cannot be met without explicit scoped rules or a server read endpoint; any direct-read design therefore requires a separately reviewed Rules change."
+  },
+  "rulesImpact": {
+    "decision": "RULES_CHANGE_REQUIRED",
+    "minimumFutureRequirements": [
+      "Production individual access=false",
+      "Actor may never read another actor record",
+      "TEAM CHIU read requires approved role and shared verified project",
+      "All writes remain server-owned",
+      "Idempotency and audit collections deny all client access",
+      "Default deny remains final fallback"
+    ],
+    "changedInThisReview": false
+  },
+  "emulatorTestPlan": [
+    {
+      "id": "EM-01",
+      "scenario": "valid canonical write",
+      "expected": "One emulator candidate and one idempotency record after all gates."
+    },
+    {
+      "id": "EM-02",
+      "scenario": "unauthenticated reject",
+      "expected": "401; zero legacy/canonical candidate writes."
+    },
+    {
+      "id": "EM-03",
+      "scenario": "wrong role reject",
+      "expected": "403; zero candidate writes."
+    },
+    {
+      "id": "EM-04",
+      "scenario": "unapproved actor reject",
+      "expected": "403; zero candidate writes."
+    },
+    {
+      "id": "EM-05",
+      "scenario": "wrong project membership reject",
+      "expected": "403; zero candidate writes."
+    },
+    {
+      "id": "EM-06",
+      "scenario": "consent missing reject",
+      "expected": "CONSENT_REQUIRED; zero candidate writes."
+    },
+    {
+      "id": "EM-07",
+      "scenario": "consent version mismatch reject",
+      "expected": "CONSENT_VERSION_MISMATCH; zero candidate writes."
+    },
+    {
+      "id": "EM-08",
+      "scenario": "valid idempotency retry",
+      "expected": "Same result and record; no duplicate."
+    },
+    {
+      "id": "EM-09",
+      "scenario": "idempotency conflict",
+      "expected": "Same scope/key with different payload digest is rejected."
+    },
+    {
+      "id": "EM-10",
+      "scenario": "different actor same key",
+      "expected": "Isolated records and no collision."
+    },
+    {
+      "id": "EM-11",
+      "scenario": "different project same key",
+      "expected": "Isolated records and no collision."
+    },
+    {
+      "id": "EM-12",
+      "scenario": "invalid ACRDC payload",
+      "expected": "Schema error; zero writes."
+    },
+    {
+      "id": "EM-13",
+      "scenario": "server-owned field injection",
+      "expected": "Reject actorId, consentVerified, receivedAt and peers."
+    },
+    {
+      "id": "EM-14",
+      "scenario": "production read denied",
+      "expected": "Production role/client cannot read candidate."
+    },
+    {
+      "id": "EM-15",
+      "scenario": "actor cross-user read denied",
+      "expected": "Permission denied."
+    },
+    {
+      "id": "EM-16",
+      "scenario": "TEAM CHIU scoped read",
+      "expected": "Only approved shared-project minimum-field access after separate read authorization."
+    },
+    {
+      "id": "EM-17",
+      "scenario": "body region ANSWERED reject",
+      "expected": "ASDC-PHY-02 ANSWERED rejected while approved code count is zero."
+    },
+    {
+      "id": "EM-18",
+      "scenario": "support note privacy",
+      "expected": "No raw support note in log, idempotency or audit event."
+    },
+    {
+      "id": "EM-19",
+      "scenario": "feature gate OFF prevents canonical write",
+      "expected": "Legacy path unchanged; no candidate collections touched."
+    },
+    {
+      "id": "EM-20",
+      "scenario": "legacy behavior preserved",
+      "expected": "Same response and one checkins/{actor_day} record."
+    },
+    {
+      "id": "EM-21",
+      "scenario": "non-emulator project refusal",
+      "expected": "Coordinator fails closed even if canonicalWriteEnabled is true."
+    },
+    {
+      "id": "EM-22",
+      "scenario": "readiness/risk/prediction injection",
+      "expected": "All prohibited outcome fields rejected."
+    },
+    {
+      "id": "EM-23",
+      "scenario": "request above 64kb",
+      "expected": "Request rejected before handler; zero writes."
+    },
+    {
+      "id": "EM-24",
+      "scenario": "concurrent identical submission",
+      "expected": "One candidate result, deterministic duplicate response."
+    },
+    {
+      "id": "EM-25",
+      "scenario": "concurrent mutated submission",
+      "expected": "One wins; other returns idempotency conflict."
+    }
+  ],
+  "e2eTestPlan": [
+    {
+      "id": "E2E-01",
+      "scenario": "Actor auth",
+      "expected": "Only authenticated actor reaches Daily Check."
+    },
+    {
+      "id": "E2E-02",
+      "scenario": "membership",
+      "expected": "Unassigned project cannot submit."
+    },
+    {
+      "id": "E2E-03",
+      "scenario": "consent",
+      "expected": "Missing/stale consent routes to consent screen."
+    },
+    {
+      "id": "E2E-04",
+      "scenario": "Daily Check",
+      "expected": "Existing six-step flow remains usable."
+    },
+    {
+      "id": "E2E-05",
+      "scenario": "one submit",
+      "expected": "One legacy success and no canonical write when off."
+    },
+    {
+      "id": "E2E-06",
+      "scenario": "retry",
+      "expected": "Existing result returned; UI locks today."
+    },
+    {
+      "id": "E2E-07",
+      "scenario": "network interruption",
+      "expected": "Encrypted queue retains then retries without duplicate."
+    },
+    {
+      "id": "E2E-08",
+      "scenario": "invalid submission",
+      "expected": "Safe error, no completion state."
+    },
+    {
+      "id": "E2E-09",
+      "scenario": "canonical feature OFF",
+      "expected": "No canonical collection access and unchanged response."
+    },
+    {
+      "id": "E2E-10",
+      "scenario": "legacy flow unaffected",
+      "expected": "Snapshots and behavior match the pre-implementation baseline."
+    }
+  ],
+  "rollbackReconciliation": {
+    "operatorReviewedOnly": true,
+    "automaticDestructiveRollback": false,
+    "forbiddenActions": [
+      "delete canonical record",
+      "overwrite legacy record",
+      "infer missing response",
+      "rewrite actor identity"
+    ],
+    "candidateFiles": [
+      "functions/src/writePath/reconciliation.ts",
+      "functions/src/writePath/types.ts",
+      "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts"
+    ],
+    "states": [
+      "CONSISTENT",
+      "LEGACY_ONLY",
+      "CANDIDATE_ONLY",
+      "IDEMPOTENCY_CONFLICT",
+      "INDETERMINATE",
+      "PRIVACY_BLOCK"
+    ],
+    "procedure": "Disable server gates, preserve both records and privacy-safe hashes, classify discrepancy, require authorized operator decision, and record a non-destructive audit outcome."
+  },
+  "bodyRegionGate": {
+    "approvedRegionCodeCount": 0,
+    "bodyRegionAnsweredWrite": false,
+    "blockedQuestionId": "ASDC-PHY-02",
+    "answeredDisposition": "REJECT",
+    "otherCanonicalQuestionImplementationBlocked": false,
+    "reason": "ACRDC uses a closed empty region-code set; no invented code is allowed."
+  },
+  "supportImplementationDecision": {
+    "decision": "DEFER_TO_SEPARATE_IMPLEMENTATION",
+    "reason": "ACRDC separates SUPPORT_RESPONSE_DRAFT from CLIENT_SUBMISSION and marks staff processing as a separate server-owned contract. Support includes highly sensitive free text, notification/staff workflow, distinct retention and acknowledgement states; it must not share the Daily Check lifecycle without separate privacy, workflow and data-lifetime authorization.",
+    "privacy": "Highly sensitive support data and free text require isolated logging/redaction.",
+    "workflow": "Independent operational event, not a measurement response side effect.",
+    "notification": "No authorized notification contract exists in this step.",
+    "staffHandling": "Separate server-owned processing states and project-scoped access required.",
+    "dataLifetime": "Retention/deletion policy is not established for support notes."
+  },
+  "implementationAllowlistCandidate": {
+    "allowedFiles": [
+      "functions/src/routes/me.ts",
+      "functions/package.json",
+      "package.json"
+    ],
+    "allowedNewFiles": [
+      "functions/src/writePath/featureGates.ts",
+      "functions/src/writePath/serverAuthorityGate.ts",
+      "functions/src/writePath/canonicalValidator.ts",
+      "functions/src/writePath/canonicalIdempotency.ts",
+      "functions/src/writePath/canonicalWriteCoordinator.ts",
+      "functions/src/writePath/auditEvent.ts",
+      "functions/src/writePath/reconciliation.ts",
+      "functions/src/writePath/types.ts"
+    ],
+    "allowedFunctions": [
+      "POST /me/daily-check gated extension",
+      "server authority adapter",
+      "ACRDC validator",
+      "canonical five-element idempotency gate",
+      "emulator-only write coordinator",
+      "privacy-safe audit event builder",
+      "operator-reviewed reconciliation classifier"
+    ],
+    "allowedTestFiles": [
+      "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts",
+      "e2e/write-path/canonical-write-off.spec.ts"
+    ],
+    "allowedRulesFiles": [
+      "firestore.rules only under separate rulesChangeAuthorized approval"
+    ],
+    "prohibitedFiles": [
+      "shared/**",
+      "src/routes/me/checkin.tsx",
+      "src/services/checkinSubmission.ts",
+      "src/api/apiClient.ts",
+      "functions/src/index.ts",
+      "storage.rules",
+      "firebase.json",
+      ".firebaserc",
+      "src/firebase/**",
+      "all generated functions/lib/**",
+      "all existing tests"
+    ],
+    "runtimeFeatureDefault": {
+      "canonicalWriteEnabled": false,
+      "dualWriteEnabled": false,
+      "canonicalReadEnabled": false,
+      "productionCanonicalWriteEnabled": false
+    },
+    "firebaseEnvironment": "AUTH/FIRESTORE/FUNCTIONS EMULATOR ONLY; demo-* project id; production project hard refusal",
+    "dataPolicy": "Synthetic-only; no real actor or production data; no migration/backfill; no raw answers or support note in telemetry; no production reads or writes.",
+    "manifestImplementationAllowlistModified": false
+  },
+  "threatScenarios": [
+    {
+      "threatId": "T-01",
+      "attackSurface": "client actorId spoof",
+      "expectedDefense": "Ignore client identity; use verified uid.",
+      "currentDefense": "Client userId omitted from transport and server uses res.locals.uid.",
+      "implementationRequirement": "Canonical authority builder rejects all client identity fields.",
+      "testRequirement": "Inject actorId/authenticatedActorId and expect zero writes."
+    },
+    {
+      "threatId": "T-02",
+      "attackSurface": "project spoof",
+      "expectedDefense": "Verify requested project against server profile.",
+      "currentDefense": "productionIds membership check implemented.",
+      "implementationRequirement": "Carry verifiedProjectId only from authority gate.",
+      "testRequirement": "Nonmember project returns 403."
+    },
+    {
+      "threatId": "T-03",
+      "attackSurface": "role spoof",
+      "expectedDefense": "Use server profile/claims, never request body.",
+      "currentDefense": "requesterProfile role check implemented.",
+      "implementationRequirement": "Reject role field and require actor.",
+      "testRequirement": "Client role actor with server staff role is rejected."
+    },
+    {
+      "threatId": "T-04",
+      "attackSurface": "consent spoof",
+      "expectedDefense": "Read server consent record.",
+      "currentDefense": "Versioned consent document validated.",
+      "implementationRequirement": "Reject consentVerified/client consent fields.",
+      "testRequirement": "Injected consent with no record is rejected."
+    },
+    {
+      "threatId": "T-05",
+      "attackSurface": "consent stale version",
+      "expectedDefense": "Exact required version pin.",
+      "currentDefense": "REQUIRED_SERVICE_CONSENT_VERSION v1 check.",
+      "implementationRequirement": "Record verified server consent version.",
+      "testRequirement": "Stale version returns mismatch and no writes."
+    },
+    {
+      "threatId": "T-06",
+      "attackSurface": "idempotency replay",
+      "expectedDefense": "Five-element scope and stored digest/result.",
+      "currentDefense": "Actor/day duplicate exists only for legacy.",
+      "implementationRequirement": "Atomic idempotency record and same-result replay.",
+      "testRequirement": "Repeated identical request creates once."
+    },
+    {
+      "threatId": "T-07",
+      "attackSurface": "idempotency key collision",
+      "expectedDefense": "Scope key by actor/project/day/version/key.",
+      "currentDefense": "Canonical key NOT_FOUND.",
+      "implementationRequirement": "SHA-256 scoped key plus full-scope verification.",
+      "testRequirement": "Same key across actor/project remains isolated."
+    },
+    {
+      "threatId": "T-08",
+      "attackSurface": "payload mutation after retry",
+      "expectedDefense": "Compare canonical payload digest.",
+      "currentDefense": "Legacy existing response ignores mutation.",
+      "implementationRequirement": "Return conflict without write.",
+      "testRequirement": "Same scope/key changed response is rejected."
+    },
+    {
+      "threatId": "T-09",
+      "attackSurface": "canonical flag client manipulation",
+      "expectedDefense": "No client-readable/writable switch controls server gate.",
+      "currentDefense": "Canonical flags do not exist.",
+      "implementationRequirement": "Server module only; ignore request flags.",
+      "testRequirement": "All flag fields in payload are rejected."
+    },
+    {
+      "threatId": "T-10",
+      "attackSurface": "production read attempt",
+      "expectedDefense": "productionReadable=false and default deny.",
+      "currentDefense": "Candidate collection absent/default denied.",
+      "implementationRequirement": "No production role path or export.",
+      "testRequirement": "Production-context read denied."
+    },
+    {
+      "threatId": "T-11",
+      "attackSurface": "cross-actor read",
+      "expectedDefense": "Own actor or server-scoped access only.",
+      "currentDefense": "Legacy checkin rule checks resource userId.",
+      "implementationRequirement": "Candidate rule/endpoint binds verified uid.",
+      "testRequirement": "Actor A cannot read actor B."
+    },
+    {
+      "threatId": "T-12",
+      "attackSurface": "staff outside project",
+      "expectedDefense": "Approved TEAM CHIU plus shared project.",
+      "currentDefense": "Legacy staff endpoints are project scoped; candidate absent.",
+      "implementationRequirement": "Minimum-field view and membership check.",
+      "testRequirement": "Outside-project staff denied."
+    },
+    {
+      "threatId": "T-13",
+      "attackSurface": "raw support-note log",
+      "expectedDefense": "No raw sensitive free text in logs/audits.",
+      "currentDefense": "Support runtime not implemented.",
+      "implementationRequirement": "Allow privacy-safe code/digest only; support deferred.",
+      "testRequirement": "Capture logs and assert note absent."
+    },
+    {
+      "threatId": "T-14",
+      "attackSurface": "body-region arbitrary code",
+      "expectedDefense": "Closed approved dictionary.",
+      "currentDefense": "ACRDC makes ANSWERED impossible with zero codes.",
+      "implementationRequirement": "Explicit reject ASDC-PHY-02 ANSWERED.",
+      "testRequirement": "Arbitrary region code rejected."
+    },
+    {
+      "threatId": "T-15",
+      "attackSurface": "legacy composite injection",
+      "expectedDefense": "additionalProperties=false and prohibited outcomes.",
+      "currentDefense": "Legacy endpoint only normalizes answers.",
+      "implementationRequirement": "Canonical validator rejects metrics/composite.",
+      "testRequirement": "metrics.readiness injection rejected."
+    },
+    {
+      "threatId": "T-16",
+      "attackSurface": "readiness injection",
+      "expectedDefense": "Prohibited outcome field list.",
+      "currentDefense": "ACRDC prohibits readiness.",
+      "implementationRequirement": "Validate before any idempotency/write side effect.",
+      "testRequirement": "readiness field rejected."
+    },
+    {
+      "threatId": "T-17",
+      "attackSurface": "risk injection",
+      "expectedDefense": "Prohibited outcome field list.",
+      "currentDefense": "ACRDC prohibits risk/riskScore.",
+      "implementationRequirement": "Reject nested and top-level risk aliases.",
+      "testRequirement": "risk injection rejected."
+    },
+    {
+      "threatId": "T-18",
+      "attackSurface": "prediction injection",
+      "expectedDefense": "Prohibited outcome/clinical fields.",
+      "currentDefense": "ACRDC prohibits prediction/forecast.",
+      "implementationRequirement": "Reject and never log payload.",
+      "testRequirement": "prediction injection rejected."
+    },
+    {
+      "threatId": "T-19",
+      "attackSurface": "schema version drift",
+      "expectedDefense": "Frozen hashes and exact contract/version pins.",
+      "currentDefense": "Review scripts pin AMR/ACRDC/AQD/ARRA/Shadow/AWMD.",
+      "implementationRequirement": "Fail startup/test on pin mismatch.",
+      "testRequirement": "Mutated version fixture fails before write."
+    },
+    {
+      "threatId": "T-20",
+      "attackSurface": "feature gate accidentally on",
+      "expectedDefense": "Multiple false gates plus emulator/project hard guard.",
+      "currentDefense": "No canonical runtime exists.",
+      "implementationRequirement": "Require explicit emulator flag and demo-* project; production flag remains false.",
+      "testRequirement": "True canonical flag without emulator context fails closed."
+    },
+    {
+      "threatId": "T-21",
+      "attackSurface": "App Check bypass",
+      "expectedDefense": "Mandatory App Check for any separately authorized candidate.",
+      "currentDefense": "PARTIAL; environment-controlled.",
+      "implementationRequirement": "Candidate refuses when verified App Check context is absent.",
+      "testRequirement": "Missing/invalid App Check rejected."
+    },
+    {
+      "threatId": "T-22",
+      "attackSurface": "oversized or deeply shaped payload",
+      "expectedDefense": "64kb transport limit plus exact schema/depth bounds.",
+      "currentDefense": "64kb implemented; exact top-level shape partial.",
+      "implementationRequirement": "ACRDC validation with additionalProperties=false.",
+      "testRequirement": "Oversize and extra property cases rejected."
+    },
+    {
+      "threatId": "T-23",
+      "attackSurface": "concurrent submission race",
+      "expectedDefense": "Single Firestore transaction across idempotency and candidate record.",
+      "currentDefense": "Legacy actor/day transaction implemented.",
+      "implementationRequirement": "Atomic canonical idempotency/write transaction.",
+      "testRequirement": "Concurrent identical and mutated pairs."
+    },
+    {
+      "threatId": "T-24",
+      "attackSurface": "audit identity or answer leakage",
+      "expectedDefense": "Codes, version and nonreversible operational hashes only.",
+      "currentDefense": "Existing error log omits bodies; candidate audit absent.",
+      "implementationRequirement": "Explicit audit allowlist and redaction tests.",
+      "testRequirement": "Assert names, email, token, answers, region and note absent."
+    }
+  ],
+  "threatModel": {
+    "scope": "Future emulator-only canonical write candidate attached to the existing Daily Check endpoint.",
+    "assumptions": [
+      "Attackers may control all client payload fields and retry timing.",
+      "Firebase Auth token verification remains a trusted external control.",
+      "Functions Admin SDK bypasses Firestore Rules.",
+      "No real or production data is used in the candidate."
+    ],
+    "assets": [
+      "actor identity and membership",
+      "service consent evidence",
+      "highly sensitive self-report responses",
+      "idempotency integrity",
+      "legacy write availability",
+      "audit confidentiality"
+    ],
+    "trustBoundaries": [
+      "browser to HTTPS Functions",
+      "ID token/App Check to middleware",
+      "server profile/consent reads to authority gate",
+      "validated contract to coordinator",
+      "Admin SDK to emulator store",
+      "server response to browser"
+    ],
+    "priorityRisks": [
+      {
+        "priority": "P0",
+        "risk": "Production-environment escape",
+        "likelihood": "LOW",
+        "impact": "CRITICAL",
+        "requiredControl": "Require emulator host plus demo-* project guard independent of feature flags."
+      },
+      {
+        "priority": "P0",
+        "risk": "Authorization or consent bypass",
+        "likelihood": "MEDIUM",
+        "impact": "CRITICAL",
+        "requiredControl": "Server-derived identity, role, approval, membership and consent before validation or write."
+      },
+      {
+        "priority": "P1",
+        "risk": "Idempotency replay with mutated payload",
+        "likelihood": "MEDIUM",
+        "impact": "HIGH",
+        "requiredControl": "Atomic five-element scope and canonical payload digest conflict."
+      },
+      {
+        "priority": "P1",
+        "risk": "Highly sensitive answer or support-note leakage",
+        "likelihood": "MEDIUM",
+        "impact": "HIGH",
+        "requiredControl": "Audit allowlist, no raw payload logging, redaction assertions."
+      },
+      {
+        "priority": "P1",
+        "risk": "Partial-write ambiguity and destructive reconciliation",
+        "likelihood": "MEDIUM",
+        "impact": "HIGH",
+        "requiredControl": "Legacy remains authoritative; preserve evidence and require operator-reviewed reconciliation."
+      }
+    ],
+    "riskSummary": "Highest risks are authorization bypass, production-environment escape, idempotency mutation, sensitive logging, and partial-write ambiguity. All require fail-closed gates and synthetic emulator evidence before implementation authorization."
+  },
+  "implementationPreconditions": [
+    "Separate Product Owner implementation authorization",
+    "Exact candidate allowlist approved",
+    "App Check enforcement decision resolved",
+    "Emulator-only project hard guard specified and tested",
+    "ACRDC validator implementation and drift pin",
+    "Canonical five-element idempotency transaction tests",
+    "Rules or server-read decision separately approved",
+    "At least 25 emulator scenarios passing",
+    "Default-off E2E evidence",
+    "Operator reconciliation ownership/runbook",
+    "Support remains deferred",
+    "Body-region ANSWERED remains blocked",
+    "No frozen/runtime diff",
+    "No production data/access/deploy/migration/backfill"
+  ],
+  "limitations": [
+    "Review proves repository traceability, not implementation safety.",
+    "No runtime, Functions, endpoint, Rules, Firebase configuration or frozen source was changed.",
+    "No Firestore data was read or written.",
+    "No emulator or browser E2E was run.",
+    "App Check enforcement remains environment-dependent.",
+    "Canonical validator, idempotency store, coordinator, audit and reconciliation are not implemented.",
+    "Direct actor/TEAM CHIU candidate reads need separate design and Rules or endpoint authorization.",
+    "Support processing and retention remain outside the first candidate.",
+    "Body-region ANSWERED is blocked.",
+    "Production write, migration, deployment and backfill remain unauthorized."
+  ],
+  "finalGate": {
+    "result": "STEP 2E IMPLEMENTATION AUTHORIZATION REVIEW PASS",
+    "eligibility": "ELIGIBLE FOR EMULATOR-ONLY WRITE IMPLEMENTATION AUTHORIZATION",
+    "productionWriteAuthorization": "NOT ACTIVE",
+    "migrationAuthorization": "NOT ACTIVE"
+  }
+}
