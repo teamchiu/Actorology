@@ -1,0 +1,22 @@
+{
+  "fixtureId": "sleep-quality-default-ambiguous",
+  "syntheticOnly": true,
+  "description": "default value provenance ambiguous",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3,
+    "sleepQuality": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

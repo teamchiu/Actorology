@@ -1,0 +1,22 @@
+{
+  "fixtureId": "custom-focus-area-blocked",
+  "syntheticOnly": true,
+  "description": "custom free text cannot create body event",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "Other",
+    "sceneDemand": 3,
+    "customFocusArea": "synthetic region"
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

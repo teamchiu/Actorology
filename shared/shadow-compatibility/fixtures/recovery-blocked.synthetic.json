@@ -1,0 +1,21 @@
+{
+  "fixtureId": "recovery-blocked",
+  "syntheticOnly": true,
+  "description": "perceivedRecovery mapping blocked",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 5,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

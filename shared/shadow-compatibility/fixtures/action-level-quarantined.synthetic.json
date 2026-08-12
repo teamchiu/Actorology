@@ -1,0 +1,22 @@
+{
+  "fixtureId": "action-level-quarantined",
+  "syntheticOnly": true,
+  "description": "legacy action level remains legacy-only",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3,
+    "metrics.actionLevel": "MODERATE"
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}
