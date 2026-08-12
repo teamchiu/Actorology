@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2F_EMULATOR_ACCEPTANCE_AUDIT_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2F ACCEPTANCE AUDIT
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-016_v1.0.0_Step-2F-Emulator-Write-Acceptance-Audit.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create audit branch;
+3. pin current Step 2F implementation hashes;
+4. inspect implementation read-only;
+5. rerun emulator integration;
+6. rerun unit, lint and builds;
+7. audit production-escape defenses;
+8. audit idempotency and authority boundaries;
+9. verify zero unauthorized functional diff;
+10. publish acceptance audit report.
+
+No functional correction is authorized.
+
 <!-- ACTORLOGY_STEP_2F_ACCEPTANCE_CORRECTION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2F ACCEPTANCE CORRECTION
