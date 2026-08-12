@@ -256,6 +256,16 @@
       "sha256": "49194c10bdd34bb89cff8440af6a1a4d4c2d3237968f0fc7189e632688d96ceb"
     },
     {
+      "document_id": "HUMAN-APPROVAL-010",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-010_v1.0.0_Step-2B-Questionnaire-Exporter-Drift-Correction.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "ebcdc59cfb663d54a7c928fa18f725e4dbebd0869af1c936e56adb9b0b24025f"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -353,7 +363,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "10e4466229af98a8a0ca969f554c9819888e92ac23f58be65ae8300cbe378bde"
+      "sha256": "3a5df95d53f19f9a2b2fbea39cc3ab96e7f5e7d105e371b6260b304603abd116"
     },
     {
       "document_id": "AQD-SECTION-ORDER",
@@ -373,7 +383,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8d02909e5ebcff67e1eb5fc0a03100a71577c01696c5601b6739b4852bf7c93a"
+      "sha256": "bbcf0ca43832833b1af62db0ffb7fc8ff49de362482045be8523321d9ef60af1"
     },
     {
       "document_id": "AQD-SYNTHETIC-SCENARIOS",
@@ -573,7 +583,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "b84aca889cece6229df3e11ce560deb7db90ff5369b6c3bd330ac6956ba275fc"
+      "sha256": "2cdc05ab21155922713e8434e0a25cb52350f468734842ddf26e2481db344b50"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -673,7 +683,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "385e78a0da7e91fed56e560f587333619a28d95d8dd8fdcd6ea4317da500bb39"
+      "sha256": "a31c396a3da5d3ebf9a2d3bc64f86661243f27986af180b8a7c807fc519c210f"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
