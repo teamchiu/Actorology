@@ -1,3 +1,27 @@
+<!-- ACTORLOGY_STEP_2F_ACCEPTANCE_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2F ACCEPTANCE CORRECTION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-015_v1.0.0_Step-2F-Acceptance-Gate-Correction.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create local correction branch;
+3. prove smoke-test staleness against baseline;
+4. correct only the stale test expectation;
+5. preserve Step 2E drift validator unchanged;
+6. add Step 2F approved-scope validator;
+7. rerun unit and emulator integration tests;
+8. verify frozen/runtime/rules boundaries;
+9. reconcile Manifest;
+10. create local correction commits;
+11. issue Step 2F final acceptance gate.
+
+Production Write and Migration remain prohibited.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_CANONICAL_WRITE_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2F

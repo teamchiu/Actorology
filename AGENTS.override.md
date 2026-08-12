@@ -1,3 +1,22 @@
+<!-- ACTORLOGY_STEP_2F_ACCEPTANCE_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F ACCEPTANCE CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-015_v1.0.0_Step-2F-Acceptance-Gate-Correction.md`
+
+Authorized work is limited to:
+
+- correcting one proven-stale UI smoke test without changing UI;
+- adding a Step 2F approved-runtime-diff scope validator;
+- reconciling Step 2F documentation, tests and Manifest.
+
+The Step 2E review-only drift validator must remain frozen.
+
+Canonical Write behavior, Runtime implementation, Rules, Firebase,
+Migration and Production access must not be expanded or changed.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_CANONICAL_WRITE_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F

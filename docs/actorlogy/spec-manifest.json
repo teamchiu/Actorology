@@ -306,6 +306,16 @@
       "sha256": "0038b15cb054c631e528c0af286077cc860e240c90ab4fe4fe18c4e83de7b3e2"
     },
     {
+      "document_id": "HUMAN-APPROVAL-015",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-015_v1.0.0_Step-2F-Acceptance-Gate-Correction.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "6a4177d0f1c13c0878eed53fef240d036928b20811c551a6f071b4648ae44458"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -623,7 +633,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "a00541ff822c0c5aa0cb93280296dbdb17978effd12421e798c40bbebe04980b"
+      "sha256": "9bcfc2c2a18f822da84caad17a90da63491a1ab75d9e70f0f4771cc9f732c514"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -723,7 +733,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "d0d937676062b79e95ab38f7aceda1f35485ffdbcd86286cfbfaca721bcd1daa"
+      "sha256": "1e9716194fce64c87c894adee5071904098a51a5840e3be7e33d51d1b8e543b6"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
