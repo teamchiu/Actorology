@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "designId": "AWMD-001",
+    "designVersion": "AWMD-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "runtimeContractVersion": "ACRDC-0.1-DRAFT",
+    "questionnaireDefinitionVersion": "AQD-0.1-DRAFT",
+    "readAdapterVersion": "ARRA-0.1-DRAFT",
+    "shadowCompatibilityVersion": "ASCG-0.1-DRAFT",
+    "status": "DEVELOPMENT_MIGRATION_DESIGN_DRAFT",
+    "currentState": "DESIGN_ONLY",
+    "runtimeDualReadAuthorized": false,
+    "runtimeDualWriteAuthorized": false,
+    "canonicalWriteAuthorized": false,
+    "legacyWriteDisableAuthorized": false,
+    "backfillAuthorized": false,
+    "migrationExecutionAuthorized": false,
+    "rollbackExecutionAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "productionDataAccessAuthorized": false
+  },
+  "frozenSources": {
+    "AMR": {"path":"shared/measurement-registry/master-registry.json","sha256":"e6746dc3530a8d13574f1b5a98c893de08618cf3577d077b774e55a79501cbfa"},
+    "ACRDC": {"path":"shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json","sha256":"89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581"},
+    "AQD": {"path":"shared/questionnaire-definition/questionnaire-definition.v0.1.json","sha256":"7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193"},
+    "ARRA": {"path":"shared/runtime-read-adapter/runtime-read-adapter.v0.1.json","sha256":"585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8"},
+    "SHADOW": {"path":"shared/shadow-compatibility/shadow-compatibility.v0.1.json","sha256":"b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a"}
+  },
+  "governance": {
+    "implementationAllowlistChangeAuthorized": false,
+    "implementationAllowlistSha256": "dc701c7276711c039313bff23ca948ac0230186c312d72e8927a913421aa92c5"
+  },
+  "migrationPhaseModel": [
+    {"phaseId":"LEGACY_ONLY","description":"Existing legacy runtime remains the only active write authority.","entryCriteria":["existing runtime unchanged"],"exitCriteria":["separate implementation authorization"],"rollbackTarget":"LEGACY_ONLY","authorizationRequired":"PRODUCT_OWNER_EXPLICIT","currentlyAuthorized":false},
+    {"phaseId":"SHADOW_COMPARE","description":"Compare synthetic candidates without reads or writes.","entryCriteria":["synthetic harness approved"],"exitCriteria":["compatibility blockers documented"],"rollbackTarget":"LEGACY_ONLY","authorizationRequired":"PRODUCT_OWNER_EXPLICIT","currentlyAuthorized":false},
+    {"phaseId":"DUAL_WRITE_CANDIDATE","description":"Future coordinated canonical and compatibility write design candidate.","entryCriteria":["all cutover entry criteria satisfied"],"exitCriteria":["trial evidence and reconciliation complete"],"rollbackTarget":"LEGACY_ONLY","authorizationRequired":"SEPARATE_WRITE_PATH_AUTHORIZATION","currentlyAuthorized":false},
+    {"phaseId":"CANONICAL_PRIMARY_CANDIDATE","description":"Future canonical source-of-truth candidate.","entryCriteria":["dual-write trial exit criteria satisfied"],"exitCriteria":["legacy retirement criteria satisfied"],"rollbackTarget":"DUAL_WRITE_CANDIDATE","authorizationRequired":"SEPARATE_CUTOVER_AUTHORIZATION","currentlyAuthorized":false},
+    {"phaseId":"LEGACY_RETIREMENT_CANDIDATE","description":"Final future legacy write-disable candidate.","entryCriteria":["legacy retirement criteria satisfied"],"exitCriteria":["explicit retirement approval"],"rollbackTarget":"CANONICAL_PRIMARY_CANDIDATE","authorizationRequired":"SEPARATE_RETIREMENT_AUTHORIZATION","currentlyAuthorized":false}
+  ],
+  "mappingDispositions": [
+    {"legacyField":"fatigue","canonicalField":"fatigue_current","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"MANUAL_REVIEW_REQUIRED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"AMR MIGRATE_WITH_REVIEW; scale equivalence is unvalidated.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NO_AUTOMATIC_SCALE_CONVERSION","rollbackImplication":"preserve legacy raw value"},
+    {"legacyField":"mentalTension","canonicalField":"shooting_related_burden","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"AMR DO_NOT_MIGRATE; constructs differ.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"retain legacy only"},
+    {"legacyField":"sceneDemand","canonicalField":"perceived_production_load","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"AMR DO_NOT_MIGRATE; recall period and scale differ.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"retain legacy only"},
+    {"legacyField":"perceivedRecovery","canonicalField":"global_condition_anchor","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"AMR DO_NOT_MIGRATE; recovery is not global condition.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"retain legacy only"},
+    {"legacyField":"energyLevel","canonicalField":"global_condition_anchor","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"AMR DO_NOT_MIGRATE; energy is not global condition.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"retain legacy only"},
+    {"legacyField":"focusArea","canonicalField":"body_region_events","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"KEEP_AND_WRAP remains blocked while approved ABR code count is zero.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE_UNTIL_VERSIONED_ABR_APPROVAL","rollbackImplication":"preserve legacy text"},
+    {"legacyField":"customFocusArea","canonicalField":"body_region_events","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Free text cannot invent region code or event structure.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"preserve legacy text"},
+    {"legacyField":"sleepDuration","canonicalField":"sleep_duration_min","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy unit and default provenance are ambiguous.","missingnessPolicy":"NO_INFERENCE","conversionRule":"NONE","rollbackImplication":"retain legacy only"},
+    {"legacyField":"sleepQuality","canonicalField":"sleep_quality","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"MANUAL_REVIEW_REQUIRED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Range appears compatible but observed/default provenance is unknown.","missingnessPolicy":"NO_INFERENCE","conversionRule":"RECORD_PROVENANCE_REVIEW_REQUIRED","rollbackImplication":"preserve legacy raw value"},
+    {"legacyField":"muscleSoreness","canonicalField":"physical_discomfort_current","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"MANUAL_REVIEW_REQUIRED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Soreness is narrower than current discomfort.","missingnessPolicy":"NO_INFERENCE","conversionRule":"SEMANTIC_REVIEW_REQUIRED","rollbackImplication":"preserve legacy raw value"},
+    {"legacyField":"discomfortIntensity","canonicalField":"physical_discomfort_current","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"MANUAL_REVIEW_REQUIRED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Scale and provenance equivalence are unproven.","missingnessPolicy":"NO_INFERENCE","conversionRule":"SEMANTIC_REVIEW_REQUIRED","rollbackImplication":"preserve legacy raw value"},
+    {"legacyField":"userId","canonicalField":"authenticatedActorId","shadowClassification":"BLOCKED_UNSAFE_MAPPING","mappingDisposition":"BLOCKED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Canonical identity must be derived from server authentication.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"SERVER_DERIVATION_ONLY","rollbackImplication":"reject client authority"},
+    {"legacyField":"productionId","canonicalField":"verifiedProjectId","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"EXPLICIT_MAPPING_CANDIDATE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Client claim requires server membership verification.","missingnessPolicy":"REQUIRED_SERVER_VERIFICATION","conversionRule":"SERVER_VERIFIED_MAPPING_ONLY","rollbackImplication":"reject unverified project"},
+    {"legacyField":"date","canonicalField":"productionDayKey","shadowClassification":"SEMANTIC_REVIEW_REQUIRED","mappingDisposition":"MANUAL_REVIEW_REQUIRED","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Server local date and production day policy may differ.","missingnessPolicy":"NO_INFERENCE","conversionRule":"VERSIONED_DAY_RESOLUTION_REQUIRED","rollbackImplication":"retain original date evidence"},
+    {"legacyField":"createdAt","canonicalField":"receivedAt","shadowClassification":"STRUCTURALLY_COMPATIBLE","mappingDisposition":"EXPLICIT_MAPPING_CANDIDATE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Both are server timestamps; semantics require explicit review.","missingnessPolicy":"SERVER_REQUIRED","conversionRule":"SERVER_TIMESTAMP_MAPPING_ONLY","rollbackImplication":"retain original server timestamp"},
+    {"legacyField":"consentRecord","canonicalField":"serviceConsentVerified","shadowClassification":"STRUCTURALLY_COMPATIBLE","mappingDisposition":"EXPLICIT_MAPPING_CANDIDATE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Consent must be re-verified and evidence retained.","missingnessPolicy":"REJECT_IF_UNVERIFIED","conversionRule":"SERVER_REVERIFICATION_ONLY","rollbackImplication":"reject write candidate"},
+    {"legacyField":"metrics.readiness","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy composite has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":"metrics.sceneRisk","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy risk has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":"metrics.actionLevel","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy classification has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":"metrics.sceneStrain","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy composite has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":"metrics.status","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy status has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":"metrics.color","canonicalField":null,"shadowClassification":"LEGACY_ONLY","mappingDisposition":"DEPRECATE_NO_MIGRATION","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy color band has no canonical target.","missingnessPolicy":"NOT_APPLICABLE","conversionRule":"NONE","rollbackImplication":"quarantine legacy field"},
+    {"legacyField":null,"canonicalField":"support_request_status","shadowClassification":"CANONICAL_ONLY","mappingDisposition":"CANONICAL_NEW_CAPTURE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"No exact legacy support response; absence must not imply NO.","missingnessPolicy":"EXPLICIT_ANSWERED_OR_MISSING_ONLY","conversionRule":"NEW_CAPTURE_AFTER_SEPARATE_AUTHORIZATION","rollbackImplication":"no historical synthesis"},
+    {"legacyField":null,"canonicalField":"preferred_support_timing","shadowClassification":"CANONICAL_ONLY","mappingDisposition":"CANONICAL_NEW_CAPTURE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"No legacy timing response.","missingnessPolicy":"EXPLICIT_ANSWERED_OR_MISSING_ONLY","conversionRule":"NEW_CAPTURE_AFTER_SEPARATE_AUTHORIZATION","rollbackImplication":"no historical synthesis"},
+    {"legacyField":null,"canonicalField":"support_request_note","shadowClassification":"CANONICAL_ONLY","mappingDisposition":"CANONICAL_NEW_CAPTURE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"No exact legacy support note.","missingnessPolicy":"EXPLICIT_ANSWERED_OR_MISSING_ONLY","conversionRule":"NEW_CAPTURE_AFTER_SEPARATE_AUTHORIZATION","rollbackImplication":"no historical synthesis"},
+    {"legacyField":null,"canonicalField":"idempotencyKey","shadowClassification":"CANONICAL_ONLY","mappingDisposition":"CANONICAL_NEW_CAPTURE","automaticMigrationAuthorized":false,"historicalBackfillAuthorized":false,"newCaptureAuthorized":false,"reason":"Legacy scope cannot reconstruct an explicit key.","missingnessPolicy":"CANONICAL_REQUIRED","conversionRule":"NEW_CLIENT_KEY_AFTER_SEPARATE_AUTHORIZATION","rollbackImplication":"legacy fallback cannot claim canonical equivalence"}
+  ],
+  "historicalBackfillPolicy": {
+    "historicalBackfillAuthorized": false,
+    "neverInferFrom": ["undefined","null","empty string","omitted","default","false","0"],
+    "zeroPolicy": "A zero may be a valid canonical answer only with separately proven question and provenance; current backfill remains unauthorized.",
+    "unknownAbsencePolicy": "DO_NOT_CREATE_MISSING_CODE"
+  },
+  "futureWriteArchitecture": [
+    {"boundary":"Actor Client","input":"canonical client submission candidate","authority":"UNTRUSTED_INPUT","validation":"transport shape only","failureMode":"CANONICAL_VALIDATION_FAILED","auditEvent":"INGRESS_REJECTED","rollbackImplication":"none; no write"},
+    {"boundary":"Existing Auth","input":"auth context","authority":"IDENTITY_SOURCE","validation":"authenticated principal","failureMode":"AUTHENTICATION_NOT_VERIFIED","auditEvent":"AUTH_GATE_REJECTED","rollbackImplication":"none; no write"},
+    {"boundary":"Server Authority Verification","input":"auth, role, approval, project, consent evidence","authority":"SERVER_ONLY","validation":"all verification gates true","failureMode":"WRITE_REJECTED_BY_AUTHORITY_GATE","auditEvent":"AUTHORITY_GATE_RESULT","rollbackImplication":"none; no write"},
+    {"boundary":"Canonical Request Validation","input":"untrusted client payload plus server context","authority":"ACRDC_PINNED_VALIDATOR","validation":"version, pair, union, additional properties","failureMode":"CANONICAL_VALIDATION_FAILED","auditEvent":"VALIDATION_RESULT","rollbackImplication":"none; no write"},
+    {"boundary":"Idempotency Gate","input":"five-element scope and payload digest","authority":"SERVER_ONLY","validation":"same-key behavior","failureMode":"IDEMPOTENCY_CONFLICT","auditEvent":"IDEMPOTENCY_OUTCOME","rollbackImplication":"prevent duplicate or conflicting write"},
+    {"boundary":"Future Write Coordinator","input":"verified canonical candidate","authority":"NOT_AUTHORIZED","validation":"phase and execution authorization","failureMode":"IMPLEMENTATION_NOT_AUTHORIZED","auditEvent":"COORDINATOR_BLOCKED","rollbackImplication":"remain legacy-only"},
+    {"boundary":"Canonical Store","input":"server record candidate","authority":"FUTURE_NOT_AUTHORIZED","validation":"server-owned record contract","failureMode":"CANONICAL_WRITE_FAILED","auditEvent":"CANONICAL_WRITE_RESULT","rollbackImplication":"design-specific reconciliation"},
+    {"boundary":"Optional Legacy Compatibility Write","input":"approved compatibility projection only","authority":"FUTURE_NOT_AUTHORIZED","validation":"no unsafe mapping or composite","failureMode":"LEGACY_COMPATIBILITY_FAILED","auditEvent":"LEGACY_WRITE_RESULT","rollbackImplication":"compensation or legacy-only fallback per matrix"}
+  ],
+  "serverAuthorityGate": {
+    "required": ["authenticationVerified","actorRoleVerified","approvalStatusVerified","projectMembershipVerified","serviceConsentVerified","serviceConsentVersion","verificationPerformedAt"],
+    "failureResult": "WRITE_REJECTED_BY_AUTHORITY_GATE",
+    "clientForbiddenAuthority": ["actorId","role","membershipVerified","consentVerified","receivedAt","serverTimestamp","verifiedProjectId","staffState"],
+    "clientAuthorityAccepted": [],
+    "serverDerived": ["authenticatedActorId","verifiedProjectId","membership","consent","receivedAt","verificationEvidence"]
+  },
+  "idempotencyDesign": {
+    "scope": ["authenticatedActorId","verifiedProjectId","productionDayKey","questionnaireVersion","idempotencyKey"],
+    "behaviors": [
+      {"case":"same scope + same key + same payload","outcome":"SAME_LOGICAL_SUBMISSION","writeBehavior":"return prior result; no duplicate write"},
+      {"case":"same scope + same key + different payload","outcome":"IDEMPOTENCY_CONFLICT","writeBehavior":"reject"},
+      {"case":"different actor + same key","outcome":"INDEPENDENT_SCOPE","writeBehavior":"independent after authority verification"},
+      {"case":"different project + same key","outcome":"INDEPENDENT_SCOPE","writeBehavior":"independent after authority verification"},
+      {"case":"retry","outcome":"REPLAY_PRIOR_OUTCOME","writeBehavior":"no duplicate write"},
+      {"case":"replacement","outcome":"NOT_AUTHORIZED","writeBehavior":"reject"},
+      {"case":"revision","outcome":"NOT_AUTHORIZED","writeBehavior":"reject"}
+    ],
+    "storeImplementationAuthorized": false
+  },
+  "dualWriteDesign": [
+    {"case":"canonical success / legacy success","clientResult":"SUCCESS","canonicalState":"COMMITTED_CANDIDATE","legacyState":"COMMITTED","retryAllowed":false,"compensationRequired":false,"auditRequired":true,"migrationSafetyClassification":"CONSISTENT"},
+    {"case":"canonical success / legacy failure","clientResult":"PARTIAL_FAILURE","canonicalState":"COMMITTED_CANDIDATE","legacyState":"FAILED","retryAllowed":true,"compensationRequired":true,"auditRequired":true,"migrationSafetyClassification":"UNSAFE_PARTIAL"},
+    {"case":"canonical failure / legacy success","clientResult":"PARTIAL_FAILURE","canonicalState":"FAILED","legacyState":"COMMITTED","retryAllowed":true,"compensationRequired":true,"auditRequired":true,"migrationSafetyClassification":"UNSAFE_PARTIAL"},
+    {"case":"canonical failure / legacy failure","clientResult":"FAILURE","canonicalState":"FAILED","legacyState":"FAILED","retryAllowed":true,"compensationRequired":false,"auditRequired":true,"migrationSafetyClassification":"NO_COMMIT"},
+    {"case":"timeout","clientResult":"INDETERMINATE","canonicalState":"UNKNOWN","legacyState":"UNKNOWN","retryAllowed":true,"compensationRequired":true,"auditRequired":true,"migrationSafetyClassification":"RECONCILIATION_REQUIRED"},
+    {"case":"retry","clientResult":"PRIOR_OR_RETRY_RESULT","canonicalState":"IDEMPOTENCY_GATED","legacyState":"IDEMPOTENCY_GATED","retryAllowed":true,"compensationRequired":false,"auditRequired":true,"migrationSafetyClassification":"DUPLICATE_PROTECTED"},
+    {"case":"duplicate","clientResult":"PRIOR_RESULT","canonicalState":"UNCHANGED","legacyState":"UNCHANGED","retryAllowed":false,"compensationRequired":false,"auditRequired":true,"migrationSafetyClassification":"DUPLICATE_SUPPRESSED"},
+    {"case":"authority verification failure","clientResult":"REJECTED","canonicalState":"NOT_ATTEMPTED","legacyState":"NOT_ATTEMPTED","retryAllowed":false,"compensationRequired":false,"auditRequired":true,"migrationSafetyClassification":"AUTHORITY_BLOCKED"}
+  ],
+  "sourceOfTruthPolicy": {
+    "currentAuthority":"LEGACY_RUNTIME_UNCHANGED",
+    "futureCanonicalAuthority":"NOT_AUTHORIZED",
+    "candidates":["LEGACY_REMAINS_PRIMARY_DURING_TRIAL","CANONICAL_PRIMARY_AFTER_RECONCILIATION"],
+    "recommendation":"Keep legacy authoritative through any separately authorized trial; canonical promotion requires reconciled evidence and explicit cutover approval.",
+    "authorityTransitionInThisStep":false
+  },
+  "atomicityAndCompensation": {
+    "singleTransaction":"Possible only if both records share one Firestore database and transaction limits; current endpoint/document design is legacy-specific and no canonical collection exists.",
+    "batchedWrite":"May provide atomic commit without reads, but cannot replace authority, consent, idempotency or validation gates.",
+    "separateCompatibilityWrite":"Creates partial-failure risk and requires durable reconciliation design.",
+    "retryQueue":"Candidate only; requires privacy-safe payload handling, idempotency and operator runbook.",
+    "compensatingAction":"Never delete or rewrite submitted records automatically; mark reconciliation state and require authorized operator workflow.",
+    "implementationAuthorized":false
+  },
+  "bodyRegionGate": {"approvedRegionCodeCount":0,"bodyRegionCanonicalWriteAuthorized":false,"legacyFocusAreaMigration":"BLOCKED","newBodyRegionCapture":"BLOCKED_PENDING_DICTIONARY","automaticUnlockAuthorized":false,"unlockRequirements":["Product Owner approval","versioned ABR dictionary","contract and questionnaire version update"]},
+  "supportNewCapturePolicy": {"disposition":"CANONICAL_NEW_CAPTURE","historicalValue":"NONE","backfill":"NOT_APPLICABLE_AND_NOT_AUTHORIZED","inferNoFromAbsence":false,"inferUnsureFromAbsence":false,"newCaptureAuthorized":false},
+  "failureTaxonomy": [
+    ["AUTHENTICATION_NOT_VERIFIED",false,false,false,false,"AUTH_NOT_VERIFIED"],
+    ["ROLE_NOT_VERIFIED",false,false,false,false,"ROLE_NOT_VERIFIED"],
+    ["APPROVAL_NOT_VERIFIED",false,false,false,true,"APPROVAL_NOT_VERIFIED"],
+    ["PROJECT_MEMBERSHIP_NOT_VERIFIED",false,false,false,true,"MEMBERSHIP_NOT_VERIFIED"],
+    ["CONSENT_NOT_VERIFIED",false,false,false,true,"CONSENT_NOT_VERIFIED"],
+    ["CONSENT_VERSION_MISMATCH",false,false,false,true,"CONSENT_VERSION_MISMATCH"],
+    ["IDEMPOTENCY_CONFLICT",false,false,false,true,"IDEMPOTENCY_CONFLICT"],
+    ["CANONICAL_VALIDATION_FAILED",false,false,false,false,"CANONICAL_VALIDATION_FAILED"],
+    ["LEGACY_COMPATIBILITY_FAILED",false,true,true,true,"LEGACY_COMPATIBILITY_FAILED"],
+    ["UNSAFE_FIELD_MAPPING",false,false,false,true,"UNSAFE_FIELD_MAPPING"],
+    ["AMBIGUOUS_MISSINGNESS",false,false,false,true,"AMBIGUOUS_MISSINGNESS"],
+    ["BODY_REGION_DICTIONARY_UNAVAILABLE",false,false,false,true,"BODY_REGION_DICTIONARY_UNAVAILABLE"],
+    ["DUAL_WRITE_PARTIAL_FAILURE",false,true,true,true,"DUAL_WRITE_PARTIAL_FAILURE"],
+    ["WRITE_TIMEOUT",false,true,true,true,"WRITE_TIMEOUT"],
+    ["RETRY_EXHAUSTED",false,false,true,true,"RETRY_EXHAUSTED"],
+    ["VERSION_MISMATCH",false,false,false,true,"VERSION_MISMATCH"]
+  ],
+  "failureTaxonomyColumns": ["failureCode","writeAllowed","retryable","rollbackRequired","operatorReviewRequired","privacySafeAuditCode"],
+  "rollbackDesign": {
+    "rollbackExecutionAuthorized":false,
+    "rollbackTarget":"LEGACY_ONLY",
+    "rollbackScope":"separately authorized trial cohort and version only",
+    "dataReconciliationRequired":true,
+    "operatorApprovalRequired":true,
+    "maximumAllowedAmbiguity":"ZERO_UNEXPLAINED_STATE",
+    "triggers":["unexpected validation divergence","partial dual-write","idempotency conflict rate","authority verification regression","version mismatch","schema drift","privacy boundary violation"],
+    "privacyBoundaryViolationAction":"IMMEDIATE_BLOCK"
+  },
+  "observabilityContract": {
+    "allowed":["contractVersion","questionnaireVersion","migrationPhase","resultCode","failureCode","mappingDisposition","latencyBucket","retryCount","idempotencyOutcome"],
+    "prohibited":["name","email","phone","raw support note","raw questionnaire answer","body region raw actor data","auth token"],
+    "telemetryImplementationAuthorized":false
+  },
+  "cutoverEntryCriteria": ["ABR need decision","authority verification implemented and tested","canonical idempotency implemented and tested","no unsafe automatic mapping","missingness policy approved","rollback mechanism implemented and tested","dual-write failure behavior tested","Rules validation","emulator integration","E2E","privacy review","Product Owner authorization"],
+  "cutoverExitCriteria": ["no unexplained data loss","no unauthorized field mapping","zero production privacy boundary violation","idempotency conflicts understood","dual-write divergence resolved","rollback tested","version pin stable","operator runbook complete","quantitative thresholds PRODUCT_OWNER_DECISION_REQUIRED"],
+  "legacyRetirementCriteria": ["canonical write proven","rollback window complete","legacy-only field dispositions complete","composite consumers removed or isolated","production dependencies audited","historical data policy approved","Product Owner explicit authorization"],
+  "migrationStateMachine": {"currentState":"DESIGN_ONLY","states":["DESIGN_ONLY","IMPLEMENTATION_NOT_AUTHORIZED","IMPLEMENTATION_CANDIDATE","SHADOW_WRITE_CANDIDATE","DUAL_WRITE_CANDIDATE","CANONICAL_PRIMARY_CANDIDATE","LEGACY_RETIREMENT_CANDIDATE"],"automaticTransitionAuthorized":false,"transitionAuthorization":"EXPLICIT_PRODUCT_OWNER_APPROVAL"},
+  "validScenarioDefinitions": [
+    ["standard-future-canonical-candidate","standard future canonical candidate"],["same-idempotency-retry","same idempotency retry"],["idempotency-conflict","idempotency conflict is safely rejected"],["authority-success","all server authority gates pass"],["consent-failure","consent failure is safely rejected"],["membership-failure","membership failure is safely rejected"],["semantic-mapping-blocked","semantic mapping remains blocked"],["ambiguous-missing","ambiguous missingness is rejected"],["fatigue-review-mapping","fatigue requires manual review"],["mental-tension-blocked","mentalTension mapping is blocked"],["scene-demand-blocked","sceneDemand mapping is blocked"],["focus-area-blocked","focusArea remains blocked"],["support-canonical-new-capture","support is canonical new capture"],["legacy-composite-deprecation","legacy composite is not migrated"],["canonical-success-legacy-success","dual-write both success design row"],["canonical-success-legacy-fail","partial failure is explicit"],["canonical-fail-legacy-success","reverse partial failure is explicit"],["both-fail","both-write failure is explicit"],["rollback-trigger","rollback trigger requires operator"],["version-mismatch","version mismatch blocks"],["privacy-event-redaction","observability excludes PII"],["different-actor-same-key","same key across actors is independent"],["different-project-same-key","same key across projects is independent"]
+  ],
+  "invalidScenarioDefinitions": [
+    ["migration-execution-enabled","MIGRATION_EXECUTION_AUTHORIZED","migrationExecutionAuthorized must be false"],["runtime-dual-write-enabled","RUNTIME_DUAL_WRITE_AUTHORIZED","runtimeDualWriteAuthorized must be false"],["canonical-write-enabled","CANONICAL_WRITE_AUTHORIZED","canonicalWriteAuthorized must be false"],["backfill-enabled","BACKFILL_AUTHORIZED","backfillAuthorized must be false"],["production-deployment-enabled","PRODUCTION_DEPLOYMENT_AUTHORIZED","productionDeploymentAuthorized must be false"],["automatic-mental-tension","UNSAFE_FIELD_MAPPING","mentalTension cannot auto-map"],["automatic-scene-demand","UNSAFE_FIELD_MAPPING","sceneDemand cannot auto-map"],["readiness-to-canonical","LEGACY_COMPOSITE_MAPPING","legacy readiness has no canonical target"],["null-missing-inference","AMBIGUOUS_MISSINGNESS","null cannot infer missingCode"],["empty-missing-inference","AMBIGUOUS_MISSINGNESS","empty string cannot infer missingCode"],["arbitrary-body-region","BODY_REGION_DICTIONARY_UNAVAILABLE","arbitrary body region mapping forbidden"],["client-actor-authority","CLIENT_AUTHORITY_FORBIDDEN","client actorId is not authority"],["client-consent-authority","CLIENT_AUTHORITY_FORBIDDEN","client consent is not authority"],["client-received-at-authority","CLIENT_AUTHORITY_FORBIDDEN","client receivedAt is not authority"],["support-no-from-absence","SUPPORT_INFERENCE_FORBIDDEN","absence cannot imply NO"],["automatic-state-transition","AUTOMATIC_TRANSITION_FORBIDDEN","state transitions require approval"],["rollback-without-operator","ROLLBACK_OPERATOR_REQUIRED","rollback requires operator approval"],["pii-observability","PII_OBSERVABILITY_FORBIDDEN","PII is prohibited in events"],["raw-questionnaire-telemetry","PII_OBSERVABILITY_FORBIDDEN","raw answers are prohibited in telemetry"],["implementation-allowlist-addition","IMPLEMENTATION_ALLOWLIST_CHANGE_FORBIDDEN","production implementation allowlist must not change"]
+  ]
+}

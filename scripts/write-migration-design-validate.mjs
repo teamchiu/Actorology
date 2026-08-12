@@ -1,0 +1,2 @@
+import { loadDesignSources,validateDesign } from './write-migration-design-lib.mjs'
+const s=await loadDesignSources(),e=validateDesign(s);if(e.length){e.forEach(x=>console.error(x));process.exitCode=1}else console.log(`AWMD validation PASS (${s.design.mappingDispositions.length} mappings, ${s.design.validScenarioDefinitions.length} valid and ${s.design.invalidScenarioDefinitions.length} invalid scenarios)`)

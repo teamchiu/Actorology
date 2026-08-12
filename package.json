@@ -42,7 +42,11 @@
     "shadow:validate": "node scripts/shadow-compatibility-validate.mjs",
     "shadow:test-fixtures": "node scripts/shadow-compatibility-fixture-test.mjs",
     "shadow:report": "node scripts/shadow-compatibility-export.mjs && node scripts/shadow-compatibility-fixtures.mjs",
-    "shadow:check-drift": "node scripts/shadow-compatibility-export.mjs --check && node scripts/shadow-compatibility-fixtures.mjs --check"
+    "shadow:check-drift": "node scripts/shadow-compatibility-export.mjs --check && node scripts/shadow-compatibility-fixtures.mjs --check",
+    "migration-design:validate": "node scripts/write-migration-design-validate.mjs",
+    "migration-design:export": "node scripts/write-migration-design-export.mjs && node scripts/write-migration-design-fixtures.mjs",
+    "migration-design:check-drift": "node scripts/write-migration-design-export.mjs --check && node scripts/write-migration-design-fixtures.mjs --check",
+    "migration-design:test-fixtures": "node scripts/write-migration-design-fixture-test.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",
