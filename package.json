@@ -50,7 +50,9 @@
     "write-review:inventory": "node scripts/write-path-review-inventory.mjs",
     "write-review:validate": "node scripts/write-path-review-validate.mjs",
     "write-review:report": "node scripts/write-path-review-report.mjs",
-    "write-review:check-drift": "node scripts/write-path-review-export.mjs --check"
+    "write-review:check-drift": "node scripts/write-path-review-export.mjs --check",
+    "emulator-write:test-unit": "vitest run functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts",
+    "emulator-write:test": "npm --prefix functions run build && cross-env ACTOROLOGY_CANONICAL_WRITE_ENABLED=true firebase emulators:exec --project demo-actorology-step2f --only auth,firestore,functions \"vitest run --testTimeout=15000 functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts\""
   },
   "dependencies": {
     "firebase": "^12.11.0",

@@ -18,6 +18,9 @@ import {
 import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
 import type { RequesterProfile, GrowthMissionCompletion, GrowthMissionId, WeeklyGrowthGoal } from '../types';
 import { REQUIRED_SERVICE_CONSENT_VERSION, validateRequiredServiceConsent } from '../serviceConsent';
+import { buildVerifiedCanonicalAuthority } from '../writePath/serverAuthorityGate';
+import { coordinateEmulatorCanonicalWrite } from '../writePath/canonicalWriteCoordinator';
+import { CanonicalWriteError } from '../writePath/types';
 
 export const meRouter = Router();
 
@@ -81,6 +84,31 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
       (err as Error & { status?: number }).status = 403;
       next(err);
       return;
+    }
+
+    try {
+      const canonicalAuthority = buildVerifiedCanonicalAuthority({
+        authenticatedUid: actorId,
+        requestedProjectId: productionId,
+        requesterProfile,
+        serviceConsentVerified: true,
+        serviceConsentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
+      });
+      await coordinateEmulatorCanonicalWrite({
+        firestore: db(),
+        rawSubmission: req.body.canonicalSubmission,
+        authority: canonicalAuthority,
+      });
+    } catch (error) {
+      if (error instanceof CanonicalWriteError) {
+        res.status(error.status).json({
+          error_code: error.code,
+          message: error.code,
+          request_id: res.locals.requestId || 'unknown',
+        });
+        return;
+      }
+      throw error;
     }
 
     const date = localDateStr();
