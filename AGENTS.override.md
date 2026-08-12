@@ -1,3 +1,19 @@
+<!-- ACTORLOGY_STEP_2E_WRITE_PATH_AUTH_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2E
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-013_v1.0.0_Step-2E-Write-Path-Implementation-Authorization-Review.md`
+
+Codex may inspect existing runtime and backend sources read-only and create
+an implementation authorization review package.
+
+Runtime, Functions, Firestore, Rules, Migration and Production behavior
+must not be changed.
+
+WRITE PATH IMPLEMENTATION AUTHORIZATION = NOT ACTIVE
+
 <!-- ACTORLOGY_STEP_2D_WRITE_MIGRATION_DESIGN_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2D DESIGN ONLY

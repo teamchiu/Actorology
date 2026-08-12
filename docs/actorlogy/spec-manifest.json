@@ -286,6 +286,16 @@
       "sha256": "280e7e566fc39906a4e4c137612858f6205827502d71c7283d608ffb6369c60c"
     },
     {
+      "document_id": "HUMAN-APPROVAL-013",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-013_v1.0.0_Step-2E-Write-Path-Implementation-Authorization-Review.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "24fa911665e69a6d4051b00a2feaf2de5368835aa0e88af710878941dc835f9d"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -603,7 +613,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "9e1432288bf6b60da4b331573afa96e3a46404c7367ba0137433dd380f82061b"
+      "sha256": "e43eb4c9bac651a3dc9867c5aa6290898524fdbd75126c24bc38ae056028fa53"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -703,7 +713,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "993cf2fbf358e4d11dce506f873869c82ea81c05a1308dbacbbf9c93b4c0758d"
+      "sha256": "5e50614275f32fd1c352100b63e71f2a4397195846730dcc6239ae50033e7b79"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
