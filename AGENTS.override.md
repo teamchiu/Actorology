@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2F_EMULATOR_CANONICAL_WRITE_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-014_v1.0.0_Step-2F-Emulator-Only-Canonical-Write.md`
+
+Codex is authorized to implement only the AWPIR-approved Canonical Write
+candidate inside a Local Firebase Emulator safety boundary.
+
+Required defaults:
+
+canonicalWriteEnabled=false
+dualWriteEnabled=false
+canonicalReadEnabled=false
+productionCanonicalWriteEnabled=false
+
+Legacy write remains authoritative.
+
+Production write, Migration, Backfill, Rules changes, deployment and real
+data access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2E_WRITE_PATH_AUTH_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2E

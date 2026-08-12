@@ -1,3 +1,31 @@
+<!-- ACTORLOGY_STEP_2F_EMULATOR_CANONICAL_WRITE_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2F
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-014_v1.0.0_Step-2F-Emulator-Only-Canonical-Write.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create Step 2F local implementation branch;
+3. reconcile Manifest;
+4. load the exact AWPIR implementation candidate allowlist;
+5. implement server-only default-off feature gates;
+6. implement emulator escape guard;
+7. implement Canonical authority and ACRDC validation;
+8. implement Canonical idempotency;
+9. implement emulator-only coordinator/store;
+10. minimally gate the existing endpoint without changing its public contract;
+11. keep Legacy write authoritative;
+12. test all emulator threat and integration scenarios;
+13. verify Frozen Source and Runtime UI isolation;
+14. create reviewed local commits;
+15. issue the Step 2F final gate.
+
+Production canonical write remains prohibited.
+
 <!-- ACTORLOGY_STEP_2E_WRITE_PATH_AUTH_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2E
