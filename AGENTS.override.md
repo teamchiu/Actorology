@@ -1,3 +1,21 @@
+<!-- ACTORLOGY_STEP_2D_WRITE_MIGRATION_DESIGN_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2D DESIGN ONLY
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-012_v1.0.0_Step-2D-Write-Migration-Design-Only.md`
+
+Codex may design, validate and document a future Canonical Write Migration
+Architecture using synthetic data and frozen repository sources.
+
+No runtime write implementation, Firestore migration, dual-write activation,
+backfill, deployment or production access is authorized.
+
+For this phase:
+
+STEP 2D WRITE MIGRATION EXECUTION = NOT AUTHORIZED
+
 <!-- ACTORLOGY_SHADOW_COMPATIBILITY_GATE_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — SHADOW COMPATIBILITY GATE

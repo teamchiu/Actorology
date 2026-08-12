@@ -1,3 +1,29 @@
+<!-- ACTORLOGY_STEP_2D_WRITE_MIGRATION_DESIGN_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2D DESIGN ONLY
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-012_v1.0.0_Step-2D-Write-Migration-Design-Only.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a local Step 2D design branch;
+3. reconcile Manifest;
+4. pin frozen canonical and shadow evidence;
+5. define explicit mapping dispositions;
+6. design dual-write without implementing it;
+7. design server authority and idempotency gates;
+8. design failure, retry and rollback behavior;
+9. define cutover and legacy-retirement gates;
+10. validate using synthetic design scenarios;
+11. verify runtime and frozen-source isolation;
+12. create reviewed local design commits;
+13. issue the Step 2D Design final gate.
+
+Write migration execution remains prohibited.
+
 <!-- ACTORLOGY_SHADOW_COMPATIBILITY_GATE_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — SHADOW COMPATIBILITY GATE
