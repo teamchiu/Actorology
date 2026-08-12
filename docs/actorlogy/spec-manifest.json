@@ -1319,6 +1319,216 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "21b17c15f1d58a63027f5eb88aa4debd77a53a942a35fedc41986f72682c851d"
+    },
+    {
+      "document_id": "WRITE-MIGRATION-DESIGN-SOURCE",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "shared/write-migration-design/write-migration-design.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bdcf4b3b1423446674754c3639031a19496265315f14f457bf2f374fe9601b9c"
+    },
+    {
+      "document_id": "AWMD-ADR-001",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/ADR-WRITE-MIGRATION-001.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "66c1778a39587a1e96c7c55f2a682c68d0413b20c7c8c3227f6b983163fd29c9"
+    },
+    {
+      "document_id": "AWMD-OVERVIEW",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/WRITE_MIGRATION_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4cfaf3517c3630d4cb90d5b633ba959feebf7d57b4550bf4479991cf6eae2941"
+    },
+    {
+      "document_id": "AWMD-FROZEN-SOURCE-PINS",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/FROZEN_SOURCE_PINS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "778607de5098dfbbe68295617f52f32e90b4d537b9eabce2c6d9310f59633a33"
+    },
+    {
+      "document_id": "AWMD-FIELD-MAPPING-PLAN",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/FIELD_MAPPING_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "30aa7b47b7ba422582b9594ae930b0f6010976834d4a7b205e130c471793f8b8"
+    },
+    {
+      "document_id": "AWMD-HISTORICAL-BACKFILL-POLICY",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/HISTORICAL_BACKFILL_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fc08ef7df63069d2806e8270ce718efa5a189dc20484cd6fbaccd4d6ad1a9bb2"
+    },
+    {
+      "document_id": "AWMD-FUTURE-WRITE-ARCHITECTURE",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/FUTURE_WRITE_ARCHITECTURE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "87066e33e0c35aeea74fb79997b8ae741a9447c2424c6cdd9af6979c1515e479"
+    },
+    {
+      "document_id": "AWMD-SERVER-AUTHORITY-GATE",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/SERVER_AUTHORITY_GATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7db28ebea42db6e809a03e8d341a32b806184db4cb2ff52f956b8463e753fa89"
+    },
+    {
+      "document_id": "AWMD-IDEMPOTENCY-DESIGN",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/IDEMPOTENCY_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7716e6daec125af0f17c6d3dd2339e0c8d229e286f1cb0ff0613e3db097f3364"
+    },
+    {
+      "document_id": "AWMD-DUAL-WRITE-DESIGN",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/DUAL_WRITE_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1978523d8a28a47d480f26e7605705947325a99e8f8d535a6377b10021cd58b5"
+    },
+    {
+      "document_id": "AWMD-FAILURE-MATRIX",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/FAILURE_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "05578d412e34ab7c09a58768e82be74f0042b1e185f61c12432420cb63fe5788"
+    },
+    {
+      "document_id": "AWMD-ROLLBACK-DESIGN",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/ROLLBACK_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d724a24028c216cf4761e9db3dd3f8421fef19d16dd1331c7361cef369009aa7"
+    },
+    {
+      "document_id": "AWMD-OBSERVABILITY-CONTRACT",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/OBSERVABILITY_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2e989d572bd92022e6847fce9135e6a52e3c0e0b93d63511bc5e214cce07c95c"
+    },
+    {
+      "document_id": "AWMD-CUTOVER-ENTRY-CRITERIA",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/CUTOVER_ENTRY_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "28be9044a29f21561009b9266f1a0fd931ce286611af190df1b2f7dceebb6355"
+    },
+    {
+      "document_id": "AWMD-CUTOVER-EXIT-CRITERIA",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/CUTOVER_EXIT_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a50ba096b9f033687b107efed6d47dedb85756d26f9add2f1735d86e82915740"
+    },
+    {
+      "document_id": "AWMD-LEGACY-RETIREMENT-CRITERIA",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/LEGACY_RETIREMENT_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4849bd0278537bd72d12d128c7c1e0b034d91d8a9be705c97074459ff849ecf5"
+    },
+    {
+      "document_id": "AWMD-BODY-REGION-GATE",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/BODY_REGION_GATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1988fd697ada03e6fc4e639a6b086b0fa4ef02a39529565f70991a23c4107a3e"
+    },
+    {
+      "document_id": "AWMD-SUPPORT-NEW-CAPTURE-POLICY",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/SUPPORT_NEW_CAPTURE_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "85ed66a7eed3ba1310d3b794c29b56c96943e8db7fca0883f8aaaac4ffa6339b"
+    },
+    {
+      "document_id": "AWMD-SYNTHETIC-SCENARIOS",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/SYNTHETIC_MIGRATION_SCENARIOS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f35a8966a3e8103f56c853bf2df24ece6c44de50d83e6b5e11df099c4cc16763"
+    },
+    {
+      "document_id": "AWMD-IMPLEMENTATION-PRECONDITIONS",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/IMPLEMENTATION_PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ebe41b72f1304f5b3bbceb4b4880a36c26b5a88fcdb765ddb36046b5b18a7d0a"
+    },
+    {
+      "document_id": "AWMD-STEP-2D-LIMITATIONS",
+      "version": "AWMD-0.1-DRAFT",
+      "path": "docs/actorlogy/write-migration-design/STEP-2D-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "319e7998a97de5b54faf9e4b22cedefcefa9c87266e6f075f8b411bf5e506f76"
     }
   ],
   "proposal_archive": {
