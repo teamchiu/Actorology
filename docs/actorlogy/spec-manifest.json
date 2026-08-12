@@ -1749,6 +1749,156 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "71d86df7dba928605f0802a0fe288cb0953fc9a3eab2faea9c892ef84c1edfbb"
+    },
+    {
+      "document_id": "STEP-2F-ADR-EMULATOR-WRITE-001",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/ADR-EMULATOR-WRITE-001.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0da829c08c70ab710a19adaaa8d2575f1ad442070b893cc81a458b5665a47817"
+    },
+    {
+      "document_id": "STEP-2F-AUTHORITY-GATE",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/AUTHORITY_GATE_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4da6b1a66f36b26293fa868354a4c674b64ef96b9f9b07f3291b5c305d8168a6"
+    },
+    {
+      "document_id": "STEP-2F-BODY-REGION-GATE",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/BODY_REGION_WRITE_GATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fa9a7accf7eb2e6fabd647688ba4e9525a901feb857c10e0aece2726ad3fea83"
+    },
+    {
+      "document_id": "STEP-2F-CANONICAL-STORE",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/CANONICAL_STORE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bc7707a837dd960e4a3a26198a1c69944114a82e2fdcf9b547c6e230bf376679"
+    },
+    {
+      "document_id": "STEP-2F-CANONICAL-VALIDATION",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/CANONICAL_VALIDATION_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "cb310ca58450c39341b21a0d2bc7813fdf74e62e072d03169cdef6f9f3950615"
+    },
+    {
+      "document_id": "STEP-2F-EMULATOR-ESCAPE-GUARD",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/EMULATOR_ESCAPE_GUARD.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e2062e26b518cf79df2e6ea5065471d4e26fb6f6a9840c7c48a74053b22c984e"
+    },
+    {
+      "document_id": "STEP-2F-EMULATOR-INTEGRATION-TESTS",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/EMULATOR_INTEGRATION_TESTS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "354222be3679027373434a782741eb5beea1e0c1da60e9ed8ff08c4b0d846717"
+    },
+    {
+      "document_id": "STEP-2F-OVERVIEW",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/EMULATOR_WRITE_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f66e3708ceb917e6e14fc41edfb6722519c26c070087a50b7877b450f0c7bf5f"
+    },
+    {
+      "document_id": "STEP-2F-FEATURE-GATE",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/FEATURE_GATE_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "492b10c6be6b360a5767fd54d30d4a525066d37e9f9f5dbd108a7edc339b0f16"
+    },
+    {
+      "document_id": "STEP-2F-IDEMPOTENCY",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/IDEMPOTENCY_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7129389bccb191ddb83d0291219abf0a41ce76973c60848fa3fcc3d990bd7866"
+    },
+    {
+      "document_id": "STEP-2F-LEGACY-AUTHORITY",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/LEGACY_AUTHORITY_PRESERVATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "adc773a9c39f7369977f45c87f4eeb385afb7710b6353d280d0ef399205d9bee"
+    },
+    {
+      "document_id": "STEP-2F-PRIVACY-AUDIT",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/PRIVACY_SAFE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1d0967ae223e5e5ad3d3a00d35851853d1a2be586381646328731c3a78960f1a"
+    },
+    {
+      "document_id": "STEP-2F-RECONCILIATION",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/RECONCILIATION_BEHAVIOR.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ed22c75269cfedf5e95ca4e21465ac25dd030526d618b6c0c7ac77d1861e1e37"
+    },
+    {
+      "document_id": "STEP-2F-LIMITATIONS",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/STEP-2F-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "cf7af2e5e2eee7bd3777a3f509567183ba204982049cbdc761814cac23a690e0"
+    },
+    {
+      "document_id": "STEP-2F-SUPPORT-DEFERRAL",
+      "version": "STEP-2F-1.0.0",
+      "path": "docs/actorlogy/emulator-canonical-write/SUPPORT_DEFERRAL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "72f0f9c3a212efadf7ac7cd26a719937d5ccce402ca7b54d20252ae01229d283"
     }
   ],
   "proposal_archive": {

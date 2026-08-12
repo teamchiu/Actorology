@@ -1,7 +1,7 @@
-// @ts-nocheck -- Vitest uses bundler resolution; this authorized emulator-only test is excluded from Functions output.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- Vitest supplies test globals; Functions compiles but never executes this authorized fixture.
+// @ts-nocheck
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { applicationDefault, deleteApp, getApp, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
