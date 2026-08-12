@@ -1,0 +1,9 @@
+{
+  "fixtureId": "idempotency-conflict",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "idempotency conflict is safely rejected",
+  "mutation": {}
+}

@@ -1,0 +1,10 @@
+{
+  "fixtureId": "client-consent-authority",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "CLIENT_AUTHORITY_FORBIDDEN",
+  "expectedRule": "client consent is not authority",
+  "mutation": {
+    "clientAuthorityAdd": "consentVerified"
+  }
+}

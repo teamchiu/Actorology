@@ -1,0 +1,9 @@
+{
+  "fixtureId": "both-fail",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "both-write failure is explicit",
+  "mutation": {}
+}

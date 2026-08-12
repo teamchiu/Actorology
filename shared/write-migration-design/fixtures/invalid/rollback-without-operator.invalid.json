@@ -1,0 +1,12 @@
+{
+  "fixtureId": "rollback-without-operator",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "ROLLBACK_OPERATOR_REQUIRED",
+  "expectedRule": "rollback requires operator approval",
+  "mutation": {
+    "rollback": {
+      "operatorApprovalRequired": false
+    }
+  }
+}

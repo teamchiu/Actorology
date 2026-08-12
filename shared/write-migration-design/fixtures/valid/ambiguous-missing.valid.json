@@ -1,0 +1,9 @@
+{
+  "fixtureId": "ambiguous-missing",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "ambiguous missingness is rejected",
+  "mutation": {}
+}

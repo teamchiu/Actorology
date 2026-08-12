@@ -1,0 +1,12 @@
+{
+  "fixtureId": "support-no-from-absence",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "SUPPORT_INFERENCE_FORBIDDEN",
+  "expectedRule": "absence cannot imply NO",
+  "mutation": {
+    "support": {
+      "inferNoFromAbsence": true
+    }
+  }
+}

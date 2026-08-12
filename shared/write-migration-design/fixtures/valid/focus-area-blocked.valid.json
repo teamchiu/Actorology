@@ -1,0 +1,9 @@
+{
+  "fixtureId": "focus-area-blocked",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "focusArea remains blocked",
+  "mutation": {}
+}

@@ -1,0 +1,12 @@
+{
+  "fixtureId": "null-missing-inference",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "AMBIGUOUS_MISSINGNESS",
+  "expectedRule": "null cannot infer missingCode",
+  "mutation": {
+    "backfill": {
+      "unknownAbsencePolicy": "CREATE_MISSING_FROM_NULL"
+    }
+  }
+}

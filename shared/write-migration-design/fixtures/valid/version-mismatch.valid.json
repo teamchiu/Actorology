@@ -1,0 +1,9 @@
+{
+  "fixtureId": "version-mismatch",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "version mismatch blocks",
+  "mutation": {}
+}

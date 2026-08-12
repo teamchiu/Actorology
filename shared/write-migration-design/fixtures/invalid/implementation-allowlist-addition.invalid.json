@@ -1,0 +1,10 @@
+{
+  "fixtureId": "implementation-allowlist-addition",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "IMPLEMENTATION_ALLOWLIST_CHANGE_FORBIDDEN",
+  "expectedRule": "production implementation allowlist must not change",
+  "mutation": {
+    "implementationAllowlistChanged": true
+  }
+}

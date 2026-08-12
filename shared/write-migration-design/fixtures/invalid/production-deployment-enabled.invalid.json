@@ -1,0 +1,11 @@
+{
+  "fixtureId": "production-deployment-enabled",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "PRODUCTION_DEPLOYMENT_AUTHORIZED",
+  "expectedRule": "productionDeploymentAuthorized must be false",
+  "mutation": {
+    "flag": "productionDeploymentAuthorized",
+    "value": true
+  }
+}

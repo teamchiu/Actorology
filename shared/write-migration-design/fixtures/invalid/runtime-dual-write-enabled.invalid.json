@@ -1,0 +1,11 @@
+{
+  "fixtureId": "runtime-dual-write-enabled",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "RUNTIME_DUAL_WRITE_AUTHORIZED",
+  "expectedRule": "runtimeDualWriteAuthorized must be false",
+  "mutation": {
+    "flag": "runtimeDualWriteAuthorized",
+    "value": true
+  }
+}

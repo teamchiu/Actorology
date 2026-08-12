@@ -1,0 +1,16 @@
+{
+  "fixtureId": "readiness-to-canonical",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "LEGACY_COMPOSITE_MAPPING",
+  "expectedRule": "legacy readiness has no canonical target",
+  "mutation": {
+    "mapping": {
+      "legacyField": "metrics.readiness",
+      "changes": {
+        "canonicalField": "readiness",
+        "mappingDisposition": "EXPLICIT_MAPPING_CANDIDATE"
+      }
+    }
+  }
+}

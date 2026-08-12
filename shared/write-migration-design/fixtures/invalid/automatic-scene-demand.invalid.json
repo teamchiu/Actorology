@@ -1,0 +1,15 @@
+{
+  "fixtureId": "automatic-scene-demand",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "UNSAFE_FIELD_MAPPING",
+  "expectedRule": "sceneDemand cannot auto-map",
+  "mutation": {
+    "mapping": {
+      "legacyField": "sceneDemand",
+      "changes": {
+        "automaticMigrationAuthorized": true
+      }
+    }
+  }
+}

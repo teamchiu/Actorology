@@ -1,0 +1,9 @@
+{
+  "fixtureId": "legacy-composite-deprecation",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "legacy composite is not migrated",
+  "mutation": {}
+}

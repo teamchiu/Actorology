@@ -1,0 +1,9 @@
+{
+  "fixtureId": "standard-future-canonical-candidate",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "standard future canonical candidate",
+  "mutation": {}
+}

@@ -1,0 +1,10 @@
+{
+  "fixtureId": "pii-observability",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "PII_OBSERVABILITY_FORBIDDEN",
+  "expectedRule": "PII is prohibited in events",
+  "mutation": {
+    "observabilityAllowedAdd": "email"
+  }
+}

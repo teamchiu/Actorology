@@ -1,0 +1,12 @@
+{
+  "fixtureId": "automatic-state-transition",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "AUTOMATIC_TRANSITION_FORBIDDEN",
+  "expectedRule": "state transitions require approval",
+  "mutation": {
+    "stateMachine": {
+      "automaticTransitionAuthorized": true
+    }
+  }
+}
