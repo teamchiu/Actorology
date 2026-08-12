@@ -1,0 +1,2 @@
+import { buildCanonicalInventory, loadShadowSources, validateShadowSource } from './shadow-compatibility-lib.mjs'
+const sources=await loadShadowSources();const errors=validateShadowSource(sources);if(errors.length){errors.forEach((e)=>console.error(e));process.exitCode=1}else console.log(`Shadow inventory PASS (legacy=${sources.shadow.legacyContract.fields.length}, canonical=${buildCanonicalInventory(sources).length}, mappings=${sources.shadow.mappingEntries.length})`)

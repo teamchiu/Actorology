@@ -37,7 +37,12 @@
     "read-adapter:export": "node scripts/runtime-read-adapter-export.mjs && node scripts/runtime-read-adapter-fixtures.mjs",
     "read-adapter:check-drift": "node scripts/runtime-read-adapter-export.mjs --check && node scripts/runtime-read-adapter-fixtures.mjs --check",
     "read-adapter:validate": "node scripts/runtime-read-adapter-validate.mjs",
-    "read-adapter:test-fixtures": "node scripts/runtime-read-adapter-fixture-test.mjs"
+    "read-adapter:test-fixtures": "node scripts/runtime-read-adapter-fixture-test.mjs",
+    "shadow:inventory": "node scripts/shadow-compatibility-inventory.mjs",
+    "shadow:validate": "node scripts/shadow-compatibility-validate.mjs",
+    "shadow:test-fixtures": "node scripts/shadow-compatibility-fixture-test.mjs",
+    "shadow:report": "node scripts/shadow-compatibility-export.mjs && node scripts/shadow-compatibility-fixtures.mjs",
+    "shadow:check-drift": "node scripts/shadow-compatibility-export.mjs --check && node scripts/shadow-compatibility-fixtures.mjs --check"
   },
   "dependencies": {
     "firebase": "^12.11.0",
