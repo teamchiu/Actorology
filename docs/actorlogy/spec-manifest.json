@@ -356,6 +356,16 @@
       "sha256": "cee710d3db44542edf14252cef742f257fbf6bb8a25273af089a6ab5f373cb00"
     },
     {
+      "document_id": "HUMAN-APPROVAL-020",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-020_v1.0.0_Step-2H-Preprod-Hardening-Implementation-Authorization-Review.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6838edbcf094463f8927c0d2a6649195217f2ebf78389241c89e6e65ace563d5"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -673,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "e9e1013e0223c537f059058d0dc0e0999902b1872a2926bc9ee91207296012b3"
+      "sha256": "503002f996bd9aedfd6aad6cf8749e616640f1d9c31a91d79e52934ee8efcc0c"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -773,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "4cc8c98f66b8116f128d463346d5f853a28f7a1ea583601c719b28ed465f6ef6"
+      "sha256": "c97615ba38208772e0541f836fc9080a16b243e33515e833a9f4b345eb82b363"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -2539,6 +2549,186 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "ab2874b2f10971bc9081901349edcb39e08df4e1050421d0d5d7538cf34ded16"
+    },
+    {
+      "document_id": "APHIR-SOURCE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "shared/preproduction-hardening-implementation-review/preproduction-hardening-implementation-review.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fb04c7cf7121991516ef24599b3677847b989e3946944022cf208fd8592451bd"
+    },
+    {
+      "document_id": "APHIR-APP-CHECK-SCOPE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/APP_CHECK_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f92d3a2ce7c5c123c15f04f5fc51690d6f536e14e7c800bca5bc95af36bf1cbe"
+    },
+    {
+      "document_id": "APHIR-BROWSER-E2E-PLAN",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/BROWSER_E2E_IMPLEMENTATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3e8f6667c4033a677676dcf433bbab7ec225ecc4a05c6e9e55f10ea649e06a19"
+    },
+    {
+      "document_id": "APHIR-DIRECT-READ-DECISION",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/DIRECT_READ_IMPLEMENTATION_DECISION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "29f154deaab6c5924b8b34f3926a5c42f0c852e6fcfd02fc0be29f6e5d7b6c99"
+    },
+    {
+      "document_id": "APHIR-ENVIRONMENT-PROJECT-SCOPE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/ENVIRONMENT_PROJECT_GUARD_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "03d084f6e8744c34ebc8cd2326316b9b625aa622c2532cfe5a832bb0b2c9f2fe"
+    },
+    {
+      "document_id": "APHIR-FEATURE-GATE-SCOPE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/FEATURE_GATE_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "eaee1fab422f514075a9df503b4a32957bd8f869befb8bf5bc7172aa1b8f789c"
+    },
+    {
+      "document_id": "APHIR-FIRESTORE-RULES-DECISION",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/FIRESTORE_RULES_IMPLEMENTATION_DECISION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "74d74fa4bbdf09b2f37171757ca3cc448cd4407d10955b92d65477cf2165dab9"
+    },
+    {
+      "document_id": "APHIR-FUNCTIONS-EMULATOR-PLAN",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/FUNCTIONS_EMULATOR_TEST_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "42e789da05f941517ee1d7ff6b61f7de5c620edb702a3a8648134fd7f2479d33"
+    },
+    {
+      "document_id": "APHIR-ALLOWLIST-CANDIDATE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/IMPLEMENTATION_ALLOWLIST_CANDIDATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "842d587bf5554391149efc48baa9b723d837116f167f54314e735eb5ea7c7647"
+    },
+    {
+      "document_id": "APHIR-FILE-MATRIX",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/IMPLEMENTATION_FILE_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0a1b3027bd697684b8fe4c5dafab454e7290f2b79fffe0df232a6575d1fc699a"
+    },
+    {
+      "document_id": "APHIR-IMPLEMENTATION-PRECONDITIONS",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/IMPLEMENTATION_PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3187c06d99b658806bbfb93ef642068ff7ab4229e57b193569a9b356b487432a"
+    },
+    {
+      "document_id": "APHIR-OVERVIEW",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/IMPLEMENTATION_REVIEW_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "31ac4b58dda91c1126e6818bdcd4acd22e0c040660cddf1684fb6a9f3e5981d9"
+    },
+    {
+      "document_id": "APHIR-OBSERVABILITY-SCOPE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/OBSERVABILITY_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "11b68582daa43164e3a2a019459522ccebbe6f20f0819c887401a4ea0f9b3f33"
+    },
+    {
+      "document_id": "APHIR-ROLLBACK-RECONCILIATION-SCOPE",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/ROLLBACK_RECONCILIATION_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6f6acfc43dde8214659f6b21a5035c1e3868247747ddeb65e9d361c9608cb38a"
+    },
+    {
+      "document_id": "APHIR-RULES-EMULATOR-PLAN",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/RULES_EMULATOR_TEST_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a2959167f770a6450e9106369c6ae088248393401ad752982e28d0ea4a123ba4"
+    },
+    {
+      "document_id": "APHIR-SERVER-AUTHORITY-IMPACT",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/SERVER_AUTHORITY_IMPACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ffca51389e776c0deaa5dbf91dc62b4a34fe296b84d9a4e163fc0169b80ce050"
+    },
+    {
+      "document_id": "APHIR-LIMITATIONS",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/STEP-2H-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "80cc2463482506b4dc0cc76c187b633cf7f5b2005023351f9d42729582c7958b"
+    },
+    {
+      "document_id": "APHIR-THREAT-CONTROL-TRACEABILITY",
+      "version": "APHIR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening-implementation-review/THREAT_CONTROL_TRACEABILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "461664d21b491fd5793775f782300557f45fc80cb13bb653d2be4c916f501a96"
     }
   ],
   "proposal_archive": {

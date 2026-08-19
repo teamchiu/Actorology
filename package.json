@@ -57,7 +57,11 @@
     "preprod-review:inventory": "node scripts/preproduction-hardening-inventory.mjs",
     "preprod-review:validate": "node scripts/preproduction-hardening-validate.mjs",
     "preprod-review:report": "node scripts/preproduction-hardening-report.mjs",
-    "preprod-review:check-drift": "node scripts/preproduction-hardening-report.mjs --check"
+    "preprod-review:check-drift": "node scripts/preproduction-hardening-report.mjs --check",
+    "preprod-impl-review:inventory": "node scripts/preprod-implementation-review-inventory.mjs",
+    "preprod-impl-review:validate": "node scripts/preprod-implementation-review-validate.mjs",
+    "preprod-impl-review:report": "node scripts/preprod-implementation-review-report.mjs",
+    "preprod-impl-review:check-drift": "node scripts/preprod-implementation-review-report.mjs --check"
   },
   "dependencies": {
     "firebase": "^12.11.0",

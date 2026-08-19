@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2H_PREPROD_IMPLEMENTATION_REVIEW_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2H
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-020_v1.0.0_Step-2H-Preprod-Hardening-Implementation-Authorization-Review.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create Step 2H review branch;
+3. pin Step 2G and Step 2F frozen sources;
+4. inspect App Check and gate boundaries read-only;
+5. inspect Rules and test surfaces read-only;
+6. define exact implementation candidate files/symbols;
+7. decide whether Rules changes are actually required;
+8. keep all canonical client reads disabled;
+9. define emulator/rules/E2E implementation tests;
+10. publish implementation authorization review.
+
+Actual hardening implementation remains unauthorized.
+
 <!-- ACTORLOGY_STEP_2G_PREPROD_HARDENING_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2G

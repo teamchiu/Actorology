@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_STEP_2H_PREPROD_IMPLEMENTATION_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2H
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-020_v1.0.0_Step-2H-Preprod-Hardening-Implementation-Authorization-Review.md`
+
+This phase is implementation authorization review only.
+
+Runtime, Rules, App Check, Firebase configuration, direct-read access,
+Production Write and Production Pilot activation remain prohibited.
+
 <!-- ACTORLOGY_STEP_2G_PREPROD_HARDENING_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2G
