@@ -18,6 +18,8 @@ import {
 import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
 import type { RequesterProfile, GrowthMissionCompletion, GrowthMissionId, WeeklyGrowthGoal } from '../types';
 import { REQUIRED_SERVICE_CONSENT_VERSION, validateRequiredServiceConsent } from '../serviceConsent';
+import { buildPrivacySafeWriteAuditEvent, emitPrivacySafeWriteAudit } from '../writePath/auditEvent';
+import { classifyCanonicalReconciliation } from '../writePath/reconciliation';
 import { buildVerifiedCanonicalAuthority } from '../writePath/serverAuthorityGate';
 import { coordinateEmulatorCanonicalWrite } from '../writePath/canonicalWriteCoordinator';
 import { CanonicalWriteError } from '../writePath/types';
@@ -86,37 +88,15 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
       return;
     }
 
-    try {
-      const canonicalAuthority = buildVerifiedCanonicalAuthority({
-        authenticatedUid: actorId,
-        requestedProjectId: productionId,
-        requesterProfile,
-        serviceConsentVerified: true,
-        serviceConsentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
-      });
-      await coordinateEmulatorCanonicalWrite({
-        firestore: db(),
-        rawSubmission: req.body.canonicalSubmission,
-        authority: canonicalAuthority,
-      });
-    } catch (error) {
-      if (error instanceof CanonicalWriteError) {
-        res.status(error.status).json({
-          error_code: error.code,
-          message: error.code,
-          request_id: res.locals.requestId || 'unknown',
-        });
-        return;
-      }
-      throw error;
-    }
-
     const date = localDateStr();
     const checkinRef = db().doc(`checkins/${actorId}_${date}`);
-    const respondWithExistingCheckin = (existing: FirebaseFirestore.DocumentData) => {
+    const assertExistingCheckinValid = (existing: FirebaseFirestore.DocumentData) => {
       if (!existing?.metrics) {
         throw new Error('DAILY_CHECK_EXISTING_RECORD_INVALID');
       }
+    };
+    const respondWithExistingCheckin = (existing: FirebaseFirestore.DocumentData) => {
+      assertExistingCheckinValid(existing);
       res.json({
         success: true,
         existing: true,
@@ -125,10 +105,54 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
         metrics: existing.metrics,
       });
     };
+    const runCanonicalAfterLegacySuccess = async () => {
+      try {
+        const canonicalAuthority = buildVerifiedCanonicalAuthority({
+          authenticatedUid: actorId,
+          requestedProjectId: productionId,
+          requesterProfile,
+          serviceConsentVerified: true,
+          serviceConsentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
+        });
+        await coordinateEmulatorCanonicalWrite({
+          firestore: db(),
+          rawSubmission: req.body.canonicalSubmission,
+          authority: canonicalAuthority,
+        });
+        return true;
+      } catch (error) {
+        if (error instanceof CanonicalWriteError && error.status < 500) {
+          res.status(error.status).json({
+            error_code: error.code,
+            message: error.code,
+            request_id: res.locals.requestId || 'unknown',
+          });
+          return false;
+        }
+
+        const reconciliation = classifyCanonicalReconciliation({
+          legacyCommitted: true,
+          candidateCommitted: false,
+        });
+        emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
+          resultCode: reconciliation.operatorReviewRequired
+            ? `${reconciliation.state}_OPERATOR_REVIEW_REQUIRED`
+            : reconciliation.state,
+          failureCode: error instanceof CanonicalWriteError
+            ? error.code
+            : 'CANONICAL_INTERNAL_FAILURE',
+          idempotencyOutcome: 'FAILED_AFTER_LEGACY_SUCCESS',
+        }));
+        return true;
+      }
+    };
 
     const existingBeforeRateLimit = await checkinRef.get();
     if (existingBeforeRateLimit.exists) {
-      respondWithExistingCheckin(existingBeforeRateLimit.data() || {});
+      const existing = existingBeforeRateLimit.data() || {};
+      assertExistingCheckinValid(existing);
+      if (!await runCanonicalAfterLegacySuccess()) return;
+      respondWithExistingCheckin(existing);
       return;
     }
 
@@ -170,6 +194,12 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
         updatedAt: FieldValue.serverTimestamp(),
       });
     });
+
+    if ('existing' in transactionResult) {
+      assertExistingCheckinValid(transactionResult.existing || {});
+    }
+
+    if (!await runCanonicalAfterLegacySuccess()) return;
 
     if ('existing' in transactionResult) {
       respondWithExistingCheckin(transactionResult.existing || {});
