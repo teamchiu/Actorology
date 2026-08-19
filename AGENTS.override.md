@@ -1,3 +1,21 @@
+<!-- ACTORLOGY_STEP_2I_HARDENING_ACCEPTANCE_AUDIT_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2I ACCEPTANCE AUDIT
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-022_v1.0.0_Step-2I-Preprod-Hardening-Acceptance-Audit.md`
+
+This phase is independent audit-only.
+
+Step 2I Runtime, Rules, Tests, package configuration and frozen sources
+must not be modified.
+
+Historical validators must not be weakened merely to accept authorized
+Step 2I implementation changes.
+
+Production Write, Pilot, Deployment and Production data access remain prohibited.
+
 <!-- ACTORLOGY_STEP_2I_PREPROD_HARDENING_IMPLEMENTATION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2I

@@ -1,3 +1,29 @@
+<!-- ACTORLOGY_STEP_2I_HARDENING_ACCEPTANCE_AUDIT_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2I ACCEPTANCE AUDIT
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-022_v1.0.0_Step-2I-Preprod-Hardening-Acceptance-Audit.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. create independent audit branch;
+3. pin defee889 Step 2I implementation;
+4. perform direct diff and hash audit;
+5. audit App Check and fail-closed guards;
+6. rerun Functions and Rules emulators;
+7. rerun Step 2F regression;
+8. rerun local-safe browser E2E;
+9. independently probe production escape;
+10. audit privacy logging and reconciliation;
+11. record dependency advisory evidence;
+12. verify no unauthorized functional changes;
+13. publish final Step 2I acceptance evidence.
+
+No functional correction is authorized.
+
 <!-- ACTORLOGY_STEP_2I_PREPROD_HARDENING_IMPLEMENTATION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2I
