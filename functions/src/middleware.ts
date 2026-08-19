@@ -5,9 +5,11 @@ import { getAppCheck } from 'firebase-admin/app-check';
 import { FieldValue } from 'firebase-admin/firestore';
 import { randomUUID } from 'crypto';
 import { loadRequesterProfile } from './helpers';
+import { projectIdFrom } from './writePath/featureGates';
+import type { AppCheckOutcome } from './writePath/types';
 
-export function shouldRequireAppCheck() {
-  return process.env.REQUIRE_APP_CHECK === 'true' || process.env.FUNCTIONS_REQUIRE_APP_CHECK === 'true';
+export function shouldRequireAppCheck(env: Readonly<Record<string, string | undefined>> = process.env) {
+  return env.REQUIRE_APP_CHECK === 'true' || env.FUNCTIONS_REQUIRE_APP_CHECK === 'true';
 }
 
 export function hasRecentAuthentication(res: express.Response, maxAgeSeconds = 10 * 60) {
@@ -66,22 +68,68 @@ export function setupMiddleware(app: express.Express) {
 }
 
 export function setupAppCheckMiddleware(app: express.Express) {
-  app.use(async (req, _res, next) => {
-    if (!shouldRequireAppCheck() || req.method === 'OPTIONS') {
+  app.use(async (req, res, next) => {
+    const env = process.env;
+    const configuredValues = [env.REQUIRE_APP_CHECK, env.FUNCTIONS_REQUIRE_APP_CHECK]
+      .filter((value): value is string => value !== undefined);
+    const malformedConfig = configuredValues.some((value) => value !== 'true' && value !== 'false') ||
+      new Set(configuredValues).size > 1;
+    const projectId = projectIdFrom(env);
+    const explicitEmulatorBypass = env.ACTOROLOGY_APP_CHECK_EMULATOR_BYPASS === 'true' &&
+      env.ACTOROLOGY_PREPRODUCTION_TEST_MODE === 'true' &&
+      Boolean(env.FIRESTORE_EMULATOR_HOST) &&
+      (env.FUNCTIONS_EMULATOR === 'true' || Boolean(env.FIREBASE_EMULATOR_HUB)) &&
+      /^demo-[A-Za-z0-9_-]+$/.test(projectId);
+    const setOutcome = (outcome: AppCheckOutcome) => {
+      res.locals.appCheckOutcome = outcome;
+    };
+
+    if (req.method === 'OPTIONS') {
+      setOutcome('NOT_EVALUATED');
+      next();
+      return;
+    }
+
+    if (explicitEmulatorBypass) {
+      setOutcome('EMULATOR_BYPASS');
+      next();
+      return;
+    }
+
+    if (configuredValues.length === 0) {
+      setOutcome('CONFIG_MISSING');
+      next();
+      return;
+    }
+
+    if (malformedConfig) {
+      setOutcome('CONFIG_MALFORMED');
+      next(new Error('UNAUTHORIZED'));
+      return;
+    }
+
+    if (!shouldRequireAppCheck(env)) {
+      setOutcome('ENFORCEMENT_DISABLED');
       next();
       return;
     }
 
     const appCheckToken = req.get('X-Firebase-AppCheck');
     if (!appCheckToken) {
+      setOutcome('TOKEN_MISSING');
       next(new Error('UNAUTHORIZED'));
       return;
     }
 
     try {
       await getAppCheck().verifyToken(appCheckToken);
+      setOutcome('VERIFIED');
       next();
-    } catch {
+    } catch (error) {
+      const code = typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code ?? '')
+        : '';
+      setOutcome(code.includes('invalid') ? 'TOKEN_INVALID' : 'VERIFICATION_ERROR');
       console.error('App Check verification failed.');
       next(new Error('UNAUTHORIZED'));
     }

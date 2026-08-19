@@ -1,13 +1,13 @@
 import type { CanonicalFeatureGates } from './types';
 import { CanonicalWriteError } from './types';
 
-type Environment = Readonly<Record<string, string | undefined>>;
+export type Environment = Readonly<Record<string, string | undefined>>;
 
-function enabled(value: string | undefined) {
+export function enabled(value: string | undefined) {
   return value === 'true';
 }
 
-function projectIdFrom(env: Environment) {
+export function projectIdFrom(env: Environment) {
   if (env.GCLOUD_PROJECT) return env.GCLOUD_PROJECT;
   if (env.GOOGLE_CLOUD_PROJECT) return env.GOOGLE_CLOUD_PROJECT;
   if (!env.FIREBASE_CONFIG) return '';

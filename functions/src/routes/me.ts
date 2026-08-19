@@ -22,6 +22,9 @@ import { buildPrivacySafeWriteAuditEvent, emitPrivacySafeWriteAudit } from '../w
 import { classifyCanonicalReconciliation } from '../writePath/reconciliation';
 import { buildVerifiedCanonicalAuthority } from '../writePath/serverAuthorityGate';
 import { coordinateEmulatorCanonicalWrite } from '../writePath/canonicalWriteCoordinator';
+import { evaluatePreproductionHardeningGate } from '../writePath/preproductionHardeningGate';
+import { getCanonicalWriteFeatureGates } from '../writePath/featureGates';
+import type { AppCheckOutcome } from '../writePath/types';
 import { CanonicalWriteError } from '../writePath/types';
 
 export const meRouter = Router();
@@ -114,9 +117,45 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
           serviceConsentVerified: true,
           serviceConsentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
         });
+        const gates = getCanonicalWriteFeatureGates();
+        const rawCanonicalSubmission = req.body.canonicalSubmission;
+        if (gates.canonicalWriteEnabled && rawCanonicalSubmission !== undefined) {
+          const rawContractVersion = typeof rawCanonicalSubmission === 'object' && rawCanonicalSubmission !== null &&
+            'contractVersion' in rawCanonicalSubmission
+            ? (rawCanonicalSubmission as { contractVersion?: unknown }).contractVersion
+            : undefined;
+          const hardening = evaluatePreproductionHardeningGate({
+            appCheckOutcome: (res.locals.appCheckOutcome as AppCheckOutcome | undefined) ?? 'CONFIG_MISSING',
+            authorityVerified: canonicalAuthority.authenticationVerified &&
+              canonicalAuthority.actorRoleVerified &&
+              canonicalAuthority.approvalStatusVerified &&
+              canonicalAuthority.projectMembershipVerified &&
+              canonicalAuthority.serviceConsentVerified,
+            versionMatches: rawContractVersion === 'ACRDC-0.1-DRAFT',
+          });
+          if (!hardening.canonicalCandidateEligible) {
+            emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
+              resultCode: 'HARDENING_GATE_BLOCKED',
+              failureCode: hardening.failureCode,
+              appCheckOutcome: hardening.appCheckOutcome,
+              environmentGuardOutcome: hardening.environmentGuardOutcome,
+              projectGuardOutcome: hardening.projectGuardOutcome,
+              featureGateOutcome: hardening.featureGateOutcome,
+            }));
+            if (hardening.failureCode !== 'VERSION_MISMATCH') return true;
+          } else {
+            emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
+              resultCode: 'HARDENING_GATE_ALLOWED',
+              appCheckOutcome: hardening.appCheckOutcome,
+              environmentGuardOutcome: hardening.environmentGuardOutcome,
+              projectGuardOutcome: hardening.projectGuardOutcome,
+              featureGateOutcome: hardening.featureGateOutcome,
+            }));
+          }
+        }
         await coordinateEmulatorCanonicalWrite({
           firestore: db(),
-          rawSubmission: req.body.canonicalSubmission,
+          rawSubmission: rawCanonicalSubmission,
           authority: canonicalAuthority,
         });
         return true;

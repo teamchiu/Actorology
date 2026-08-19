@@ -7,6 +7,53 @@ export type CanonicalFeatureGates = Readonly<{
   productionCanonicalWriteEnabled: false;
 }>;
 
+export type AppCheckOutcome =
+  | 'NOT_EVALUATED'
+  | 'VERIFIED'
+  | 'EMULATOR_BYPASS'
+  | 'TOKEN_MISSING'
+  | 'TOKEN_INVALID'
+  | 'VERIFICATION_ERROR'
+  | 'CONFIG_MISSING'
+  | 'CONFIG_MALFORMED'
+  | 'ENFORCEMENT_DISABLED';
+
+export type EnvironmentGuardOutcome =
+  | 'NOT_EVALUATED'
+  | 'EMULATOR_ALLOWED'
+  | 'MISSING_ENVIRONMENT_BLOCKED'
+  | 'UNKNOWN_ENVIRONMENT_BLOCKED'
+  | 'PRODUCTION_CANDIDATE_BLOCKED';
+
+export type ProjectGuardOutcome =
+  | 'NOT_EVALUATED'
+  | 'DEMO_PROJECT_ALLOWED'
+  | 'MISSING_PROJECT_BLOCKED'
+  | 'PROJECT_MISMATCH_BLOCKED'
+  | 'PRODUCTION_PROJECT_UNRESOLVED';
+
+export type FeatureGateOutcome =
+  | 'NOT_EVALUATED'
+  | 'DEFAULT_OFF'
+  | 'EMULATOR_CANDIDATE_ALLOWED'
+  | 'HARDENING_BLOCKED';
+
+export type HardeningFailureCode =
+  | 'FEATURE_DISABLED'
+  | 'APP_CHECK_CONFIG_MISSING'
+  | 'APP_CHECK_CONFIG_MALFORMED'
+  | 'APP_CHECK_TOKEN_MISSING'
+  | 'APP_CHECK_TOKEN_INVALID'
+  | 'APP_CHECK_VERIFICATION_ERROR'
+  | 'APP_CHECK_ENFORCEMENT_DISABLED'
+  | 'ENVIRONMENT_CONFIG_MISSING'
+  | 'UNKNOWN_ENVIRONMENT'
+  | 'PROJECT_ID_MISSING'
+  | 'PROJECT_ID_MISMATCH'
+  | 'PRODUCTION_PROJECT_UNRESOLVED'
+  | 'AUTHORITY_FAILURE'
+  | 'VERSION_MISMATCH';
+
 export type CanonicalAuthorityEvidence = Readonly<{
   authenticatedActorId: string;
   verifiedProjectId: string;
@@ -39,6 +86,10 @@ export type PrivacySafeCanonicalAuditEvent = Readonly<{
   retryCount: number;
   idempotencyOutcome: string;
   emulatorGuardOutcome: string;
+  appCheckOutcome?: AppCheckOutcome;
+  environmentGuardOutcome?: EnvironmentGuardOutcome;
+  projectGuardOutcome?: ProjectGuardOutcome;
+  featureGateOutcome?: FeatureGateOutcome;
 }>;
 
 export type CanonicalServerRecord = ServerRecord;
