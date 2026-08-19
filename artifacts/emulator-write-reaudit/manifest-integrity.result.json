@@ -1,0 +1,16 @@
+{
+  "manifest": "docs/actorlogy/spec-manifest.json",
+  "json": "PASS",
+  "entriesBeforeSelfRegistration": 210,
+  "expectedFinalEntries": 211,
+  "duplicateIds": 0,
+  "duplicatePaths": 0,
+  "absolutePaths": 0,
+  "missingFiles": 0,
+  "shaMismatches": 0,
+  "implementationAllowlistCount": 12,
+  "implementationAllowlistHash": "dc701c7276711c039313bff23ca948ac0230186c312d72e8927a913421aa92c5",
+  "implementationAllowlistChanged": false,
+  "executedAt": "2026-08-19T13:23:39+09:00",
+  "pass": true
+}

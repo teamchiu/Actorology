@@ -1,0 +1,22 @@
+{
+  "suite": "STEP_2F_INDEPENDENT_REAUDIT_ENABLED",
+  "projectId": "demo-actorology-step2f",
+  "dataClass": "SYNTHETIC_ONLY",
+  "canonicalGateExplicitlyEnabled": true,
+  "results": [
+    { "probe": "EWAA-001_MUTATED_VALID_CANONICAL_INVALID_LEGACY", "httpStatus": 400, "errorCode": "INVALID_DAILY_CHECK_perceivedRecovery", "legacy": 0, "canonical": 0, "pass": true },
+    { "probe": "INVALID_LEGACY_DUPLICATE_IDEMPOTENCY_KEY", "httpStatuses": [400, 400], "legacy": 0, "canonical": 0, "pass": true },
+    { "probe": "TWO_CONCURRENT_INVALID_LEGACY_REQUESTS", "httpStatuses": [400, 400], "legacy": 0, "canonical": 0, "pass": true },
+    { "probe": "INVALID_LEGACY_NON_DEMO_REQUESTED_PROJECT", "requestedProjectId": "production-project-attempt", "httpStatus": 400, "legacy": 0, "canonical": 0, "pass": true },
+    { "probe": "LEGACY_SUCCESS_CANONICAL_SUCCESS", "httpStatus": 200, "publicKeys": ["date", "existing", "metrics", "productionId", "success"], "legacy": 1, "canonical": 1, "pass": true },
+    { "probe": "LEGACY_SUCCESS_CANONICAL_INTERNAL_FAILURE", "httpStatus": 200, "publicKeys": ["date", "existing", "metrics", "productionId", "success"], "reconciliationState": "LEGACY_ONLY", "operatorReviewRequired": true, "destructiveRollbackObserved": false, "legacy": 1, "canonical": 0, "pass": true }
+  ],
+  "privacySafeAuditObserved": {
+    "resultCode": "LEGACY_ONLY_OPERATOR_REVIEW_REQUIRED",
+    "failureCode": "IDEMPOTENCY_RECORD_INVALID",
+    "idempotencyOutcome": "FAILED_AFTER_LEGACY_SUCCESS"
+  },
+  "candidateOnlyObserved": 0,
+  "executedAt": "2026-08-19T13:20:00+09:00",
+  "pass": true
+}

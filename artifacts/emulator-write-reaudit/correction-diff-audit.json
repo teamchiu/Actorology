@@ -1,0 +1,12 @@
+{
+  "range": "331ac8d..f0b5329",
+  "runtimeFilesChanged": [
+    "functions/src/routes/me.ts",
+    "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts"
+  ],
+  "productionWritePathBehaviorDiffCount": 0,
+  "approvedEndpointOrderingFile": "functions/src/routes/me.ts",
+  "approvedRegressionTestFile": "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts",
+  "outOfScopeFunctionalChangeCount": 0,
+  "pass": true
+}

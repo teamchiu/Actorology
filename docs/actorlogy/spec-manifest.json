@@ -336,6 +336,16 @@
       "sha256": "2253e84c2a43b1e64982b98286e45d8d498c3804caddc3fe0f78621bbecf45e4"
     },
     {
+      "document_id": "HUMAN-APPROVAL-018",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-018_v1.0.0_Step-2F-Emulator-Write-Re-Audit.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0a0d58daafb5f5c7a3cfd2d15a41288283b9ecd73f74ff037afffd29719c2505"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -653,7 +663,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "f4f289db18df443cd4199b392b87c2155fd4dbd75f1d4d260e30716e631e5b4c"
+      "sha256": "01eca81a546c7751e75151d85b710bf0de2100fbf5a675827d12ba4a2993ead9"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -753,7 +763,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "3e6e3c3396d2ccc039a709ebaaf8ab01cd267b1c4c75449dc4e1e54cd514e826"
+      "sha256": "15927b9de9037b5bcaf16c20c372b1e460cb8fa9b0cab2b97bf378cc0ec6093c"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -1999,6 +2009,206 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "6f22b7255dc1c2ca7c4c731ebaff0256b7ea75786d13bcfc98fe018fc378e288"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-REPORT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/STEP-2F-REAUDIT-REPORT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "244507507f1987d95300d626942bba0f0f8aba0bfa7be6e5a04eeb0dd4623d2f"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-ENDPOINT-ORDERING",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/ENDPOINT_ORDERING_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "573b03576b35696c2406278f3fd57cb85c39fbc58861d1614829a74a3db9fcb1"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-CANDIDATE-ONLY-INVARIANT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/CANDIDATE_ONLY_INVARIANT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9ae1b66697fae3185b92c31132df6063723aed2abcdf9dadd9b75555704c048f"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-INDEPENDENT-PROBES",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/INDEPENDENT_PROBE_RESULTS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "433a0b66358e5b79b0cea23951b58a1b0d3b5d95e371eb1671569abc7bf063a2"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-IDEMPOTENCY",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/IDEMPOTENCY_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ec101e3023819fd6b8163223a34fbcdce90b15c6f5a440c60749c7a1b2071e37"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-PRODUCTION-ESCAPE",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/PRODUCTION_ESCAPE_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8211024e06eb406ac5096497c3b3fe41371a3c24c69ca6325c43af377915fe58"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-RUNTIME-ISOLATION",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/RUNTIME_ISOLATION_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1cc028973531fe6a052d5c665e768e4fb7e4a355e99a67cac7fe9bff89e6e641"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-FINAL-EVIDENCE",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/FINAL_ACCEPTANCE_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "400f938bff1a4c958a7a79b52b02894d75a7f010fb2562a601f3d5bba3ec6d9e"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-FINAL-LIMITATIONS",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "docs/actorlogy/emulator-write-reaudit/STEP-2F-FINAL-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f3c48d53e11adf4f85dc11484c4075e163ce42ae5855d86be9fd1bfa9e6febcd"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-RUNTIME-HASH-PINS",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/runtime-hash-pins.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "05076d875288b13d8426f3bd6c9d6a1a62764a02a2719842cffd935acca6731d"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-CORRECTION-DIFF",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/correction-diff-audit.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "92b77ea259bf7488633a185a201f9c2fa43679f10a4b512c2948702243b31bcd"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-ENABLED-PROBE-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/independent-enabled.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9cd2c7da3352b57c0b3d50b1f828c97a43b222495487b3799c53bbfa3f0ed957"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-TRANSACTION-FAILURE-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/transaction-failure.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3fb6beabd8c3fab7994cea8fed77978d1aec8ad4458642076b543c87b814bf0b"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-GATE-OFF-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/gate-off.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5b4cb3228a7aa7ff4fa77f47f07d66cac6728cc8c0e0bad231b82ea782d43f47"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-OFFICIAL-SUITE-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/official-emulator-suite.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0ce22bf94db8c965dee4d1126fb1cc01de8fd6839a47be9508b7b2c3298c9e44"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-FULL-VALIDATION-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/full-validation.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "453b81152a734566778d9abfc2d1cd24d91bd962c048c1d62bc2184b735af0e8"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-MANIFEST-INTEGRITY-RESULT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "artifacts/emulator-write-reaudit/manifest-integrity.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3def747102ee0d72f22194c1b62aa2aba3e42d30d9ac76d6e58411cf19388c3f"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-ENABLED-PROBE-SCRIPT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "scripts/emulator-write-reaudit-enabled.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f7e5ce31855072b641256403842f621b49085ddc541113492e9b33b536bd547b"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-GATE-OFF-PROBE-SCRIPT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "scripts/emulator-write-reaudit-gate-off.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0e05e174fea62f3b03159243fd952b5522df535e76baab53ea38f2d8e035ed2b"
+    },
+    {
+      "document_id": "STEP-2F-REAUDIT-TRANSACTION-PROBE-SCRIPT",
+      "version": "STEP-2F-REAUDIT-1.0.0",
+      "path": "scripts/emulator-write-reaudit-transaction-failure.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5d24e1c01e59cd68292cdfc024c6806b14fcd6619c6f1fb732b02d20380792de"
     },
     {
       "document_id": "STEP-2F-OVERVIEW",

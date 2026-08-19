@@ -1,0 +1,25 @@
+{
+  "executedAt": "2026-08-19T13:23:39+09:00",
+  "results": {
+    "scope": "PASS",
+    "unit": { "filesPassed": 30, "testsPassed": 284, "testsSkipped": 32, "testsFailed": 0 },
+    "lint": "PASS",
+    "frontendBuild": "PASS",
+    "functionsBuild": "PASS",
+    "migrationDesignValidate": "PASS",
+    "migrationDesignDrift": "PASS",
+    "shadowValidate": "PASS",
+    "shadowDrift": "PASS",
+    "readAdapterValidate": "PASS",
+    "readAdapterDrift": "PASS",
+    "questionnaireValidate": "PASS",
+    "questionnaireDrift": "PASS",
+    "contractValidate": "PASS",
+    "contractDrift": "PASS",
+    "registryValidate": "PASS",
+    "registryDrift": "PASS",
+    "step2eReviewOnlyDriftInvariant": "NOT_APPLICABLE_AFTER_AUTHORIZED_IMPLEMENTATION"
+  },
+  "failures": 0,
+  "pass": true
+}
