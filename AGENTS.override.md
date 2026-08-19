@@ -1,3 +1,18 @@
+<!-- ACTORLOGY_STEP_2I_PREPROD_HARDENING_IMPLEMENTATION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2I
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-021_v1.0.0_Step-2I-Preprod-Hardening-Implementation.md`
+
+Local pre-production hardening implementation is authorized only within
+the exact APHIR implementation candidate scope.
+
+Firestore Rules changes, Canonical Direct Read, Production Write,
+Production Pilot, Migration, Deployment and Production data access
+remain prohibited.
+
 <!-- ACTORLOGY_STEP_2H_PREPROD_IMPLEMENTATION_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2H

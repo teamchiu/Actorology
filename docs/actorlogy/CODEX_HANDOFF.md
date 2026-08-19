@@ -1,3 +1,30 @@
+<!-- ACTORLOGY_STEP_2I_PREPROD_HARDENING_IMPLEMENTATION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2I
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-021_v1.0.0_Step-2I-Preprod-Hardening-Implementation.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. create local Step 2I implementation branch;
+3. load APHIR exact implementation allowlist;
+4. implement fail-closed App Check hardening;
+5. implement fail-closed environment/project/gate hardening;
+6. preserve Step 2F Legacy authority and ordering;
+7. implement privacy-safe security outcomes;
+8. run Functions Emulator hardening suite;
+9. run Rules default-deny emulator suite;
+10. run safe Browser E2E regression where deterministic;
+11. rerun Step 2F emulator regressions;
+12. verify frozen/rules/UI isolation;
+13. publish local implementation evidence;
+14. stop before Production activation.
+
+Production remains unauthorized.
+
 <!-- ACTORLOGY_STEP_2H_PREPROD_IMPLEMENTATION_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2H
