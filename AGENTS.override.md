@@ -1,3 +1,19 @@
+<!-- ACTORLOGY_STEP_2F_ENDPOINT_ORDERING_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F EWAA-001 CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-017_v1.0.0_Step-2F-Endpoint-Ordering-Correction.md`
+
+Authorized runtime correction is limited to moving the existing emulator-only
+Canonical Candidate invocation in functions/src/routes/me.ts so that it runs
+only after successful Legacy validation and Legacy transaction commit.
+
+CANDIDATE_ONLY state must become impossible.
+
+All other Canonical behavior and Production authority remain frozen.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_ACCEPTANCE_AUDIT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F ACCEPTANCE AUDIT

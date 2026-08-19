@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2F_ENDPOINT_ORDERING_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2F EWAA-001 CORRECTION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-017_v1.0.0_Step-2F-Endpoint-Ordering-Correction.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create a narrow correction branch;
+3. reproduce EWAA-001 before correction;
+4. move only the Canonical invocation ordering;
+5. preserve Legacy authority and public response;
+6. add explicit ordering regression coverage;
+7. rerun full emulator suite and independent ordering probe;
+8. verify no other functional changes;
+9. create reviewed local commits;
+10. return for independent Step 2F re-audit.
+
+Production Write remains prohibited.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_ACCEPTANCE_AUDIT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2F ACCEPTANCE AUDIT
