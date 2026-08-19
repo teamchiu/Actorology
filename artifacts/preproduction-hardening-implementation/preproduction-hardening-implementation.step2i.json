@@ -1,0 +1,85 @@
+{
+  "evidenceId": "STEP-2I-PREPRODUCTION-HARDENING-IMPLEMENTATION-EVIDENCE",
+  "version": "1.0.0",
+  "date": "2026-08-19",
+  "baseline": "34fd3ef5a7a2d40459aa54bb3c91278311bfd8ca",
+  "authority": {
+    "preproductionHardeningImplementation": true,
+    "productionWrite": false,
+    "productionPilot": false,
+    "migration": false,
+    "canonicalPrimary": false,
+    "deployment": false
+  },
+  "results": {
+    "functionsEmulator": {
+      "passed": 14,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "rulesEmulator": {
+      "passed": 7,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "step2fRegression": {
+      "passed": 38,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "browserE2E": {
+      "passed": 7,
+      "failed": 0,
+      "blocked": 3,
+      "status": "PASS_WITH_BLOCKERS",
+      "blocker": "BLOCKED_BY_LOCAL_APP_CHECK_TEST_ENVIRONMENT",
+      "blockedScenarios": [
+        "valid external App Check",
+        "rejected external App Check",
+        "verified wrong-project browser request"
+      ]
+    }
+  },
+  "validationCompatibility": {
+    "emulatorWriteScope": "EXPECTED_STEP2I_EXACT_PATH_AND_PACKAGE_SCRIPT_COLLISION",
+    "preprodImplementationReviewValidate": "EXPECTED_APHIR_FROZEN_PIN_COLLISION",
+    "preprodReviewValidate": "EXPECTED_APPHR_FROZEN_PIN_COLLISION",
+    "compatibilitySemanticsRelaxed": false
+  },
+  "invariants": {
+    "productionProjectConfigured": false,
+    "productionPilotEligible": false,
+    "productionCanonicalWriteEligible": false,
+    "canonicalDirectReadImplemented": false,
+    "rulesChanged": false,
+    "legacyAuthorityPreserved": true,
+    "candidateOnlyObserved": 0,
+    "clientGateManipulationAccepted": 0,
+    "destructiveCompensationAuthorized": false,
+    "bodyAnsweredStatus": "BLOCKED",
+    "supportStatus": "DEFERRED"
+  },
+  "frozenPins": {
+    "functions/src/writePath/canonicalWriteCoordinator.ts": "f49e8b3457d0e7c7d23c93bb171b85ee3c430f4f071319a8e58d56ed3ae92373",
+    "functions/src/writePath/serverAuthorityGate.ts": "6fa93805a6c8c436421924b5555beff9aea4c8ce22c1399e9e91bdef5e970d0b",
+    "functions/src/writePath/canonicalValidator.ts": "dc152dd5aa934592c578766a58175559a066522f3c150e58d364d5eb26250f8b",
+    "functions/src/writePath/canonicalIdempotency.ts": "d307b0f73cda87ab752402f25ff334b53dbb93a7d7516317279f3ac23608637b",
+    "functions/src/writePath/reconciliation.ts": "627d54d8339c537afba329f92224141a4cb6691beafd08842800a249fef7bfe3",
+    "functions/src/index.ts": "01e46c69fd0cbc8657f92c5cc88a99ecbda7dc1083a81fa70ca068fda7114be6",
+    "src/firebase/config.ts": "3bf8708f4c6f9bee9a092534f6840a9e82fdd013bb5b6d051eae07160a871631",
+    "src/api/apiClient.ts": "bc07ae5ae62d9c91303702ddff5665542c4d7cf4994447a4f56c8ecc4a75b570",
+    "shared/measurement-registry/master-registry.json": "e6746dc3530a8d13574f1b5a98c893de08618cf3577d077b774e55a79501cbfa",
+    "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json": "89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581",
+    "shared/questionnaire-definition/questionnaire-definition.v0.1.json": "7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193",
+    "shared/runtime-read-adapter/runtime-read-adapter.v0.1.json": "585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8",
+    "shared/shadow-compatibility/shadow-compatibility.v0.1.json": "b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a",
+    "shared/write-migration-design/write-migration-design.v0.1.json": "bdcf4b3b1423446674754c3639031a19496265315f14f457bf2f374fe9601b9c",
+    "shared/write-path-implementation-review/write-path-implementation-review.v0.1.json": "ecf6db4842cf212719008f6bfa8a53d325e9df91657f4358e74ab5d757917296",
+    "shared/preproduction-hardening-review/preproduction-hardening-review.v0.1.json": "e4297e61e14c495206ce871a24ba2a98ead1ee2a25485f7a1403effe8e3dbd15",
+    "shared/preproduction-hardening-implementation-review/preproduction-hardening-implementation-review.v0.1.json": "fb04c7cf7121991516ef24599b3677847b989e3946944022cf208fd8592451bd",
+    "firestore.rules": "5e25e32fc7e630b5dee9cd3fa341eb6e11b8391dce43e20b05256c31eb900f79",
+    "storage.rules": "6b50529bde3379059807d91b7ec7751f75d07107c868233f4befb8e0624a5eba",
+    "firebase.json": "f7fbe8a45707205ac10b9d1c42c908c8dac79ada57c2f36715a3ff9edac32db6",
+    ".firebaserc": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e"
+  }
+}
