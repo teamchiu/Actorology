@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const baseline = 'a3676cc'
 const implementationHead = '331ac8d'
+const orderingCorrectionBaseline = '6477fce'
+const orderingCorrectionHead = '41e7528'
 const errors = []
 
 const approvedRuntimeFiles = new Set([
@@ -24,7 +26,6 @@ const approvedRuntimeFiles = new Set([
 ])
 
 const implementationPins = {
-  'functions/src/routes/me.ts': '242ccc0b369fb32b80979f309319e00922d293dc4cfa22fb80678bcd006b83dd',
   'functions/src/writePath/auditEvent.ts': 'fe0af20bcee73f862a79f3bef17dfea78aabcd258106f78375d1b0bf8644fe86',
   'functions/src/writePath/canonicalIdempotency.ts': 'd307b0f73cda87ab752402f25ff334b53dbb93a7d7516317279f3ac23608637b',
   'functions/src/writePath/canonicalValidator.ts': 'dc152dd5aa934592c578766a58175559a066522f3c150e58d364d5eb26250f8b',
@@ -33,6 +34,11 @@ const implementationPins = {
   'functions/src/writePath/reconciliation.ts': '627d54d8339c537afba329f92224141a4cb6691beafd08842800a249fef7bfe3',
   'functions/src/writePath/serverAuthorityGate.ts': '6fa93805a6c8c436421924b5555beff9aea4c8ce22c1399e9e91bdef5e970d0b',
   'functions/src/writePath/types.ts': 'c65c6baf3aaa728372958d95562d555a3c44f9d0b4c5b58b2367905e66dbd3cc',
+}
+
+const orderingCorrectionPins = {
+  'functions/src/routes/me.ts': 'a5735305d6dba10b69d6e320e9db0f4d73328a333632f91badc10e0d459466d7',
+  'functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts': 'e19a957daf2e161f912059144d024b89107501b6b891f5d4ce0dd61e1dae1456',
 }
 
 const frozenPaths = [
@@ -103,6 +109,45 @@ async function verifyApprovedRuntimeScope() {
     }
   }
 
+  for (const [relative, pin] of Object.entries(orderingCorrectionPins)) {
+    if (await sha256File(relative) !== pin) fail('STEP2F_ORDERING_CORRECTION_DRIFT', relative)
+    const committed = git(['show', `${orderingCorrectionHead}:${relative}`])
+    const current = await readFile(path.join(root, ...relative.split('/')), 'utf8')
+    if (committed.replaceAll('\r\n', '\n').trimEnd() !== current.replaceAll('\r\n', '\n').trimEnd()) {
+      fail('STEP2F_ORDERING_CORRECTION_HEAD_MISMATCH', relative)
+    }
+  }
+
+  const correctionFunctional = git([
+    'diff', '--name-only', `${orderingCorrectionBaseline}..${orderingCorrectionHead}`, '--', 'functions/src',
+  ]).split(/\r?\n/).filter(Boolean).map(item => item.replaceAll('\\', '/')).sort()
+  if (correctionFunctional.join('|') !== Object.keys(orderingCorrectionPins).sort().join('|')) {
+    fail('STEP2F_ORDERING_CORRECTION_SCOPE_INVALID', correctionFunctional.join(','))
+  }
+
+  const correctedRoute = await readFile(path.join(root, 'functions/src/routes/me.ts'), 'utf8')
+  const validationIndex = correctedRoute.indexOf('const answers = normalizeDailyAnswers')
+  const transactionIndex = correctedRoute.indexOf('await db().runTransaction')
+  const postTransactionCandidateIndex = correctedRoute.indexOf(
+    'if (!await runCanonicalAfterLegacySuccess()) return;',
+    transactionIndex,
+  )
+  if (!(validationIndex >= 0 && transactionIndex > validationIndex && postTransactionCandidateIndex > transactionIndex)) {
+    fail('STEP2F_ORDERING_INVARIANT_MISSING')
+  }
+  const existingSuccessBlock = correctedRoute.slice(
+    correctedRoute.indexOf('if (existingBeforeRateLimit.exists)'),
+    validationIndex,
+  )
+  if (!existingSuccessBlock.includes('assertExistingCheckinValid(existing)') ||
+      !existingSuccessBlock.includes('runCanonicalAfterLegacySuccess()') ||
+      existingSuccessBlock.indexOf('assertExistingCheckinValid(existing)') > existingSuccessBlock.indexOf('runCanonicalAfterLegacySuccess()')) {
+    fail('STEP2F_EXISTING_LEGACY_SUCCESS_ORDER_INVALID')
+  }
+  if ((correctedRoute.match(/coordinateEmulatorCanonicalWrite\(/g) ?? []).length !== 1) {
+    fail('STEP2F_CANONICAL_COORDINATOR_INVOCATION_COUNT_INVALID')
+  }
+
   const review = JSON.parse(await readFile(path.join(root, 'shared/write-path-implementation-review/write-path-implementation-review.v0.1.json'), 'utf8'))
   const matrix = review.implementationFileMatrix
   if (!matrix.some(row => row.filePath === 'functions/src/routes/me.ts' && row.symbol === 'POST /me/daily-check' && row.classification === 'ALLOW_IMPLEMENTATION_CANDIDATE')) fail('AWPIR_ROUTE_MATRIX_EVIDENCE_MISSING')
@@ -156,6 +201,7 @@ async function verifySafetyGates() {
   for (const approval of [
     'docs/actorlogy/HUMAN-APPROVAL-014_v1.0.0_Step-2F-Emulator-Only-Canonical-Write.md',
     'docs/actorlogy/HUMAN-APPROVAL-015_v1.0.0_Step-2F-Acceptance-Gate-Correction.md',
+    'docs/actorlogy/HUMAN-APPROVAL-017_v1.0.0_Step-2F-Endpoint-Ordering-Correction.md',
   ]) {
     const text = await readFile(path.join(root, ...approval.split('/')), 'utf8')
     for (const notice of [
@@ -170,6 +216,8 @@ async function verifySafetyGates() {
 async function main() {
   git(['rev-parse', '--verify', baseline])
   git(['rev-parse', '--verify', implementationHead])
+  git(['rev-parse', '--verify', orderingCorrectionBaseline])
+  git(['rev-parse', '--verify', orderingCorrectionHead])
 
   await verifyApprovedRuntimeScope()
   await verifyPackageScope()
@@ -187,7 +235,7 @@ async function main() {
     return
   }
 
-  console.log(`Step 2F approved scope PASS (baseline ${baseline})`)
+  console.log(`Step 2F approved scope PASS (baseline ${baseline}; ordering correction ${orderingCorrectionBaseline}..${orderingCorrectionHead})`)
   console.log(`Approved runtime diff: ${[...approvedRuntimeFiles].sort().join(', ')}`)
   console.log('Unauthorized runtime diff: 0')
   console.log('Actor UI diff: 0; Staff UI diff: 0; Rules diff: 0; Firebase config diff: 0')
