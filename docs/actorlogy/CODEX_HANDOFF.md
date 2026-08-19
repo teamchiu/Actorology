@@ -1,3 +1,28 @@
+<!-- ACTORLOGY_STEP_2G_PREPROD_HARDENING_REVIEW_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2G
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-019_v1.0.0_Step-2G-Pre-Production-Hardening-Design-Review.md`
+
+Authorized sequence:
+
+1. verify authorization;
+2. create local Step 2G review branch;
+3. pin Step 2F frozen implementation;
+4. inspect Rules/App Check/runtime boundaries read-only;
+5. design fail-closed production gates;
+6. design direct-read access policy;
+7. design rollback and reconciliation operations;
+8. design observability and incident response;
+9. define Emulator/E2E hardening gates;
+10. define Pilot entry/stop/rollback criteria;
+11. validate with synthetic security scenarios;
+12. publish design review evidence.
+
+Production activation remains unauthorized.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_WRITE_REAUDIT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2F RE-AUDIT

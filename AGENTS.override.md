@@ -1,3 +1,17 @@
+<!-- ACTORLOGY_STEP_2G_PREPROD_HARDENING_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2G
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-019_v1.0.0_Step-2G-Pre-Production-Hardening-Design-Review.md`
+
+This phase authorizes design and review of pre-production hardening only.
+
+Runtime implementation, Rules changes, App Check enforcement changes,
+Production Write, Migration, Pilot deployment and Production access remain
+prohibited.
+
 <!-- ACTORLOGY_STEP_2F_EMULATOR_WRITE_REAUDIT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2F RE-AUDIT

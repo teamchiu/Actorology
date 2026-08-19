@@ -346,6 +346,16 @@
       "sha256": "0a0d58daafb5f5c7a3cfd2d15a41288283b9ecd73f74ff037afffd29719c2505"
     },
     {
+      "document_id": "HUMAN-APPROVAL-019",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-019_v1.0.0_Step-2G-Pre-Production-Hardening-Design-Review.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "cee710d3db44542edf14252cef742f257fbf6bb8a25273af089a6ab5f373cb00"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -663,7 +673,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "01eca81a546c7751e75151d85b710bf0de2100fbf5a675827d12ba4a2993ead9"
+      "sha256": "e9e1013e0223c537f059058d0dc0e0999902b1872a2926bc9ee91207296012b3"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -763,7 +773,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "15927b9de9037b5bcaf16c20c372b1e460cb8fa9b0cab2b97bf378cc0ec6093c"
+      "sha256": "4cc8c98f66b8116f128d463346d5f853a28f7a1ea583601c719b28ed465f6ef6"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -2289,6 +2299,246 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "72f0f9c3a212efadf7ac7cd26a719937d5ccce402ca7b54d20252ae01229d283"
+    },
+    {
+      "document_id": "APPHR-SOURCE",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "shared/preproduction-hardening-review/preproduction-hardening-review.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e4297e61e14c495206ce871a24ba2a98ead1ee2a25485f7a1403effe8e3dbd15"
+    },
+    {
+      "document_id": "APPHR-ALERTING-INCIDENT-RESPONSE",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/ALERTING_AND_INCIDENT_RESPONSE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8a63a47cbbc334ad6ce649b810bc53b6510e07aef82e5ce3b3701d04cf05cbab"
+    },
+    {
+      "document_id": "APPHR-APP-CHECK-REVIEW",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/APP_CHECK_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "94da8b418a57e90c35be7d93a38bfdf214c55aa44fd6b06490504edcca8569ef"
+    },
+    {
+      "document_id": "APPHR-APP-CHECK-TARGET-DESIGN",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/APP_CHECK_TARGET_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "eb14803a343410ae219bf10c95193eb89a98f087190afa4094b1bf57daf4cf2a"
+    },
+    {
+      "document_id": "APPHR-BODY-SUPPORT-LIMITATIONS",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/BODY_REGION_AND_SUPPORT_LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9f99168ebd6b921b08aaac97c9fdb8137e187c9f5c5f916375f699cc4f6b68ad"
+    },
+    {
+      "document_id": "APPHR-BROWSER-E2E-MATRIX",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/BROWSER_E2E_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d146af2ba9a60e6ab1526da8779bbac3a827c7f3e071e81ce7c40808ba91cb8f"
+    },
+    {
+      "document_id": "APPHR-CANONICAL-RULES-DESIGN",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/CANONICAL_RULES_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4e860507709a7bd7f72a3feb45c9ca47b0966b6b499e0a83f511fc3eeb6d9fb3"
+    },
+    {
+      "document_id": "APPHR-DEPLOYMENT-PREFLIGHT",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/DEPLOYMENT_PREFLIGHT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "cab9cfb422619865c66c5ddd066b88a736efa0beccf6f9a6fb0391926bed5d2e"
+    },
+    {
+      "document_id": "APPHR-DIRECT-READ-POLICY",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/DIRECT_READ_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "11d0e960b8240e111e166251f12a7108da8fee2dbd6f9023b11cfb442aff6c8e"
+    },
+    {
+      "document_id": "APPHR-EMULATOR-HARDENING-MATRIX",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/EMULATOR_HARDENING_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "dbaab9eb479889c059d4d5de5452fa25937288772b68dc795dcf2f7b47cc485a"
+    },
+    {
+      "document_id": "APPHR-ENVIRONMENT-PROJECT-GUARD",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/ENVIRONMENT_PROJECT_GUARD.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8f99469471a01d2aa3faafb3690e9e03570565f6b97b383064b3d62b6d873a74"
+    },
+    {
+      "document_id": "APPHR-FEATURE-GATE-HARDENING",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/FEATURE_GATE_HARDENING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1f6dd358480d9ffef8231c2416bf3c8f1080c7841350710849216412ff91dfc2"
+    },
+    {
+      "document_id": "APPHR-FIRESTORE-RULES-REVIEW",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/FIRESTORE_RULES_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "208dd9b6e08a3b0cb57dc1602ca082fbd8134f137bea9ce854c931738350e87b"
+    },
+    {
+      "document_id": "APPHR-IDEMPOTENCY-HARDENING",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/IDEMPOTENCY_HARDENING.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d859b70b1f5fc2e7a8bdaf496518482220d27c85a86b630dba575b28e16a2dc3"
+    },
+    {
+      "document_id": "APPHR-OBSERVABILITY-CONTRACT",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/OBSERVABILITY_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "962909001ead07fde80688ecf23ba9217f0340b592030d7d15031f546d8d1290"
+    },
+    {
+      "document_id": "APPHR-PILOT-ENTRY",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/PILOT_ENTRY_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "568fe6e04afb5c667ab0f355567387bc9174d9ba00bacf562d822075957865e1"
+    },
+    {
+      "document_id": "APPHR-PILOT-ROLLBACK",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/PILOT_ROLLBACK_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "427af25f3dd67e9f098a5b2f7b46d891d201cffb125efd4bddc0dacd706a2176"
+    },
+    {
+      "document_id": "APPHR-PILOT-STOP",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/PILOT_STOP_CRITERIA.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0c5f3cf3b1aa42e8145cee5d4d64ec03ddc503b568b245fa4c113b2f0fa2361e"
+    },
+    {
+      "document_id": "APPHR-OVERVIEW",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/PREPRODUCTION_HARDENING_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1540a4fde7e48720834519b86221a96731797786a9a45624cec02653824a1d5a"
+    },
+    {
+      "document_id": "APPHR-RECONCILIATION",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/RECONCILIATION_OPERATING_MODEL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c4d880bbaace0bb95d8a9eb3bbdd88275b27b4eb6a38c38e37764aebc59368e2"
+    },
+    {
+      "document_id": "APPHR-ROLLBACK-RUNBOOK",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/ROLLBACK_RUNBOOK.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c69d7b248fe4f7a2e5fb99c04c8f6fff52ed60097d879d7922019addf00cbaac"
+    },
+    {
+      "document_id": "APPHR-SERVER-WRITE-AUTHORITY",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/SERVER_WRITE_AUTHORITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0b0333e7e92bba6a945a0e8631cdbc9c6b381fff923234d700dffb1f082be3a1"
+    },
+    {
+      "document_id": "APPHR-LIMITATIONS",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/STEP-2G-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "54a6b83a642cd48e82aa6013b3019628c3688a4430316c4022b85dec02afa2df"
+    },
+    {
+      "document_id": "APPHR-THREAT-MODEL",
+      "version": "APPHR-0.1-DRAFT",
+      "path": "docs/actorlogy/preproduction-hardening/THREAT_MODEL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ab2874b2f10971bc9081901349edcb39e08df4e1050421d0d5d7538cf34ded16"
     }
   ],
   "proposal_archive": {
