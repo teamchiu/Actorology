@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "c3acc712751cac68dc8fbffeae87fe4cf98e1b3b4cd126b638d76f0eff789c94"
+      "sha256": "012765644168229651fa100960ca69d40d2b5b32760c831cd8b5d28a1333c659"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "ca7533589664fb79c7b89765affc8853fd56ca8bd9088a8d6f67c702773790c8"
+      "sha256": "50fdd1c7291b6c5af3c7c82d2ad0470f6dd816b52f64b251201a55b8e7abbdf9"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -2889,6 +2889,226 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "92aa44335b19d783dbdfdb36b149d3d97e7b6b9a39116df57cfc59acd1ed365b"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-022",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-022_v1.0.0_Step-2I-Preprod-Hardening-Acceptance-Audit.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4f407ccae3e277f5f1ba8713de3299274f93859b1803c63a05fb5d3c939175b2"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-AUDIT-REPORT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/STEP-2I-ACCEPTANCE-AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8e5d474c9e39fca18929f38460f92fcd8ca78b101934be528482ac966a26e0eb"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-APP-CHECK",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/APP_CHECK_ACCEPTANCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fec4f71923a6ca1e263b729ce1705645cd4db1513e57e6a9190d8d3ce4531172"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-FEATURE-GATE",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/FEATURE_GATE_ACCEPTANCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8c60de4ed578f192925710689260728232b1e70f6df48ca57d76893db0c52d0c"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-PRODUCTION-ESCAPE",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/PRODUCTION_ESCAPE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "23faaebe2113674359f39c9c74efad2213db51930b6d7932cda6c8c2ebfe107e"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-LEGACY-AUTHORITY",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/LEGACY_AUTHORITY_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e7c0bdbd38e0a076bd8cf4a6030c264095bd8858699d5bcb540e55dcb47a0228"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-RULES-DENY",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/RULES_DEFAULT_DENY_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a7e6e4957458e43e0d4cdd0c7b7b890be887537a68ef95d02243cfa26c07411c"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-DIRECT-READ",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/DIRECT_READ_ISOLATION_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "98cddfe39ebb0848e70f8d2ccbf3beca4b8b2711189eb71b92865faeec8e09d7"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-LOGGING-PRIVACY",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/LOGGING_PRIVACY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b7b6b6a8ac6aaa91691639c029c331c656c486af9b6517ea03003ba255ebded5"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-DEPENDENCY-REVIEW",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/DEPENDENCY_ADVISORY_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4ad4af37ac89d3acee878ac252c4b3bd6d01734e8141e0ff4924cba7b042216c"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-BROWSER-E2E",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/BROWSER_E2E_ACCEPTANCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0fd2453aeb449b1f339aa1c618f2e8a0a365967e7df0c7104cc93053114e41e8"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-RUNTIME-ISOLATION",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/RUNTIME_ISOLATION_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ddc0eb0a4cae0f6f61a2865270c8b1905fdd08b0559ef501a703dc060a646272"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-FINAL-EVIDENCE",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/FINAL_ACCEPTANCE_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5d662a87ea8421049d5466c0f8325690e4c6c6f4b978accc729d554e7e55bd81"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-FINAL-LIMITATIONS",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "docs/actorlogy/preproduction-hardening-acceptance-audit/STEP-2I-FINAL-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "059ff68783c90da7d72fb131300b630fc1d4b036b052dc7bbfa45db9d0518cac"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-STATIC-ISOLATION-ARTIFACT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "artifacts/preproduction-hardening-acceptance-audit/static-isolation-audit.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3c0215048e083faebc35d5042569bf65b06250aff45e7b8fdc88da38db6a6a12"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-NEGATIVE-PROBES-ARTIFACT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "artifacts/preproduction-hardening-acceptance-audit/independent-negative-probes.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0a70b841517857af9ff689d56b9109b0a4a9c86ed94f315366ecb39faf8de9e1"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-DEPENDENCY-ARTIFACT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "artifacts/preproduction-hardening-acceptance-audit/dependency-advisory-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "05914a855da6879cd9d210a952ab0afad3795fa503f5878d474fa6f0fb6d8446"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-FINAL-ARTIFACT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "artifacts/preproduction-hardening-acceptance-audit/final-acceptance-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b4961e4d681113412601ec9bc8f9cd522b8b3aa9d7647941b9758c0b09bdb86e"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-STATIC-SCRIPT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "scripts/preprod-hardening-acceptance-audit-verify.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3282309d823d70e58d2f2c09aef9babf4547b64ae229fdb0adde33c56e178219"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-PROBES-SCRIPT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "scripts/preprod-hardening-acceptance-audit-probes.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "962c4f67550a83900d8b1108e35fb326474a7bb20132903382cc8b21c3a06c9b"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-DEPENDENCY-SCRIPT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "scripts/preprod-hardening-acceptance-audit-dependencies.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "18c976e7c518ed8631bfde2bb9e198792db015884eaf9da0d2a0ded83cfd5168"
+    },
+    {
+      "document_id": "STEP-2I-ACCEPTANCE-REPORT-SCRIPT",
+      "version": "STEP-2I-ACCEPTANCE-1.0.0",
+      "path": "scripts/preprod-hardening-acceptance-audit-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ee62a6bbedbd56c1d1d0050934233662824e674887d1e5ddaa9c415fd816e050"
     }
   ],
   "proposal_archive": {

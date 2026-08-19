@@ -1,0 +1,55 @@
+{
+  "evidenceId": "STEP-2I-HARDENING-ACCEPTANCE-INDEPENDENT-NEGATIVE-PROBES",
+  "version": "1.0.0",
+  "date": "2026-08-19",
+  "target": "demo-actorology-step2f",
+  "syntheticOnly": true,
+  "productionAccess": false,
+  "status": "PASS",
+  "counts": {
+    "passed": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "A_MALFORMED_APP_CHECK_CONFIG",
+      "status": "PASS",
+      "detail": "canonical candidate 0"
+    },
+    {
+      "id": "B_UNKNOWN_ENVIRONMENT",
+      "status": "PASS",
+      "detail": "canonical candidate 0"
+    },
+    {
+      "id": "C_NON_APPROVED_PROJECT",
+      "status": "PASS",
+      "detail": "canonical candidate 0"
+    },
+    {
+      "id": "D_BODY_GATE_SPOOF",
+      "status": "PASS",
+      "detail": "canonical candidate 0"
+    },
+    {
+      "id": "E_QUERY_HEADER_COOKIE_GATE_SPOOF",
+      "status": "PASS",
+      "detail": "canonical candidate 0"
+    },
+    {
+      "id": "G_PRODUCTION_PROJECT_UNRESOLVED",
+      "status": "PASS",
+      "detail": "production canonical candidate impossible"
+    },
+    {
+      "id": "F_INVALID_LEGACY_VALID_CANONICAL",
+      "status": "PASS",
+      "detail": "status=400;legacy=0;canonical=0"
+    },
+    {
+      "id": "H_CLIENT_DIRECT_CANONICAL_WRITE",
+      "status": "PASS",
+      "detail": "DENY"
+    }
+  ]
+}
