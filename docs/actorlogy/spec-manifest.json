@@ -326,6 +326,16 @@
       "sha256": "b8c1f305f4026451347cada4e0f1fd77d275029ca142cd54fd13cf81e5f91cac"
     },
     {
+      "document_id": "HUMAN-APPROVAL-017",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-017_v1.0.0_Step-2F-Endpoint-Ordering-Correction.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "2253e84c2a43b1e64982b98286e45d8d498c3804caddc3fe0f78621bbecf45e4"
+    },
+    {
       "document_id": "AQD-001",
       "version": "AQD-0.1-DRAFT",
       "path": "shared/questionnaire-definition/questionnaire-definition.v0.1.json",
@@ -643,7 +653,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "b30502c2372989cd638c5f6af2990d2f75d4ef958753fb4ba4d437071ee0486b"
+      "sha256": "f4f289db18df443cd4199b392b87c2155fd4dbd75f1d4d260e30716e631e5b4c"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -743,7 +753,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "6f01b34f3b09c7f2bb75d563be7aecb13afff76b06f95565cca7bf86a3168f33"
+      "sha256": "3e6e3c3396d2ccc039a709ebaaf8ab01cd267b1c4c75449dc4e1e54cd514e826"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -1919,6 +1929,76 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "cc2d884b4589cc7f96224cb97b44d5e91c3f34fafd83842f96c07bce92495bef"
+    },
+    {
+      "document_id": "STEP-2F-ORDERING-CORRECTION",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "docs/actorlogy/emulator-write-ordering-correction/ENDPOINT_ORDERING_CORRECTION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ed535771f1c61e3c879ed6751d7fa15494df7a7d53db8f516d36f93d8dbae6b8"
+    },
+    {
+      "document_id": "STEP-2F-ORDERING-CORRECTION-EVIDENCE",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "docs/actorlogy/emulator-write-ordering-correction/CORRECTION_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "55912e369c4242f2d7a4aa80016d89d8a59faf6999cf2192dfd3b286b8fcc5c0"
+    },
+    {
+      "document_id": "STEP-2F-ORDERING-RE-AUDIT-ELIGIBILITY",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "docs/actorlogy/emulator-write-ordering-correction/RE_AUDIT_ELIGIBILITY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c53440d7269d81ab355bca3d128c268c6bc411e1aae1cc5d19887784e7fc9314"
+    },
+    {
+      "document_id": "STEP-2F-EWAA001-PRE-FIX-RESULT",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "artifacts/emulator-write-ordering-correction/endpoint-order-pre-fix.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1d95e0970cf34b745ef0d8eedfa31005dbbe2e62909921600af3ada44337dfb3"
+    },
+    {
+      "document_id": "STEP-2F-EWAA001-POST-FIX-RESULT",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "artifacts/emulator-write-ordering-correction/endpoint-order-post-fix.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2da2026a7817b7f7429df8c4fdf9c9126262dfa75478e71a2063c9d655182f17"
+    },
+    {
+      "document_id": "STEP-2F-EWAA005-FEATURE-OFF-RESULT",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "artifacts/emulator-write-ordering-correction/feature-off-post-fix.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7033bc2e8ad922c9dbebd92ee18a4e0a3a51519e8f01e23cf363ef4f666309b8"
+    },
+    {
+      "document_id": "STEP-2F-EWAA-OFFICIAL-SUITE-RESULT",
+      "version": "STEP-2F-EWAA-1.0.0",
+      "path": "artifacts/emulator-write-ordering-correction/official-emulator-suite.result.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6f22b7255dc1c2ca7c4c731ebaff0256b7ea75786d13bcfc98fe018fc378e288"
     },
     {
       "document_id": "STEP-2F-OVERVIEW",

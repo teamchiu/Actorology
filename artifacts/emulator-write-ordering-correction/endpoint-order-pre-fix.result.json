@@ -1,0 +1,14 @@
+{
+  "probe": "EWAA-001_VALID_CANONICAL_WITH_INVALID_LEGACY",
+  "phase": "PRE_FIX_REPRODUCTION",
+  "projectId": "demo-actorology-step2f",
+  "dataClass": "SYNTHETIC_ONLY",
+  "canonicalGateExplicitlyEnabled": true,
+  "httpStatus": 400,
+  "errorCode": "INVALID_DAILY_CHECK_perceivedRecovery",
+  "canonicalRecordsBefore": 0,
+  "canonicalRecordsAfter": 1,
+  "legacyRecordsAfter": 0,
+  "endpointOrderingPreserved": false,
+  "executedAt": "2026-08-19 KST"
+}

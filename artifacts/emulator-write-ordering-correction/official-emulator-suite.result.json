@@ -1,0 +1,21 @@
+{
+  "suite": "STEP_2F_HTTP_FUNCTIONS_FIRESTORE_WITH_EWAA_REGRESSIONS",
+  "projectId": "demo-actorology-step2f",
+  "dataClass": "SYNTHETIC_ONLY",
+  "existingOfficialScenariosPassed": 31,
+  "ewaaAssertionsAdded": 7,
+  "testsPassed": 38,
+  "testsFailed": 0,
+  "candidateOnlyObservableStates": 0,
+  "legacySuccessCanonicalFailure": {
+    "httpStatus": 200,
+    "legacyRecords": 1,
+    "canonicalRecords": 0,
+    "publicResponseContainsCanonicalContract": false,
+    "reconciliationState": "LEGACY_ONLY",
+    "operatorReviewRequired": true,
+    "destructiveCompensationAuthorized": false,
+    "privacySafeFailureCode": "IDEMPOTENCY_RECORD_INVALID"
+  },
+  "executedAt": "2026-08-19 KST"
+}
