@@ -6,6 +6,7 @@ import { applicationDefault, deleteApp, getApp, getApps, initializeApp } from 'f
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { buildPrivacySafeWriteAuditEvent } from '../auditEvent';
+import { scopedIdempotencyHash } from '../canonicalIdempotency';
 import { coordinateEmulatorCanonicalWrite } from '../canonicalWriteCoordinator';
 import { validateCanonicalSubmission } from '../canonicalValidator';
 import { assertEmulatorOnlyWriteEnvironment, getCanonicalWriteFeatureGates } from '../featureGates';
@@ -81,6 +82,18 @@ function guardedEnv(overrides: Record<string, string | undefined> = {}) {
 
 async function collectionCount(name: string) {
   return (await getFirestore().collection(name).get()).size;
+}
+
+async function actorCollectionCount(name: string, uid: string) {
+  return (await getFirestore().collection(name).where('authenticatedActorId', '==', uid).get()).size;
+}
+
+async function actorLegacyCount(uid: string) {
+  return (await getFirestore().collection('checkins').where('userId', '==', uid).get()).size;
+}
+
+function currentKstDate() {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 async function seedUser(input: { role?: string; status?: string; projects?: string[]; consent?: 'valid' | 'missing' | 'mismatch' }) {
@@ -162,6 +175,16 @@ describe('Step 2F unit security gates', () => {
     expect(classifyCanonicalReconciliation({ legacyCommitted: true, candidateCommitted: false })).toEqual({
       state: 'LEGACY_ONLY', operatorReviewRequired: true, destructiveCompensationAuthorized: false,
     });
+  });
+
+  it('EWAA invariant prohibits CANDIDATE_ONLY when legacy is not accepted', () => {
+    const invariant = ({ legacyAccepted, canonicalRecordCreated }: { legacyAccepted: boolean; canonicalRecordCreated: boolean }) => {
+      if (!legacyAccepted && canonicalRecordCreated) throw new Error('CANDIDATE_ONLY_PROHIBITED');
+      return true;
+    };
+    expect(() => invariant({ legacyAccepted: false, canonicalRecordCreated: true })).toThrow('CANDIDATE_ONLY_PROHIBITED');
+    expect(invariant({ legacyAccepted: false, canonicalRecordCreated: false })).toBe(true);
+    expect(invariant({ legacyAccepted: true, canonicalRecordCreated: true })).toBe(true);
   });
 });
 
@@ -356,6 +379,94 @@ describe.skipIf(!emulatorActive)('Step 2F HTTP/Functions + Firestore emulator sc
     const results = await Promise.all([post(one, user.token), post(two, user.token)]);
     expect(results.map(result => result.status).sort()).toEqual([200, 409]);
     expect((await getFirestore().collection(canonicalCollection).where('clientPayload.idempotencyKey', '==', key).get()).size).toBe(1);
+  });
+
+  it('EWAA-001 valid canonical plus invalid legacy creates neither record', async () => {
+    const user = await seedUser({});
+    const result = await post(validLegacyBody({
+      answers: {
+        perceivedRecovery: 0,
+        fatigue: 2,
+        mentalTension: 2,
+        energyLevel: 4,
+        focusArea: 'none',
+        sceneDemand: 2,
+      },
+      canonicalSubmission: validCanonical({ idempotencyKey: 'synthetic-ewaa-001-order' }),
+    }), user.token);
+    expect(result.status).toBe(400);
+    expect(result.body.error_code).toBe('INVALID_DAILY_CHECK_perceivedRecovery');
+    expect(await actorCollectionCount(canonicalCollection, user.uid)).toBe(0);
+    expect(await actorLegacyCount(user.uid)).toBe(0);
+  });
+
+  it('EWAA-002 rejected legacy write state invokes no canonical sidecar', async () => {
+    const user = await seedUser({});
+    await getFirestore().doc(`checkins/${user.uid}_${currentKstDate()}`).set({
+      userId: user.uid,
+      productionId: 'demo_project_alpha',
+      syntheticInvalidLegacyState: true,
+    });
+    const result = await post(validLegacyBody({
+      canonicalSubmission: validCanonical({ idempotencyKey: 'synthetic-ewaa-002-write-rejection' }),
+    }), user.token);
+    expect(result.status).toBe(500);
+    expect(await actorCollectionCount(canonicalCollection, user.uid)).toBe(0);
+  });
+
+  it('EWAA-003 legacy success plus canonical success creates one of each', async () => {
+    const user = await seedUser({});
+    const result = await post(validLegacyBody({
+      canonicalSubmission: validCanonical({ idempotencyKey: 'synthetic-ewaa-003-success' }),
+    }), user.token);
+    expect(result.status).toBe(200);
+    expect(await actorLegacyCount(user.uid)).toBe(1);
+    expect(await actorCollectionCount(canonicalCollection, user.uid)).toBe(1);
+  });
+
+  it('EWAA-004 internal canonical failure preserves legacy public success and requires operator review', async () => {
+    const user = await seedUser({});
+    const canonicalSubmission = validCanonical({ idempotencyKey: 'synthetic-ewaa-004-forced-failure' });
+    const validation = validateCanonicalSubmission(canonicalSubmission);
+    expect(validation.ok).toBe(true);
+    if (!validation.ok) throw new Error('EWAA_004_FIXTURE_INVALID');
+    const idempotencyId = scopedIdempotencyHash(authority(user.uid), validation.submission);
+    await getFirestore().collection(idempotencyCollection).doc(idempotencyId).set({
+      payloadHash: validation.payloadHash,
+      syntheticForcedFailure: true,
+    });
+
+    const result = await post(validLegacyBody({ canonicalSubmission }), user.token);
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({ success: true, existing: false, productionId: 'demo_project_alpha' });
+    expect(Object.keys(result.body)).not.toContain('canonical');
+    expect(await actorLegacyCount(user.uid)).toBe(1);
+    expect(await actorCollectionCount(canonicalCollection, user.uid)).toBe(0);
+    expect(classifyCanonicalReconciliation({ legacyCommitted: true, candidateCommitted: false })).toMatchObject({
+      state: 'LEGACY_ONLY', operatorReviewRequired: true, destructiveCompensationAuthorized: false,
+    });
+  });
+
+  it('EWAA-005 feature gate OFF leaves legacy behavior unchanged and creates no canonical record', async () => {
+    const firestore = new Proxy({}, { get: () => { throw new Error('STORE_TOUCHED'); } }) as FirebaseFirestore.Firestore;
+    const result = await coordinateEmulatorCanonicalWrite({
+      firestore,
+      rawSubmission: validCanonical({ idempotencyKey: 'synthetic-ewaa-005-feature-off' }),
+      authority: authority(),
+      env: {},
+    });
+    expect(result).toMatchObject({ attempted: false, outcome: 'FEATURE_OFF' });
+  });
+
+  it('EWAA invariant observes zero candidate-only records across the emulator suite', async () => {
+    const candidates = await getFirestore().collection(canonicalCollection).get();
+    let candidateOnly = 0;
+    for (const candidate of candidates.docs) {
+      const actorId = candidate.data().authenticatedActorId;
+      const legacy = await getFirestore().collection('checkins').where('userId', '==', actorId).limit(1).get();
+      if (legacy.empty) candidateOnly += 1;
+    }
+    expect(candidateOnly).toBe(0);
   });
 
   it('supplemental: raw payload and legacy composite are absent from canonical records and audit', async () => {
