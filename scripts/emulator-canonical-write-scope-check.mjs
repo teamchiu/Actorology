@@ -178,6 +178,10 @@ async function verifyPackageScope() {
     'preprod-review:validate',
     'preprod-review:report',
     'preprod-review:check-drift',
+    'preprod-impl-review:inventory',
+    'preprod-impl-review:validate',
+    'preprod-impl-review:report',
+    'preprod-impl-review:check-drift',
   ])
   const baselineRest = structuredClone(baselinePackage)
   const currentRest = structuredClone(currentPackage)
