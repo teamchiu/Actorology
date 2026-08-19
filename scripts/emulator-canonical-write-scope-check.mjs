@@ -174,6 +174,10 @@ async function verifyPackageScope() {
     'emulator-write:test-unit',
     'emulator-write:test',
     'emulator-write:check-scope',
+    'preprod-review:inventory',
+    'preprod-review:validate',
+    'preprod-review:report',
+    'preprod-review:check-drift',
   ])
   const baselineRest = structuredClone(baselinePackage)
   const currentRest = structuredClone(currentPackage)
