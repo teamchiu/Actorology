@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "012765644168229651fa100960ca69d40d2b5b32760c831cd8b5d28a1333c659"
+      "sha256": "77d30c973837acb545dad9ef23b676fd834f09490d70fce46b396864ecd7fe93"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "50fdd1c7291b6c5af3c7c82d2ad0470f6dd816b52f64b251201a55b8e7abbdf9"
+      "sha256": "4ec54c33d6f5dc302973840be0aaec4c3f2b9e07e66d271b9929c1ec26ca17b1"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -3109,6 +3109,226 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "ee62a6bbedbd56c1d1d0050934233662824e674887d1e5ddaa9c415fd816e050"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-023",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-023_v1.0.0_Step-2J-Pilot-Readiness-Gap-Closure-Review.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "dd5fec4657c4523d1d145f289e50345e4ba12b8dc99461697e25d3b0b282aaeb"
+    },
+    {
+      "document_id": "APRR-SOURCE",
+      "version": "APRR-0.1-DRAFT",
+      "path": "shared/pilot-readiness-review/pilot-readiness-review.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b39157282bf3bd0d1cf24fc4f834fe78c4981bb0affce772aa8f1ee414a1f1a5"
+    },
+    {
+      "document_id": "APRR-OVERVIEW",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/PILOT_READINESS_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "be35dfe66da65a58daec54e2afecb1824c8cb977a2e1e725b44112902d2def8e"
+    },
+    {
+      "document_id": "APRR-GAP-REGISTER",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/PILOT_GAP_REGISTER.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "287f866d062bcbed93654ac74973e25a9aa303a801182cd34f4e468ebc7d5e1f"
+    },
+    {
+      "document_id": "APRR-DEDICATED-PROJECT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/DEDICATED_FIREBASE_PROJECT_REQUIREMENTS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5cb3d30b02bb2c56478d7b77580619c315e1dd84862d65d5328ba80c2b0c8864"
+    },
+    {
+      "document_id": "APRR-HOSTED-APP-CHECK-E2E",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/HOSTED_APP_CHECK_E2E_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "65d056808ab12482ec083b7f6f72cc1fdd06fe44073cafaf34b357fd8560a633"
+    },
+    {
+      "document_id": "APRR-APP-CHECK-REPLAY",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/APP_CHECK_REPLAY_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e8a77863ddee9893a9122fda23a04596e32bf678dec53e787a28889f00db1fbb"
+    },
+    {
+      "document_id": "APRR-REPLAY-IDEMPOTENCY",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/REPLAY_IDEMPOTENCY_INTERACTION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9a807d328c9747b11ab511e4d9f297d7fdef52d47c93181b02952ee99dbcc7e2"
+    },
+    {
+      "document_id": "APRR-RETENTION-POLICY",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/RETENTION_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "551c9da1bf543349342c7dbac99039ef900cf91761f07b1ae794dfb9a57af1cc"
+    },
+    {
+      "document_id": "APRR-RETENTION-IMPLEMENTATION-PLAN",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/RETENTION_IMPLEMENTATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3f6af060967c47776f60d92962843f6ff492512469cca1ee8640cbf8faa889d1"
+    },
+    {
+      "document_id": "APRR-SECURITY-ALERT-POLICY",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/SECURITY_ALERT_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8447ecb062b2f86fcdc98fec7a44b3f263c0433585c0b819579c941e70f8a276"
+    },
+    {
+      "document_id": "APRR-PILOT-SIZE-POLICY",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/PILOT_SIZE_POLICY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2c6427172459c838f5fbaafc1c3ee7e8b0fe6f6b22450a2d3ea0c166aa03b153"
+    },
+    {
+      "document_id": "APRR-DEPENDENCY-ADVISORY-REVIEW",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/DEPENDENCY_ADVISORY_REVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "743d87e70de79f03cc3c9626f5e9def5e3795a293d3f3caac00f270f04653141"
+    },
+    {
+      "document_id": "APRR-RECAPTCHA-PROVIDER-DECISION",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/RECAPTCHA_PROVIDER_DECISION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "890441ad5859ab69176cfa90c33227d8b12fdc680252dda22d93b8a766aeeb8e"
+    },
+    {
+      "document_id": "APRR-ROLLBACK-OWNERSHIP",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/ROLLBACK_OWNERSHIP.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2d9535174d6b654939057cf0b2f33ee9cf14609a716735898d2d2c71869857d7"
+    },
+    {
+      "document_id": "APRR-PILOT-ENTRY-PRECONDITIONS",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/PILOT_ENTRY_PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f68dbf0bbbdb9118fc7d3231d938757d8bb839e77f6c59fa36948b927f2e2ecf"
+    },
+    {
+      "document_id": "APRR-LIMITATIONS",
+      "version": "APRR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-review/STEP-2J-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7d2b37fc52facaf1d8353fe7208fc10c71c575e877f297d8129e69165e8b407c"
+    },
+    {
+      "document_id": "APRR-DEPENDENCY-ARTIFACT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "artifacts/pilot-readiness-review/dependency-advisory-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "64595e9fef2c5e76da84889c7b8da652b0944e486066e65755b257636ce6060c"
+    },
+    {
+      "document_id": "APRR-SUMMARY-ARTIFACT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "artifacts/pilot-readiness-review/pilot-readiness-review.aprr-0.1-draft.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a2f6ed63c97f099c6c8735da4a94f2bdef9a07ebb46da794626bcd9012daf9c4"
+    },
+    {
+      "document_id": "APRR-DEPENDENCY-AUDIT-SCRIPT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-dependency-audit.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0f39e9728504e50e3b54b3b93123e776ea110a174a57617d3760391f6e463b1a"
+    },
+    {
+      "document_id": "APRR-REPORT-SCRIPT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-review-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8b7f017433783c9b1943510b2775f36aede823140391148c656920bf4e0961cf"
+    },
+    {
+      "document_id": "APRR-VALIDATE-SCRIPT",
+      "version": "APRR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-review-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d5094359c684b28243ee791193b575a74c51fbfc18adb1673ad1930cf5c31773"
     }
   ],
   "proposal_archive": {

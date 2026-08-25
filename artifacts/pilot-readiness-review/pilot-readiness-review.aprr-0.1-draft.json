@@ -1,0 +1,35 @@
+{
+  "evidenceId": "APRR-001-REVIEW-SUMMARY",
+  "reviewVersion": "APRR-0.1-DRAFT",
+  "status": "PILOT_READINESS_GAP_CLOSURE_REVIEW",
+  "sevenGapCount": 7,
+  "closedGapCount": 1,
+  "blockingGapCount": 6,
+  "dependencySnapshot": {
+    "capturedAt": "2026-08-25T22:39:12.749Z",
+    "root": {
+      "info": 0,
+      "low": 1,
+      "moderate": 13,
+      "high": 10,
+      "critical": 0,
+      "total": 24
+    },
+    "functions": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 1,
+      "critical": 0,
+      "total": 10
+    },
+    "pilotGate": {
+      "criticalOrHighReachableRuntimeCount": 0,
+      "highNonReachableRuntimeAdvisoryCount": 2,
+      "decision": "NO_CONFIRMED_REACHABLE_CRITICAL_OR_HIGH_RUNTIME_ADVISORY; SECURITY_ACCEPTANCE_REQUIRED_FOR_NON_REACHABLE_HIGH"
+    }
+  },
+  "providerDecision": "KEEP_V3_FOR_INITIAL_PILOT_CANDIDATE",
+  "pilotAuthorized": false,
+  "nextStepEligibility": "ELIGIBLE_FOR_PILOT_READINESS_IMPLEMENTATION_AUTHORIZATION_REVIEW"
+}
