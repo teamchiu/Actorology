@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2K_PILOT_READINESS_IMPLEMENTATION_REVIEW_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2K
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-024_v1.0.0_Step-2K-Pilot-Readiness-Implementation-Authorization-Review.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. resolve and pin Step 2J commit 2c0dc6d to full SHA;
+3. create local Step 2K review branch;
+4. map six remaining Pilot gaps to exact code/external/IAM surfaces;
+5. inspect App Check limited-use-token and token-consumption integration points;
+6. inspect Functions generation and service account model;
+7. map hosted E2E, retention, alerting and dependency remediation surfaces;
+8. produce exact implementation and external-change candidate matrices;
+9. validate zero runtime/rules/Firebase/UI change;
+10. publish review evidence.
+
+No implementation or cloud change is authorized.
+
 <!-- ACTORLOGY_STEP_2J_PILOT_READINESS_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2J

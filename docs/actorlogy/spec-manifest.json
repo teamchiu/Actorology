@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "77d30c973837acb545dad9ef23b676fd834f09490d70fce46b396864ecd7fe93"
+      "sha256": "cd4f583947b1d3f53df6dfd1db806ae7706e6cea287a08283c1ca1bf9474703b"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "4ec54c33d6f5dc302973840be0aaec4c3f2b9e07e66d271b9929c1ec26ca17b1"
+      "sha256": "6c4567c6a68ea65217b642fbc86e88217a9cf4fdeb3decff547b4412621bd8bb"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -3329,6 +3329,276 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "d5094359c684b28243ee791193b575a74c51fbfc18adb1673ad1930cf5c31773"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-024",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-024_v1.0.0_Step-2K-Pilot-Readiness-Implementation-Authorization-Review.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "da150d7e558898215afaddc814fe060fb81855bb1e3d85bb22f6116c557c986a"
+    },
+    {
+      "document_id": "APRIR-SOURCE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "shared/pilot-readiness-implementation-review/pilot-readiness-implementation-review.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4615e6a713cb5d3333529fc7cbc01a969d0e49332d062983723badec5d4a6fa1"
+    },
+    {
+      "document_id": "APRIR-IMPLEMENTATION-REVIEW-OVERVIEW",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/IMPLEMENTATION_REVIEW_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d95538f6b08cb632f51c6b8e61b75d91f38f151fb227d15b089fd741be3ecc1d"
+    },
+    {
+      "document_id": "APRIR-OPEN-GAP-IMPLEMENTATION-MATRIX",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/OPEN_GAP_IMPLEMENTATION_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "29c399fb273bd3559baa96b0db597c61cf34ef684feeb0220d7cc2885c5c2363"
+    },
+    {
+      "document_id": "APRIR-DEDICATED-PILOT-PROJECT-IMPLEMENTATION-SCOPE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/DEDICATED_PILOT_PROJECT_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "74470cff8d331193963fa9288e75b32a0455533de0c10404d1264cd0d62e7db4"
+    },
+    {
+      "document_id": "APRIR-FIREBASE-EXTERNAL-CHANGE-MATRIX",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/FIREBASE_EXTERNAL_CHANGE_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2d215f726145bc36b077e1b1e3d18c0846b754e6f368ac9a9e9002a60cc819ed"
+    },
+    {
+      "document_id": "APRIR-APP-CHECK-REPLAY-IMPLEMENTATION-SCOPE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/APP_CHECK_REPLAY_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9c77a5695a0f4c241a11bc5f5d4c8086b713212729589dddeac3b7bca6c348fc"
+    },
+    {
+      "document_id": "APRIR-APP-CHECK-IAM-REQUIREMENTS",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/APP_CHECK_IAM_REQUIREMENTS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "798b7ddc4ea8a96700f0c6903b121eaa221a44aa07e06dd8eb9140401f5a47f2"
+    },
+    {
+      "document_id": "APRIR-REPLAY-IDEMPOTENCY-RETRY-CONTRACT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/REPLAY_IDEMPOTENCY_RETRY_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "eceaa22379b0fff0c9dfc8025111db3b4d09eb904cfcaff1f7ad4a10ebf1c24b"
+    },
+    {
+      "document_id": "APRIR-HOSTED-APP-CHECK-E2E-IMPLEMENTATION-PLAN",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/HOSTED_APP_CHECK_E2E_IMPLEMENTATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "02fb3d7600785877bd77783aceed06a7b15ac22ea1866cc3c5ccfdbd56348487"
+    },
+    {
+      "document_id": "APRIR-RETENTION-IMPLEMENTATION-SCOPE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/RETENTION_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4e01ee3118da078e58f523b0d5ba58730e2f0e2f26ca89b7bda08b58c2064ba5"
+    },
+    {
+      "document_id": "APRIR-RETENTION-VERIFICATION-PLAN",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/RETENTION_VERIFICATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5dfb9e96ede42045a54478747b5b851e9fdd79a7230389a1a10d93e92eba9185"
+    },
+    {
+      "document_id": "APRIR-SECURITY-ALERT-IMPLEMENTATION-SCOPE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/SECURITY_ALERT_IMPLEMENTATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "954478be85726e8661b892f9e92a098d6c7e85163854f84df7b4fcac55b46fd8"
+    },
+    {
+      "document_id": "APRIR-SECURITY-ALERT-TEST-PLAN",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/SECURITY_ALERT_TEST_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "59b774601c4b383555839c23ff9373c60c4e1b77efa32557b1fa934c5bdbd456"
+    },
+    {
+      "document_id": "APRIR-DEPENDENCY-REMEDIATION-SCOPE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/DEPENDENCY_REMEDIATION_SCOPE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "784e8b468c15b04888483a8b14515db4a39d3d7d865853d2b17ff878585716df"
+    },
+    {
+      "document_id": "APRIR-RECAPTCHA-PROVIDER-CONFIRMATION",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/RECAPTCHA_PROVIDER_CONFIRMATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "838de8f8f28ac8475c7b4901ed3530c988b958c3901c216d0fad1a59bf1460a9"
+    },
+    {
+      "document_id": "APRIR-IMPLEMENTATION-FILE-MATRIX",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/IMPLEMENTATION_FILE_MATRIX.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "fa9f36d6416f4bbea0cf76149effcf4241085129e6b590b685ac94eec50fd09e"
+    },
+    {
+      "document_id": "APRIR-IMPLEMENTATION-ALLOWLIST-CANDIDATE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/IMPLEMENTATION_ALLOWLIST_CANDIDATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "01c471b5fa33cbc0575728079d62d71f17a2dcb6df4db9dade5c2c3e336a2b22"
+    },
+    {
+      "document_id": "APRIR-EXTERNAL-CHANGE-ALLOWLIST-CANDIDATE",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/EXTERNAL_CHANGE_ALLOWLIST_CANDIDATE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3fe94b5cc57d2223b931df18626caca540c04c3f501d8b446cd0e56885a0531a"
+    },
+    {
+      "document_id": "APRIR-PILOT-READINESS-IMPLEMENTATION-PRECONDITIONS",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/PILOT_READINESS_IMPLEMENTATION_PRECONDITIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e4bb6cc9fc7cf5c2cf572ba1be6669ee7ee5a15e4a5b72687388becd05c32f65"
+    },
+    {
+      "document_id": "APRIR-STEP-2K-LIMITATIONS",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "docs/actorlogy/pilot-readiness-implementation-review/STEP-2K-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f65755c59b78297a0f0bd53cdbf1f2b0ea291fd816e486ee790071aa61c015dc"
+    },
+    {
+      "document_id": "APRIR-SUMMARY-ARTIFACT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "artifacts/pilot-readiness-implementation-review/pilot-readiness-implementation-review.aprir-0.1-draft.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f6e48644c4661537b30b8e870b31aa8773d4dd2c84acebe46fa0270f02842684"
+    },
+    {
+      "document_id": "APRIR-DEPENDENCY-ARTIFACT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "artifacts/pilot-readiness-implementation-review/dependency-advisory-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "00ef90d45549d11b974a96f256785b2d3458ba88ecd52b4dc5c410781f8bc6e6"
+    },
+    {
+      "document_id": "APRIR-LIB-SCRIPT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-impl-review-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "02bc8f9368ef3c4e30abce070bf4e96639f3af09460564a7758a7f55e4509851"
+    },
+    {
+      "document_id": "APRIR-REPORT-SCRIPT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-impl-review-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "89e3f665661f9be83dd88b12785f6c11d0598b82ff8825db794edb70a660c4f5"
+    },
+    {
+      "document_id": "APRIR-VALIDATE-SCRIPT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-impl-review-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "49c5bb659db8484b89c16137ce5774a81de415f51bac6c8490d5265befda69cb"
+    },
+    {
+      "document_id": "APRIR-MANIFEST-SCRIPT",
+      "version": "APRIR-0.1-DRAFT",
+      "path": "scripts/pilot-readiness-impl-review-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "24cd9903f6547b57efdb048869a81f0a14c2e93faa4d2837401967f4b9a6cac6"
     }
   ],
   "proposal_archive": {

@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_STEP_2K_PILOT_READINESS_IMPLEMENTATION_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2K
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-024_v1.0.0_Step-2K-Pilot-Readiness-Implementation-Authorization-Review.md`
+
+This phase is review-only.
+
+Runtime implementation, Firebase project creation/access, IAM changes,
+App Check replay activation, dependency upgrades and deployment remain prohibited.
+
 <!-- ACTORLOGY_STEP_2J_PILOT_READINESS_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2J
