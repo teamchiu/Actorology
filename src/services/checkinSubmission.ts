@@ -21,6 +21,7 @@ export interface DailyCheckSubmissionResponse {
 export async function submitDailyCheck(payload: DailyCheckSubmission): Promise<DailyCheckSubmissionResponse> {
   return apiClient('/api/me/daily-check', {
     method: 'POST',
+    appCheckTokenMode: 'pilot-limited-use-candidate',
     body: JSON.stringify({
       date: payload.date,
       productionId: payload.productionId,

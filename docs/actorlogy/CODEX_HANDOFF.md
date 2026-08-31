@@ -1,3 +1,26 @@
+<!-- ACTORLOGY_STEP_2L_LOCAL_PILOT_READINESS_IMPLEMENTATION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2L
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-025_v1.0.0_Step-2L-Local-Pilot-Readiness-Implementation.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. create local Step 2L branch from Step 2K frozen baseline;
+3. load APRIR exact candidate files/symbols;
+4. implement replay protection locally behind default-OFF readiness gates;
+5. preserve Legacy authority and idempotency semantics;
+6. implement retention dry-run/planner only;
+7. implement eight privacy-safe security event contracts/actions locally;
+8. create hosted E2E harness without cloud execution;
+9. rerun Step 2I/2F/security regressions;
+10. verify zero external Firebase/IAM/dependency changes;
+11. publish local evidence;
+12. stop before any cloud configuration or deployment.
+
 <!-- ACTORLOGY_STEP_2K_PILOT_READINESS_IMPLEMENTATION_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2K

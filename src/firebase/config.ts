@@ -1,5 +1,11 @@
 import { initializeApp } from 'firebase/app';
-import { getToken, initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from 'firebase/app-check';
+import {
+  getLimitedUseToken,
+  getToken,
+  initializeAppCheck,
+  ReCaptchaV3Provider,
+  type AppCheck,
+} from 'firebase/app-check';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
@@ -75,6 +81,17 @@ export async function getAppCheckToken() {
     return result.token || null;
   } catch {
     console.warn('[Firebase] App Check token unavailable.');
+    return null;
+  }
+}
+
+export async function getLimitedUseAppCheckToken() {
+  if (!appCheck) return null;
+  try {
+    const result = await getLimitedUseToken(appCheck);
+    return result.token || null;
+  } catch {
+    console.warn('[Firebase] Limited-use App Check token unavailable.');
     return null;
   }
 }

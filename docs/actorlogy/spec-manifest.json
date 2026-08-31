@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "cd4f583947b1d3f53df6dfd1db806ae7706e6cea287a08283c1ca1bf9474703b"
+      "sha256": "d9b05c0529ea663131eb108659c37699555091f2e2802890cd2593d6d3d4e9a4"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "6c4567c6a68ea65217b642fbc86e88217a9cf4fdeb3decff547b4412621bd8bb"
+      "sha256": "4427b7ba08c13fdb5811fe6f9361e70473fa9a223aae1d6e851466f49d43f041"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -3599,6 +3599,356 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "24cd9903f6547b57efdb048869a81f0a14c2e93faa4d2837401967f4b9a6cac6"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-025",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-025_v1.0.0_Step-2L-Local-Pilot-Readiness-Implementation.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "5d87064820ae8a4881d02a8c6d791e44aefddb5078574d929ab911af97193344"
+    },
+    {
+      "document_id": "STEP-2L-LOCAL-IMPLEMENTATION-OVERVIEW",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/LOCAL_IMPLEMENTATION_OVERVIEW.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7915528a95b17a0ab0bdcda0c5c17fc86a8460b077fd4b1bcf394f96ce72b939"
+    },
+    {
+      "document_id": "STEP-2L-APP-CHECK-REPLAY-IMPLEMENTATION",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/APP_CHECK_REPLAY_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d646029bd52b1d4aaf0172e0ad041287480979f6a0eeafd51943532bf60483d3"
+    },
+    {
+      "document_id": "STEP-2L-REPLAY-ACTIVATION-GUARD",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/REPLAY_ACTIVATION_GUARD.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2d6230c4fe852f802cc75132d76f10b20ef4b48f49ccfc113869999b1450bb73"
+    },
+    {
+      "document_id": "STEP-2L-REPLAY-IDEMPOTENCY-RETRY-EVIDENCE",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/REPLAY_IDEMPOTENCY_RETRY_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3bd83de3d52eab8caa51e3903fbe36a84d8442c102ffee3a2e8eee8b80971c0a"
+    },
+    {
+      "document_id": "STEP-2L-HOSTED-E2E-HARNESS",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/HOSTED_E2E_HARNESS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3f8a269f0bcd01bfa1c9eeb46d3709b39da5a0214205ee661b0e0e77928b6736"
+    },
+    {
+      "document_id": "STEP-2L-RETENTION-LOCAL-IMPLEMENTATION",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/RETENTION_LOCAL_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d6351c0895d07a427f4f03598196f6dc21a41698a03063d9d3cc93b4d28aa273"
+    },
+    {
+      "document_id": "STEP-2L-RETENTION-DRY-RUN-SAFETY",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/RETENTION_DRY_RUN_SAFETY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "79f3e1039a7c48f99d6c49bc19b2e3552ba409f4e9a38fbf6b358eb4b140cda8"
+    },
+    {
+      "document_id": "STEP-2L-SECURITY-ALERT-LOCAL-IMPLEMENTATION",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/SECURITY_ALERT_LOCAL_IMPLEMENTATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "447e8fec127c82cae146f6476c53bf47799292440c18384c9210ac6e96de4325"
+    },
+    {
+      "document_id": "STEP-2L-DEPENDENCY-SECURITY-EVIDENCE",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/DEPENDENCY_SECURITY_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c9a4d5f48538dbd70dbe14d62f46a04bebd6f3d8160444b46430642a3af14c6e"
+    },
+    {
+      "document_id": "STEP-2L-LEGACY-AUTHORITY-REGRESSION",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/LEGACY_AUTHORITY_REGRESSION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d7f47f469b7c4191b2962c693d7fff7ab11ac8ebf94689be28e7f22614b071bb"
+    },
+    {
+      "document_id": "STEP-2L-LOCAL-TEST-RESULTS",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/LOCAL_TEST_RESULTS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5d954f2d0426e5b34873c041f1d8476cdcfc2177333de8644e0c9748262e7249"
+    },
+    {
+      "document_id": "STEP-2L-EXTERNAL-CHANGE-BOUNDARY",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/EXTERNAL_CHANGE_BOUNDARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "612df12a10b4a610a5cc5cc5d2baaf3096496c8af634b5378ea597a41ec22286"
+    },
+    {
+      "document_id": "STEP-2L-STEP-2L-LIMITATIONS",
+      "version": "STEP-2L-0.1.0",
+      "path": "docs/actorlogy/pilot-readiness-implementation/STEP-2L-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6e50a7fac388dfaea86f6c74785f11b4a6cfd444f39b93f4edabf0f14624175d"
+    },
+    {
+      "document_id": "STEP-2L-LOCAL-IMPLEMENTATION-EVIDENCE",
+      "version": "STEP-2L-0.1.0",
+      "path": "artifacts/pilot-readiness-implementation/local-implementation-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "646ecdfbf58806dc535931d0d481b5858cb8eb77f5196cfd20c80dc24daf77af"
+    },
+    {
+      "document_id": "STEP-2L-DEPENDENCY-EVIDENCE",
+      "version": "STEP-2L-0.1.0",
+      "path": "artifacts/pilot-readiness-implementation/dependency-security-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7b5b154a909acec4bc927f5e6ac1e7795a60052186c40b2a89d033703f97cd6e"
+    },
+    {
+      "document_id": "STEP-2L-SRC-FIREBASE-CONFIG-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "src/firebase/config.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d66de2d1b18bb38c29c70896cdc82f085308cc49e62f3e8dd3f2870c6864580d"
+    },
+    {
+      "document_id": "STEP-2L-SRC-API-APICLIENT-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "src/api/apiClient.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a05d7dfec5209918725c3370a45af089cf3475970274299cf35eba9017fef160"
+    },
+    {
+      "document_id": "STEP-2L-SRC-SERVICES-CHECKINSUBMISSION-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "src/services/checkinSubmission.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+    },
+    {
+      "document_id": "STEP-2L-SRC-STORES-USEOFFLINEQUEUESTORE-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-MIDDLEWARE-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/middleware.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-WRITEPATH-TYPES-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/writePath/types.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bc9821896a2baa7abcb2fd0783be6a5c45923fa549f9f9043b5cb4b9cbec3bfd"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-PILOTGATE-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/pilotGate.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "55b918d1e780a7cd0a75d98baeb08de1d136bddaf3d71dd81b1e5671331cff77"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-SECURITYEVENT-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/securityEvent.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e9ce5e26f8b5b9d5a5bc85aaa2022a7d865770a52102cb1e062ef8456af5399f"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-RETENTIONPOLICY-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/retentionPolicy.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "41bcfcf47a98084e74c94fca589dd0ce92d2d0ee57045ea0f7c9a6bb817a21af"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-RETENTIONJOB-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/retentionJob.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d78599fd7049dd215008a393adf7b9253ee05471b27eff48959fe351050cbe54"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-__TESTS__-APPCHECKREPLAY-EMULATOR-TEST-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7a49a99045d9854cfd3a41614745da4105cac0d683d6c6c20600de42b749b988"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-__TESTS__-RETENTION-EMULATOR-TEST-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/__tests__/retention.emulator.test.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "7f2f3c050358e692f6cb0c3ebee8718954846eae1073d09bed846798efd507f3"
+    },
+    {
+      "document_id": "STEP-2L-FUNCTIONS-SRC-PILOTREADINESS-__TESTS__-SECURITYALERTS-EMULATOR-TEST-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "165a4e846c4d57185c30ce0d02e38be8f5da6aa83bf67332d546894e937d6b85"
+    },
+    {
+      "document_id": "STEP-2L-PLAYWRIGHT-PILOT-HOSTED-CONFIG-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "playwright.pilot-hosted.config.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "14bb1d740194f39a5f3e1788410c0a735fa1db070ec8cd868ef71a4551a466c3"
+    },
+    {
+      "document_id": "STEP-2L-TESTS-E2E-SUPPORT-PILOTSYNTHETICFIXTURE-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "tests/e2e/support/pilotSyntheticFixture.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6b99bc6feb205e0ccd30d4306cb76abd2c4e3f3690e68c1e8f48d282b983e76b"
+    },
+    {
+      "document_id": "STEP-2L-TESTS-E2E-PILOT-APP-CHECK-HOSTED-SPEC-TS",
+      "version": "STEP-2L-0.1.0",
+      "path": "tests/e2e/pilot-app-check-hosted.spec.ts",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "888ef2f8f5db1ac20dfaed88d6fd7b009c7722f4750c4a2b06eecef1e29acc71"
+    },
+    {
+      "document_id": "STEP-2L-SCRIPTS-PILOT-READINESS-IMPLEMENTATION-LIB-MJS",
+      "version": "STEP-2L-0.1.0",
+      "path": "scripts/pilot-readiness-implementation-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "36260d377911e92f70581874b4baddccb72e312ffe3e1fd607534e29c16323ca"
+    },
+    {
+      "document_id": "STEP-2L-SCRIPTS-PILOT-READINESS-IMPLEMENTATION-VALIDATE-MJS",
+      "version": "STEP-2L-0.1.0",
+      "path": "scripts/pilot-readiness-implementation-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a621a3f31f8182e67639c7f4c9df082714c587d2004025d0e808db7b7d0b8bfc"
+    },
+    {
+      "document_id": "STEP-2L-SCRIPTS-PILOT-READINESS-IMPLEMENTATION-MANIFEST-MJS",
+      "version": "STEP-2L-0.1.0",
+      "path": "scripts/pilot-readiness-implementation-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1836e159d8cba25cc8d540ad734907d8a9b5b1994dc4e5cdfaf0fafbeaf4cbed"
     }
   ],
   "proposal_archive": {

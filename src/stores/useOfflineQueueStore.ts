@@ -30,6 +30,15 @@ function secureStorageUnavailable(error: unknown) {
   return error instanceof Error && error.message === 'SECURE_OFFLINE_STORAGE_UNAVAILABLE';
 }
 
+function containsAppCheckToken(value: unknown, visited = new WeakSet<object>()): boolean {
+  if (!value || typeof value !== 'object') return false;
+  if (visited.has(value)) return false;
+  visited.add(value);
+  return Object.entries(value).some(([key, child]) =>
+    /^(x-firebase-appcheck|appchecktoken|app_check_token)$/i.test(key) ||
+    containsAppCheckToken(child, visited));
+}
+
 async function loadQueue(userId: string) {
   try {
     return await loadEncryptedQueue(userId);
@@ -63,6 +72,7 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     const productionId = typeof payload.productionId === 'string' ? payload.productionId : '';
     const date = typeof payload.date === 'string' ? payload.date : '';
     if (!productionId || !date) throw new Error('INVALID_OFFLINE_QUEUE_PAYLOAD');
+    if (containsAppCheckToken(payload)) throw new Error('OFFLINE_QUEUE_TOKEN_PERSISTENCE_BLOCKED');
 
     const item = { payload: structuredClone(payload), userId, productionId, date, enqueuedAt: Date.now() };
     try {

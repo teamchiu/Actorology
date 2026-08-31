@@ -7,6 +7,12 @@ import { randomUUID } from 'crypto';
 import { loadRequesterProfile } from './helpers';
 import { projectIdFrom } from './writePath/featureGates';
 import type { AppCheckOutcome } from './writePath/types';
+import { evaluatePilotOperationalGate } from './pilotReadiness/pilotGate';
+
+type AppCheckVerifier = (
+  token: string,
+  options?: Readonly<{ consume?: boolean }>,
+) => Promise<Readonly<{ alreadyConsumed?: boolean }>>;
 
 export function shouldRequireAppCheck(env: Readonly<Record<string, string | undefined>> = process.env) {
   return env.REQUIRE_APP_CHECK === 'true' || env.FUNCTIONS_REQUIRE_APP_CHECK === 'true';
@@ -67,7 +73,10 @@ export function setupMiddleware(app: express.Express) {
   });
 }
 
-export function setupAppCheckMiddleware(app: express.Express) {
+export function setupAppCheckMiddleware(
+  app: express.Express,
+  dependencies: Readonly<{ verifyToken?: AppCheckVerifier }> = {},
+) {
   app.use(async (req, res, next) => {
     const env = process.env;
     const configuredValues = [env.REQUIRE_APP_CHECK, env.FUNCTIONS_REQUIRE_APP_CHECK]
@@ -83,10 +92,51 @@ export function setupAppCheckMiddleware(app: express.Express) {
     const setOutcome = (outcome: AppCheckOutcome) => {
       res.locals.appCheckOutcome = outcome;
     };
+    const verifyToken: AppCheckVerifier = dependencies.verifyToken ??
+      ((token, options) => getAppCheck().verifyToken(token, options));
+    const replayGate = evaluatePilotOperationalGate(env);
+    const replayCandidatePath = req.method === 'POST' && req.path === '/me/daily-check';
+    const rejectReplayCandidate = (status: number, code: string, outcome: AppCheckOutcome) => {
+      setOutcome(outcome);
+      res.status(status).json({
+        error_code: code,
+        message: code,
+        request_id: String(res.locals.requestId || 'unknown'),
+      });
+    };
 
     if (req.method === 'OPTIONS') {
       setOutcome('NOT_EVALUATED');
       next();
+      return;
+    }
+
+    if (replayCandidatePath && replayGate.localReplayTestEligible) {
+      const appCheckToken = req.get('X-Firebase-AppCheck');
+      if (!appCheckToken) {
+        rejectReplayCandidate(401, 'APP_CHECK_TOKEN_MISSING', 'TOKEN_MISSING');
+        return;
+      }
+      try {
+        const verified = await verifyToken(appCheckToken, { consume: true });
+        if (verified.alreadyConsumed === true) {
+          rejectReplayCandidate(401, 'APP_CHECK_REPLAY_REJECT', 'REPLAY_REJECTED');
+          return;
+        }
+        setOutcome('VERIFIED');
+        next();
+      } catch (error) {
+        const code = typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code?: unknown }).code ?? '')
+          : '';
+        if (/permission|iam|forbidden/i.test(code)) {
+          rejectReplayCandidate(503, 'APP_CHECK_CONSUMPTION_PERMISSION_DENIED', 'CONSUMPTION_PERMISSION_DENIED');
+        } else if (/invalid|token-expired/i.test(code)) {
+          rejectReplayCandidate(401, 'APP_CHECK_TOKEN_INVALID', 'TOKEN_INVALID');
+        } else {
+          rejectReplayCandidate(503, 'APP_CHECK_SERVICE_UNAVAILABLE', 'SERVICE_UNAVAILABLE');
+        }
+      }
       return;
     }
 
@@ -122,7 +172,7 @@ export function setupAppCheckMiddleware(app: express.Express) {
     }
 
     try {
-      await getAppCheck().verifyToken(appCheckToken);
+      await verifyToken(appCheckToken);
       setOutcome('VERIFIED');
       next();
     } catch (error) {

@@ -1,0 +1,27 @@
+{
+  "evidenceDate": "2026-09-01",
+  "mutation": "NONE_NO_FIX_NO_UPDATE_NO_LOCK_CHANGE",
+  "dependencyVersionChangeCount": 0,
+  "rootAudit": { "total": 24, "high": 10, "critical": 0 },
+  "functionsAudit": { "total": 10, "high": 1, "critical": 0 },
+  "aprirPilotPathHighAdvisories": [
+    {
+      "id": "GHSA-qwww-vcr4-c8h2",
+      "chain": "react-router-dom@7.18.1 -> react-router@7.18.1",
+      "fixedVersion": "7.18.2",
+      "reachability": "NON_REACHABLE_CURRENT_BROWSERROUTER_PATH_NO_RSC_ACTION_MODE",
+      "productionBundlePresent": true,
+      "futureBlastRadius": ["routing", "auth redirects", "nested routes", "PWA navigation", "hosted browser regression"],
+      "disposition": "SEPARATE_DEPENDENCY_CHANGE_AUTHORIZATION_REQUIRED"
+    },
+    {
+      "id": "GHSA-8r6m-32jq-jx6q",
+      "chain": "firebase-admin@13.10.0 -> @google-cloud/storage@7.21.0 -> fast-xml-parser@5.10.0",
+      "fixedVersion": "5.10.1",
+      "reachability": "NON_REACHABLE_NO_STORAGE_OR_XML_IMPORT_IN_FUNCTIONS_SOURCE",
+      "functionsRuntimePresent": true,
+      "futureBlastRadius": ["Firebase Admin transitive graph", "storage compatibility", "Functions build", "emulator regressions"],
+      "disposition": "SEPARATE_DEPENDENCY_CHANGE_AUTHORIZATION_REQUIRED"
+    }
+  ]
+}

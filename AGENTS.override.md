@@ -1,3 +1,18 @@
+<!-- ACTORLOGY_STEP_2L_LOCAL_PILOT_READINESS_IMPLEMENTATION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2L
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-025_v1.0.0_Step-2L-Local-Pilot-Readiness-Implementation.md`
+
+Only local Pilot-readiness implementation within APRIR exact candidate
+scope is authorized.
+
+Firebase external changes, IAM changes, Hosted App Check E2E,
+dependency upgrades, Production Write, Pilot activation and Deployment
+remain prohibited.
+
 <!-- ACTORLOGY_STEP_2K_PILOT_READINESS_IMPLEMENTATION_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2K

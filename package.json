@@ -72,7 +72,11 @@
     "pilot-impl-review:report": "node scripts/pilot-readiness-impl-review-report.mjs",
     "pilot-impl-review:check-drift": "node scripts/pilot-readiness-impl-review-report.mjs --check",
     "pilot-impl-review:manifest": "node scripts/pilot-readiness-impl-review-manifest.mjs",
-    "pilot-impl-review:validate": "node scripts/pilot-readiness-impl-review-validate.mjs"
+    "pilot-impl-review:validate": "node scripts/pilot-readiness-impl-review-validate.mjs",
+    "pilot-readiness:test-local": "vitest run --globals functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts functions/src/pilotReadiness/__tests__/retention.emulator.test.ts functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts",
+    "pilot-readiness:test-hosted-contract": "vitest run --globals tests/e2e/pilot-app-check-hosted.spec.ts",
+    "pilot-readiness:validate": "node scripts/pilot-readiness-implementation-validate.mjs",
+    "pilot-readiness:manifest": "node scripts/pilot-readiness-implementation-manifest.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",
