@@ -1,3 +1,17 @@
+<!-- ACTORLOGY_STEP_2M_FIREBASE_EXTERNAL_CHANGE_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2M
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-027_v1.0.0_Step-2M-Firebase-Pilot-Environment-External-Change-Authorization-Review.md`
+
+This phase is external-change authorization review only.
+
+Firebase project creation/access, IAM changes, App Check external
+configuration, Hosted E2E execution, Deployment, Production Write
+and Pilot activation remain prohibited.
+
 <!-- ACTORLOGY_STEP_2L_LOCAL_ACCEPTANCE_AUDIT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2L ACCEPTANCE AUDIT

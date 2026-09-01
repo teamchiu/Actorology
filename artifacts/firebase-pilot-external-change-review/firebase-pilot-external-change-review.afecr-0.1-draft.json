@@ -1,0 +1,136 @@
+{
+  "reviewId": "AFECR-001",
+  "reviewVersion": "AFECR-0.1-DRAFT",
+  "parentReview": "APRIR-0.1-DRAFT",
+  "baselines": {
+    "step2LImplementation": "74cf9aead241a9315bd72df1c91df334491b1c06",
+    "step2LAcceptance": "0fec12a33177ab1f5d2e8070b5b88f8a277b7e8d"
+  },
+  "externalChangeRows": 11,
+  "hostedCases": 7,
+  "securityEvents": 8,
+  "highAdvisories": 12,
+  "blockers": [
+    {
+      "priority": "P0",
+      "id": "AFECR-BLOCK-001",
+      "item": "Exact dedicated Pilot project ID, number and Web App ID unresolved",
+      "closure": "Product Owner supplies and approves exact identities; availability verified under separate access authorization"
+    },
+    {
+      "priority": "P0",
+      "id": "AFECR-BLOCK-002",
+      "item": "productions/{productionId}.endedAt has no authoritative source/type/writer/reopen/correction contract",
+      "closure": "separately authorize and implement audited server-owned lifecycle contract before retention external operation"
+    },
+    {
+      "priority": "P1",
+      "id": "AFECR-BLOCK-003",
+      "item": "Legacy business idempotency lacks explicit key and payload-equivalence check",
+      "closure": "separately authorize explicit Legacy business idempotency before Pilot"
+    },
+    {
+      "priority": "P1",
+      "id": "AFECR-BLOCK-004",
+      "item": "12 current High advisories are non-reachable with evidence but unresolved",
+      "closure": "explicit Product Owner/security acceptance or separately authorized remediation plus full regressions"
+    },
+    {
+      "priority": "P1",
+      "id": "AFECR-BLOCK-005",
+      "item": "Actual Gen2 runtime principal unresolved",
+      "closure": "verify deployed principal after exact project identity and hosted-validation deployment authorization; scope IAM to exact principal"
+    }
+  ],
+  "authority": {
+    "firebaseExternalChangeAuthorized": false,
+    "firebaseProjectCreationAuthorized": false,
+    "firebaseProjectAccessAuthorized": false,
+    "iamChangeAuthorized": false,
+    "hostedAppCheckE2EAuthorized": false,
+    "productionWriteAuthorized": false,
+    "productionPilotAuthorized": false,
+    "deploymentAuthorized": false,
+    "retentionExecutionAuthorized": false,
+    "monitoringExternalChangeAuthorized": false,
+    "realTokenAccessAuthorized": false,
+    "realDataAccessAuthorized": false
+  },
+  "cloudZero": {
+    "mode": "REVIEW_ONLY",
+    "cloudAccessCount": 0,
+    "projectCreateCount": 0,
+    "projectMutationCount": 0,
+    "iamMutationCount": 0,
+    "hostedNetworkExecutionCount": 0,
+    "deploymentCount": 0,
+    "realTokenCount": 0,
+    "realDataRecordCount": 0,
+    "retentionDeletionCount": 0,
+    "externalAlertDeliveryCount": 0
+  },
+  "verification": {
+    "step2MValidator": "PASS",
+    "deterministicReportDrift": "PASS_26_FILES",
+    "unit": "PASS_36_FILES_329_TESTS_1_FILE_40_TESTS_SKIPPED",
+    "lint": "PASS",
+    "rootBuild": "PASS",
+    "functionsBuild": "PASS",
+    "step2LIndependentNegativeProbes": "PASS_21_OF_21",
+    "currentFrozenContractValidators": [
+      "registry-validate PASS",
+      "runtime-contract-validate PASS",
+      "questionnaire-validate PASS",
+      "runtime-read-adapter-validate PASS",
+      "shadow-compatibility-validate PASS",
+      "write-migration-design-validate PASS"
+    ],
+    "historicalBranchScopedValidators": [
+      {
+        "validator": "pilot-readiness-implementation-validate",
+        "result": "NOT_APPLICABLE_ON_STEP_2M_BRANCH",
+        "detail": "branch mismatch and later Step 2L acceptance/Step 2M review files outside its historical implementation scope"
+      },
+      {
+        "validator": "pilot-readiness-acceptance-audit-validate / verify",
+        "result": "NOT_APPLICABLE_ON_STEP_2M_BRANCH",
+        "detail": "expects the frozen Step 2L audit branch and rejects later authorized Step 2M review files"
+      },
+      {
+        "validator": "pilot-readiness-impl-review-validate",
+        "result": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+        "detail": "Step 2K review-only validator rejects approved Step 2L runtime/UI changes"
+      },
+      {
+        "validator": "pilot-readiness-review-validate",
+        "result": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+        "detail": "Step 2J review-only validator rejects approved Step 2L runtime/UI/package/test changes"
+      },
+      {
+        "validator": "preproduction-hardening-implementation-validate",
+        "result": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+        "detail": "Step 2I scope validator rejects later approved Step 2L files"
+      },
+      {
+        "validator": "preprod-implementation-review-validate / preproduction-hardening-validate",
+        "result": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+        "detail": "historical frozen pins and source tokens predate authorized Step 2I/2L changes"
+      },
+      {
+        "validator": "emulator-canonical-write-scope-check / write-path-review-validate",
+        "result": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+        "detail": "Step 2F/2E exact historical surfaces reject later authorized hardening and Pilot-readiness implementation"
+      }
+    ],
+    "historicalValidatorMutation": false,
+    "step2MIndependentIsolationValidator": "PASS"
+  },
+  "finalGate": {
+    "reviewPackageIntegrity": "PASS",
+    "externalChangeReadiness": "BLOCKED",
+    "step2MResult": "STEP 2M FIREBASE PILOT ENVIRONMENT EXTERNAL CHANGE AUTHORIZATION REVIEW COMPLETE WITH BLOCKERS",
+    "eligibility": "NOT ELIGIBLE FOR FIREBASE PILOT ENVIRONMENT EXTERNAL CHANGE AUTHORIZATION",
+    "reason": "P0 project identity and endedAt authority are unresolved; P1 Legacy idempotency and dependency security acceptance remain open",
+    "finalAcceptedAndFrozen": false
+  }
+}

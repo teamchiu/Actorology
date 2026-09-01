@@ -1,3 +1,29 @@
+<!-- ACTORLOGY_STEP_2M_FIREBASE_EXTERNAL_CHANGE_REVIEW_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2M
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-027_v1.0.0_Step-2M-Firebase-Pilot-Environment-External-Change-Authorization-Review.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. create Step 2M review branch from Step 2L acceptance baseline;
+3. pin Step 2L runtime and audit sources;
+4. map all Firebase/IAM/Hosted/Monitoring external changes;
+5. resolve Gen2 service-account model without cloud mutation;
+6. define tokenVerifier IAM change candidate;
+7. define Hosted App Check 01-07 including wrong-project token;
+8. verify endedAt authority or retain blocker;
+9. define retention dispositions and external operation boundary;
+10. define eight security-alert external mappings;
+11. re-evaluate dependency advisories individually;
+12. evaluate Legacy idempotency P1;
+13. publish exact external-change ordering/rollback/stop conditions;
+14. validate zero cloud/runtime/rules/UI mutation;
+15. stop before any external change.
+
 <!-- ACTORLOGY_STEP_2L_LOCAL_ACCEPTANCE_AUDIT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2L ACCEPTANCE AUDIT

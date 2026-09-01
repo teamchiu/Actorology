@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "97c8b3d30b8c05209a3ce167cc33883f1eae8caa0ecd731f9b4ae254ea0c53eb"
+      "sha256": "88d27bcbbf147720e6e098e7ed6e8f40a9cc7b4fda7e7d5d92c31b3629656e84"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "2b4f043a8c69eb87d151a9b3573b4d911799dc5d4622fea34fa33842a96d7016"
+      "sha256": "fbf743aa16de736ee6ba177c28dfe343a84d529168f0f381c0d9d393f983347c"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -3601,6 +3601,266 @@
       "sha256": "24cd9903f6547b57efdb048869a81f0a14c2e93faa4d2837401967f4b9a6cac6"
     },
     {
+      "document_id": "HUMAN-APPROVAL-026",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "cea14d467ea34c43c0e332775c0c0a02f10fedf1f2aec072e25ae87a07342db4"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-ACCEPTANCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-ACCEPTANCE-AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6b7d6421f2862b169a19f4e1cfab8d796ddc968857919975db175fa26b3dcd3a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-REPLAY-ACCEPTANCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/REPLAY_ACCEPTANCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "42e0990db063bee056a8ab00cc2864ee50b1cca3236b7936d6067cb9cdb3535c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ACTIVATION-GUARD-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/ACTIVATION_GUARD_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "683bfa11d9435b3b84cf1ac149983e7f7a1769d1da01ad7e82b04a3c0170650b"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-LEGACY-AUTHORITY-REAUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/LEGACY_AUTHORITY_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8bfbaefd6879337ab54586506771497c981d319fca925c0f989f63229dffec85"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-OFFLINE-TOKEN-PERSISTENCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/OFFLINE_TOKEN_PERSISTENCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1e26f611107da9f2dacc7fc3089657a42884d6668bfb71d3775175fe48ac822e"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RETENTION-SAFETY-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RETENTION_SAFETY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "68927d3bb11abf5340e32e8c8abfb3e69bf37dd926fa70957c6b9b90e225b215"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SECURITY-ALERT-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/SECURITY_ALERT_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bfd64019eed39acd90eb4b2ce52b21a9e505e035351f5131e75d3fa09b2bb1be"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-HOSTED-E2E-BOUNDARY-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/HOSTED_E2E_BOUNDARY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9f1eaa809fa1a6d6d9a7ddea3083a80369b00f861c75550abf25eeb264c2c9b1"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-DEPENDENCY-ISOLATION-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/DEPENDENCY_ISOLATION_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5c4caad9bb804970a02d37a776149adcc95611af9713e5823b7518c39ed9cf94"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RULES-DIRECT-READ-ISOLATION",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RULES_DIRECT_READ_ISOLATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3c4129d0b78972ff2bc427ced1d65bcf4f1f511afccc7eaa053268c7c74c6ec2"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RUNTIME-SCOPE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RUNTIME_SCOPE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6ca49c02a051f3adbc0629a753ecc8b29a888db2e17b15d27f12beb4cc0ed48d"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-EXTERNAL-CHANGE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/EXTERNAL_CHANGE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bb7f70a11b5f7885c666bb8eacd662d1ecb952e162ed39f17e874f9827e5c91a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-FINAL-ACCEPTANCE-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/FINAL_ACCEPTANCE_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "becd9df067bf42ca31d181f335ec7505b2cf4d65ede45ce81cbef16671ef434c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-FINAL-LIMITATIONS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-FINAL-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9b753f786ceb2640232bed5200124a20f1a5a50d008025f4f18c3585f115fd6c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-STATIC-SCOPE-HASH-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/static-scope-hash-audit.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d725f004aefc18fab6f058a38a4eb0dd30328c8dbbdcea630f339ff44f7b8068"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-INDEPENDENT-NEGATIVE-PROBES",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/independent-negative-probes.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "685e58b33be3f2e8a47f3839de87f957d08e847d177b4f6549f7770f2640dff2"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-REGRESSION-RESULTS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/regression-results.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c683900c7b29d6194ecf842425720519752870424a62640ceef4677443a690d7"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-DEPENDENCY-ADVISORY-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/dependency-advisory-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "faf895b740f65c37c328245d1732b6fb47ec101af0989fc0fbdb3ca4903f92f9"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-FINAL-ACCEPTANCE-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/final-acceptance-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "644e4a4a94c5ffa26984100eb8711609c94d366a0745831e7e44f8b9a0481fb6"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-LIB-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5c89c945e611e3daf1bfcd6b75e86aec41692343fec42ae8b6e138335630836a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VERIFY-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-verify.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0654481e3de4f48c1d941efdc0587dbe5751be968785fd195ffd4c8db6af4cc9"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-PROBES-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-probes.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "799770de48e20b7ba6c474890d4b4a0ac87f71276cf9064e350fdcba24b704e0"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-REPORT-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4485ca83a4c6ed1ae0af1f26998194452d89bf82b2dba38e7ca743d7987d5a72"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-MANIFEST-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a1b96b3ba63ba3f49b030f330ba9134b8473f8d4d91fa3fbb61556e032c607b5"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VALIDATE-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "12007c189b007be1648f5caedb758551228e14cf2e996070ce5189546f39c990"
+    },
+    {
       "document_id": "HUMAN-APPROVAL-025",
       "version": "1.0.0",
       "path": "docs/actorlogy/HUMAN-APPROVAL-025_v1.0.0_Step-2L-Local-Pilot-Readiness-Implementation.md",
@@ -3951,264 +4211,334 @@
       "sha256": "1836e159d8cba25cc8d540ad734907d8a9b5b1994dc4e5cdfaf0fafbeaf4cbed"
     },
     {
-      "document_id": "HUMAN-APPROVAL-026",
+      "document_id": "HUMAN-APPROVAL-027",
       "version": "1.0.0",
-      "path": "docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md",
-      "classification": "AUTHORITATIVE_CONTRACT",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-027_v1.0.0_Step-2M-Firebase-Pilot-Environment-External-Change-Authorization-Review.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
       "precedence_rank": 1,
-      "implementation_authority": true,
+      "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "cea14d467ea34c43c0e332775c0c0a02f10fedf1f2aec072e25ae87a07342db4"
+      "sha256": "4f342ced9d799404917172592ebb0ad75662bb0139acee892188e42d82dc5d38"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-ACCEPTANCE-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-ACCEPTANCE-AUDIT.md",
+      "document_id": "AFECR-SOURCE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "shared/firebase-pilot-external-change-review/firebase-pilot-external-change-review.v0.1.json",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "6b7d6421f2862b169a19f4e1cfab8d796ddc968857919975db175fa26b3dcd3a"
+      "sha256": "9a5d924af80eb891a902544dc9437d9c206faf0d470dd4f7b727d9f13c8d0d0c"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-REPLAY-ACCEPTANCE-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/REPLAY_ACCEPTANCE_AUDIT.md",
+      "document_id": "AFECR-EXTERNAL-CHANGE-REVIEW-OVERVIEW",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/EXTERNAL_CHANGE_REVIEW_OVERVIEW.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "42e0990db063bee056a8ab00cc2864ee50b1cca3236b7936d6067cb9cdb3535c"
+      "sha256": "8a1354924f5b6d84a261849a18888f6fe5097bfe98d162424bbe68f4bf919f20"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ACTIVATION-GUARD-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/ACTIVATION_GUARD_AUDIT.md",
+      "document_id": "AFECR-PILOT-PROJECT-IDENTITY-REQUIREMENTS",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/PILOT_PROJECT_IDENTITY_REQUIREMENTS.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "683bfa11d9435b3b84cf1ac149983e7f7a1769d1da01ad7e82b04a3c0170650b"
+      "sha256": "81ba2b6a6667087b6774c5ff431f24adf6af9e4f819fd583cc78e754bf0987de"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-LEGACY-AUTHORITY-REAUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/LEGACY_AUTHORITY_REAUDIT.md",
+      "document_id": "AFECR-REGION-LOCATION-DECISION",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/REGION_LOCATION_DECISION.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8bfbaefd6879337ab54586506771497c981d319fca925c0f989f63229dffec85"
+      "sha256": "a13382ca280520202f8dbc2197d7ef16271a6c8053c01d6bf7294eebac6d6904"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-OFFLINE-TOKEN-PERSISTENCE-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/OFFLINE_TOKEN_PERSISTENCE_AUDIT.md",
+      "document_id": "AFECR-FIREBASE-RESOURCE-MATRIX",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/FIREBASE_RESOURCE_MATRIX.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "1e26f611107da9f2dacc7fc3089657a42884d6668bfb71d3775175fe48ac822e"
+      "sha256": "33d11df4ebc14b8a56c16b68949fa86979df70a9e28c8a451c4cb231e3634567"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-RETENTION-SAFETY-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RETENTION_SAFETY_AUDIT.md",
+      "document_id": "AFECR-GEN2-SERVICE-ACCOUNT-REVIEW",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/GEN2_SERVICE_ACCOUNT_REVIEW.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "68927d3bb11abf5340e32e8c8abfb3e69bf37dd926fa70957c6b9b90e225b215"
+      "sha256": "eb77098c3b72782de68649c1bc6e43568ba8ad56a3a4e0e89d019959bcb7c516"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SECURITY-ALERT-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/SECURITY_ALERT_AUDIT.md",
+      "document_id": "AFECR-APP-CHECK-IAM-CHANGE-SCOPE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/APP_CHECK_IAM_CHANGE_SCOPE.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "bfd64019eed39acd90eb4b2ce52b21a9e505e035351f5131e75d3fa09b2bb1be"
+      "sha256": "48dd819ca7f994f455592b5ad806d7a8a772a37915b37d1811cec0d936c523b9"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-HOSTED-E2E-BOUNDARY-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/HOSTED_E2E_BOUNDARY_AUDIT.md",
+      "document_id": "AFECR-APP-CHECK-EXTERNAL-CONFIGURATION-SCOPE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/APP_CHECK_EXTERNAL_CONFIGURATION_SCOPE.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "9f1eaa809fa1a6d6d9a7ddea3083a80369b00f861c75550abf25eeb264c2c9b1"
+      "sha256": "58897bb943060145d46a85a2e942a277dcbedfa4f640b1b223e5760c0b768cfc"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-DEPENDENCY-ISOLATION-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/DEPENDENCY_ISOLATION_AUDIT.md",
+      "document_id": "AFECR-HOSTED-E2E-01-07-PLAN",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/HOSTED_E2E_01_07_PLAN.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "5c4caad9bb804970a02d37a776149adcc95611af9713e5823b7518c39ed9cf94"
+      "sha256": "fc5450910aadff8b6417512f0cf2dd44212306cd7579c36b6f5fa53689a60456"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-RULES-DIRECT-READ-ISOLATION",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RULES_DIRECT_READ_ISOLATION.md",
+      "document_id": "AFECR-WRONG-PROJECT-TOKEN-TEST",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/WRONG_PROJECT_TOKEN_TEST.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "3c4129d0b78972ff2bc427ced1d65bcf4f1f511afccc7eaa053268c7c74c6ec2"
+      "sha256": "49036e4068e6d64c0f7a7bd3e5e6eb870a645fff5d684c593d10eed3ac640d69"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-RUNTIME-SCOPE-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RUNTIME_SCOPE_AUDIT.md",
+      "document_id": "AFECR-HOSTED-DEPLOYMENT-BOUNDARY",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/HOSTED_DEPLOYMENT_BOUNDARY.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "6ca49c02a051f3adbc0629a753ecc8b29a888db2e17b15d27f12beb4cc0ed48d"
+      "sha256": "8f355555a808e6d12b498a33f229bb230b3fe1900f2e9bb7daaafa1a7c789bb8"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-EXTERNAL-CHANGE-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/EXTERNAL_CHANGE_AUDIT.md",
+      "document_id": "AFECR-ENDED-AT-AUTHORITY-REVIEW",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/ENDED_AT_AUTHORITY_REVIEW.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "bb7f70a11b5f7885c666bb8eacd662d1ecb952e162ed39f17e874f9827e5c91a"
+      "sha256": "0979d3dd61c125255b3d6eaba3537c6557fe294d43572af9c90e0703c2718363"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-FINAL-ACCEPTANCE-EVIDENCE",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/FINAL_ACCEPTANCE_EVIDENCE.md",
+      "document_id": "AFECR-RETENTION-DISPOSITION-MATRIX",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/RETENTION_DISPOSITION_MATRIX.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "becd9df067bf42ca31d181f335ec7505b2cf4d65ede45ce81cbef16671ef434c"
+      "sha256": "ca323d950e0088cd5ec10cb60b9ed8a4773730010024935f6def6f67e8e02007"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-FINAL-LIMITATIONS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-FINAL-LIMITATIONS.md",
+      "document_id": "AFECR-RETENTION-EXTERNAL-OPERATION-PLAN",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/RETENTION_EXTERNAL_OPERATION_PLAN.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "9b753f786ceb2640232bed5200124a20f1a5a50d008025f4f18c3585f115fd6c"
+      "sha256": "b42e136e4ce43c1e4c9ff36990ee0887e1b98881cc89b74c9014aecc3ccb6678"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-STATIC-SCOPE-HASH-AUDIT",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "artifacts/pilot-readiness-acceptance-audit/static-scope-hash-audit.json",
+      "document_id": "AFECR-SECURITY-MONITORING-EXTERNAL-SCOPE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/SECURITY_MONITORING_EXTERNAL_SCOPE.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d725f004aefc18fab6f058a38a4eb0dd30328c8dbbdcea630f339ff44f7b8068"
+      "sha256": "53104e8d2ae998f2f5fc5db4a4aab1840733da1304d2f4f305d2634f35367722"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-INDEPENDENT-NEGATIVE-PROBES",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "artifacts/pilot-readiness-acceptance-audit/independent-negative-probes.json",
+      "document_id": "AFECR-RECONCILIATION-OWNERSHIP",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/RECONCILIATION_OWNERSHIP.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "685e58b33be3f2e8a47f3839de87f957d08e847d177b4f6549f7770f2640dff2"
+      "sha256": "001481c11c3660c9aac953530ad35c1858e9302f15a196799cc7e4c2d54c3513"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-REGRESSION-RESULTS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "artifacts/pilot-readiness-acceptance-audit/regression-results.json",
+      "document_id": "AFECR-DEPENDENCY-SECURITY-GATE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/DEPENDENCY_SECURITY_GATE.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "c683900c7b29d6194ecf842425720519752870424a62640ceef4677443a690d7"
+      "sha256": "8e7572a289a85b3074b5062f333d561620618e43fe41bc55168cdf2410cf007f"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-DEPENDENCY-ADVISORY-EVIDENCE",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "artifacts/pilot-readiness-acceptance-audit/dependency-advisory-evidence.json",
+      "document_id": "AFECR-LEGACY-IDEMPOTENCY-PILOT-DECISION",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/LEGACY_IDEMPOTENCY_PILOT_DECISION.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "faf895b740f65c37c328245d1732b6fb47ec101af0989fc0fbdb3ca4903f92f9"
+      "sha256": "2b7e731417b03f151ddff0d6ae12617d631c03325a23f83e5d1db20320b37852"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-FINAL-ACCEPTANCE-EVIDENCE",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "artifacts/pilot-readiness-acceptance-audit/final-acceptance-evidence.json",
+      "document_id": "AFECR-SECRETS-CONFIGURATION-CLASSIFICATION",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/SECRETS_CONFIGURATION_CLASSIFICATION.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "644e4a4a94c5ffa26984100eb8711609c94d366a0745831e7e44f8b9a0481fb6"
+      "sha256": "4d271069f20ce1c62b5d2e711d1cf3a7bc3cf12664e801b1a06886456013b9b0"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-LIB-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-lib.mjs",
+      "document_id": "AFECR-EXTERNAL-CHANGE-ORDERING",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/EXTERNAL_CHANGE_ORDERING.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "5c89c945e611e3daf1bfcd6b75e86aec41692343fec42ae8b6e138335630836a"
+      "sha256": "e2adb3d8015df03400b703b8ae84689285ec23d7e9536fae58ca71fe797d519e"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VERIFY-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-verify.mjs",
+      "document_id": "AFECR-EXTERNAL-CHANGE-MATRIX",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/EXTERNAL_CHANGE_MATRIX.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "0654481e3de4f48c1d941efdc0587dbe5751be968785fd195ffd4c8db6af4cc9"
+      "sha256": "d31ea445820e3cd85f3768ea9df4aa6e1f5c32f50752754a23c6ccc3e000e659"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-PROBES-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-probes.mjs",
+      "document_id": "AFECR-EXTERNAL-CHANGE-ALLOWLIST-CANDIDATE",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/EXTERNAL_CHANGE_ALLOWLIST_CANDIDATE.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "799770de48e20b7ba6c474890d4b4a0ac87f71276cf9064e350fdcba24b704e0"
+      "sha256": "912c50801404d0e7c45d41baf7bae4aad7f28ba4d92b1342029bcd4982b7d8ac"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-REPORT-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-report.mjs",
+      "document_id": "AFECR-STOP-ROLLBACK-MATRIX",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/STOP_ROLLBACK_MATRIX.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "4485ca83a4c6ed1ae0af1f26998194452d89bf82b2dba38e7ca743d7987d5a72"
+      "sha256": "e8b9a8bc5c320141052f6f5dffaaa5793a89c38a313278285f4df749312a6b8e"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-MANIFEST-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-manifest.mjs",
+      "document_id": "AFECR-PILOT-EXTERNAL-PRECONDITIONS",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/PILOT_EXTERNAL_PRECONDITIONS.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "a1b96b3ba63ba3f49b030f330ba9134b8473f8d4d91fa3fbb61556e032c607b5"
+      "sha256": "ff60703f6b9b2d7802c8d4b83129a7eb2d3bcba2eef4edf6b6ab3103001bb908"
     },
     {
-      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VALIDATE-MJS",
-      "version": "STEP-2L-AUDIT-1.0.0",
-      "path": "scripts/pilot-readiness-acceptance-audit-validate.mjs",
+      "document_id": "AFECR-STEP-2M-LIMITATIONS",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/STEP-2M-LIMITATIONS.md",
       "classification": "AUTHORITATIVE_PROVISIONAL",
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "12007c189b007be1648f5caedb758551228e14cf2e996070ce5189546f39c990"
+      "sha256": "be265f47d6ea877bf6623e1fa24d8dd2e9aa12da3800487cdf47bee768d7d1d4"
+    },
+    {
+      "document_id": "AFECR-SUMMARY-ARTIFACT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "artifacts/firebase-pilot-external-change-review/firebase-pilot-external-change-review.afecr-0.1-draft.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "29d4f30f4ae5f60c12e113e78d915c44d43fc63b58b271ac4780a84b912898d2"
+    },
+    {
+      "document_id": "AFECR-DEPENDENCY-ARTIFACT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "artifacts/firebase-pilot-external-change-review/dependency-security-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d132830444f141a040a3a3b7d2c24491ea4a42304f481b4a353d3d9648770bea"
+    },
+    {
+      "document_id": "AFECR-LIB-SCRIPT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-external-review-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "51948d5009f1f294e4714c60b1e7bd6255c505fdf686f4bf7bceeb79874b3259"
+    },
+    {
+      "document_id": "AFECR-REPORT-SCRIPT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-external-review-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "b386044fe41013905dd983cb77284720212315cc07ac32381ffdcbcc89effdc4"
+    },
+    {
+      "document_id": "AFECR-VALIDATE-SCRIPT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-external-review-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "21ec8fcfbb788ba0789fcbc54ad04bb59fc9b01198f95744403b6f21d493ebb5"
+    },
+    {
+      "document_id": "AFECR-SCOPE-SCRIPT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-external-review-scope.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "535d8342cd430ff2b2dc14f135fae2b467341ef617041132b578de91fd4679af"
+    },
+    {
+      "document_id": "AFECR-MANIFEST-SCRIPT",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-external-review-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "2c4172b37eaa0cb73a25eec0d847070bb8f76d10f83ca3a5c8f088a15710ca21"
     }
   ],
   "proposal_archive": {

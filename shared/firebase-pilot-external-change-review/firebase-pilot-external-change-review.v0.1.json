@@ -1,0 +1,293 @@
+{
+  "reviewId": "AFECR-001",
+  "reviewVersion": "AFECR-0.1-DRAFT",
+  "parentReview": "APRIR-0.1-DRAFT",
+  "status": "FIREBASE_PILOT_EXTERNAL_CHANGE_AUTHORIZATION_REVIEW",
+  "reviewDate": "2026-09-01",
+  "branch": "review/step2m-firebase-pilot-external-change-v0.1",
+  "baselines": {
+    "step2LImplementation": "74cf9aead241a9315bd72df1c91df334491b1c06",
+    "step2LAcceptance": "0fec12a33177ab1f5d2e8070b5b88f8a277b7e8d"
+  },
+  "authorization": {
+    "firebaseExternalChangeAuthorized": false,
+    "firebaseProjectCreationAuthorized": false,
+    "firebaseProjectAccessAuthorized": false,
+    "iamChangeAuthorized": false,
+    "hostedAppCheckE2EAuthorized": false,
+    "productionWriteAuthorized": false,
+    "productionPilotAuthorized": false,
+    "deploymentAuthorized": false,
+    "retentionExecutionAuthorized": false,
+    "monitoringExternalChangeAuthorized": false,
+    "realTokenAccessAuthorized": false,
+    "realDataAccessAuthorized": false
+  },
+  "reviewBoundary": {
+    "mode": "REVIEW_ONLY",
+    "cloudAccessCount": 0,
+    "projectCreateCount": 0,
+    "projectMutationCount": 0,
+    "iamMutationCount": 0,
+    "hostedNetworkExecutionCount": 0,
+    "deploymentCount": 0,
+    "realTokenCount": 0,
+    "realDataRecordCount": 0,
+    "retentionDeletionCount": 0,
+    "externalAlertDeliveryCount": 0
+  },
+  "officialFirebaseEvidence": [
+    {
+      "topic": "WEB_LIMITED_USE_TOKEN",
+      "finding": "getLimitedUseToken(appCheck) returns limited-use tokens intended for non-Firebase backends protected with replay protection; replay protection is beta.",
+      "url": "https://firebase.google.com/docs/app-check/web/custom-resource",
+      "verifiedOn": "2026-09-01"
+    },
+    {
+      "topic": "BACKEND_CONSUMPTION",
+      "finding": "Node Admin verifyToken(token, { consume: true }) consumes a token; alreadyConsumed must be checked and rejected by application code; omitting consume neither consumes nor checks prior consumption; consumption adds a network round trip.",
+      "url": "https://firebase.google.com/docs/app-check/custom-resource-backend",
+      "verifiedOn": "2026-09-01"
+    },
+    {
+      "topic": "GEN2_DEFAULT_SERVICE_ACCOUNT",
+      "finding": "The default service account for 2nd generation Functions is PROJECT_NUMBER-compute@developer.gserviceaccount.com unless serviceAccount is explicitly configured.",
+      "url": "https://firebase.google.com/docs/functions/manage-functions#service_accounts",
+      "verifiedOn": "2026-09-01"
+    },
+    {
+      "topic": "APP_CHECK_TOKEN_VERIFIER_ROLE",
+      "finding": "roles/firebaseappcheck.tokenVerifier grants firebaseappcheck.appCheckTokens.verify and is the narrow App Check token verification role.",
+      "url": "https://firebase.google.com/docs/projects/iam/roles-predefined-product#firebase_app_check_roles",
+      "verifiedOn": "2026-09-01"
+    },
+    {
+      "topic": "APP_CHECK_METRICS_BOUNDARY",
+      "finding": "Custom-backend replay protection requires an operator-owned monitoring solution; Firebase replay metrics are not supplied for custom backends.",
+      "url": "https://firebase.google.com/docs/app-check/monitor-metrics",
+      "verifiedOn": "2026-09-01"
+    }
+  ],
+  "projectIdentity": {
+    "pilotProjectId": "UNRESOLVED",
+    "pilotProjectNumber": "UNRESOLVED",
+    "pilotWebAppId": "UNRESOLVED",
+    "candidateNamingRequirement": "PRODUCT_OWNER_SELECTED_DEDICATED_ACTOROLOGY_PILOT_IDENTIFIER",
+    "candidateAvailability": "UNVERIFIED",
+    "existingCliAlias": "team-chiu-os",
+    "existingCliAliasAuthority": "NON_AUTHORITATIVE_FOR_PILOT_AND_MUST_NOT_BE_ACCESSED_OR_REUSED_WITHOUT_SEPARATE_APPROVAL",
+    "identityDecision": "BLOCKED_UNTIL_PRODUCT_OWNER_SUPPLIES_EXACT_PROJECT_ID_NUMBER_AND_WEB_APP_ID",
+    "hardcodedPilotIdAllowed": false
+  },
+  "regionLocation": {
+    "functionsGeneration": "GEN2",
+    "functionsRegion": "asia-northeast3",
+    "functionsEvidence": "functions/src/index.ts onRequest from firebase-functions/v2/https with region asia-northeast3; firebase.json hosting rewrite region asia-northeast3",
+    "firestoreRepositoryLocation": "asia-northeast3",
+    "firestoreRepositoryEvidence": "firebase.json firestore.location",
+    "firestoreActualCloudLocation": "UNVERIFIED_NO_PROJECT_ACCESS",
+    "decision": "CANDIDATE_PIN_ASIA_NORTHEAST3_REQUIRES_OWNER_CONFIRMATION_BEFORE_IRREVERSIBLE_DATABASE_CREATION",
+    "stopCondition": "STOP_IF_APPROVED_PROJECT_CANNOT_USE_ASIA_NORTHEAST3_OR_EXISTING_DATABASE_LOCATION_DIFFERS"
+  },
+  "serviceAccount": {
+    "explicitServiceAccountConfigured": false,
+    "repositorySearch": "No serviceAccount or setGlobalOptions service-account override in functions/src",
+    "expectedPrincipalTemplate": "${PROJECT_NUMBER}-compute@developer.gserviceaccount.com",
+    "actualPrincipal": "UNRESOLVED_UNTIL_PROJECT_NUMBER_AND_DEPLOYED_FUNCTION_CONFIGURATION_ARE_AUTHORIZED_AND_VERIFIED",
+    "exactRoleCandidate": "roles/firebaseappcheck.tokenVerifier",
+    "exactPermission": "firebaseappcheck.appCheckTokens.verify",
+    "grantTarget": "APPROVED_PILOT_PROJECT_ONLY_AND_EXACT_VERIFIED_GEN2_RUNTIME_PRINCIPAL_ONLY",
+    "validation": "HOSTED-04 first consume succeeds; HOSTED-05 reports alreadyConsumed and is rejected; IAM-denied control returns 503 and zero write",
+    "rollback": "pilot gate OFF, capture evidence, remove only the exact roles/firebaseappcheck.tokenVerifier binding from the exact approved principal",
+    "mutationNow": false
+  },
+  "externalChangeMatrix": [
+    {"id":"EXT-001","resource":"DEDICATED_FIREBASE_GCP_PROJECT","purpose":"one-project Pilot isolation","exactCandidate":"PRODUCT_OWNER_SUPPLIED_ID_AND_NUMBER","classification":"FIREBASE_RESOURCE_IDENTITY","operator":"PRODUCT_OWNER_OR_AUTHORIZED_CLOUD_ADMIN","preconditions":["exact ID and number approved","availability verified","billing and owner approved"],"validation":"identity receipt; development/production project non-reuse","rollback":"gate OFF then approved decommission procedure; project creation itself treated as non-reversible","reversible":false,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-002","resource":"FIREBASE_WEB_APP_REGISTRATION","purpose":"Web/PWA config and App Check subject","exactCandidate":"PRODUCT_OWNER_SUPPLIED_WEB_APP_ID","classification":"FIREBASE_RESOURCE_IDENTITY","operator":"AUTHORIZED_CLOUD_ADMIN","preconditions":["EXT-001 complete","exact app display name and owner approved"],"validation":"hosted build appId/projectId match approved receipt","rollback":"remove registration only after evidence and decommission approval","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-003","resource":"AUTHENTICATION_PROVIDER_DOMAINS_SYNTHETIC_IDENTITIES","purpose":"synthetic hosted validation then maximum-20-user Web/PWA envelope","exactCandidate":"EXACT_PROVIDER_DOMAINS_AND_SYNTHETIC_ACCOUNT_LIST_REQUIRED","classification":"SERVER_NON_SECRET_CONFIG","operator":"AUTHORIZED_CLOUD_ADMIN","preconditions":["synthetic-only HOSTED phase","domain allowlist approved"],"validation":"allowed domain works; unlisted domain and non-approved identity denied","rollback":"disable provider; revoke synthetic identities; remove domains","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-004","resource":"FIRESTORE_DEFAULT_DATABASE","purpose":"dedicated Pilot datastore","exactCandidate":"(default) in asia-northeast3; frozen Rules and indexes only","classification":"FIREBASE_RESOURCE_IDENTITY","operator":"AUTHORIZED_CLOUD_ADMIN","preconditions":["location confirmed before creation","Rules hashes verified"],"validation":"Rules suites plus deployed rules hash receipt; direct-read boundary unchanged","rollback":"gate OFF; operator-reviewed data disposition; database creation/location non-reversible","reversible":false,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-005","resource":"CLOUD_STORAGE_BUCKET","purpose":"existing owner-scoped avatar path only","exactCandidate":"APPROVED_PROJECT_DEFAULT_BUCKET_WITH_FROZEN_STORAGE_RULES","classification":"FIREBASE_RESOURCE_IDENTITY","operator":"AUTHORIZED_CLOUD_ADMIN","preconditions":["bucket identity approved","storage rules hash verified"],"validation":"owner-only synthetic Rules probes; cross-user deny","rollback":"gate OFF; preserve or dispose objects only under separate approval","reversible":false,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-006","resource":"GEN2_FUNCTION_API_SYNTHETIC_VALIDATION_DEPLOYMENT","purpose":"HOSTED-01..07 synthetic validation only","exactCandidate":"api in asia-northeast3 with all Pilot/write/destructive gates false except separately approved hosted test envelope","classification":"SERVER_NON_SECRET_CONFIG","operator":"AUTHORIZED_RELEASE_OPERATOR","preconditions":["separate hosted-validation deployment authorization","exact principal and config receipt","dependency security acceptance"],"validation":"health/config checks then HOSTED-01..07; zero real data","rollback":"gate OFF and roll back/delete synthetic validation revision","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-007","resource":"HOSTING_SYNTHETIC_VALIDATION_CHANNEL","purpose":"separate synthetic browser origin","exactCandidate":"EXACT_HTTPS_PREVIEW_OR_DEDICATED_VALIDATION_SITE_REQUIRED","classification":"FIREBASE_RESOURCE_IDENTITY","operator":"AUTHORIZED_RELEASE_OPERATOR","preconditions":["separate hosted-validation deployment authorization","CSP and rollback release approved"],"validation":"origin/CSP/build identity receipt","rollback":"roll back Hosting release then disable channel/site","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-008","resource":"APP_CHECK_WEB_REGISTRATION_RECAPTCHA_V3","purpose":"attest approved Web App and mint standard/limited-use tokens","exactCandidate":"approved Web App plus reCAPTCHA v3 site key; enforcement/activation separately gated","classification":"PUBLIC_CLIENT_CONFIG","operator":"AUTHORIZED_CLOUD_ADMIN","preconditions":["EXT-002 and EXT-007 exact origin","provider terms/quota/cost accepted"],"validation":"HOSTED-01..07 and provider metrics","rollback":"Pilot gate OFF first; then disable provider/enforcement only under incident runbook","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-009","resource":"APP_CHECK_TOKEN_VERIFIER_IAM_BINDING","purpose":"allow Gen2 runtime to consume limited-use tokens","exactCandidate":"roles/firebaseappcheck.tokenVerifier on ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com after actual principal verification","classification":"IAM_BINDING","operator":"AUTHORIZED_IAM_ADMIN","preconditions":["exact project number approved","deployed runtime principal independently verified"],"validation":"HOSTED-04/05 plus IAM-denied 503 zero-write control","rollback":"Pilot gate OFF; remove exact binding; re-run denied control","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-010","resource":"CLOUD_LOGGING_MONITORING_NOTIFICATION","purpose":"map exactly eight privacy-safe critical events","exactCandidate":"eight one-event alert policies and approved notification channel; no payload PII","classification":"SERVER_SECRET","operator":"AUTHORIZED_SECURITY_OPERATOR","preconditions":["owner/on-call identified","notification endpoint secret stored outside repository"],"validation":"eight synthetic signals and eight notification receipts without PII","rollback":"Pilot gate OFF; preserve evidence; disable policies only after alternate escalation is active","reversible":true,"authority":"NOT_ACTIVE"},
+    {"id":"EXT-011","resource":"RETENTION_SCHEDULER_AND_OPERATION","purpose":"future dry-run, approval, execution and verification sequence","exactCandidate":"region/timezone/schedule unresolved; retentionExecutionEnabled remains false","classification":"SERVER_NON_SECRET_CONFIG","operator":"AUTHORIZED_DATA_GOVERNANCE_OPERATOR","preconditions":["endedAt authority resolved","class disposition approved","separate destructive execution authorization"],"validation":"dry-run receipt, owner approval, post-execution counts and exclusion preservation","rollback":"pause schedule; execution gate false; restore only from separately approved recovery source","reversible":true,"authority":"NOT_ACTIVE"}
+  ],
+  "hostedE2E": {
+    "executionNow": "NOT_RUN_EXTERNAL_AUTHORIZATION_REQUIRED",
+    "actualNetworkExecutionCount": 0,
+    "syntheticOnly": true,
+    "cases": [
+      {"id":"HOSTED-01","name":"registered-app standard token","request":"synthetic authenticated non-replay control","expected":"registered approved app/project accepted only where standard token is allowed; zero unexpected write"},
+      {"id":"HOSTED-02","name":"missing token","request":"POST /api/me/daily-check without X-Firebase-AppCheck","expected":"401 APP_CHECK_TOKEN_MISSING; downstream write 0"},
+      {"id":"HOSTED-03","name":"invalid token","request":"POST /api/me/daily-check with invalid synthetic literal","expected":"401 APP_CHECK_TOKEN_INVALID; downstream write 0"},
+      {"id":"HOSTED-04","name":"valid limited-use token first consumption","request":"getLimitedUseToken immediately before one POST /api/me/daily-check","expected":"consumption passes App Check then normal business gates; at most one authorized Legacy write"},
+      {"id":"HOSTED-05","name":"consumed replay","request":"reuse exact HOSTED-04 token","expected":"401 APP_CHECK_REPLAY_REJECT; second downstream write 0"},
+      {"id":"HOSTED-06","name":"fresh-token logical retry","request":"fresh limited-use token with byte-identical payload","expected":"Legacy actor/day resolution is measured; no duplicate write; mutated variant must not be declared safe without explicit business idempotency"},
+      {"id":"HOSTED-07","name":"wrong project and wrong app","request":"two variants: token minted for non-target project; token minted for non-target Web App","expected":"both 401; downstream write 0; token claims never logged"}
+    ],
+    "preconditions": ["separate hosted-validation deployment authorization","exact dedicated Pilot project/app identities","synthetic identity only","approved reCAPTCHA v3 configuration","exact runtime principal verified","EXT-009 role separately approved","postcondition collection-count probes"],
+    "cleanup": "Revoke synthetic identities, gate OFF, remove temporary validation deployment/channel only after evidence capture; no Production Pilot deployment is implied."
+  },
+  "endedAtAuthority": {
+    "field": "productions/{productionId}.endedAt",
+    "actualSource": "NONE_IN_CURRENT_RUNTIME",
+    "actualType": "UNDEFINED",
+    "actualWriter": "NONE",
+    "actualTimezoneContract": "NONE",
+    "nullHandling": "UNDEFINED",
+    "reopenHandling": "UNDEFINED",
+    "correctionHandling": "UNDEFINED",
+    "repositoryEvidence": ["functions/src/routes/admin.ts production creation writes title/status/createdAt/updatedAt only","functions/src/pilotReadiness/retentionJob.ts accepts endedAt as caller input but does not load productions","no archive/reopen production route found"],
+    "result": "UNRESOLVED_BLOCKER",
+    "futureResolutionCandidate": "server-authored Firestore Timestamp on audited active-to-archived transition; UTC instant; null/absent means not eligible; reopen/correction requires immutable audit evidence and separate contract authorization",
+    "contractChangeNow": false
+  },
+  "retention": {
+    "executionEnabled": false,
+    "actualDeletionCount": 0,
+    "sequence": ["DRY_RUN","OPERATOR_REVIEW","PRODUCT_OWNER_EXECUTION_APPROVAL","EXECUTE_ONLY_IF_SEPARATELY_AUTHORIZED","VERIFY_COUNTS_EXCLUSIONS_AND_RECEIPT"],
+    "classes": [
+      {"recordClass":"RAW_DAILY_CHECK","disposition":"DELETE_CANDIDATE_AFTER_ENDED_AT_PLUS_90_UTC","currentAction":"NONE"},
+      {"recordClass":"CONSENT_EVIDENCE","disposition":"EXCLUDED_PRESERVE","currentAction":"NONE"},
+      {"recordClass":"SECURITY_AUDIT_EVIDENCE","disposition":"EXCLUDED_PRESERVE","currentAction":"NONE"},
+      {"recordClass":"LEGAL_CONTRACT_EVIDENCE","disposition":"EXCLUDED_PRESERVE","currentAction":"NONE"},
+      {"recordClass":"DEIDENTIFIED_AGGREGATE","disposition":"EXCLUDED_PRESERVE_ONLY_AFTER_DEIDENTIFICATION_VERIFICATION","currentAction":"NONE"},
+      {"recordClass":"FINAL_REPORT_ARTIFACT","disposition":"EXCLUDED_PRESERVE","currentAction":"NONE"},
+      {"recordClass":"UNKNOWN","disposition":"OPERATOR_REVIEW_REQUIRED_NEVER_AUTODELETE","currentAction":"NONE"}
+    ],
+    "blocker": "endedAt authority unresolved"
+  },
+  "securityMonitoring": {
+    "externalDeliveryNow": 0,
+    "payloadPolicy": "CLOSED_METADATA_ONLY_NO_UID_EMAIL_PHONE_RAW_TOKEN_ANSWERS_NOTES_BODY_REGION_OR_FREE_TEXT",
+    "threshold": "ONE_EVENT_IN_FIVE_MINUTES_CRITICAL",
+    "events": [
+      {"event":"PRIVACY_BOUNDARY_VIOLATION","metric":"actorology/pilot/privacy_boundary_violation","source":"privacy serializer rejection or synthetic canary","action":"Pilot gate OFF; privacy owner and Product Owner escalation"},
+      {"event":"UNAUTHORIZED_READ_ACCEPTED","metric":"actorology/pilot/unauthorized_read_accepted","source":"hosted negative read postcondition","action":"affected read surface and Pilot gate OFF"},
+      {"event":"UNAUTHORIZED_WRITE_ACCEPTED","metric":"actorology/pilot/unauthorized_write_accepted","source":"hosted negative write postcondition","action":"write and Pilot gates OFF"},
+      {"event":"PRODUCTION_ENVIRONMENT_ESCAPE","metric":"actorology/pilot/production_environment_escape","source":"environment/project gate failure","action":"canonical and Pilot gates OFF"},
+      {"event":"PROJECT_ISOLATION_BYPASS","metric":"actorology/pilot/project_isolation_bypass","source":"wrong-project postcondition","action":"Pilot gate OFF; membership review"},
+      {"event":"AUTHORITY_BYPASS","metric":"actorology/pilot/authority_bypass","source":"role/status/consent authority postcondition","action":"write gate OFF"},
+      {"event":"APP_CHECK_BYPASS","metric":"actorology/pilot/app_check_bypass","source":"missing/invalid/consumed token reaches handler or writes","action":"Pilot gate OFF"},
+      {"event":"CANONICAL_LEGACY_UNEXPLAINED_DATA_LOSS","metric":"actorology/pilot/canonical_legacy_unexplained_data_loss","source":"reconciliation mismatch","action":"canonical gate OFF; preserve Legacy authority; operator reconciliation"}
+    ]
+  },
+  "dependencySecurity": {
+    "commands": ["npm audit --json","npm --prefix functions audit --json","npm ls affected-packages --all --json","source/import/bundle reachability search"],
+    "mutation": false,
+    "rootCounts": {"total":24,"critical":0,"high":10,"moderate":13,"low":1},
+    "functionsCounts": {"total":10,"critical":0,"high":1,"moderate":9,"low":0},
+    "unknownHighCriticalCount": 0,
+    "unresolvedHighAcceptanceCount": 12,
+    "pilotGate": "SECURITY_ACCEPTANCE_REQUIRED_OR_SEPARATELY_AUTHORIZED_REMEDIATION_BEFORE_PILOT",
+    "advisories": [
+      {"id":"GHSA-3jxr-9vmj-r5cp","package":"brace-expansion","severity":"HIGH","installed":"1.1.13; 2.0.3","fixed":"1.1.16; 2.1.2","paths":"eslint/firebase-tools/vite-plugin-pwa build tooling","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no deployed application or Functions runtime import; affected paths execute only lint/CLI/build tooling"},
+      {"id":"GHSA-mh99-v99m-4gvg","package":"brace-expansion","severity":"HIGH","installed":"1.1.13; 2.0.3; 5.0.7","fixed":"1.1.17; 2.1.3; 5.0.8","paths":"eslint/firebase-tools/vite-plugin-pwa build tooling","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no deployed application or Functions runtime import; affected paths execute only lint/CLI/build tooling"},
+      {"id":"GHSA-rgw5-rvv9-x895","package":"brace-expansion","severity":"HIGH","installed":"1.1.13; 2.0.3; 5.0.7","fixed":"1.1.18; 2.1.4; 5.0.9","paths":"eslint/firebase-tools/vite-plugin-pwa build tooling","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no deployed application or Functions runtime import; affected paths execute only lint/CLI/build tooling"},
+      {"id":"GHSA-v2hh-gcrm-f6hx","package":"fast-uri","severity":"HIGH","installed":"3.1.3","fixed":"3.1.4","paths":"direct devDependency ajv","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"AJV is review/build validation tooling and is absent from src and functions/src imports"},
+      {"id":"GHSA-7p8r-x3mc-p8w7","package":"fast-uri","severity":"HIGH","installed":"3.1.3","fixed":"3.1.5","paths":"direct devDependency ajv","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"AJV is review/build validation tooling and is absent from src and functions/src imports"},
+      {"id":"GHSA-8r6m-32jq-jx6q","package":"fast-xml-parser","severity":"HIGH","installed":"5.10.0 root and Functions","fixed":"5.10.1","paths":"firebase-admin -> @google-cloud/storage","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"functions/src imports no firebase-admin/storage, @google-cloud/storage, XMLParser or untrusted XML path; root firebase-admin is dev-only"},
+      {"id":"GHSA-mwp4-54f8-5fhr","package":"ip-address","severity":"HIGH","installed":"10.2.0","fixed":"10.3.1","paths":"firebase-tools -> proxy/express-rate-limit","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"firebase-tools is dev/CLI only and package is absent from application and Functions runtime imports"},
+      {"id":"GHSA-5p4m-2wfm-xmqj","package":"js-yaml","severity":"HIGH","installed":"4.3.0","fixed":"4.3.1","paths":"eslint and firebase-tools","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no YAML parser import or untrusted YAML runtime path; dependencies are lint/CLI only"},
+      {"id":"GHSA-2v37-7h3g-55p8","package":"nanoid","severity":"HIGH","installed":"3.3.16","fixed":"3.3.18","paths":"postcss build tooling","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no custom nanoid generator runtime import; affected package is build-time PostCSS dependency"},
+      {"id":"GHSA-qwww-vcr4-c8h2","package":"react-router","severity":"HIGH","installed":"7.18.1 through react-router-dom 7.18.1","fixed":"7.18.2","paths":"browser application","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"advisory applies only unstable RSC APIs; src/App.tsx uses declarative BrowserRouter/Routes and no RSC, server action, loader, RouterProvider or createStaticHandler path"},
+      {"id":"GHSA-r292-9mhp-454m","package":"tar","severity":"HIGH","installed":"7.5.20","fixed":"7.5.21","paths":"firebase-tools/node-gyp CLI tooling","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"no application or Functions tar import/upload/extraction route; dependency is dev CLI only"},
+      {"id":"GHSA-4cwx-7wf7-3272","package":"undici","severity":"HIGH","installed":"6.27.0 and 7.28.0","fixed":"6.28.0 and 7.29.0","paths":"firebase-tools and jsdom","classification":"NON_REACHABLE_WITH_EVIDENCE","evidence":"both paths are dev CLI/test environment; application browser fetch and Functions Node runtime do not import packaged undici"}
+    ]
+  },
+  "legacyIdempotency": {
+    "recommendation": "EXPLICIT_LEGACY_BUSINESS_IDEMPOTENCY_REQUIRED_BEFORE_PILOT",
+    "evidence": ["functions/src/routes/me.ts uses checkins/{actorId}_{serverKstDate}","transaction create plus existing-record response prevents a second actor/day document","active DailyCheckSubmission sends no canonicalSubmission/idempotencyKey","existing Legacy response does not compare immutable payload hash or explicit request idempotency key","fresh App Check token proves freshness, not same-business-intent equivalence"],
+    "currentProtection": "ACTOR_AND_SERVER_KST_DAY_DOCUMENT_UNIQUENESS",
+    "limitation": "same-day mutated retry is treated as existing success without payload-equivalence proof",
+    "contractChangeNow": false,
+    "pilotBlocker": true
+  },
+  "configClassification": [
+    {"item":"VITE_FIREBASE_API_KEY/authDomain/storageBucket/messagingSenderId","class":"PUBLIC_CLIENT_CONFIG","rule":"approved project values; not credentials; may appear in built client"},
+    {"item":"VITE_FIREBASE_PROJECT_ID and VITE_FIREBASE_APP_ID","class":"FIREBASE_RESOURCE_IDENTITY","rule":"must exactly match owner-approved Pilot identities"},
+    {"item":"VITE_FIREBASE_APP_CHECK_SITE_KEY","class":"PUBLIC_CLIENT_CONFIG","rule":"provider site key only; provider secret never in client or repository"},
+    {"item":"VITE_API_BASE_URL and approved HTTPS origins","class":"PUBLIC_CLIENT_CONFIG","rule":"exact allowlisted validation/Pilot origin"},
+    {"item":"ACTOROLOGY_* gate booleans and environment markers","class":"SERVER_NON_SECRET_CONFIG","rule":"server-owned; default false; no client authority"},
+    {"item":"reCAPTCHA provider secret and synthetic account credentials","class":"SERVER_SECRET","rule":"managed secret/config service only; never repository, client build, logs or artifacts"},
+    {"item":"roles/firebaseappcheck.tokenVerifier binding","class":"IAM_BINDING","rule":"exact verified principal and approved Pilot project only"},
+    {"item":"project ID/number, Web App ID, Hosting site, bucket, database","class":"FIREBASE_RESOURCE_IDENTITY","rule":"owner-approved receipt; never infer from existing CLI alias"},
+    {"item":"monitoring notification endpoint/contact secret","class":"SERVER_SECRET","rule":"external secret store; evidence stores delivery receipt only"}
+  ],
+  "externalExecutionGraph": [
+    {"order":0,"phase":"OWNER_IDENTITY_AND_SECURITY_DECISIONS","go":"exact project/app identities, region/location, security acceptance and operators approved","stop":"any unresolved identity, owner, High acceptance or endedAt/idempotency blocker","rollback":"no external change has occurred","evidence":"signed decision references"},
+    {"order":1,"phase":"PROJECT_AND_BASE_RESOURCES","go":"EXT-001..005 separately authorized","stop":"ID collision/reuse, wrong location, Rules hash mismatch","rollback":"gate OFF and decommission plan; irreversible resources documented","evidence":"resource identity/location/hash receipts"},
+    {"order":2,"phase":"SYNTHETIC_HOSTED_VALIDATION_DEPLOYMENT","go":"EXT-006 and EXT-007 deployment authorization specifically active","stop":"real identity/data/config appears or dependency gate not accepted","rollback":"rollback validation revision/channel","evidence":"release IDs and zero-real-data attestation"},
+    {"order":3,"phase":"APP_CHECK_AND_IAM_CONFIGURATION","go":"EXT-008 and EXT-009 separately authorized for exact app/principal","stop":"actual principal mismatch or broader role requested","rollback":"Pilot gate OFF, remove exact binding/provider config","evidence":"app registration and IAM binding diffs"},
+    {"order":4,"phase":"HOSTED_SYNTHETIC_01_07","go":"all preconditions true","stop":"any non-expected status, write count, wrong-project acceptance or PII log","rollback":"gate OFF and validation deployment rollback","evidence":"network traces without tokens plus pre/post counts"},
+    {"order":5,"phase":"MONITORING_VALIDATION","go":"EXT-010 separately authorized and privacy review passes","stop":"missing event, PII payload or failed delivery","rollback":"gate OFF; preserve evidence; alternate escalation before channel removal","evidence":"eight synthetic alert receipts"},
+    {"order":6,"phase":"PRODUCTION_PILOT_GO_NO_GO","go":"all blockers closed and new Product Owner Production Pilot authorization active","stop":"hosted validation deployment authorization is the only authorization or any blocker remains","rollback":"no Production Pilot deployment","evidence":"final gate record"},
+    {"order":7,"phase":"PRODUCTION_PILOT_DEPLOYMENT_SEPARATE","go":"separate deployment and Production Pilot authorizations name exact release and user envelope","stop":"implicit reuse of hosted-validation approval","rollback":"gate OFF and previous release rollback","evidence":"release receipt and <=20 approved users"},
+    {"order":8,"phase":"RETENTION_FUTURE_OPERATION","go":"endedAt resolved, dry-run approved, then separate destructive execution authorization","stop":"retentionExecutionEnabled false or any unknown class","rollback":"pause scheduler; gate false; approved recovery only","evidence":"dry-run, approval, execution and verification receipts"}
+  ],
+  "allowlistCandidate": {
+    "active": false,
+    "productionImplementationAllowlistChanged": false,
+    "reviewOnlyResources": ["EXT-001","EXT-002","EXT-003","EXT-004","EXT-005","EXT-006","EXT-007","EXT-008","EXT-009","EXT-010","EXT-011"],
+    "prohibitedUntilSeparateApproval": ["firebase login/use/projects APIs","project create/select/access","IAM grant/revoke","Hosting/Functions/Rules deploy","App Check registration/enforcement","hosted network E2E","monitoring policy/channel","Scheduler/retention execution","Production Write/Pilot"]
+  },
+  "blockers": [
+    {"priority":"P0","id":"AFECR-BLOCK-001","item":"Exact dedicated Pilot project ID, number and Web App ID unresolved","closure":"Product Owner supplies and approves exact identities; availability verified under separate access authorization"},
+    {"priority":"P0","id":"AFECR-BLOCK-002","item":"productions/{productionId}.endedAt has no authoritative source/type/writer/reopen/correction contract","closure":"separately authorize and implement audited server-owned lifecycle contract before retention external operation"},
+    {"priority":"P1","id":"AFECR-BLOCK-003","item":"Legacy business idempotency lacks explicit key and payload-equivalence check","closure":"separately authorize explicit Legacy business idempotency before Pilot"},
+    {"priority":"P1","id":"AFECR-BLOCK-004","item":"12 current High advisories are non-reachable with evidence but unresolved","closure":"explicit Product Owner/security acceptance or separately authorized remediation plus full regressions"},
+    {"priority":"P1","id":"AFECR-BLOCK-005","item":"Actual Gen2 runtime principal unresolved","closure":"verify deployed principal after exact project identity and hosted-validation deployment authorization; scope IAM to exact principal"}
+  ],
+  "isolation": {
+    "runtimeDiff": 0,
+    "functionsSourceDiff": 0,
+    "uiDiff": 0,
+    "rulesDiff": 0,
+    "firebaseConfigDiff": 0,
+    "existingTestsDiff": 0,
+    "dependencyVersionDiff": 0,
+    "step2LRuntimeDiff": 0,
+    "aprrDiff": 0,
+    "aprirDiff": 0,
+    "canonicalFrozenStackDiff": 0,
+    "productionAllowlistDiff": 0
+  },
+  "verification": {
+    "step2MValidator": "PASS",
+    "deterministicReportDrift": "PASS_26_FILES",
+    "unit": "PASS_36_FILES_329_TESTS_1_FILE_40_TESTS_SKIPPED",
+    "lint": "PASS",
+    "rootBuild": "PASS",
+    "functionsBuild": "PASS",
+    "step2LIndependentNegativeProbes": "PASS_21_OF_21",
+    "currentFrozenContractValidators": [
+      "registry-validate PASS",
+      "runtime-contract-validate PASS",
+      "questionnaire-validate PASS",
+      "runtime-read-adapter-validate PASS",
+      "shadow-compatibility-validate PASS",
+      "write-migration-design-validate PASS"
+    ],
+    "historicalBranchScopedValidators": [
+      {"validator":"pilot-readiness-implementation-validate","result":"NOT_APPLICABLE_ON_STEP_2M_BRANCH","detail":"branch mismatch and later Step 2L acceptance/Step 2M review files outside its historical implementation scope"},
+      {"validator":"pilot-readiness-acceptance-audit-validate / verify","result":"NOT_APPLICABLE_ON_STEP_2M_BRANCH","detail":"expects the frozen Step 2L audit branch and rejects later authorized Step 2M review files"},
+      {"validator":"pilot-readiness-impl-review-validate","result":"NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION","detail":"Step 2K review-only validator rejects approved Step 2L runtime/UI changes"},
+      {"validator":"pilot-readiness-review-validate","result":"NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION","detail":"Step 2J review-only validator rejects approved Step 2L runtime/UI/package/test changes"},
+      {"validator":"preproduction-hardening-implementation-validate","result":"NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION","detail":"Step 2I scope validator rejects later approved Step 2L files"},
+      {"validator":"preprod-implementation-review-validate / preproduction-hardening-validate","result":"NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION","detail":"historical frozen pins and source tokens predate authorized Step 2I/2L changes"},
+      {"validator":"emulator-canonical-write-scope-check / write-path-review-validate","result":"NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION","detail":"Step 2F/2E exact historical surfaces reject later authorized hardening and Pilot-readiness implementation"}
+    ],
+    "historicalValidatorMutation": false,
+    "step2MIndependentIsolationValidator": "PASS"
+  },
+  "finalGate": {
+    "reviewPackageIntegrity": "PASS",
+    "externalChangeReadiness": "BLOCKED",
+    "step2MResult": "STEP 2M FIREBASE PILOT ENVIRONMENT EXTERNAL CHANGE AUTHORIZATION REVIEW COMPLETE WITH BLOCKERS",
+    "eligibility": "NOT ELIGIBLE FOR FIREBASE PILOT ENVIRONMENT EXTERNAL CHANGE AUTHORIZATION",
+    "reason": "P0 project identity and endedAt authority are unresolved; P1 Legacy idempotency and dependency security acceptance remain open",
+    "finalAcceptedAndFrozen": false
+  }
+}
