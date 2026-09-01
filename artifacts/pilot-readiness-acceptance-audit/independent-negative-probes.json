@@ -1,0 +1,131 @@
+{
+  "evidenceId": "STEP-2L-LOCAL-PILOT-READINESS-INDEPENDENT-NEGATIVE-PROBES",
+  "version": "1.0.0",
+  "date": "2026-09-01",
+  "syntheticOnly": true,
+  "localCompiledRuntimeOnly": true,
+  "externalNetworkExecutionCount": 0,
+  "firebaseExternalAccessCount": 0,
+  "iamChangeCount": 0,
+  "hostedAppCheckExecutionCount": 0,
+  "actualDeletionCount": 0,
+  "status": "PASS",
+  "counts": {
+    "passed": 21,
+    "failed": 0,
+    "total": 21
+  },
+  "results": [
+    {
+      "id": "A_REPLAY_DEFAULT_ENVIRONMENT_OFF",
+      "status": "PASS",
+      "detail": "default environment remains inactive"
+    },
+    {
+      "id": "B_CLIENT_REPLAY_FLAG_SPOOF_OFF",
+      "status": "PASS",
+      "detail": "body/query/header/cookie/localStorage-shaped inputs ignored"
+    },
+    {
+      "id": "C_LOCAL_SEAM_NON_DEMO_PROJECT_OFF",
+      "status": "PASS",
+      "detail": "WRONG_PROJECT"
+    },
+    {
+      "id": "D_LOCAL_SEAM_WITHOUT_EMULATOR_EVIDENCE_OFF",
+      "status": "PASS",
+      "detail": "UNKNOWN_ENVIRONMENT"
+    },
+    {
+      "id": "E_PROJECT_VALUE_ALONE_OFF",
+      "status": "PASS",
+      "detail": "DEFAULT_OFF"
+    },
+    {
+      "id": "F_LOCAL_TEST_SEAM_NEVER_ACTIVATES_PILOT",
+      "status": "PASS",
+      "detail": "LOCAL_TEST_ALLOWED"
+    },
+    {
+      "id": "G_CONSUMED_TOKEN_REJECTS_BEFORE_DOWNSTREAM",
+      "status": "PASS",
+      "detail": "status=401;downstream=0",
+      "downstreamWriteCount": 0,
+      "legacyWriteCount": 0,
+      "canonicalWriteCount": 0
+    },
+    {
+      "id": "H_IAM_FAILURE_FAILS_CLOSED",
+      "status": "PASS",
+      "detail": "status=503;downstream=0",
+      "downstreamWriteCount": 0
+    },
+    {
+      "id": "I_APP_CHECK_SERVICE_FAILURE_FAILS_CLOSED",
+      "status": "PASS",
+      "detail": "status=503;downstream=0",
+      "downstreamWriteCount": 0
+    },
+    {
+      "id": "J_MISSING_TOKEN_DENIED",
+      "status": "PASS",
+      "detail": "status=401;downstream=0"
+    },
+    {
+      "id": "K_INVALID_TOKEN_DENIED",
+      "status": "PASS",
+      "detail": "status=401;downstream=0"
+    },
+    {
+      "id": "L_VALID_LOCAL_SEAM_USES_CONSUME_TRUE",
+      "status": "PASS",
+      "detail": "consume=true;downstream=1"
+    },
+    {
+      "id": "M_OFFLINE_QUEUE_TOKEN_SHAPED_FIELD_REJECTED",
+      "status": "PASS",
+      "detail": "actual queue guard function returned persistence-blocking decision"
+    },
+    {
+      "id": "N_RETENTION_EXECUTION_REQUEST_HAS_NO_DELETE_CAPABILITY",
+      "status": "PASS",
+      "detail": "DRY_RUN_LOCAL_ONLY;EXECUTION_DISABLED;actualDeletion=0",
+      "actualDeletionCount": 0
+    },
+    {
+      "id": "O_UNKNOWN_RETENTION_CLASS_REQUIRES_OPERATOR",
+      "status": "PASS",
+      "detail": "OPERATOR_REVIEW_REQUIRED"
+    },
+    {
+      "id": "P_RETENTION_USES_90_UTC_CALENDAR_DAYS",
+      "status": "PASS",
+      "detail": "2026-04-01T23:30:00.000Z"
+    },
+    {
+      "id": "Q_PII_SHAPED_SECURITY_METADATA_REJECTED",
+      "status": "PASS",
+      "detail": "PII-shaped metadata rejected without recording the value"
+    },
+    {
+      "id": "R_SECURITY_EVENT_CONTRACT_EXACTLY_EIGHT",
+      "status": "PASS",
+      "detail": "8 exact event classes"
+    },
+    {
+      "id": "S_SECURITY_ACTIONS_LOCAL_NON_DESTRUCTIVE",
+      "status": "PASS",
+      "detail": "gate-off/operator review/Product Owner escalation; delivery=0; destructive action=0"
+    },
+    {
+      "id": "T_UNKNOWN_SECURITY_EVENT_REJECTED",
+      "status": "PASS",
+      "detail": "unknown/wildcard event rejected"
+    },
+    {
+      "id": "U_EACH_API_ATTEMPT_REENTERS_TOKEN_ACQUISITION",
+      "status": "PASS",
+      "detail": "actual apiClient AST: limitedUseCalls=1;fetchCalls=1;acquisition-before-fetch"
+    }
+  ]
+}

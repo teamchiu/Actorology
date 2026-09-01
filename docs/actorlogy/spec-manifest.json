@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d9b05c0529ea663131eb108659c37699555091f2e2802890cd2593d6d3d4e9a4"
+      "sha256": "97c8b3d30b8c05209a3ce167cc33883f1eae8caa0ecd731f9b4ae254ea0c53eb"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "4427b7ba08c13fdb5811fe6f9361e70473fa9a223aae1d6e851466f49d43f041"
+      "sha256": "2b4f043a8c69eb87d151a9b3573b4d911799dc5d4622fea34fa33842a96d7016"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -3949,6 +3949,266 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "1836e159d8cba25cc8d540ad734907d8a9b5b1994dc4e5cdfaf0fafbeaf4cbed"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-026",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md",
+      "classification": "AUTHORITATIVE_CONTRACT",
+      "precedence_rank": 1,
+      "implementation_authority": true,
+      "real_data_authorized": false,
+      "sha256": "cea14d467ea34c43c0e332775c0c0a02f10fedf1f2aec072e25ae87a07342db4"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-ACCEPTANCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-ACCEPTANCE-AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6b7d6421f2862b169a19f4e1cfab8d796ddc968857919975db175fa26b3dcd3a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-REPLAY-ACCEPTANCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/REPLAY_ACCEPTANCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "42e0990db063bee056a8ab00cc2864ee50b1cca3236b7936d6067cb9cdb3535c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ACTIVATION-GUARD-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/ACTIVATION_GUARD_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "683bfa11d9435b3b84cf1ac149983e7f7a1769d1da01ad7e82b04a3c0170650b"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-LEGACY-AUTHORITY-REAUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/LEGACY_AUTHORITY_REAUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "8bfbaefd6879337ab54586506771497c981d319fca925c0f989f63229dffec85"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-OFFLINE-TOKEN-PERSISTENCE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/OFFLINE_TOKEN_PERSISTENCE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "1e26f611107da9f2dacc7fc3089657a42884d6668bfb71d3775175fe48ac822e"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RETENTION-SAFETY-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RETENTION_SAFETY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "68927d3bb11abf5340e32e8c8abfb3e69bf37dd926fa70957c6b9b90e225b215"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SECURITY-ALERT-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/SECURITY_ALERT_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bfd64019eed39acd90eb4b2ce52b21a9e505e035351f5131e75d3fa09b2bb1be"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-HOSTED-E2E-BOUNDARY-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/HOSTED_E2E_BOUNDARY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9f1eaa809fa1a6d6d9a7ddea3083a80369b00f861c75550abf25eeb264c2c9b1"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-DEPENDENCY-ISOLATION-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/DEPENDENCY_ISOLATION_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5c4caad9bb804970a02d37a776149adcc95611af9713e5823b7518c39ed9cf94"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RULES-DIRECT-READ-ISOLATION",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RULES_DIRECT_READ_ISOLATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "3c4129d0b78972ff2bc427ced1d65bcf4f1f511afccc7eaa053268c7c74c6ec2"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-RUNTIME-SCOPE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/RUNTIME_SCOPE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6ca49c02a051f3adbc0629a753ecc8b29a888db2e17b15d27f12beb4cc0ed48d"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-EXTERNAL-CHANGE-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/EXTERNAL_CHANGE_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bb7f70a11b5f7885c666bb8eacd662d1ecb952e162ed39f17e874f9827e5c91a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-FINAL-ACCEPTANCE-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/FINAL_ACCEPTANCE_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "becd9df067bf42ca31d181f335ec7505b2cf4d65ede45ce81cbef16671ef434c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-STEP-2L-FINAL-LIMITATIONS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "docs/actorlogy/pilot-readiness-acceptance-audit/STEP-2L-FINAL-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "9b753f786ceb2640232bed5200124a20f1a5a50d008025f4f18c3585f115fd6c"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-STATIC-SCOPE-HASH-AUDIT",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/static-scope-hash-audit.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "d725f004aefc18fab6f058a38a4eb0dd30328c8dbbdcea630f339ff44f7b8068"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-INDEPENDENT-NEGATIVE-PROBES",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/independent-negative-probes.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "685e58b33be3f2e8a47f3839de87f957d08e847d177b4f6549f7770f2640dff2"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-REGRESSION-RESULTS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/regression-results.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "c683900c7b29d6194ecf842425720519752870424a62640ceef4677443a690d7"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-DEPENDENCY-ADVISORY-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/dependency-advisory-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "faf895b740f65c37c328245d1732b6fb47ec101af0989fc0fbdb3ca4903f92f9"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-ARTIFACT-FINAL-ACCEPTANCE-EVIDENCE",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "artifacts/pilot-readiness-acceptance-audit/final-acceptance-evidence.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "644e4a4a94c5ffa26984100eb8711609c94d366a0745831e7e44f8b9a0481fb6"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-LIB-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5c89c945e611e3daf1bfcd6b75e86aec41692343fec42ae8b6e138335630836a"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VERIFY-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-verify.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "0654481e3de4f48c1d941efdc0587dbe5751be968785fd195ffd4c8db6af4cc9"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-PROBES-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-probes.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "799770de48e20b7ba6c474890d4b4a0ac87f71276cf9064e350fdcba24b704e0"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-REPORT-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4485ca83a4c6ed1ae0af1f26998194452d89bf82b2dba38e7ca743d7987d5a72"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-MANIFEST-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "a1b96b3ba63ba3f49b030f330ba9134b8473f8d4d91fa3fbb61556e032c607b5"
+    },
+    {
+      "document_id": "STEP-2L-ACCEPTANCE-SCRIPTS-PILOT-READINESS-ACCEPTANCE-AUDIT-VALIDATE-MJS",
+      "version": "STEP-2L-AUDIT-1.0.0",
+      "path": "scripts/pilot-readiness-acceptance-audit-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "12007c189b007be1648f5caedb758551228e14cf2e996070ce5189546f39c990"
     }
   ],
   "proposal_archive": {

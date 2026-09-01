@@ -1,0 +1,45 @@
+{
+  "evidenceId": "STEP-2L-LOCAL-PILOT-READINESS-DEPENDENCY-ISOLATION",
+  "version": "1.0.0",
+  "date": "2026-09-01",
+  "status": "PASS_WITH_UNRESOLVED_SECURITY_ACCEPTANCE",
+  "step2KToStep2L": {
+    "rootDependencyVersionChanges": 0,
+    "functionsDependencyVersionChanges": 0,
+    "rootLockfileChanges": 0,
+    "functionsLockfileChanges": 0,
+    "reactRouterVersionChanged": false,
+    "reactRouterDomVersionChanged": false,
+    "firebaseAdminVersionChanged": false,
+    "googleCloudStorageVersionChanged": false,
+    "fastXmlParserVersionChanged": false
+  },
+  "auditActions": {
+    "npmInstall": 0,
+    "npmUpdate": 0,
+    "npmAuditFix": 0,
+    "packageMutation": 0,
+    "lockfileMutation": 0
+  },
+  "currentReadOnlyNpmAudit": {
+    "root": {
+      "total": 24,
+      "critical": 0,
+      "high": 10,
+      "moderate": 13,
+      "low": 1
+    },
+    "functions": {
+      "total": 10,
+      "critical": 0,
+      "high": 1,
+      "moderate": 9,
+      "low": 0
+    },
+    "originalPilotTargetedHighItemsStillPresent": [
+      "react-router/react-router-dom GHSA-qwww-vcr4-c8h2",
+      "fast-xml-parser GHSA-8r6m-32jq-jx6q"
+    ],
+    "disposition": "No upgrade was authorized. The expanded current advisory set requires scoped reachability review, remediation or explicit security acceptance before Pilot activation."
+  }
+}

@@ -1,3 +1,27 @@
+<!-- ACTORLOGY_STEP_2L_LOCAL_ACCEPTANCE_AUDIT_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2L ACCEPTANCE AUDIT
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md`
+
+Authorized sequence:
+
+1. verify approval;
+2. create independent Step 2L audit branch;
+3. pin 74cf9ae implementation;
+4. perform direct diff/hash audit against 7b13c4a;
+5. independently audit replay default-OFF and activation guards;
+6. audit Legacy/idempotency/offline behavior;
+7. audit retention as dry-run/non-destructive only;
+8. audit exact eight privacy-safe security events;
+9. verify Hosted E2E has not executed externally;
+10. rerun Step 2I/2F/Rules regressions;
+11. verify dependency/Rules/UI/frozen isolation;
+12. publish acceptance evidence;
+13. stop before all Firebase/IAM/Hosted changes.
+
 <!-- ACTORLOGY_STEP_2L_LOCAL_PILOT_READINESS_IMPLEMENTATION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2L

@@ -1,0 +1,610 @@
+{
+  "evidenceId": "STEP-2L-LOCAL-PILOT-READINESS-ACCEPTANCE-STATIC-AUDIT",
+  "version": "1.0.0",
+  "date": "2026-09-01",
+  "step2K": "7b13c4a033eeb7732ba8ba724dba01a2b13daf67",
+  "step2L": "74cf9aead241a9315bd72df1c91df334491b1c06",
+  "branch": "audit/step2l-local-pilot-readiness-v0.1",
+  "status": "PASS",
+  "counts": {
+    "passed": 88,
+    "failed": 0
+  },
+  "implementationFunctional": [
+    "functions/src/middleware.ts",
+    "functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts",
+    "functions/src/pilotReadiness/__tests__/retention.emulator.test.ts",
+    "functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts",
+    "functions/src/pilotReadiness/pilotGate.ts",
+    "functions/src/pilotReadiness/retentionJob.ts",
+    "functions/src/pilotReadiness/retentionPolicy.ts",
+    "functions/src/pilotReadiness/securityEvent.ts",
+    "functions/src/writePath/types.ts",
+    "package.json",
+    "playwright.pilot-hosted.config.ts",
+    "src/api/apiClient.ts",
+    "src/firebase/config.ts",
+    "src/services/checkinSubmission.ts",
+    "src/stores/useOfflineQueueStore.ts",
+    "tests/e2e/pilot-app-check-hosted.spec.ts",
+    "tests/e2e/support/pilotSyntheticFixture.ts"
+  ],
+  "auditOwned": [
+    "AGENTS.override.md",
+    "docs/actorlogy/CODEX_HANDOFF.md",
+    "artifacts/pilot-readiness-acceptance-audit/independent-negative-probes.json",
+    "artifacts/pilot-readiness-acceptance-audit/static-scope-hash-audit.json",
+    "docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md",
+    "scripts/pilot-readiness-acceptance-audit-lib.mjs",
+    "scripts/pilot-readiness-acceptance-audit-probes.mjs",
+    "scripts/pilot-readiness-acceptance-audit-verify.mjs"
+  ],
+  "preservedDirty": [
+    ".env.example",
+    "functions/lib/admin/setClaims.js",
+    "functions/lib/admin/setClaims.js.map",
+    "functions/lib/index.js",
+    "functions/lib/index.js.map",
+    ".agents/mcp_config.json",
+    ".agents/skills/actorology-firebase-security/SKILL.md",
+    ".agents/skills/actorology-firebase-security/agents/openai.yaml",
+    ".agents/skills/actorology-governance-guard/SKILL.md",
+    ".agents/skills/actorology-governance-guard/agents/openai.yaml",
+    ".agents/skills/actorology-measurement-science/SKILL.md",
+    ".agents/skills/actorology-measurement-science/agents/openai.yaml",
+    ".agents/skills/actorology-questionnaire-contract/SKILL.md",
+    ".agents/skills/actorology-questionnaire-contract/agents/openai.yaml",
+    ".agents/skills/actorology-release-audit/SKILL.md",
+    ".agents/skills/actorology-release-audit/agents/openai.yaml",
+    ".agents/skills/actorology-synthetic-e2e/SKILL.md",
+    ".agents/skills/actorology-synthetic-e2e/agents/openai.yaml",
+    "agency-agents/",
+    "functions/lib/contracts/runtimeDataContract.generated.js",
+    "functions/lib/contracts/runtimeDataContract.generated.js.map",
+    "functions/lib/healthRecord.js",
+    "functions/lib/healthRecord.js.map",
+    "functions/lib/helpers.js",
+    "functions/lib/helpers.js.map",
+    "functions/lib/measurement/masterRegistry.generated.js",
+    "functions/lib/measurement/masterRegistry.generated.js.map",
+    "functions/lib/measurement/types.generated.js",
+    "functions/lib/measurement/types.generated.js.map",
+    "functions/lib/middleware.js",
+    "functions/lib/middleware.js.map",
+    "functions/lib/pilotReadiness/__tests__/appCheckReplay.emulator.test.js",
+    "functions/lib/pilotReadiness/__tests__/appCheckReplay.emulator.test.js.map",
+    "functions/lib/pilotReadiness/__tests__/retention.emulator.test.js",
+    "functions/lib/pilotReadiness/__tests__/retention.emulator.test.js.map",
+    "functions/lib/pilotReadiness/__tests__/securityAlerts.emulator.test.js",
+    "functions/lib/pilotReadiness/__tests__/securityAlerts.emulator.test.js.map",
+    "functions/lib/pilotReadiness/pilotGate.js",
+    "functions/lib/pilotReadiness/pilotGate.js.map",
+    "functions/lib/pilotReadiness/retentionJob.js",
+    "functions/lib/pilotReadiness/retentionJob.js.map",
+    "functions/lib/pilotReadiness/retentionPolicy.js",
+    "functions/lib/pilotReadiness/retentionPolicy.js.map",
+    "functions/lib/pilotReadiness/securityEvent.js",
+    "functions/lib/pilotReadiness/securityEvent.js.map",
+    "functions/lib/questionnaires/generated/questionnaireDefinition.generated.js",
+    "functions/lib/questionnaires/generated/questionnaireDefinition.generated.js.map",
+    "functions/lib/rateLimit.js",
+    "functions/lib/rateLimit.js.map",
+    "functions/lib/routes/admin.js",
+    "functions/lib/routes/admin.js.map",
+    "functions/lib/routes/auth.js",
+    "functions/lib/routes/auth.js.map",
+    "functions/lib/routes/me.js",
+    "functions/lib/routes/me.js.map",
+    "functions/lib/routes/staff.js",
+    "functions/lib/routes/staff.js.map",
+    "functions/lib/scienceEngine.js",
+    "functions/lib/scienceEngine.js.map",
+    "functions/lib/serviceConsent.js",
+    "functions/lib/serviceConsent.js.map",
+    "functions/lib/types.js",
+    "functions/lib/types.js.map",
+    "functions/lib/writePath/__tests__/canonicalWrite.emulator.test.js",
+    "functions/lib/writePath/__tests__/canonicalWrite.emulator.test.js.map",
+    "functions/lib/writePath/__tests__/preproductionHardening.emulator.test.js",
+    "functions/lib/writePath/__tests__/preproductionHardening.emulator.test.js.map",
+    "functions/lib/writePath/auditEvent.js",
+    "functions/lib/writePath/auditEvent.js.map",
+    "functions/lib/writePath/canonicalIdempotency.js",
+    "functions/lib/writePath/canonicalIdempotency.js.map",
+    "functions/lib/writePath/canonicalValidator.js",
+    "functions/lib/writePath/canonicalValidator.js.map",
+    "functions/lib/writePath/canonicalWriteCoordinator.js",
+    "functions/lib/writePath/canonicalWriteCoordinator.js.map",
+    "functions/lib/writePath/featureGates.js",
+    "functions/lib/writePath/featureGates.js.map",
+    "functions/lib/writePath/preproductionHardeningGate.js",
+    "functions/lib/writePath/preproductionHardeningGate.js.map",
+    "functions/lib/writePath/reconciliation.js",
+    "functions/lib/writePath/reconciliation.js.map",
+    "functions/lib/writePath/serverAuthorityGate.js",
+    "functions/lib/writePath/serverAuthorityGate.js.map",
+    "functions/lib/writePath/types.js",
+    "functions/lib/writePath/types.js.map"
+  ],
+  "runtimePins": {
+    "functions/src/middleware.ts": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+    "functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts": "7a49a99045d9854cfd3a41614745da4105cac0d683d6c6c20600de42b749b988",
+    "functions/src/pilotReadiness/__tests__/retention.emulator.test.ts": "7f2f3c050358e692f6cb0c3ebee8718954846eae1073d09bed846798efd507f3",
+    "functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts": "165a4e846c4d57185c30ce0d02e38be8f5da6aa83bf67332d546894e937d6b85",
+    "functions/src/pilotReadiness/pilotGate.ts": "55b918d1e780a7cd0a75d98baeb08de1d136bddaf3d71dd81b1e5671331cff77",
+    "functions/src/pilotReadiness/retentionJob.ts": "d78599fd7049dd215008a393adf7b9253ee05471b27eff48959fe351050cbe54",
+    "functions/src/pilotReadiness/retentionPolicy.ts": "41bcfcf47a98084e74c94fca589dd0ce92d2d0ee57045ea0f7c9a6bb817a21af",
+    "functions/src/pilotReadiness/securityEvent.ts": "e9ce5e26f8b5b9d5a5bc85aaa2022a7d865770a52102cb1e062ef8456af5399f",
+    "functions/src/writePath/types.ts": "bc9821896a2baa7abcb2fd0783be6a5c45923fa549f9f9043b5cb4b9cbec3bfd",
+    "package.json": "6acbe62df16aa2d6c08f65ee967e3fa1d506f2cad67078b38cc7c028eb323286",
+    "playwright.pilot-hosted.config.ts": "14bb1d740194f39a5f3e1788410c0a735fa1db070ec8cd868ef71a4551a466c3",
+    "src/api/apiClient.ts": "a05d7dfec5209918725c3370a45af089cf3475970274299cf35eba9017fef160",
+    "src/firebase/config.ts": "d66de2d1b18bb38c29c70896cdc82f085308cc49e62f3e8dd3f2870c6864580d",
+    "src/services/checkinSubmission.ts": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040",
+    "src/stores/useOfflineQueueStore.ts": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+    "tests/e2e/pilot-app-check-hosted.spec.ts": "888ef2f8f5db1ac20dfaed88d6fd7b009c7722f4750c4a2b06eecef1e29acc71",
+    "tests/e2e/support/pilotSyntheticFixture.ts": "6b99bc6feb205e0ccd30d4306cb76abd2c4e3f3690e68c1e8f48d282b983e76b"
+  },
+  "frozenPins": {
+    "shared/measurement-registry/master-registry.json": "e6746dc3530a8d13574f1b5a98c893de08618cf3577d077b774e55a79501cbfa",
+    "shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json": "89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581",
+    "shared/questionnaire-definition/questionnaire-definition.v0.1.json": "7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193",
+    "shared/runtime-read-adapter/runtime-read-adapter.v0.1.json": "585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8",
+    "shared/shadow-compatibility/shadow-compatibility.v0.1.json": "b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a",
+    "shared/write-migration-design/write-migration-design.v0.1.json": "bdcf4b3b1423446674754c3639031a19496265315f14f457bf2f374fe9601b9c",
+    "shared/write-path-implementation-review/write-path-implementation-review.v0.1.json": "ecf6db4842cf212719008f6bfa8a53d325e9df91657f4358e74ab5d757917296",
+    "shared/preproduction-hardening-review/preproduction-hardening-review.v0.1.json": "e4297e61e14c495206ce871a24ba2a98ead1ee2a25485f7a1403effe8e3dbd15",
+    "shared/preproduction-hardening-implementation-review/preproduction-hardening-implementation-review.v0.1.json": "fb04c7cf7121991516ef24599b3677847b989e3946944022cf208fd8592451bd",
+    "shared/pilot-readiness-review/pilot-readiness-review.v0.1.json": "b39157282bf3bd0d1cf24fc4f834fe78c4981bb0affce772aa8f1ee414a1f1a5",
+    "shared/pilot-readiness-implementation-review/pilot-readiness-implementation-review.v0.1.json": "4615e6a713cb5d3333529fc7cbc01a969d0e49332d062983723badec5d4a6fa1",
+    "firestore.rules": "5e25e32fc7e630b5dee9cd3fa341eb6e11b8391dce43e20b05256c31eb900f79",
+    "storage.rules": "6b50529bde3379059807d91b7ec7751f75d07107c868233f4befb8e0624a5eba",
+    "firebase.json": "f7fbe8a45707205ac10b9d1c42c908c8dac79ada57c2f36715a3ff9edac32db6",
+    ".firebaserc": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e",
+    "package-lock.json": "41b825a91a03785774b5bfa8d9ac6b4a15c7407f7607de2c4b03c9817ee36350",
+    "functions/package.json": "1e08fe27fc000a8bd0879c2b32810cd5707bb1762e0fda4aefcfa99526441c4c",
+    "functions/package-lock.json": "96d5b3d20ab69c9e39e9746d0569a518b5ec9d9cb87914f1defd90b92e7162ab"
+  },
+  "checks": [
+    {
+      "id": "AUTHORIZATION_DOCUMENT_PRESENT",
+      "status": "PASS",
+      "detail": "HUMAN-APPROVAL-026 working-tree document present"
+    },
+    {
+      "id": "AUTHORIZATION_ACTIVE",
+      "status": "PASS",
+      "detail": "HUMAN-APPROVAL-026 ACTIVE"
+    },
+    {
+      "id": "AUDIT_OVERRIDE_ACTIVE",
+      "status": "PASS",
+      "detail": "top-level override marker"
+    },
+    {
+      "id": "AUDIT_HANDOFF_ACTIVE",
+      "status": "PASS",
+      "detail": "top-level handoff marker"
+    },
+    {
+      "id": "BASELINE_EXISTS",
+      "status": "PASS",
+      "detail": "7b13c4a033eeb7732ba8ba724dba01a2b13daf67"
+    },
+    {
+      "id": "IMPLEMENTATION_EXISTS",
+      "status": "PASS",
+      "detail": "74cf9aead241a9315bd72df1c91df334491b1c06"
+    },
+    {
+      "id": "AUDIT_BRANCH",
+      "status": "PASS",
+      "detail": "audit/step2l-local-pilot-readiness-v0.1"
+    },
+    {
+      "id": "APRIR_DIRECT_FUNCTIONAL_SCOPE",
+      "status": "PASS",
+      "detail": "functions/src/middleware.ts,functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts,functions/src/pilotReadiness/__tests__/retention.emulator.test.ts,functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts,functions/src/pilotReadiness/pilotGate.ts,functions/src/pilotReadiness/retentionJob.ts,functions/src/pilotReadiness/retentionPolicy.ts,functions/src/pilotReadiness/securityEvent.ts,functions/src/writePath/types.ts,package.json,playwright.pilot-hosted.config.ts,src/api/apiClient.ts,src/firebase/config.ts,src/services/checkinSubmission.ts,src/stores/useOfflineQueueStore.ts,tests/e2e/pilot-app-check-hosted.spec.ts,tests/e2e/support/pilotSyntheticFixture.ts"
+    },
+    {
+      "id": "APRIR_CANDIDATE_MATRIX_COVERAGE",
+      "status": "PASS",
+      "detail": "outside=0"
+    },
+    {
+      "id": "AUDIT_BRANCH_RUNTIME_TEST_DIFF_ZERO",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "id": "AUDIT_ONLY_PATH_SCOPE",
+      "status": "PASS",
+      "detail": "outside=0"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/middleware.ts",
+      "status": "PASS",
+      "detail": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/__tests__/appCheckReplay.emulator.test.ts",
+      "status": "PASS",
+      "detail": "7a49a99045d9854cfd3a41614745da4105cac0d683d6c6c20600de42b749b988"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/__tests__/retention.emulator.test.ts",
+      "status": "PASS",
+      "detail": "7f2f3c050358e692f6cb0c3ebee8718954846eae1073d09bed846798efd507f3"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/__tests__/securityAlerts.emulator.test.ts",
+      "status": "PASS",
+      "detail": "165a4e846c4d57185c30ce0d02e38be8f5da6aa83bf67332d546894e937d6b85"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/pilotGate.ts",
+      "status": "PASS",
+      "detail": "55b918d1e780a7cd0a75d98baeb08de1d136bddaf3d71dd81b1e5671331cff77"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/retentionJob.ts",
+      "status": "PASS",
+      "detail": "d78599fd7049dd215008a393adf7b9253ee05471b27eff48959fe351050cbe54"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/retentionPolicy.ts",
+      "status": "PASS",
+      "detail": "41bcfcf47a98084e74c94fca589dd0ce92d2d0ee57045ea0f7c9a6bb817a21af"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/pilotReadiness/securityEvent.ts",
+      "status": "PASS",
+      "detail": "e9ce5e26f8b5b9d5a5bc85aaa2022a7d865770a52102cb1e062ef8456af5399f"
+    },
+    {
+      "id": "STEP2L_PIN:functions/src/writePath/types.ts",
+      "status": "PASS",
+      "detail": "bc9821896a2baa7abcb2fd0783be6a5c45923fa549f9f9043b5cb4b9cbec3bfd"
+    },
+    {
+      "id": "STEP2L_PIN:package.json",
+      "status": "PASS",
+      "detail": "6acbe62df16aa2d6c08f65ee967e3fa1d506f2cad67078b38cc7c028eb323286"
+    },
+    {
+      "id": "STEP2L_PIN:playwright.pilot-hosted.config.ts",
+      "status": "PASS",
+      "detail": "14bb1d740194f39a5f3e1788410c0a735fa1db070ec8cd868ef71a4551a466c3"
+    },
+    {
+      "id": "STEP2L_PIN:src/api/apiClient.ts",
+      "status": "PASS",
+      "detail": "a05d7dfec5209918725c3370a45af089cf3475970274299cf35eba9017fef160"
+    },
+    {
+      "id": "STEP2L_PIN:src/firebase/config.ts",
+      "status": "PASS",
+      "detail": "d66de2d1b18bb38c29c70896cdc82f085308cc49e62f3e8dd3f2870c6864580d"
+    },
+    {
+      "id": "STEP2L_PIN:src/services/checkinSubmission.ts",
+      "status": "PASS",
+      "detail": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+    },
+    {
+      "id": "STEP2L_PIN:src/stores/useOfflineQueueStore.ts",
+      "status": "PASS",
+      "detail": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc"
+    },
+    {
+      "id": "STEP2L_PIN:tests/e2e/pilot-app-check-hosted.spec.ts",
+      "status": "PASS",
+      "detail": "888ef2f8f5db1ac20dfaed88d6fd7b009c7722f4750c4a2b06eecef1e29acc71"
+    },
+    {
+      "id": "STEP2L_PIN:tests/e2e/support/pilotSyntheticFixture.ts",
+      "status": "PASS",
+      "detail": "6b99bc6feb205e0ccd30d4306cb76abd2c4e3f3690e68c1e8f48d282b983e76b"
+    },
+    {
+      "id": "FROZEN_PIN:shared/measurement-registry/master-registry.json",
+      "status": "PASS",
+      "detail": "e6746dc3530a8d13574f1b5a98c893de08618cf3577d077b774e55a79501cbfa"
+    },
+    {
+      "id": "FROZEN_PIN:shared/runtime-data-contract/canonical-runtime-data-contract.v0.1.schema.json",
+      "status": "PASS",
+      "detail": "89d265207b695bc042feab43fc60bdac43ce855d7ff1dd94a2dae742e969d581"
+    },
+    {
+      "id": "FROZEN_PIN:shared/questionnaire-definition/questionnaire-definition.v0.1.json",
+      "status": "PASS",
+      "detail": "7836cfd27c6a6674acb18dc19e98b44d15b2f31ee196e020c9a78c6717751193"
+    },
+    {
+      "id": "FROZEN_PIN:shared/runtime-read-adapter/runtime-read-adapter.v0.1.json",
+      "status": "PASS",
+      "detail": "585e750eb0182f9950770bc8bdf57c9e0615430bbc0a0afd9a6be9b0e4abbdd8"
+    },
+    {
+      "id": "FROZEN_PIN:shared/shadow-compatibility/shadow-compatibility.v0.1.json",
+      "status": "PASS",
+      "detail": "b1cb77ad91a09a08592a53c6e71bcf91eb1729fc6b095c212e4deeff8dc0684a"
+    },
+    {
+      "id": "FROZEN_PIN:shared/write-migration-design/write-migration-design.v0.1.json",
+      "status": "PASS",
+      "detail": "bdcf4b3b1423446674754c3639031a19496265315f14f457bf2f374fe9601b9c"
+    },
+    {
+      "id": "FROZEN_PIN:shared/write-path-implementation-review/write-path-implementation-review.v0.1.json",
+      "status": "PASS",
+      "detail": "ecf6db4842cf212719008f6bfa8a53d325e9df91657f4358e74ab5d757917296"
+    },
+    {
+      "id": "FROZEN_PIN:shared/preproduction-hardening-review/preproduction-hardening-review.v0.1.json",
+      "status": "PASS",
+      "detail": "e4297e61e14c495206ce871a24ba2a98ead1ee2a25485f7a1403effe8e3dbd15"
+    },
+    {
+      "id": "FROZEN_PIN:shared/preproduction-hardening-implementation-review/preproduction-hardening-implementation-review.v0.1.json",
+      "status": "PASS",
+      "detail": "fb04c7cf7121991516ef24599b3677847b989e3946944022cf208fd8592451bd"
+    },
+    {
+      "id": "FROZEN_PIN:shared/pilot-readiness-review/pilot-readiness-review.v0.1.json",
+      "status": "PASS",
+      "detail": "b39157282bf3bd0d1cf24fc4f834fe78c4981bb0affce772aa8f1ee414a1f1a5"
+    },
+    {
+      "id": "FROZEN_PIN:shared/pilot-readiness-implementation-review/pilot-readiness-implementation-review.v0.1.json",
+      "status": "PASS",
+      "detail": "4615e6a713cb5d3333529fc7cbc01a969d0e49332d062983723badec5d4a6fa1"
+    },
+    {
+      "id": "FROZEN_PIN:firestore.rules",
+      "status": "PASS",
+      "detail": "5e25e32fc7e630b5dee9cd3fa341eb6e11b8391dce43e20b05256c31eb900f79"
+    },
+    {
+      "id": "FROZEN_PIN:storage.rules",
+      "status": "PASS",
+      "detail": "6b50529bde3379059807d91b7ec7751f75d07107c868233f4befb8e0624a5eba"
+    },
+    {
+      "id": "FROZEN_PIN:firebase.json",
+      "status": "PASS",
+      "detail": "f7fbe8a45707205ac10b9d1c42c908c8dac79ada57c2f36715a3ff9edac32db6"
+    },
+    {
+      "id": "FROZEN_PIN:.firebaserc",
+      "status": "PASS",
+      "detail": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e"
+    },
+    {
+      "id": "FROZEN_PIN:package-lock.json",
+      "status": "PASS",
+      "detail": "41b825a91a03785774b5bfa8d9ac6b4a15c7407f7607de2c4b03c9817ee36350"
+    },
+    {
+      "id": "FROZEN_PIN:functions/package.json",
+      "status": "PASS",
+      "detail": "1e08fe27fc000a8bd0879c2b32810cd5707bb1762e0fda4aefcfa99526441c4c"
+    },
+    {
+      "id": "FROZEN_PIN:functions/package-lock.json",
+      "status": "PASS",
+      "detail": "96d5b3d20ab69c9e39e9746d0569a518b5ec9d9cb87914f1defd90b92e7162ab"
+    },
+    {
+      "id": "ROOT_DEPENDENCY_VERSIONS_UNCHANGED",
+      "status": "PASS",
+      "detail": "7b13c4a..74cf9ae dependency maps identical"
+    },
+    {
+      "id": "FUNCTIONS_DEPENDENCY_VERSIONS_UNCHANGED",
+      "status": "PASS",
+      "detail": "functions dependency maps and overrides identical"
+    },
+    {
+      "id": "LOCKFILE_UNCHANGED:package-lock.json",
+      "status": "PASS",
+      "detail": "41b825a91a03785774b5bfa8d9ac6b4a15c7407f7607de2c4b03c9817ee36350"
+    },
+    {
+      "id": "LOCKFILE_UNCHANGED:functions/package-lock.json",
+      "status": "PASS",
+      "detail": "96d5b3d20ab69c9e39e9746d0569a518b5ec9d9cb87914f1defd90b92e7162ab"
+    },
+    {
+      "id": "DEPENDENCY_PIN:react-router",
+      "status": "PASS",
+      "detail": "7.18.1 -> 7.18.1"
+    },
+    {
+      "id": "DEPENDENCY_PIN:react-router-dom",
+      "status": "PASS",
+      "detail": "7.18.1 -> 7.18.1"
+    },
+    {
+      "id": "DEPENDENCY_PIN:firebase-admin",
+      "status": "PASS",
+      "detail": "14.1.0 -> 14.1.0"
+    },
+    {
+      "id": "DEPENDENCY_PIN:@google-cloud/storage",
+      "status": "PASS",
+      "detail": "7.21.0 -> 7.21.0"
+    },
+    {
+      "id": "DEPENDENCY_PIN:fast-xml-parser",
+      "status": "PASS",
+      "detail": "5.10.0 -> 5.10.0"
+    },
+    {
+      "id": "REPLAY_DEFAULT_OFF_SOURCE",
+      "status": "PASS",
+      "detail": "server-only default OFF"
+    },
+    {
+      "id": "PILOT_PROJECT_UNRESOLVED_SOURCE",
+      "status": "PASS",
+      "detail": "pilotProjectConfigured=false"
+    },
+    {
+      "id": "HOSTED_E2E_FALSE_SOURCE",
+      "status": "PASS",
+      "detail": "hostedAppCheckE2EPassed=false"
+    },
+    {
+      "id": "PRODUCTION_ACTIVATION_PATH_ZERO",
+      "status": "PASS",
+      "detail": "no true production state"
+    },
+    {
+      "id": "CONSUME_TRUE_SOURCE",
+      "status": "PASS",
+      "detail": "consume=true"
+    },
+    {
+      "id": "CALLER_HEADER_SPOOF_REMOVED",
+      "status": "PASS",
+      "detail": "caller header deleted"
+    },
+    {
+      "id": "TOKEN_ACQUIRED_BEFORE_NETWORK_ATTEMPT",
+      "status": "PASS",
+      "detail": "acquisition precedes fetch"
+    },
+    {
+      "id": "RETRY_REENTERS_ACQUISITION_PATH",
+      "status": "PASS",
+      "detail": "flush -> submit -> apiClient -> limited token"
+    },
+    {
+      "id": "OFFLINE_TOKEN_PERSISTENCE_GUARD",
+      "status": "PASS",
+      "detail": "pre-persistence rejection"
+    },
+    {
+      "id": "RETENTION_EXECUTION_FALSE",
+      "status": "PASS",
+      "detail": "false"
+    },
+    {
+      "id": "RETENTION_90_UTC",
+      "status": "PASS",
+      "detail": "UTC calendar +90"
+    },
+    {
+      "id": "RETENTION_FIREBASE_IMPORT_ACCESS_ZERO",
+      "status": "PASS",
+      "detail": "Firebase/Firestore/delete API tokens absent"
+    },
+    {
+      "id": "RETENTION_DESTRUCTIVE_EXPORT_ZERO",
+      "status": "PASS",
+      "detail": "no deployed trigger"
+    },
+    {
+      "id": "SECURITY_EVENT_EXACT_SET",
+      "status": "PASS",
+      "detail": "PRIVACY_BOUNDARY_VIOLATION,UNAUTHORIZED_READ_ACCEPTED,UNAUTHORIZED_WRITE_ACCEPTED,PRODUCTION_ENVIRONMENT_ESCAPE,PROJECT_ISOLATION_BYPASS,AUTHORITY_BYPASS,APP_CHECK_BYPASS,CANONICAL_LEGACY_UNEXPLAINED_DATA_LOSS"
+    },
+    {
+      "id": "SECURITY_EVENT_WILDCARD_ZERO",
+      "status": "PASS",
+      "detail": "no wildcard event type"
+    },
+    {
+      "id": "SECURITY_EXTERNAL_DELIVERY_ZERO",
+      "status": "PASS",
+      "detail": "NONE_LOCAL_ONLY"
+    },
+    {
+      "id": "SECURITY_DESTRUCTIVE_ACTION_FALSE",
+      "status": "PASS",
+      "detail": "false"
+    },
+    {
+      "id": "HOSTED_CASE_1",
+      "status": "PASS",
+      "detail": "HOSTED-01"
+    },
+    {
+      "id": "HOSTED_CASE_2",
+      "status": "PASS",
+      "detail": "HOSTED-02"
+    },
+    {
+      "id": "HOSTED_CASE_3",
+      "status": "PASS",
+      "detail": "HOSTED-03"
+    },
+    {
+      "id": "HOSTED_CASE_4",
+      "status": "PASS",
+      "detail": "HOSTED-04"
+    },
+    {
+      "id": "HOSTED_CASE_5",
+      "status": "PASS",
+      "detail": "HOSTED-05"
+    },
+    {
+      "id": "HOSTED_CASE_6",
+      "status": "PASS",
+      "detail": "HOSTED-06"
+    },
+    {
+      "id": "HOSTED_EXTERNAL_EXECUTION_NOT_RUN",
+      "status": "PASS",
+      "detail": "NOT_RUN_EXTERNAL_AUTHORIZATION_REQUIRED"
+    },
+    {
+      "id": "LEGACY_ROUTE_UNCHANGED_BY_STEP2L",
+      "status": "PASS",
+      "detail": "byte-identical"
+    },
+    {
+      "id": "LEGACY_TRANSACTION_BEFORE_CANONICAL",
+      "status": "PASS",
+      "detail": "awaited transaction precedes candidate"
+    },
+    {
+      "id": "CANDIDATE_ONLY_PREVENTION_SOURCE",
+      "status": "PASS",
+      "detail": "post-Legacy reconciliation only"
+    },
+    {
+      "id": "RULES_DIFF_ZERO",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "id": "CANONICAL_DIRECT_READ_UI_ZERO",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "id": "BODY_REMAINS_BLOCKED",
+      "status": "PASS",
+      "detail": "BLOCKED"
+    },
+    {
+      "id": "SUPPORT_REMAINS_DEFERRED",
+      "status": "PASS",
+      "detail": "DEFERRED"
+    },
+    {
+      "id": "PRODUCTION_ALLOWLIST_UNCHANGED_FROM_STEP2K",
+      "status": "PASS",
+      "detail": "exact JSON equality"
+    },
+    {
+      "id": "PRODUCTION_ALLOWLIST_UNCHANGED_FROM_STEP2L",
+      "status": "PASS",
+      "detail": "exact JSON equality"
+    }
+  ]
+}

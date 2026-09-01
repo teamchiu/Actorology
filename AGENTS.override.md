@@ -1,3 +1,19 @@
+<!-- ACTORLOGY_STEP_2L_LOCAL_ACCEPTANCE_AUDIT_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2L ACCEPTANCE AUDIT
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-026_v1.0.0_Step-2L-Local-Pilot-Readiness-Acceptance-Audit.md`
+
+This phase is audit-only.
+
+Step 2L Runtime, tests, package configuration, Rules and frozen sources
+must not be modified.
+
+Firebase external access, IAM changes, Hosted App Check execution,
+Production Write, Pilot activation and Deployment remain prohibited.
+
 <!-- ACTORLOGY_STEP_2L_LOCAL_PILOT_READINESS_IMPLEMENTATION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2L
