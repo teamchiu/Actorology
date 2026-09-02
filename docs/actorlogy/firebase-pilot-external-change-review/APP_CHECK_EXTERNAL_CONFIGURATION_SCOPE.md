@@ -2,9 +2,11 @@
 
 AFECR-001 / AFECR-0.1-DRAFT / parent APRIR-0.1-DRAFT
 
+Correction authority: HUMAN-APPROVAL-028 / baseline 14a1e5cb64e0c63b96214ddd14041920f5b82d7e
+
 Status: **FIREBASE_PILOT_EXTERNAL_CHANGE_AUTHORIZATION_REVIEW**
 
-Review date: 2026-09-01
+Review date: 2026-09-02
 
 > REVIEW ONLY. This document authorizes no Firebase/GCP access or mutation, IAM change, Hosted E2E, deployment, Production Write/Pilot, retention execution, or real token/data access.
 
@@ -19,9 +21,9 @@ Review date: 2026-09-01
 
 ## External Candidate Rows
 
-| id | resource | purpose | exactCandidate | classification | operator | preconditions | validation | rollback | reversible | authority |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EXT-008 | APP_CHECK_WEB_REGISTRATION_RECAPTCHA_V3 | attest approved Web App and mint standard/limited-use tokens | approved Web App plus reCAPTCHA v3 site key; enforcement/activation separately gated | PUBLIC_CLIENT_CONFIG | AUTHORIZED_CLOUD_ADMIN | EXT-002 and EXT-007 exact origin; provider terms/quota/cost accepted | HOSTED-01..07 and provider metrics | Pilot gate OFF first; then disable provider/enforcement only under incident runbook | true | NOT_ACTIVE |
-| EXT-009 | APP_CHECK_TOKEN_VERIFIER_IAM_BINDING | allow Gen2 runtime to consume limited-use tokens | roles/firebaseappcheck.tokenVerifier on ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com after actual principal verification | IAM_BINDING | AUTHORIZED_IAM_ADMIN | exact project number approved; deployed runtime principal independently verified | HOSTED-04/05 plus IAM-denied 503 zero-write control | Pilot gate OFF; remove exact binding; re-run denied control | true | NOT_ACTIVE |
+| id | gate | resource | purpose | exactCandidate | classification | operator | preconditions | validation | rollback | reversible | authority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EXT-008 | GATE_C | APP_CHECK_WEB_REGISTRATION_RECAPTCHA_V3 | attest approved Web App and mint standard/limited-use tokens | approved Web App plus reCAPTCHA v3 site key; enforcement/activation separately gated | PUBLIC_CLIENT_CONFIG | AUTHORIZED_CLOUD_ADMIN | GATE_B PASS; approved Web App and synthetic origin candidate; provider terms/quota/cost accepted | HOSTED-01..07 and provider metrics | Pilot gate OFF first; then disable provider/enforcement only under incident runbook | true | NOT_ACTIVE |
+| EXT-009 | GATE_C | APP_CHECK_TOKEN_VERIFIER_IAM_BINDING | allow Gen2 runtime to consume limited-use tokens | roles/firebaseappcheck.tokenVerifier on ${PROJECT_NUMBER}-compute@developer.gserviceaccount.com after actual principal verification | IAM_BINDING | AUTHORIZED_IAM_ADMIN | GATE_B PASS; actual Gen2 service account confirmed; exact least-privilege IAM principal and role confirmed | HOSTED-04/05 plus IAM-denied 503 zero-write control | Pilot gate OFF; remove exact binding; re-run denied control | true | NOT_ACTIVE |
 
 The existing local implementation remains default-OFF and cannot be activated by client configuration. reCAPTCHA v3 is the current provider candidate; Enterprise migration is outside scope.

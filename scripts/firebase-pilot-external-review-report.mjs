@@ -6,7 +6,8 @@ const review = await loadReview()
 const check = process.argv.includes('--check')
 const docs = new Map()
 const authorityRows = Object.entries(review.authorization).map(([flag, value]) => ({ flag, value }))
-const matrixColumns = ['id','resource','purpose','exactCandidate','classification','operator','preconditions','validation','rollback','reversible','authority']
+const matrixColumns = ['id','gate','resource','purpose','exactCandidate','classification','operator','preconditions','validation','rollback','reversible','authority']
+const gateColumns = ['id','eligibilityKey','name','purpose','prerequisites','currentStatus','eligible','blockers','boundary']
 
 docs.set('EXTERNAL_CHANGE_REVIEW_OVERVIEW.md', document(review, 'Step 2M Firebase Pilot External Change Review Overview', `## Authorization Gate
 
@@ -15,7 +16,12 @@ ${table(authorityRows, ['flag','value'])}
 
 - Step 2L implementation: \`${review.baselines.step2LImplementation}\`
 - Step 2L acceptance: \`${review.baselines.step2LAcceptance}\`
+- Blocked Step 2M correction baseline: \`${review.baselines.blockedStep2M}\`
 - Branch: \`${review.branch}\`
+
+## Gate A-G Current State
+
+${table(review.externalChangeGates, gateColumns)}
 
 ## Review Result
 
@@ -23,10 +29,20 @@ ${table(Object.entries(review.finalGate).map(([field,value]) => ({ field, value 
 ## Verification
 
 ${table(Object.entries(review.verification).filter(([,value]) => !Array.isArray(value)).map(([field,value]) => ({ field,value })), ['field','value'])}
-This package is structurally complete, but external-change readiness is blocked. It therefore does not emit the conditional Step 2M PASS or final-frozen declarations.`))
+This package is accepted as the blocked Step 2M baseline. Gate decomposition passed, but no external-change, IAM, Hosted E2E, Production Write/Pilot, or deployment authority is active.`))
+
+docs.set('EXTERNAL_CHANGE_GATE_MODEL.md', document(review, 'External Change Gate A-G Model', `## Separate Eligibility
+
+${table(Object.entries(review.gateEligibility).map(([eligibilityKey,eligible]) => ({ eligibilityKey, eligible })), ['eligibilityKey','eligible'])}
+
+## Ordered Gates
+
+${table(review.externalChangeGates, gateColumns)}
+
+Every gate has its own prerequisites and causal blockers. An earlier gate PASS never grants a later gate, deployment, or Production Pilot authority.`))
 
 docs.set('PILOT_PROJECT_IDENTITY_REQUIREMENTS.md', document(review, 'Pilot Project Identity Requirements', `${table(Object.entries(review.projectIdentity).map(([field,value]) => ({ field,value })), ['field','value'])}
-No actual Pilot Project ID was invented. The existing local CLI alias is evidence of repository state only and is neither selected nor authorized for Pilot use. Availability remains **UNVERIFIED** because project access/search is prohibited.`))
+No actual Pilot Project ID was invented, selected, or guessed. The existing local CLI alias is evidence of repository state only and is neither selected nor authorized for Pilot use. Availability remains **UNVERIFIED** because project access/search is prohibited. An ID conflict requires **STOP / NO_ALTERNATE_ID_AUTOMATICALLY_SELECTED**.`))
 
 docs.set('REGION_LOCATION_DECISION.md', document(review, 'Region and Location Decision', `${table(Object.entries(review.regionLocation).map(([field,value]) => ({ field,value })), ['field','value'])}
 The Repository candidate is \`asia-northeast3\` for both Gen2 Functions and the default Firestore database. The actual cloud database location was not queried. Database creation must STOP if the owner-approved project cannot satisfy the location decision or already has a different immutable location.`))
@@ -35,7 +51,7 @@ docs.set('FIREBASE_RESOURCE_MATRIX.md', document(review, 'Firebase Resource Matr
 Every row is an inactive candidate. Project creation, non-reversible database/bucket creation, deployment, IAM, monitoring and Scheduler operations require their own exact authorization.`))
 
 docs.set('GEN2_SERVICE_ACCOUNT_REVIEW.md', document(review, 'Gen2 Service Account Review', `${table(Object.entries(review.serviceAccount).map(([field,value]) => ({ field,value })), ['field','value'])}
-Repository evidence establishes Gen2 and the absence of an explicit service-account override. It does not establish the actual deployed principal. The expected default template is conditional on the future approved project number and must be independently verified before any IAM grant.`))
+Repository evidence establishes Gen2 and the absence of an explicit service-account override. It does not establish the actual deployed principal. This does **not** block Gate A or Gate B. Its earliest blocking gate is **Gate C**, where the actual principal must be independently verified before any IAM grant.`))
 
 docs.set('APP_CHECK_IAM_CHANGE_SCOPE.md', document(review, 'App Check IAM Change Scope', `## Exact Candidate
 
@@ -81,11 +97,11 @@ docs.set('WRONG_PROJECT_TOKEN_TEST.md', document(review, 'Wrong Project and Wron
 
 Both must return 401, execute downstream writes **0** times, and produce no raw token or token-claim logging. Test projects/apps and access must be explicitly named in a later authorization; this review did not create, select, or access them.`))
 
-docs.set('HOSTED_DEPLOYMENT_BOUNDARY.md', document(review, 'Hosted Deployment Boundary', `${table(review.externalExecutionGraph.filter(item => ['SYNTHETIC_HOSTED_VALIDATION_DEPLOYMENT','HOSTED_SYNTHETIC_01_07','PRODUCTION_PILOT_DEPLOYMENT_SEPARATE'].includes(item.phase)), ['order','phase','go','stop','rollback','evidence'])}
+docs.set('HOSTED_DEPLOYMENT_BOUNDARY.md', document(review, 'Hosted Deployment Boundary', `${table(review.externalExecutionGraph.filter(item => ['GATE_D','GATE_E','GATE_G'].includes(item.gate)), ['order','gate','phase','go','stop','rollback','evidence'])}
 Hosted synthetic validation deployment is a temporary validation surface. It does not authorize or imply Production Pilot deployment. Each needs a separate owner decision naming the exact release, project, operator, values, evidence and rollback.`))
 
 docs.set('ENDED_AT_AUTHORITY_REVIEW.md', document(review, 'productions/{productionId}.endedAt Authority Review', `${table(Object.entries(review.endedAtAuthority).map(([field,value]) => ({ field,value })), ['field','value'])}
-The local retention function accepts caller-supplied \`endedAt\`; it does not establish Firestore lifecycle authority. Production creation writes no \`endedAt\`, and no archive/reopen/correction writer exists. Result: **${review.endedAtAuthority.result}**. The future resolution text is a candidate only; no contract or runtime was changed.`))
+The local retention function accepts caller-supplied \`endedAt\`; it does not establish Firestore lifecycle authority. Production creation writes no \`endedAt\`, and no archive/reopen/correction writer exists. Result: **${review.endedAtAuthority.result}**. This does not block empty-project creation or synthetic infrastructure; its earliest real-Pilot blocker is **Gate F**. No value may be inferred from last check-in or current date.`))
 
 docs.set('RETENTION_DISPOSITION_MATRIX.md', document(review, 'Retention Disposition Matrix', `${table(review.retention.classes, ['recordClass','disposition','currentAction'])}
 Unknown classes are never auto-deleted. Excluded classes remain preserved, and deidentified aggregates require independent deidentification verification. Actual deletion count: **${review.retention.actualDeletionCount}**.`))
@@ -94,7 +110,7 @@ docs.set('RETENTION_EXTERNAL_OPERATION_PLAN.md', document(review, 'Retention Ext
 
 ${review.retention.sequence.map((item,index) => `${index + 1}. ${item}`).join('\n')}
 
-The sequence cannot begin beyond design review while \`endedAt\` authority is unresolved. \`retentionExecutionEnabled\` remains **${review.retention.executionEnabled}**. Scheduler creation, dry-run against hosted data, destructive execution and verification are separate external actions and are not authorized here.`))
+The sequence cannot begin beyond design review while \`endedAt\` authority is unresolved. This does not block Gate A project creation. \`retentionExecutionEnabled\` remains **${review.retention.executionEnabled}**. Scheduler creation, dry-run against hosted data, destructive execution and verification are separate external actions and are not authorized here.`))
 
 docs.set('SECURITY_MONITORING_EXTERNAL_SCOPE.md', document(review, 'Security Monitoring External Scope', `- Threshold candidate: ${review.securityMonitoring.threshold}
 - Payload policy: ${review.securityMonitoring.payloadPolicy}
@@ -124,8 +140,14 @@ ${table(review.dependencySecurity.advisories, ['id','package','severity','instal
 - Unknown High/Critical: **${review.dependencySecurity.unknownHighCriticalCount}**
 - Unresolved High acceptance/remediation items: **${review.dependencySecurity.unresolvedHighAcceptanceCount}**
 - Gate: **${review.dependencySecurity.pilotGate}**
+- Earliest blocking gate: **${review.dependencySecurity.earliestBlockingGate}**
+- Blanket acceptance allowed: **${review.dependencySecurity.blanketAcceptanceAllowed}**
 
-No install, override, \`npm audit fix\`, package manifest or lockfile mutation was performed. Non-reachability is evidence, not vulnerability acceptance.`))
+## Required Fields for Each Explicit Security Acceptance
+
+${bullets(review.dependencySecurity.securityAcceptanceRequiredFields)}
+
+No install, override, \`npm audit fix\`, package manifest or lockfile mutation was performed. Non-reachability is evidence, not vulnerability acceptance. Every current High advisory needs its own remediation or explicit evidence-based security acceptance before Gate D.`))
 
 docs.set('LEGACY_IDEMPOTENCY_PILOT_DECISION.md', document(review, 'Legacy Idempotency Pilot Decision', `## Recommendation
 
@@ -135,14 +157,24 @@ ${bullets(review.legacyIdempotency.evidence)}
 
 - Current protection: ${review.legacyIdempotency.currentProtection}
 - Limitation: ${review.legacyIdempotency.limitation}
+- Required before: **${review.legacyIdempotency.requiredBeforeGate}**
+- Earliest blocking gate: **${review.legacyIdempotency.earliestBlockingGate}**
 - Contract change now: **${review.legacyIdempotency.contractChangeNow}**
 
-Actor/day document uniqueness prevents duplicate documents but does not prove retry payload equivalence. App Check freshness is not business idempotency. This is therefore a Pilot blocker, not a runtime change in Step 2M.`))
+## Required Workstream
+
+${review.legacyIdempotency.requiredWorkstream.map((item,index) => `${index + 1}. ${item}`).join('\n')}
+
+## Required Concerns
+
+${bullets(review.legacyIdempotency.requiredConcerns)}
+
+Actor/day document uniqueness prevents duplicate documents but does not prove retry payload equivalence. App Check freshness is not business idempotency. Gate D still requires a disposition sufficient to preserve HOSTED-06 retry integrity, but the feature's earliest mandatory real-Pilot blocker is Gate F.`))
 
 docs.set('SECRETS_CONFIGURATION_CLASSIFICATION.md', document(review, 'Secrets and Configuration Classification', `${table(review.configClassification, ['item','class','rule'])}
 Only five classifications are allowed: PUBLIC_CLIENT_CONFIG, SERVER_NON_SECRET_CONFIG, SERVER_SECRET, IAM_BINDING and FIREBASE_RESOURCE_IDENTITY. No secret value, real token, credential or notification endpoint was read or recorded.`))
 
-docs.set('EXTERNAL_CHANGE_ORDERING.md', document(review, 'External Change Ordering', `${table(review.externalExecutionGraph, ['order','phase','go','stop','rollback','evidence'])}
+docs.set('EXTERNAL_CHANGE_ORDERING.md', document(review, 'External Change Ordering', `${table(review.externalExecutionGraph, ['order','gate','phase','go','stop','rollback','evidence'])}
 Every transition is fail-closed. A prior phase's authorization never carries forward implicitly. STOP means do not continue to the next external action; it does not authorize a workaround.`))
 
 docs.set('EXTERNAL_CHANGE_MATRIX.md', document(review, 'External Change Matrix', `${table(review.externalChangeMatrix, matrixColumns)}
@@ -164,7 +196,10 @@ Global emergency order: stop new requests, set Pilot/canonical/retention gates f
 
 docs.set('PILOT_EXTERNAL_PRECONDITIONS.md', document(review, 'Pilot External Preconditions', `## Open P0/P1
 
-${table(review.blockers, ['priority','id','item','closure'])}
+${table(review.blockers, ['priority','id','item','earliestBlockingGate','closure'])}
+## Gate A-G Status
+
+${table(review.externalChangeGates, ['id','name','currentStatus','eligible','blockers'])}
 ## Gate
 
 - Review package integrity: **${review.finalGate.reviewPackageIntegrity}**
@@ -194,7 +229,10 @@ const summaryArtifact = `${JSON.stringify({
   reviewId: review.reviewId,
   reviewVersion: review.reviewVersion,
   parentReview: review.parentReview,
+  correction: review.correction,
   baselines: review.baselines,
+  gateEligibility: review.gateEligibility,
+  externalChangeGates: review.externalChangeGates,
   externalChangeRows: review.externalChangeMatrix.length,
   hostedCases: review.hostedE2E.cases.length,
   securityEvents: review.securityMonitoring.events.length,

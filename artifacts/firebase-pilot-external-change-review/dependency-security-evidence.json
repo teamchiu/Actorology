@@ -146,5 +146,5 @@
       "evidence": "both paths are dev CLI/test environment; application browser fetch and Functions Node runtime do not import packaged undici"
     }
   ],
-  "gate": "SECURITY_ACCEPTANCE_REQUIRED_OR_SEPARATELY_AUTHORIZED_REMEDIATION_BEFORE_PILOT"
+  "gate": "ADVISORY_SPECIFIC_REMEDIATION_OR_EXPLICIT_SECURITY_ACCEPTANCE_REQUIRED_BEFORE_GATE_D"
 }

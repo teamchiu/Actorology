@@ -2,9 +2,11 @@
 
 AFECR-001 / AFECR-0.1-DRAFT / parent APRIR-0.1-DRAFT
 
+Correction authority: HUMAN-APPROVAL-028 / baseline 14a1e5cb64e0c63b96214ddd14041920f5b82d7e
+
 Status: **FIREBASE_PILOT_EXTERNAL_CHANGE_AUTHORIZATION_REVIEW**
 
-Review date: 2026-09-01
+Review date: 2026-09-02
 
 > REVIEW ONLY. This document authorizes no Firebase/GCP access or mutation, IAM change, Hosted E2E, deployment, Production Write/Pilot, retention execution, or real token/data access.
 
@@ -34,6 +36,19 @@ Review date: 2026-09-01
 
 - Unknown High/Critical: **0**
 - Unresolved High acceptance/remediation items: **12**
-- Gate: **SECURITY_ACCEPTANCE_REQUIRED_OR_SEPARATELY_AUTHORIZED_REMEDIATION_BEFORE_PILOT**
+- Gate: **ADVISORY_SPECIFIC_REMEDIATION_OR_EXPLICIT_SECURITY_ACCEPTANCE_REQUIRED_BEFORE_GATE_D**
+- Earliest blocking gate: **GATE_D**
+- Blanket acceptance allowed: **false**
 
-No install, override, `npm audit fix`, package manifest or lockfile mutation was performed. Non-reachability is evidence, not vulnerability acceptance.
+## Required Fields for Each Explicit Security Acceptance
+
+- advisory ID
+- affected version
+- dependency path
+- actual deployed reachability evidence
+- exploit prerequisite
+- compensating controls
+- expiry or re-review condition
+- Product Owner acceptance
+
+No install, override, `npm audit fix`, package manifest or lockfile mutation was performed. Non-reachability is evidence, not vulnerability acceptance. Every current High advisory needs its own remediation or explicit evidence-based security acceptance before Gate D.

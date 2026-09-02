@@ -2,9 +2,11 @@
 
 AFECR-001 / AFECR-0.1-DRAFT / parent APRIR-0.1-DRAFT
 
+Correction authority: HUMAN-APPROVAL-028 / baseline 14a1e5cb64e0c63b96214ddd14041920f5b82d7e
+
 Status: **FIREBASE_PILOT_EXTERNAL_CHANGE_AUTHORIZATION_REVIEW**
 
-Review date: 2026-09-01
+Review date: 2026-09-02
 
 > REVIEW ONLY. This document authorizes no Firebase/GCP access or mutation, IAM change, Hosted E2E, deployment, Production Write/Pilot, retention execution, or real token/data access.
 
@@ -24,7 +26,8 @@ Review date: 2026-09-01
 
 ## Preconditions
 
-- separate hosted-validation deployment authorization
+- GATE_D PASS
+- separate Hosted App Check E2E authorization
 - exact dedicated Pilot project/app identities
 - synthetic identity only
 - approved reCAPTCHA v3 configuration

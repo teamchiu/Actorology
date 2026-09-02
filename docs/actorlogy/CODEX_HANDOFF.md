@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_STEP_2M_GATE_DECOMPOSITION_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — STEP 2M GATE CORRECTION
+
+Read HUMAN-APPROVAL-028.
+
+Correct the Step 2M review package only.
+
+Do not change Runtime, Rules, UI, Firebase configuration, dependencies,
+IAM, cloud resources or deployment state.
+
+Validate Gate A-G blocker causality and publish corrected review evidence.
+
 <!-- ACTORLOGY_STEP_2M_FIREBASE_EXTERNAL_CHANGE_REVIEW_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2M

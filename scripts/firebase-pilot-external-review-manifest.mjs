@@ -5,6 +5,7 @@ const manifestPath = relativePath('docs','actorlogy','spec-manifest.json')
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 const entries = [
   ['HUMAN-APPROVAL-027','1.0.0','docs/actorlogy/HUMAN-APPROVAL-027_v1.0.0_Step-2M-Firebase-Pilot-Environment-External-Change-Authorization-Review.md',1,'AUTHORITATIVE_PRODUCT_DIRECTION'],
+  ['HUMAN-APPROVAL-028','1.0.0','docs/actorlogy/HUMAN-APPROVAL-028_v1.0.0_Step-2M-External-Change-Gate-Decomposition-Correction.md',1,'AUTHORITATIVE_PRODUCT_DIRECTION'],
   ['AFECR-SOURCE','AFECR-0.1-DRAFT',sourcePath,9,'AUTHORITATIVE_PROVISIONAL'],
   ...expectedDocs.map(name => [`AFECR-${name.replace(/\.md$/,'').replaceAll('_','-')}`,'AFECR-0.1-DRAFT',`${docsDirectory}/${name}`,9,'AUTHORITATIVE_PROVISIONAL']),
   ['AFECR-SUMMARY-ARTIFACT','AFECR-0.1-DRAFT',`${artifactDirectory}/firebase-pilot-external-change-review.afecr-0.1-draft.json`,9,'AUTHORITATIVE_PROVISIONAL'],

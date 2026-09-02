@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "88d27bcbbf147720e6e098e7ed6e8f40a9cc7b4fda7e7d5d92c31b3629656e84"
+      "sha256": "4264c46a3f7142dcd598408fefedaddd79af4bfabdba98b75f09879ea5fb5cdf"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "fbf743aa16de736ee6ba177c28dfe343a84d529168f0f381c0d9d393f983347c"
+      "sha256": "86e86e1a5a2161d82911bb007ee51956a880ca75f5b10f160f3a26d9dc25f874"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -4221,6 +4221,16 @@
       "sha256": "4f342ced9d799404917172592ebb0ad75662bb0139acee892188e42d82dc5d38"
     },
     {
+      "document_id": "HUMAN-APPROVAL-028",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-028_v1.0.0_Step-2M-External-Change-Gate-Decomposition-Correction.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e5867280a81e2b12f0e4450b456184e86e30c86e45ae07a675627a01e209250e"
+    },
+    {
       "document_id": "AFECR-SOURCE",
       "version": "AFECR-0.1-DRAFT",
       "path": "shared/firebase-pilot-external-change-review/firebase-pilot-external-change-review.v0.1.json",
@@ -4228,7 +4238,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "9a5d924af80eb891a902544dc9437d9c206faf0d470dd4f7b727d9f13c8d0d0c"
+      "sha256": "228ad2ae690924b4b08703dfa055bfb5b3ea97d805327170849824c55ad166eb"
     },
     {
       "document_id": "AFECR-EXTERNAL-CHANGE-REVIEW-OVERVIEW",
@@ -4238,7 +4248,17 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8a1354924f5b6d84a261849a18888f6fe5097bfe98d162424bbe68f4bf919f20"
+      "sha256": "00b0b4fb15092a239f861de36541623816867151f12a099739765f9ad8eb12fe"
+    },
+    {
+      "document_id": "AFECR-EXTERNAL-CHANGE-GATE-MODEL",
+      "version": "AFECR-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-external-change-review/EXTERNAL_CHANGE_GATE_MODEL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "5791e7afce195ab49b0b77ea49cb85136a3e857ba228e4404a544e4fea208112"
     },
     {
       "document_id": "AFECR-PILOT-PROJECT-IDENTITY-REQUIREMENTS",
@@ -4248,7 +4268,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "81ba2b6a6667087b6774c5ff431f24adf6af9e4f819fd583cc78e754bf0987de"
+      "sha256": "644806a37799d03496d3e855580e632ad0de8babd4bcd46db6404f467fe3e1c9"
     },
     {
       "document_id": "AFECR-REGION-LOCATION-DECISION",
@@ -4258,7 +4278,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "a13382ca280520202f8dbc2197d7ef16271a6c8053c01d6bf7294eebac6d6904"
+      "sha256": "da8797a6d983913f8c0739d35799b830bf37e059145ba4e8f90bb77a6adea44c"
     },
     {
       "document_id": "AFECR-FIREBASE-RESOURCE-MATRIX",
@@ -4268,7 +4288,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "33d11df4ebc14b8a56c16b68949fa86979df70a9e28c8a451c4cb231e3634567"
+      "sha256": "abaacc080704bd0642f4f16caebe91c8e740d1f6b5150280d069d53386388754"
     },
     {
       "document_id": "AFECR-GEN2-SERVICE-ACCOUNT-REVIEW",
@@ -4278,7 +4298,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "eb77098c3b72782de68649c1bc6e43568ba8ad56a3a4e0e89d019959bcb7c516"
+      "sha256": "b3fa689db0243c347c57c8705ae7a241936713177e0d1fb3b7426854ca4321c7"
     },
     {
       "document_id": "AFECR-APP-CHECK-IAM-CHANGE-SCOPE",
@@ -4288,7 +4308,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "48dd819ca7f994f455592b5ad806d7a8a772a37915b37d1811cec0d936c523b9"
+      "sha256": "d51ec444051100d33e54e56e34a6f048485e29c71f36518e6beae57982427937"
     },
     {
       "document_id": "AFECR-APP-CHECK-EXTERNAL-CONFIGURATION-SCOPE",
@@ -4298,7 +4318,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "58897bb943060145d46a85a2e942a277dcbedfa4f640b1b223e5760c0b768cfc"
+      "sha256": "3815bd48e1f3c696a0b34b7cf9549a53d7b59960c8b544349ce800914aa19ecc"
     },
     {
       "document_id": "AFECR-HOSTED-E2E-01-07-PLAN",
@@ -4308,7 +4328,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "fc5450910aadff8b6417512f0cf2dd44212306cd7579c36b6f5fa53689a60456"
+      "sha256": "661532986ca4c516ed34b54790f8164b3d60857019e091a257821aadafdafc4a"
     },
     {
       "document_id": "AFECR-WRONG-PROJECT-TOKEN-TEST",
@@ -4318,7 +4338,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "49036e4068e6d64c0f7a7bd3e5e6eb870a645fff5d684c593d10eed3ac640d69"
+      "sha256": "a68fc10f592cbb08cdbae0cc104e2ce837e35da590288fdfa70615fa81a7d60a"
     },
     {
       "document_id": "AFECR-HOSTED-DEPLOYMENT-BOUNDARY",
@@ -4328,7 +4348,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8f355555a808e6d12b498a33f229bb230b3fe1900f2e9bb7daaafa1a7c789bb8"
+      "sha256": "c333b309c6c74543dcbc3e7beda4e2577c3befaba45477e712648c375f2aaa95"
     },
     {
       "document_id": "AFECR-ENDED-AT-AUTHORITY-REVIEW",
@@ -4338,7 +4358,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "0979d3dd61c125255b3d6eaba3537c6557fe294d43572af9c90e0703c2718363"
+      "sha256": "d0e225c85b8aa0f8354ba5504fa356b9cb153b66db94d7719240bb38a756f854"
     },
     {
       "document_id": "AFECR-RETENTION-DISPOSITION-MATRIX",
@@ -4348,7 +4368,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "ca323d950e0088cd5ec10cb60b9ed8a4773730010024935f6def6f67e8e02007"
+      "sha256": "6068fc9933d785d8a7b6c82c98bb3bc63a4347dd9ec971a632a8ea5c6461707c"
     },
     {
       "document_id": "AFECR-RETENTION-EXTERNAL-OPERATION-PLAN",
@@ -4358,7 +4378,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "b42e136e4ce43c1e4c9ff36990ee0887e1b98881cc89b74c9014aecc3ccb6678"
+      "sha256": "05223be23b0eaebca59df7ca0c37e8b2cb8dde642ff6ad4a411ed724443ba1df"
     },
     {
       "document_id": "AFECR-SECURITY-MONITORING-EXTERNAL-SCOPE",
@@ -4368,7 +4388,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "53104e8d2ae998f2f5fc5db4a4aab1840733da1304d2f4f305d2634f35367722"
+      "sha256": "8066f1743cfc4237210e33f9705507bb5ba66f69898815018c80020a3a4f017f"
     },
     {
       "document_id": "AFECR-RECONCILIATION-OWNERSHIP",
@@ -4378,7 +4398,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "001481c11c3660c9aac953530ad35c1858e9302f15a196799cc7e4c2d54c3513"
+      "sha256": "cdfd521e038c0ebaab23425699185e0e45756597c2a3f27fcbc48c0d6a45f1a1"
     },
     {
       "document_id": "AFECR-DEPENDENCY-SECURITY-GATE",
@@ -4388,7 +4408,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8e7572a289a85b3074b5062f333d561620618e43fe41bc55168cdf2410cf007f"
+      "sha256": "e3cafe67964453007674e7622400c96b9aa45e5c7cbbcccc89a33451c8f060f6"
     },
     {
       "document_id": "AFECR-LEGACY-IDEMPOTENCY-PILOT-DECISION",
@@ -4398,7 +4418,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "2b7e731417b03f151ddff0d6ae12617d631c03325a23f83e5d1db20320b37852"
+      "sha256": "826fef12eed90f61e0b8e5cff4c6b6fbfbaed8ac0a33c7c6933355d8558a2448"
     },
     {
       "document_id": "AFECR-SECRETS-CONFIGURATION-CLASSIFICATION",
@@ -4408,7 +4428,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "4d271069f20ce1c62b5d2e711d1cf3a7bc3cf12664e801b1a06886456013b9b0"
+      "sha256": "9b6f5c409f8680e663d8b57d202e1b810bce670c7a7bd610c289f170c3c702ea"
     },
     {
       "document_id": "AFECR-EXTERNAL-CHANGE-ORDERING",
@@ -4418,7 +4438,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "e2adb3d8015df03400b703b8ae84689285ec23d7e9536fae58ca71fe797d519e"
+      "sha256": "d684860e7d0a1c192712106f5d27a89d55f15878bdaf22d8514e80fe13c13b42"
     },
     {
       "document_id": "AFECR-EXTERNAL-CHANGE-MATRIX",
@@ -4428,7 +4448,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d31ea445820e3cd85f3768ea9df4aa6e1f5c32f50752754a23c6ccc3e000e659"
+      "sha256": "a0d79c811a71f259f4e631570307969ec46184e9517cc176d506948c66d8863e"
     },
     {
       "document_id": "AFECR-EXTERNAL-CHANGE-ALLOWLIST-CANDIDATE",
@@ -4438,7 +4458,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "912c50801404d0e7c45d41baf7bae4aad7f28ba4d92b1342029bcd4982b7d8ac"
+      "sha256": "75bb5acd277465093ad8621e20d5232da097ea2837025b840889f270124ac3e2"
     },
     {
       "document_id": "AFECR-STOP-ROLLBACK-MATRIX",
@@ -4448,7 +4468,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "e8b9a8bc5c320141052f6f5dffaaa5793a89c38a313278285f4df749312a6b8e"
+      "sha256": "25231152af9c65733c4b68d0dd4f5147e61ff0fce9db542f1cbcdbd716ec6080"
     },
     {
       "document_id": "AFECR-PILOT-EXTERNAL-PRECONDITIONS",
@@ -4458,7 +4478,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "ff60703f6b9b2d7802c8d4b83129a7eb2d3bcba2eef4edf6b6ab3103001bb908"
+      "sha256": "13f7154bb8b82723bcbb5c44e322fc15d594790ee61c1c59e1295bd01583f58a"
     },
     {
       "document_id": "AFECR-STEP-2M-LIMITATIONS",
@@ -4468,7 +4488,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "be265f47d6ea877bf6623e1fa24d8dd2e9aa12da3800487cdf47bee768d7d1d4"
+      "sha256": "d1a6b620cfd12aafd99afa39de38cde8ad2e4d8b4d40201524e6fd3db96280ca"
     },
     {
       "document_id": "AFECR-SUMMARY-ARTIFACT",
@@ -4478,7 +4498,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "29d4f30f4ae5f60c12e113e78d915c44d43fc63b58b271ac4780a84b912898d2"
+      "sha256": "286a9029e4db00319d83059117212ef0157eb5c16f6512516d613ca589c40e5d"
     },
     {
       "document_id": "AFECR-DEPENDENCY-ARTIFACT",
@@ -4488,7 +4508,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d132830444f141a040a3a3b7d2c24491ea4a42304f481b4a353d3d9648770bea"
+      "sha256": "fb5d2467fe248ee516ae0dec928724276bee94b6ab98d98da9d762b9853048aa"
     },
     {
       "document_id": "AFECR-LIB-SCRIPT",
@@ -4498,7 +4518,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "51948d5009f1f294e4714c60b1e7bd6255c505fdf686f4bf7bceeb79874b3259"
+      "sha256": "ec04e6710964e971127ef021d7966cf9c4319f790b5eee2601517ec45a83349e"
     },
     {
       "document_id": "AFECR-REPORT-SCRIPT",
@@ -4508,7 +4528,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "b386044fe41013905dd983cb77284720212315cc07ac32381ffdcbcc89effdc4"
+      "sha256": "be5779f36fc440177c1629fc588c71662aba79fcc01d0ed3b0517e2479be4095"
     },
     {
       "document_id": "AFECR-VALIDATE-SCRIPT",
@@ -4518,7 +4538,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "21ec8fcfbb788ba0789fcbc54ad04bb59fc9b01198f95744403b6f21d493ebb5"
+      "sha256": "11b7e231c4113f185910f9dc251dc96f15f12ab4cd189f5b4ce10280c4aa6223"
     },
     {
       "document_id": "AFECR-SCOPE-SCRIPT",
@@ -4528,7 +4548,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "535d8342cd430ff2b2dc14f135fae2b467341ef617041132b578de91fd4679af"
+      "sha256": "2424870f2d400bfe0561539d85c55bc4358778ee5f2c7adbc54edb4b22feacaf"
     },
     {
       "document_id": "AFECR-MANIFEST-SCRIPT",
@@ -4538,7 +4558,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "2c4172b37eaa0cb73a25eec0d847070bb8f76d10f83ca3a5c8f088a15710ca21"
+      "sha256": "e8cbc93570ef751ae576077bc63377b49629b3e8b0dd5b35aacf76a420c04d21"
     }
   ],
   "proposal_archive": {

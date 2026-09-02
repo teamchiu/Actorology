@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_STEP_2M_GATE_DECOMPOSITION_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — STEP 2M GATE CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-028_v1.0.0_Step-2M-External-Change-Gate-Decomposition-Correction.md`
+
+This correction does not authorize Firebase or Runtime changes.
+
+Its only purpose is to decompose the blocked external-change gate into
+ordered Gate A through Gate G and assign each blocker to the correct gate.
+
 <!-- ACTORLOGY_STEP_2M_FIREBASE_EXTERNAL_CHANGE_REVIEW_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2M
