@@ -1,3 +1,17 @@
+<!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_IMPLEMENTATION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C0 IMPLEMENTATION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-040_v1.0.0_Gate-C0-App-Check-Enterprise-Provider-Implementation.md`
+
+Only the frozen local Web provider-selection implementation, focused synthetic
+tests, implementation evidence, Manifest reconciliation and reviewed local
+commit are authorized. Cloud App Check configuration, Enterprise key creation,
+IAM, Hosted E2E, deployment, Production Write and Production Pilot remain
+prohibited.
+
 <!-- ACTORLOGY_GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — GATE B ACCEPTANCE AUDIT

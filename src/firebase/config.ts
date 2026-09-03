@@ -3,6 +3,7 @@ import {
   getLimitedUseToken,
   getToken,
   initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
   ReCaptchaV3Provider,
   type AppCheck,
 } from 'firebase/app-check';
@@ -68,8 +69,11 @@ if (typeof window !== 'undefined' && appCheckDebugToken && !import.meta.env.PROD
 }
 
 if (typeof window !== 'undefined' && appCheckSiteKey && !useEmulator) {
+  const provider = import.meta.env.MODE === 'pilot'
+    ? new ReCaptchaEnterpriseProvider(appCheckSiteKey)
+    : new ReCaptchaV3Provider(appCheckSiteKey);
   appCheck = initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(appCheckSiteKey),
+    provider,
     isTokenAutoRefreshEnabled: true,
   });
 }

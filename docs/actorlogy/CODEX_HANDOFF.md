@@ -1,3 +1,18 @@
+<!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_IMPLEMENTATION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — GATE C0 IMPLEMENTATION
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-040_v1.0.0_Gate-C0-App-Check-Enterprise-Provider-Implementation.md`
+
+Implement only the frozen Pilot-mode `ReCaptchaEnterpriseProvider` selection
+inside the existing site-key and non-emulator initialization boundary. Preserve
+non-Pilot v3, debug-token, standard-token, limited-use-token, API header, replay,
+offline-token, Rules, Functions and canonical-authority behavior. Use synthetic
+local tests and stop before cloud App Check, key, IAM, Hosted E2E or deployment
+changes.
+
 <!-- ACTORLOGY_GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — GATE B ACCEPTANCE AUDIT
