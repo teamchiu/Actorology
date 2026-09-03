@@ -1,0 +1,195 @@
+{
+  "auditId": "GATE-B-ACCEPTANCE-001",
+  "version": "GATE-B-ACCEPTANCE-0.1-DRAFT",
+  "authority": "HUMAN-APPROVAL-037",
+  "status": "GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_BLOCKED",
+  "auditDate": "2026-09-03",
+  "branch": "audit/gate-b-pilot-base-environment-v0.1",
+  "baseline": "15bb6269f28bfad0d9258099ff9eed31a441b56a",
+  "mode": "AUDIT_ONLY_READ_ONLY_CLOUD",
+  "authorization": {
+    "readOnlyCloudInspectionAuthorized": true,
+    "auditEvidenceChangesAuthorized": true,
+    "cloudMutationAuthorized": false,
+    "iamMutationAuthorized": false,
+    "appCheckExternalChangeAuthorized": false,
+    "hostedAppCheckE2EAuthorized": false,
+    "functionsDeploymentAuthorized": false,
+    "hostingDeploymentAuthorized": false,
+    "productionPilotAuthorized": false
+  },
+  "approvalInventory": [
+    { "id": "HUMAN-APPROVAL-031", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-032", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-033", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-034", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-035", "exists": true, "status": "APPROVED" },
+    { "id": "HUMAN-APPROVAL-036", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-037", "exists": true, "status": "ACTIVE" }
+  ],
+  "project": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265",
+    "displayName": "Actorlogy Pilot KR 01",
+    "lifecycleState": "ACTIVE",
+    "firebaseProject": true,
+    "firebaseLabel": "enabled",
+    "billingEnabled": true,
+    "billingAccountName": "billingAccounts/016FC3-4ADC85-03BB09",
+    "billingEvidence": "Cloud Billing billingInfo GET succeeded without target quota override; target-quota path was unavailable because Cloud Billing API is disabled in the target project."
+  },
+  "firebaseApps": {
+    "total": 1,
+    "web": 1,
+    "ios": 0,
+    "android": 0,
+    "displayName": "Actorlogy Pilot Web",
+    "appId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8",
+    "platform": "WEB"
+  },
+  "firestore": {
+    "databaseCount": 1,
+    "databaseId": "(default)",
+    "location": "asia-northeast3",
+    "edition": "STANDARD",
+    "type": "FIRESTORE_NATIVE",
+    "deleteProtection": "DELETE_PROTECTION_ENABLED",
+    "rootCollectionCount": 0,
+    "pilotApplicationDocumentCount": 0,
+    "documentCountEvidence": "Authenticated listCollectionIds returned no root collection IDs and no next page token; no document write/delete was performed."
+  },
+  "authentication": {
+    "subtype": "IDENTITY_PLATFORM",
+    "emailEnabled": true,
+    "passwordRequired": true,
+    "phoneEnabled": false,
+    "anonymousEnabled": false,
+    "enabledDefaultSupportedProviders": [],
+    "enabledOauthProviders": [],
+    "enabledSamlProviders": [],
+    "userCount": 0,
+    "userCountExact": true
+  },
+  "functions": {
+    "deployedCount": 0,
+    "classification": "VERIFIED_ZERO_CONTROL_PLANE_APIS_DISABLED",
+    "cloudFunctionsApiState": "DISABLED",
+    "cloudRunApiState": "DISABLED",
+    "directListResult": "HTTP_403_SERVICE_DISABLED",
+    "interpretation": "A deployed Gen1/Gen2 function or Cloud Run service cannot exist while its required control-plane API is disabled."
+  },
+  "hosting": {
+    "siteCount": 1,
+    "siteId": "actorlogy-pilot-kr-01",
+    "siteResourceExists": true,
+    "liveChannelExists": true,
+    "liveReleaseName": null,
+    "productionReleaseCount": 0,
+    "versionCount": 0,
+    "gateBIntentionalDeploymentCount": 0
+  },
+  "appCheck": {
+    "apiState": "DISABLED",
+    "enforcementActive": false,
+    "providerRegistered": false,
+    "recaptchaEnterpriseCloudKeyConfigured": false,
+    "classification": "VERIFIED_INACTIVE_CONTROL_PLANE_API_DISABLED",
+    "directReadResult": "HTTP_403_SERVICE_DISABLED"
+  },
+  "iam": {
+    "targetRole": "roles/firebaseappcheck.tokenVerifier",
+    "customTargetBindingCount": 0,
+    "customTargetMemberCount": 0,
+    "firebaseManagedServiceAccountBindingCount": 3,
+    "allProjectBindingCount": 6,
+    "memberIdentitiesPersisted": false
+  },
+  "localPilotEnvironment": {
+    "developmentProjectIdExact": true,
+    "productionProjectIdExact": true,
+    "pilotProjectIdExact": true,
+    "pilotAppIdExact": true,
+    "pilotEnvGitIgnored": true,
+    "pilotEnvSha256": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    "pilotEnvContentsPersisted": false,
+    "tscBuild": "PASS",
+    "vitePilotBuild": "PASS",
+    "distPilotProjectIdEmbedded": true,
+    "distTeamChiuOsEmbedded": false
+  },
+  "defaultTargetSafety": {
+    "gcloudCommand": "MISSING_TOOL",
+    "cloudSdkProjectEnvironmentOverridePresent": false,
+    "gcloudActiveConfigurationPresent": true,
+    "gcloudActiveProjectConfigured": false,
+    "pilotIsGcloudDefault": false,
+    "firebaseDefaultProject": "team-chiu-os",
+    "firebaseProductionProject": "team-chiu-os",
+    "pilotReplacedFirebaseDefault": false,
+    "firebasercSha256": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e",
+    "firebasercDiffFromBaseline": 0
+  },
+  "frozenIsolation": {
+    "runtimeDiff": 0,
+    "rulesDiff": 0,
+    "uiDiff": 0,
+    "firebaseConfigDiff": 0,
+    "dependencyDiff": 0,
+    "step2LFrozenDiff": 0,
+    "step2MCorrectedGovernanceDiff": 0,
+    "productionImplementationAllowlistDiff": 0
+  },
+  "enterpriseReadiness": {
+    "firebaseCliVersion": "15.24.0",
+    "firebaseSdkVersion": "12.11.0",
+    "reCaptchaEnterpriseProviderAvailable": true,
+    "getLimitedUseTokenAvailable": true,
+    "officialDocumentationCheckedOn": "2026-09-03",
+    "recaptchaEnterpriseRecommendedForNewWebIntegrations": true,
+    "providerSupported": true,
+    "limitedUseTokenSupportedForCustomBackendReplayProtection": true
+  },
+  "validation": {
+    "npmTest": "PASS_36_FILES_329_TESTS_1_FILE_SKIPPED_40_TESTS_SKIPPED",
+    "npmLint": "PASS",
+    "npmBuild": "PASS",
+    "functionsBuild": "PASS",
+    "tscBuild": "PASS",
+    "vitePilotBuild": "PASS",
+    "manifestIntegrity": "PASS",
+    "exactScope": "PASS_30_FILES"
+  },
+  "credentialSafety": {
+    "credentialValuesPersistedInGateBFiles": false,
+    "credentialValuesPrintedByGateBScript": false,
+    "priorGateA1CredentialStdoutIncident": true,
+    "requiredRemediation": "Revoke or rotate the credential exposed during Gate A1 and record evidence without storing the credential value.",
+    "remediationEvidencePresent": false
+  },
+  "zeroMutationProof": {
+    "cloudProjectsCreated": 0,
+    "billingLinksChanged": 0,
+    "firebaseAppsCreated": 0,
+    "firestoreWrites": 0,
+    "authUsersChanged": 0,
+    "functionsDeployments": 0,
+    "hostingDeployments": 0,
+    "appCheckChanges": 0,
+    "iamChanges": 0,
+    "productionDataAccesses": 0
+  },
+  "limitations": [
+    "gcloud executable is unavailable; default-project safety was verified by direct Cloud SDK active-configuration and environment inspection instead of executing gcloud config get-value project.",
+    "Direct Functions and App Check list calls returned service-disabled errors; zero/inactive conclusions are based on independently verified Service Usage DISABLED state.",
+    "Gate A1 credential remediation evidence is absent."
+  ],
+  "finalGate": {
+    "gateB": "BLOCKED",
+    "result": "GATE B PILOT BASE ENVIRONMENT ACCEPTANCE AUDIT BLOCKED",
+    "freezeDeclaration": "NOT_DECLARED",
+    "gateC0Eligibility": "NOT ELIGIBLE FOR GATE C0 APP CHECK ENTERPRISE PROVIDER CORRECTION REVIEW",
+    "blockers": [
+      "Gate A1 credential stdout incident still has no revocation or rotation evidence."
+    ]
+  }
+}

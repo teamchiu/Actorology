@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — GATE B ACCEPTANCE AUDIT
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-037_v1.0.0_Gate-B-Pilot-Base-Environment-Acceptance-Audit.md`
+
+Independently audit the exact Pilot project, billing, Firebase app, Firestore,
+Authentication, Functions, Hosting, App Check, IAM and local Pilot build state.
+Preserve unrelated dirty files and stop before every external mutation or
+deployment. Do not declare PASS while any required evidence is uncertain.
+
 <!-- ACTORLOGY_GATE_A1_CLOUD_IDENTITY_DISCOVERY_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — GATE A1

@@ -1,3 +1,15 @@
+<!-- ACTORLOGY_GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE B ACCEPTANCE AUDIT
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-037_v1.0.0_Gate-B-Pilot-Base-Environment-Acceptance-Audit.md`
+
+This phase is audit-only. Read-only inspection and audit evidence are
+authorized; cloud, IAM, App Check, Runtime, Rules, dependency and deployment
+mutation remain prohibited.
+
 <!-- ACTORLOGY_GATE_A1_CLOUD_IDENTITY_DISCOVERY_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — GATE A1
