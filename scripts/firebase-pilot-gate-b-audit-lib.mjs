@@ -7,8 +7,8 @@ import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export const baseline = '15bb6269f28bfad0d9258099ff9eed31a441b56a'
-export const branch = 'audit/gate-b-pilot-base-environment-v0.1'
+export const baseline = '4b662594dc4aea97430d8afcf2eabba79bdee5a3'
+export const branch = 'fix/gate-b-credential-remediation-evidence-v0.1'
 export const artifactPath = 'artifacts/firebase-pilot-gate-b-acceptance/gate-b-pilot-base-environment-acceptance.v0.1.json'
 export const docsDirectory = 'docs/actorlogy/firebase-pilot-gate-b-acceptance'
 export const expectedDocs = [
@@ -23,11 +23,12 @@ export const expectedDocs = [
   'DEFAULT_TARGET_SAFETY_AUDIT.md',
   'FROZEN_ISOLATION_AUDIT.md',
   'ENTERPRISE_READINESS_EVIDENCE.md',
+  'CREDENTIAL_REMEDIATION_EVIDENCE.md',
   'GATE-B-LIMITATIONS.md',
   'FINAL_ACCEPTANCE_EVIDENCE.md',
 ]
 
-export const approvalPaths = Array.from({ length: 7 }, (_, index) => {
+export const approvalPaths = Array.from({ length: 8 }, (_, index) => {
   const number = 31 + index
   const suffixes = [
     'Gate-A2-Pilot-Project-Creation',
@@ -37,6 +38,7 @@ export const approvalPaths = Array.from({ length: 7 }, (_, index) => {
     'Gate-B4-Identity-Platform-Acceptance',
     'Gate-B5-Pilot-Web-Environment-Configuration',
     'Gate-B-Pilot-Base-Environment-Acceptance-Audit',
+    'Gate-B-Credential-Remediation-Acceptance-Correction',
   ]
   return `docs/actorlogy/HUMAN-APPROVAL-0${number}_v1.0.0_${suffixes[index]}.md`
 })

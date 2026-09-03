@@ -17,6 +17,9 @@ ${table(authRows, ['authority', 'value'])}
 - Firestore: \`${audit.firestore.databaseId}\` / \`${audit.firestore.location}\`
 - Branch: \`${audit.branch}\`
 - Baseline: \`${audit.baseline}\`
+- Parent audit commit: \`${audit.parentAuditCommit}\`
+- Correction branch: \`${audit.correctionBranch}\`
+- Correction authority: \`${audit.correctionAuthority}\`
 
 ## Result
 
@@ -24,7 +27,7 @@ ${table(authRows, ['authority', 'value'])}
 - Freeze declaration: **${audit.finalGate.freezeDeclaration}**
 - Gate C0: **${audit.finalGate.gateC0Eligibility}**
 
-All Gate B resource-state checks are consistent. The final acceptance declaration is withheld because the earlier credential-remediation requirement has no repository evidence.`))
+All Gate B resource-state checks are consistent. HUMAN-APPROVAL-038 records successful revocation of the old CLI authorization and successful fresh authentication, so the sole prior blocker is closed.`))
 
 docs.set('PROJECT_BILLING_AUDIT.md', document(audit, 'Project and Billing Audit', `${table([
   { field: 'projectId', value: audit.project.projectId },
@@ -141,6 +144,30 @@ Baseline comparison found no unauthorized functional change in Runtime, Function
 docs.set('ENTERPRISE_READINESS_EVIDENCE.md', document(audit, 'Enterprise Readiness Evidence', `${table(Object.entries(audit.enterpriseReadiness).map(([field, value]) => ({ field, value })), ['field', 'value'])}
 Official Firebase documentation checked on ${audit.enterpriseReadiness.officialDocumentationCheckedOn} states that reCAPTCHA Enterprise is recommended for new Web integrations, supports \`ReCaptchaEnterpriseProvider\`, and retains \`getLimitedUseToken\` for non-Firebase backends protected by replay protection. No provider code or cloud provider configuration was changed.`))
 
+docs.set('CREDENTIAL_REMEDIATION_EVIDENCE.md', document(audit, 'Credential Remediation Evidence', `## Product Owner Evidence
+
+${table([
+  { check: 'credential incident detected', result: audit.credentialRemediation.incidentDetected },
+  { check: 'remediation completed', result: audit.credentialRemediation.remediationCompleted },
+  { check: 'manual logout succeeded', result: audit.credentialRemediation.manualLogoutSucceeded },
+  { check: 'authorized accounts immediately after logout', result: audit.credentialRemediation.postLogoutAuthorizedAccountCount },
+  { check: 'old authorization revoked', result: audit.credentialRemediation.oldAuthorizationRevoked },
+  { check: 'fresh login succeeded', result: audit.credentialRemediation.freshLoginSucceeded },
+  { check: 'fresh authentication verified', result: audit.credentialRemediation.freshAuthenticationVerified },
+  { check: 'account identity', result: audit.credentialRemediation.accountIdentity },
+  { check: 'Gemini in Firebase declined', result: audit.credentialRemediation.geminiInFirebaseDeclined },
+  { check: 'CLI usage/error reporting declined', result: audit.credentialRemediation.cliUsageAndErrorReportingDeclined },
+  { check: 'credential persistence', result: audit.credentialRemediation.credentialValuePersistence },
+], ['check', 'result'])}
+## Disposition
+
+- **CREDENTIAL INCIDENT REMEDIATION = PASS**
+- **OLD FIREBASE CLI AUTHORIZATION = REVOKED**
+- **FRESH FIREBASE CLI AUTHENTICATION = VERIFIED**
+- **CREDENTIAL VALUE PERSISTENCE = 0**
+
+This evidence records only the Product Owner-approved disposition. No secret value, authorization response, callback content, or credential structure was inspected or persisted by this correction.`))
+
 docs.set('GATE-B-LIMITATIONS.md', document(audit, 'Gate B Limitations', `## Limitations
 
 ${bullets(audit.limitations)}
@@ -152,11 +179,14 @@ ${bullets(audit.limitations)}
 - Prior Gate A1 incident: **${audit.credentialSafety.priorGateA1CredentialStdoutIncident}**
 - Remediation evidence present: **${audit.credentialSafety.remediationEvidencePresent}**
 
-Required remediation: ${audit.credentialSafety.requiredRemediation}`))
+Remediation disposition: **${audit.credentialSafety.requiredRemediation}**.`))
 
 docs.set('FINAL_ACCEPTANCE_EVIDENCE.md', document(audit, 'Final Acceptance Evidence', `## Approval Inventory
 
 ${table(audit.approvalInventory, ['id', 'exists', 'status'])}
+## Gate B Recheck
+
+${table(Object.entries(audit.gateBRecheck).map(([check, result]) => ({ check, result })), ['check', 'result'])}
 ## Validation
 
 ${table(Object.entries(audit.validation).map(([check, result]) => ({ check, result })), ['check', 'result'])}
@@ -166,11 +196,12 @@ ${table(Object.entries(audit.zeroMutationProof).map(([operation, count]) => ({ o
 ## Final Gate
 
 - **${audit.finalGate.result}**
+- **${audit.finalGate.freezeDeclaration}**
 - **${audit.finalGate.gateC0Eligibility}**
 
-${bullets(audit.finalGate.blockers)}
+Remaining blocker count: **${audit.finalGate.blockers.length}**
 
-The PASS/frozen declarations are intentionally not emitted while this blocker remains.`))
+The previous credential-remediation blocker is closed by HUMAN-APPROVAL-038, and no other Gate B blocker was found in the current recheck.`))
 
 if (docs.size !== expectedDocs.length || expectedDocs.some(name => !docs.has(name))) throw new Error('EXPECTED_DOCUMENT_SET_MISMATCH')
 

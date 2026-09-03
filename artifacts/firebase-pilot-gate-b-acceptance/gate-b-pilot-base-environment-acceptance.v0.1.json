@@ -2,10 +2,14 @@
   "auditId": "GATE-B-ACCEPTANCE-001",
   "version": "GATE-B-ACCEPTANCE-0.1-DRAFT",
   "authority": "HUMAN-APPROVAL-037",
-  "status": "GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_BLOCKED",
+  "status": "GATE_B_PILOT_BASE_ENVIRONMENT_ACCEPTANCE_AUDIT_PASS",
   "auditDate": "2026-09-03",
   "branch": "audit/gate-b-pilot-base-environment-v0.1",
   "baseline": "15bb6269f28bfad0d9258099ff9eed31a441b56a",
+  "parentAuditCommit": "4b662594dc4aea97430d8afcf2eabba79bdee5a3",
+  "correctionDate": "2026-09-04",
+  "correctionBranch": "fix/gate-b-credential-remediation-evidence-v0.1",
+  "correctionAuthority": "HUMAN-APPROVAL-038",
   "mode": "AUDIT_ONLY_READ_ONLY_CLOUD",
   "authorization": {
     "readOnlyCloudInspectionAuthorized": true,
@@ -25,7 +29,8 @@
     { "id": "HUMAN-APPROVAL-034", "exists": true, "status": "ACTIVE" },
     { "id": "HUMAN-APPROVAL-035", "exists": true, "status": "APPROVED" },
     { "id": "HUMAN-APPROVAL-036", "exists": true, "status": "ACTIVE" },
-    { "id": "HUMAN-APPROVAL-037", "exists": true, "status": "ACTIVE" }
+    { "id": "HUMAN-APPROVAL-037", "exists": true, "status": "ACTIVE" },
+    { "id": "HUMAN-APPROVAL-038", "exists": true, "status": "ACTIVE" }
   ],
   "project": {
     "projectId": "actorlogy-pilot-kr-01",
@@ -149,6 +154,27 @@
     "providerSupported": true,
     "limitedUseTokenSupportedForCustomBackendReplayProtection": true
   },
+  "gateBRecheck": {
+    "observedAt": "2026-09-04T07:24:55+09:00",
+    "projectExactIdentity": true,
+    "billing": true,
+    "firebaseProject": true,
+    "exactlyOneWebApp": true,
+    "firestore": true,
+    "authentication": true,
+    "authUserCountZero": true,
+    "firestoreApplicationDocumentCountZero": true,
+    "functionsDeployedCountZero": true,
+    "hostingProductionReleaseCountZero": true,
+    "appCheckEnforcementFalse": true,
+    "tokenVerifierCustomBindingCountZero": true,
+    "localProjectSeparation": true,
+    "pilotBuildIdentity": "PASS",
+    "pilotEnvIgnored": true,
+    "firebasercUnchanged": true,
+    "frozenFunctionalDiffZero": true,
+    "cloudMutationCount": 0
+  },
   "validation": {
     "npmTest": "PASS_36_FILES_329_TESTS_1_FILE_SKIPPED_40_TESTS_SKIPPED",
     "npmLint": "PASS",
@@ -157,14 +183,29 @@
     "tscBuild": "PASS",
     "vitePilotBuild": "PASS",
     "manifestIntegrity": "PASS",
-    "exactScope": "PASS_30_FILES"
+    "exactScope": "PASS_20_FILES"
+  },
+  "credentialRemediation": {
+    "incidentDetected": true,
+    "remediationCompleted": true,
+    "manualLogoutSucceeded": true,
+    "postLogoutAuthorizedAccountCount": 0,
+    "oldAuthorizationRevoked": true,
+    "freshLoginSucceeded": true,
+    "freshAuthenticationVerified": true,
+    "accountIdentity": "APPROVED_PRODUCT_OWNER_ACCOUNT_MATCHED",
+    "geminiInFirebaseDeclined": true,
+    "cliUsageAndErrorReportingDeclined": true,
+    "credentialValuePersistence": 0,
+    "evidenceAuthority": "HUMAN-APPROVAL-038",
+    "independentCredentialValueInspectionPerformed": false
   },
   "credentialSafety": {
     "credentialValuesPersistedInGateBFiles": false,
     "credentialValuesPrintedByGateBScript": false,
     "priorGateA1CredentialStdoutIncident": true,
-    "requiredRemediation": "Revoke or rotate the credential exposed during Gate A1 and record evidence without storing the credential value.",
-    "remediationEvidencePresent": false
+    "requiredRemediation": "COMPLETED_BY_PRODUCT_OWNER",
+    "remediationEvidencePresent": true
   },
   "zeroMutationProof": {
     "cloudProjectsCreated": 0,
@@ -180,16 +221,13 @@
   },
   "limitations": [
     "gcloud executable is unavailable; default-project safety was verified by direct Cloud SDK active-configuration and environment inspection instead of executing gcloud config get-value project.",
-    "Direct Functions and App Check list calls returned service-disabled errors; zero/inactive conclusions are based on independently verified Service Usage DISABLED state.",
-    "Gate A1 credential remediation evidence is absent."
+    "Direct Functions and App Check list calls returned service-disabled errors; zero/inactive conclusions are based on independently verified Service Usage DISABLED state."
   ],
   "finalGate": {
-    "gateB": "BLOCKED",
-    "result": "GATE B PILOT BASE ENVIRONMENT ACCEPTANCE AUDIT BLOCKED",
-    "freezeDeclaration": "NOT_DECLARED",
-    "gateC0Eligibility": "NOT ELIGIBLE FOR GATE C0 APP CHECK ENTERPRISE PROVIDER CORRECTION REVIEW",
-    "blockers": [
-      "Gate A1 credential stdout incident still has no revocation or rotation evidence."
-    ]
+    "gateB": "PASS",
+    "result": "GATE B PILOT BASE ENVIRONMENT ACCEPTANCE AUDIT PASS",
+    "freezeDeclaration": "GATE B FINAL ACCEPTED AND FROZEN",
+    "gateC0Eligibility": "ELIGIBLE FOR GATE C0 APP CHECK ENTERPRISE PROVIDER CORRECTION REVIEW",
+    "blockers": []
   }
 }

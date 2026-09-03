@@ -4781,6 +4781,16 @@
       "sha256": "f9334f6578137300928990d7ef45c031babc96bdaaaa85ef6705f01d149ba22c"
     },
     {
+      "document_id": "HUMAN-APPROVAL-038",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-038_v1.0.0_Gate-B-Credential-Remediation-Acceptance-Correction.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "760f56b688736f1a03b59968c2f0da89b5076a65a3a32688aa781ea62c06dd44"
+    },
+    {
       "document_id": "GATE-B-ACCEPTANCE-ARTIFACT",
       "version": "GATE-B-ACCEPTANCE-0.1-DRAFT",
       "path": "artifacts/firebase-pilot-gate-b-acceptance/gate-b-pilot-base-environment-acceptance.v0.1.json",
@@ -4788,7 +4798,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8a8b4c8e320a72ac9a3961fedc06d3da358cc41bde442b6292ab0ec690255d44"
+      "sha256": "aa2478fc1d153b24b46d5c357bf49271a58ad6569f13171502fb1fccbfff17f6"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-GATE-B-ACCEPTANCE-AUDIT",
@@ -4798,7 +4808,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "167017b027974f6319beff592323e78d498e56c8ad35d4e84ec22d1e8bc8d93e"
+      "sha256": "98ea3a77ac9c1ca9a3ab6762789280199ae99c1aa869443e05b7e1a31f797863"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-PROJECT-BILLING-AUDIT",
@@ -4808,7 +4818,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "1b38466221d12720f3f4f72f107e25175dae3ada0e129aa27ec8599a1af2fed0"
+      "sha256": "a3d71399ff5ef3fa04c7931dd8b04117c8c463ecea27122832957732af19df40"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIREBASE-APP-AUDIT",
@@ -4818,7 +4828,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "949be6cd6a73b75436f9e2ee4aed2490b5a88d1516e67f87d2d4e641969ab456"
+      "sha256": "36854581719a48abab4daabfd2f19968d0dc600a95eba66ecd3d8ef191574b54"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIRESTORE-AUDIT",
@@ -4828,7 +4838,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "9deaeb191786b6326fe409accc076d8a6a7ac50182f84b4f5f3b2296ae993599"
+      "sha256": "f4a6ebe3babd60f3d848b74036a607d7799c3273002192cd4a801ae1ccf6fb60"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-AUTHENTICATION-AUDIT",
@@ -4838,7 +4848,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "1fd8a93796657bfe5df8fa59d66641cf4fe08b6652425de5645ce9838855d619"
+      "sha256": "25f30a0a05916e0813d39ba827537a98b4797004c58b8d479a498b63b6f6b3cc"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FUNCTIONS-HOSTING-AUDIT",
@@ -4848,7 +4858,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "0cbc132e28b29d045d0f3c0520828f878baeda7ea464de56ddedab60f197dda4"
+      "sha256": "dabab00cfce38fdbf00e5899bf9d1fe0377005be222a71a0d18188685782baeb"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-APP-CHECK-IAM-BOUNDARY-AUDIT",
@@ -4858,7 +4868,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "998634b9cbf09730c3efa1a3a5b351e810ce71d8f7a1825bc0c19fc82314922e"
+      "sha256": "5d330bbddd00781840a2d4b33eeadd71adea6e320eda1830ad62e3c3ff2d923a"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-LOCAL-PILOT-ENVIRONMENT-AUDIT",
@@ -4868,7 +4878,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "59e72f79829794aab6929689e99be207f082171935f6975f50a235e4cd591cfa"
+      "sha256": "53c84c9c096069abdef5aabb413c87515c603889fa8f8ac73523ee71c5b336ff"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-DEFAULT-TARGET-SAFETY-AUDIT",
@@ -4878,7 +4888,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "d206b79368725c87c5150542692adf02309c1cd623d530f03a02b6f307cb72d5"
+      "sha256": "18ee9986f76d78ab4f0cdde2785ebee6bf1d833a94ae9bde691c839d13b3ebe8"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FROZEN-ISOLATION-AUDIT",
@@ -4888,7 +4898,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "988179d4abd9dce4cb319673bfff258e0352f7cd9509e8ba70b067db995af00a"
+      "sha256": "1088e4c4c384118f4bef24721a8c90dd462e4c2aca64dba18a044d170a876be7"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-ENTERPRISE-READINESS-EVIDENCE",
@@ -4898,7 +4908,17 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "eafd79dbd0a81dcdf4467f23780889c4daf294412c7aa91657b7381da68a06f5"
+      "sha256": "b5a5baea7712a95542603be1498bf403a89bb68e663d8c97fbbfce3c80cb0584"
+    },
+    {
+      "document_id": "GATE-B-ACCEPTANCE-CREDENTIAL-REMEDIATION-EVIDENCE",
+      "version": "GATE-B-ACCEPTANCE-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-b-acceptance/CREDENTIAL_REMEDIATION_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "4428a73108e3396e40e3c6a398b4c2652bb1bd95ee9d69aea15b2c6c23caffad"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-GATE-B-LIMITATIONS",
@@ -4908,7 +4928,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "bd8191f8a026d0e445b1f761224bc7cfd5f42aae3dff6140e004c3af308b9e3d"
+      "sha256": "71294968ced0d1fdfb9ec2a7d2b28c8dbdb622ac6df87974e1e3eb0881428353"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FINAL-ACCEPTANCE-EVIDENCE",
@@ -4918,7 +4938,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "11dee1bc97342ae0d4cc2ce2da9d6d7b42b5f25fa3a48f0d07f8433b2265b5ed"
+      "sha256": "bc2f0daadd8fe4df32f5a94d72609f9efa02d49c9a5a39aefd9dbbb9a31720d8"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIREBASE-PILOT-GATE-B-AUDIT-CLOUD-INVENTORY",
@@ -4938,7 +4958,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "edcf080e2b570c16205ccdbd6d566631e496155debdda5246d2bbb0a0ed23994"
+      "sha256": "7bd2eb95829c233d408cd328dd92d680a49818f200786703fcbbfbc817141e4e"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIREBASE-PILOT-GATE-B-AUDIT-REPORT",
@@ -4948,7 +4968,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8a3d475d4bb1d922b23119d4fb89b37d11bb48f118201e888f9d7f3105999c47"
+      "sha256": "d6b01ecf9b2c19fe2c3b5ebcb6379153aaa248836017a710ecc2d184a48d2058"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIREBASE-PILOT-GATE-B-AUDIT-VALIDATE",
@@ -4958,7 +4978,7 @@
       "precedence_rank": 9,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "8628d4ca6f6c5544a1d2295ad005c351d20e11e71aecf118a5a13d98f61489a6"
+      "sha256": "d1f95c2800c9d678deb755e096d950dbedf0e1c2d64b292224075571173276fa"
     },
     {
       "document_id": "GATE-B-ACCEPTANCE-FIREBASE-PILOT-GATE-B-AUDIT-SCOPE",
