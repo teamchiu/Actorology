@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_GATE_A1_CLOUD_IDENTITY_DISCOVERY_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE A1
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-029_v1.0.0_Gate-A1-Pilot-Cloud-Identity-Discovery.md`
+
+Only read-only Google Cloud/Firebase account, organization, billing,
+project-list and identity discovery is authorized.
+
+No project/resource/IAM/billing mutation is authorized.
+
 <!-- ACTORLOGY_STEP_2M_GATE_DECOMPOSITION_CORRECTION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — STEP 2M GATE CORRECTION

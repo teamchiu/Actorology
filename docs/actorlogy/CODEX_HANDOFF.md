@@ -1,3 +1,20 @@
+<!-- ACTORLOGY_GATE_A1_CLOUD_IDENTITY_DISCOVERY_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — GATE A1
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-029_v1.0.0_Gate-A1-Pilot-Cloud-Identity-Discovery.md`
+
+Exact Product Owner Pilot Project ID:
+
+actorlogy-pilot-kr-01
+
+Perform read-only cloud identity discovery only.
+
+Do not create projects, link billing, modify IAM, deploy resources,
+register apps or alter Firebase configuration.
+
 <!-- ACTORLOGY_STEP_2M_GATE_DECOMPOSITION_CORRECTION_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — STEP 2M GATE CORRECTION

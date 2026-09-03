@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "4264c46a3f7142dcd598408fefedaddd79af4bfabdba98b75f09879ea5fb5cdf"
+      "sha256": "8881a79101879bcd8162e305280dbd79513d7e2579a3b80a4aff9244a9cba2f6"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "86e86e1a5a2161d82911bb007ee51956a880ca75f5b10f160f3a26d9dc25f874"
+      "sha256": "e85fd020619ec237cec0e3041a5bf2ae70d11d7ab72d745957f1a674f6beca85"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -4559,6 +4559,156 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "sha256": "e8cbc93570ef751ae576077bc63377b49629b3e8b0dd5b35aacf76a420c04d21"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-029",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-029_v1.0.0_Gate-A1-Pilot-Cloud-Identity-Discovery.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "68d63d4a11f11bb1778e816829c1c9a8712c7bbba8c4d828603fa5012cdc0c84"
+    },
+    {
+      "document_id": "GATE-A1-DISCOVERY-ARTIFACT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "artifacts/firebase-pilot-gate-a/gate-a1-cloud-identity-discovery.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6a2c1c485cebb1e019497043a8e22610db880e625870ed8b88dee4a436bb7042"
+    },
+    {
+      "document_id": "GATE-A1-GATE-A1-CLOUD-IDENTITY-DISCOVERY",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/GATE-A1-CLOUD-IDENTITY-DISCOVERY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "27ccf1150e567cf8ec753a97f54a5e2de5af556cceb1f465f0d08377b0f66adc"
+    },
+    {
+      "document_id": "GATE-A1-PROJECT-IDENTITY-DECISION",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/PROJECT_IDENTITY_DECISION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "eb326e9b027cbef9b27b654772dd358d573ce82123b8a79e20adca013003abf4"
+    },
+    {
+      "document_id": "GATE-A1-ORGANIZATION-DISCOVERY",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/ORGANIZATION_DISCOVERY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "e38eedcb062809292e034e4bbe6d985f42d0a6613d7f073eedbe53e0ef0041cd"
+    },
+    {
+      "document_id": "GATE-A1-BILLING-DISCOVERY",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/BILLING_DISCOVERY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ed18f6e7cb18ecd4d26d6ef916a5253591cf3e7d584153b3e22d190cc80fcc31"
+    },
+    {
+      "document_id": "GATE-A1-CREATION-PRINCIPAL-DISCOVERY",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/CREATION_PRINCIPAL_DISCOVERY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "574263c7de25b21ee9b83422361e911fbfc562c4a97f47b6e4e7dfe74fd84a03"
+    },
+    {
+      "document_id": "GATE-A1-PROJECT-ID-AVAILABILITY-STATUS",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/PROJECT_ID_AVAILABILITY_STATUS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "91d7eeadaa765e2e8675f3d15db4f4ee8ace4f02aff946d7f52d8b4612aaa0ad"
+    },
+    {
+      "document_id": "GATE-A1-GATE-A1-ZERO-MUTATION-EVIDENCE",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/GATE-A1-ZERO-MUTATION-EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "debc78cc697b621ca75025a97d8fbd5abf52a3dd3d711bccce9005c2ccdc7e45"
+    },
+    {
+      "document_id": "GATE-A1-GATE-A1-LIMITATIONS",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "docs/actorlogy/firebase-pilot-gate-a/GATE-A1-LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6d3ce1e49d0ca30c9e5bcb1eed093c96d5530e410f07d36f3bc2e5da53a27ddd"
+    },
+    {
+      "document_id": "GATE-A1-LIB-SCRIPT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-gate-a-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "f557502628d8a5715b1d546ed6d163739ff0aa2039b5b4e27a40cf493ef1d5b8"
+    },
+    {
+      "document_id": "GATE-A1-REPORT-SCRIPT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-gate-a-report.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "bb4b139f83a9e54e0d20377cc55c6a9ea2abdba9f690b24f8e385cfd9c5a260d"
+    },
+    {
+      "document_id": "GATE-A1-VALIDATE-SCRIPT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-gate-a-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "ceffacd7d9e6873541704717ebd91e7af8ee6ac660178c34459307f082a1cbcd"
+    },
+    {
+      "document_id": "GATE-A1-SCOPE-SCRIPT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-gate-a-scope.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "70ceda8560b2c57f9423a41c0b39eb850eaf91cb2270474385c67f78901d7e2f"
+    },
+    {
+      "document_id": "GATE-A1-MANIFEST-SCRIPT",
+      "version": "GATE-A1-0.1-DRAFT",
+      "path": "scripts/firebase-pilot-gate-a-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "sha256": "6558c9c6d48229c14c12cd16475c27507fa4198c92d4efef24b843484675f8a3"
     }
   ],
   "proposal_archive": {
