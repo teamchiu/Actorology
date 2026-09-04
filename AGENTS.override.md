@@ -1,3 +1,16 @@
+<!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_INDEPENDENT_AUDIT_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C0 INDEPENDENT IMPLEMENTATION AUDIT
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-041_v1.0.0_Gate-C0-Enterprise-Provider-Independent-Implementation-Audit.md`
+
+This phase is audit-only. The frozen Gate C0 implementation may be inspected
+and tested locally, and audit-only evidence may be created. Runtime, tests,
+Functions, Rules, environment, dependencies, Firebase/IAM/cloud state and
+deployment remain frozen and prohibited.
+
 <!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_IMPLEMENTATION_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — GATE C0 IMPLEMENTATION
