@@ -811,3 +811,13 @@ Authoritative approval:
 Review correction and two-phase C1B/C1C planning only. Cloud, key, App Check,
 IAM, environment, Runtime, Rules, dependency, Hosted E2E and deploy mutation
 remain prohibited.
+<!-- ACTORLOGY_GATE_C1B_ENTERPRISE_KEY_PREPARATION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1B ENTERPRISE KEY PREPARATION
+
+Authoritative approval:
+`docs/actorlogy/HUMAN-APPROVAL-045_v1.0.0_Gate-C1B-Enterprise-Key-Preparation.md`
+
+Gate result: BLOCKED / ROLLED BACK. No retry is authorized without a new Product
+Owner correction. Both APIs are restored DISABLED; no key was created. App
+Check, enforcement, IAM, env, Runtime, Rules and deploy mutation remain prohibited.
