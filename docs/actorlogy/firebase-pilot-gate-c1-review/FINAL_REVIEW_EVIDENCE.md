@@ -84,3 +84,12 @@ FUNCTIONS DEPLOYMENT AUTHORIZATION = FALSE
 HOSTING DEPLOYMENT AUTHORIZATION = FALSE
 
 PRODUCTION PILOT AUTHORIZATION = FALSE
+
+## HAP-044 corrected final section
+
+The BLOCKED result above is the original C1 decision and is not rewritten.
+C1A later resolved hidden state and permission evidence. HAP-044 accepts the
+remaining exact-absence rollback limitation as a design constraint and freezes
+the C1B key-only / C1C one-way-registration separation. The authoritative
+corrected result is recorded in
+`firebase-pilot-gate-c1-review-correction/CORRECTED_FINAL_REVIEW_EVIDENCE.md`.

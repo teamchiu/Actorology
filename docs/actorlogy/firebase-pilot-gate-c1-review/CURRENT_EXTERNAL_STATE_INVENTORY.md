@@ -26,3 +26,11 @@ state is unexpected. No credential value or account identifier was persisted.
 This observation was not refreshed on 2026-09-07. Hidden registration and
 enforcement remain C1-B01; API enablement to reveal them is itself a mutation
 requiring separate scoped approval, not an authorized next action here.
+
+## HAP-044 correction after C1A
+
+The BLOCKED snapshot above remains historical. C1A commit `e0de19d...` resolved
+the hidden state: key count 0; siteKey absent; default TTL 3600s and score 0.5;
+service/enforcement/resource-policy records 0; both APIs restored DISABLED.
+IAM/bound identity hashes were unchanged. Unbound service accounts remain
+`UNVERIFIED` and are not claimed absent.

@@ -97,3 +97,10 @@ audit.
 API read-back and PATCH syntax rechecked 2026-09-07:
 [Service Usage GET](https://docs.cloud.google.com/service-usage/docs/reference/rest/v1/services/get),
 [App Check PATCH](https://firebase.google.com/docs/reference/appcheck/rest/v1/projects.apps.recaptchaEnterpriseConfig/patch).
+
+## HAP-044 correction — superseding sequence
+
+The combined sequence above remains historical and must not be executed as one
+gate. The corrected sequence is: C1B key-only preparation and independent audit;
+then, only under separate C1C authority accepting one-way metadata risk, exact
+config PATCH. C1B must stop before Step 5 and never modify `.env.pilot`.

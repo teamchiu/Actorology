@@ -801,3 +801,13 @@ Only temporary enablement and restoration of firebaseappcheck.googleapis.com
 and recaptchaenterprise.googleapis.com plus read-only diagnostic inventory are
 authorized. Key/config/enforcement/IAM/Runtime/Rules/dependency/deploy mutation
 remain prohibited.
+<!-- ACTORLOGY_GATE_C1_REVIEW_CORRECTION_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1 REVIEW CORRECTION
+
+Authoritative approval:
+`docs/actorlogy/HUMAN-APPROVAL-044_v1.0.0_Gate-C1-Review-Correction-After-External-Discovery.md`
+
+Review correction and two-phase C1B/C1C planning only. Cloud, key, App Check,
+IAM, environment, Runtime, Rules, dependency, Hosted E2E and deploy mutation
+remain prohibited.

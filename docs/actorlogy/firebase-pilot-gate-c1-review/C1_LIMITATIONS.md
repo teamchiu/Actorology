@@ -18,3 +18,10 @@ was executed. Registration, metrics, enforcement, runtime IAM and deployment
 remain separate gates. Cloud/key/IAM/config/env mutations remain zero.
 
 Package integrity may PASS while external-change review remains BLOCKED.
+
+## HAP-044 corrected disposition
+
+C1A resolves C1-B01 and C1-B03. C1-B02 is not technically removed; HAP-044
+accepts exact-absence rollback unavailability as a design constraint and splits
+C1B/C1C. `UNBOUND_SERVICE_ACCOUNT_SIDE_EFFECT = UNVERIFIED` remains disclosed.
+The corrected plan may PASS without converting either limitation into a false fact.

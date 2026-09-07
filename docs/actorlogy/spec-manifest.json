@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "033cc27e4897f09ad141745e2eeac7e20e4aa3f0b59c3f73c0ae37c99084cb2b"
+      "sha256": "67d15ed0b3daa2b94c27b74bb19f118327f50954644a3a812cb53b2e64dbbc4e"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "5292784901039994f3912f8b8ac10173c209bf10b6cc1498fac69b721be470cc"
+      "sha256": "839ec8e03bd36bf1ef15e85a9cf49e4dbdbfab196f2fae2852c5ce4d3aa938d3"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -5541,7 +5541,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "3124c342babc89c50e0da595ed17907c73f6f1aa695fad0c44efebdaa7c348e3"
+      "sha256": "2f051a5ab2de6d44a57e4a9efecf4502e2ae445776d00d281671f4dbaf96adae"
     },
     {
       "document_id": "GATE-C1-REVIEW-RECAPTCHA-ENTERPRISE-KEY-SPEC",
@@ -5552,7 +5552,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "c59d231a98d3a4170b45a4d1e33de225744ffbff1e2bcb626c7a2d303934cdf2"
+      "sha256": "4d5a249c9968e505ed1957f2f280c30feb05d9d9476c0b491e5020b0dd728c0e"
     },
     {
       "document_id": "GATE-C1-REVIEW-HOSTED-DOMAIN-DECISION",
@@ -5563,7 +5563,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "608cb594ad77e9d0e52e741b45a8a8c184defe98c3c1dfe8a4d90bb959e08b35"
+      "sha256": "e7013dfdb0ef4ff512926b25c72f3f4a5c6bf28e2f4059fffb5c14424098bde1"
     },
     {
       "document_id": "GATE-C1-REVIEW-APP-CHECK-REGISTRATION-SPEC",
@@ -5574,7 +5574,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "44fe05813e86af92ead1c17cadea3a277858eb810cbbaed8dc157b446ff705ab"
+      "sha256": "8342c73b139234e51db5cb71d09dadd5d2249f7bd670f454b0810f5a9d4ae296"
     },
     {
       "document_id": "GATE-C1-REVIEW-TTL-THRESHOLD-DECISION",
@@ -5585,7 +5585,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "7f945138c133bab6dbb9246f57d23990db54fa83c87577a3703013448668a38f"
+      "sha256": "45c7b2f3bdbc24f98f17839075d47d98d75e80c5386f9ef1ae29e387b9e76b4e"
     },
     {
       "document_id": "GATE-C1-REVIEW-API-ENABLEMENT-PLAN",
@@ -5596,7 +5596,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "392166c9602c7d2c1a2a5b810113f4c7f4706c79f0557b508b49ad2de6428777"
+      "sha256": "233ab7975cd5e6dd6b58b52714b2208063c76789440efbf2367c91e03922997e"
     },
     {
       "document_id": "GATE-C1-REVIEW-PERMISSION-IAM-REVIEW",
@@ -5607,7 +5607,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "68bc64e9950fe9fe0ad09e16144769560b822ca45b3b2c9e01603876ff397fdb"
+      "sha256": "25972cc9adcbd299efe8b226eaf0bc3f07eb4fd7c8882d856a71006870bbe548"
     },
     {
       "document_id": "GATE-C1-REVIEW-EXACT-CHANGE-SEQUENCE",
@@ -5618,7 +5618,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "bad5a5464aef6296029e8884818e353fe0b17e59841724ced0cb28e517e8d603"
+      "sha256": "4315ce2303dbbc4e51c71a2a5dfaf77d31b5b40bd46dd783e4635cf5e720cd02"
     },
     {
       "document_id": "GATE-C1-REVIEW-ROLLBACK-PLAN",
@@ -5629,7 +5629,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "c51b83b1e4c9540b9ead2d8fe1393afeb6f03d9c14f5b5b2f93bcb6fc6c48181"
+      "sha256": "dfe8bde7e944206819e34828e363ba36f50c85914dc6a53ba489db767ceba773"
     },
     {
       "document_id": "GATE-C1-REVIEW-SECURITY-BOUNDARY-REVIEW",
@@ -5640,7 +5640,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "5ea186eab86bbb748043466a15ce02a790d4f0168b944147f0fd081c91b59d72"
+      "sha256": "ca5b37901421188fe750bf3ff82d18d74c0b31b5cfb782b1d13f301199dd6bf8"
     },
     {
       "document_id": "GATE-C1-REVIEW-EXTERNAL-CHANGE-ACCEPTANCE-PLAN",
@@ -5651,7 +5651,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "4376cca98523c076bd40f7e80b16af72a3c7f1af765a20d93d5eac75280d0b23"
+      "sha256": "51435725828d5bfc5cc8dee80f14c0e8e0246ad399c520287443d8c46f7a10ff"
     },
     {
       "document_id": "GATE-C1-REVIEW-C1-LIMITATIONS",
@@ -5662,7 +5662,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "9b434715f1ff0d87e74dc8ce8bb11b1c74b2ec4a5aaea1726e14b89f1ad3adc3"
+      "sha256": "de7e9e5595336d9a64070406540eb797149472a1ee5f5cbdf69ff4b778000ddc"
     },
     {
       "document_id": "GATE-C1-REVIEW-FINAL-REVIEW-EVIDENCE",
@@ -5673,7 +5673,7 @@
       "implementation_authority": false,
       "real_data_authorized": false,
       "external_change_authority": false,
-      "sha256": "b8bf20599024cd512088beff9dd8d6d5e13ccc165513fac80e3aabf5dcddfeb2"
+      "sha256": "aafe913e5b293a677bc76d3e89e3c368c38fdbf2f8f066f0fb9c4e6dc435814d"
     },
     {
       "document_id": "GATE-C1-REVIEW-FIREBASE-PILOT-GATE-C1-REVIEW-CLOUD-INVENTORY",
@@ -5927,6 +5927,149 @@
       "real_data_authorized": false,
       "external_change_authority": false,
       "sha256": "0c785dba0cc49c14f6bb8633ea3b28df11b993702128a99c12247c6b9ad05c46"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-044",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-044_v1.0.0_Gate-C1-Review-Correction-After-External-Discovery.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "ccee4f241269360e21b0caaaeb42a49126158d0e77f5497c623cce0008e63098"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-ARTIFACT",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "artifacts/firebase-pilot-gate-c1-review-correction/gate-c1-review-correction.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "c3330a136e5157999b5d73b227c457df80b11ae1487eff68bff5c9fb6305f262"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-C1A-FINDINGS-INTEGRATION",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/C1A_FINDINGS_INTEGRATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "44ce21f5d6c733870f036c6e789b5ab3e51fc12c36f9d0a11d1db6188408cbde"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-ROLLBACK-MODEL-CORRECTION",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/ROLLBACK_MODEL_CORRECTION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "c5c61e37ddc0221d4d2a590c8b08ac141384bc1f8cfd58955ae44073f0d948ac"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-TWO-PHASE-EXTERNAL-CHANGE-PLAN",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/TWO_PHASE_EXTERNAL_CHANGE_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "372fe02f5b3acf613495f94a17c1274b9563216300619cd404d577ceacc27b95"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-C1B-KEY-PREPARATION-PLAN",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/C1B_KEY_PREPARATION_PLAN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "e92e3cc2a410d1145dec5717407606ffae4adaed0c6128429607b416151bd2e3"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-C1C-ONE-WAY-REGISTRATION-BOUNDARY",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/C1C_ONE_WAY_REGISTRATION_BOUNDARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "26f03298fd1198b1ebc55a42f4ca3429993e991fb488ebdaa837623eccee7d10"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-SERVICE-ACCOUNT-RESIDUAL-LIMITATION",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/SERVICE_ACCOUNT_RESIDUAL_LIMITATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "4693620e6b467fea70e72b705a661bf9013fd4ea6307b9d310cd0e0b5a731453"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-CORRECTED-SECURITY-BOUNDARY",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/CORRECTED_SECURITY_BOUNDARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "c110a1fd0fa73b2cabf2d781cd32b6a1adaf8ca5480d431a83234c7b466b34dd"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-CORRECTED-FINAL-REVIEW-EVIDENCE",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1-review-correction/CORRECTED_FINAL_REVIEW_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "e9d865f89b473565bcb852cdb15dedbeecb6618299e95187e60459255223b5e3"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-FIREBASE-PILOT-GATE-C1-REVIEW-CORRECTION-LIB",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "scripts/firebase-pilot-gate-c1-review-correction-lib.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "0858bdec158ee1726ca88caf6d75ae3792c5e635d547b2695881acb8230db201"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-FIREBASE-PILOT-GATE-C1-REVIEW-CORRECTION-VALIDATE",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "scripts/firebase-pilot-gate-c1-review-correction-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "cd6cb823840491356005485c5f6fc8ee74682742fb0e032c4aa6d0b906373401"
+    },
+    {
+      "document_id": "GATE-C1-CORRECTION-FIREBASE-PILOT-GATE-C1-REVIEW-CORRECTION-MANIFEST",
+      "version": "GATE-C1-CORRECTION-0.1.0",
+      "path": "scripts/firebase-pilot-gate-c1-review-correction-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "sha256": "86bab06754c564537f6346cdc3bdd4eaa1ff457361e63b85c0aac6989fa79a88"
     }
   ],
   "proposal_archive": {

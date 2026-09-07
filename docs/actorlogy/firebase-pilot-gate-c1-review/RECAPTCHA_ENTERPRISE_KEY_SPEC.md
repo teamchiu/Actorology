@@ -27,3 +27,9 @@ disabling domain verification permits unrestricted use. Sources checked
 2026-09-04: [Firebase Enterprise setup](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider),
 [Firebase key guidance](https://firebase.google.com/docs/app-check/recaptcha-keys),
 [Google website key creation](https://cloud.google.com/recaptcha/docs/create-key-website).
+
+## HAP-044 corrected phase ownership
+
+This exact key specification belongs only to future Gate C1B. C1B may prepare
+one key but must not PATCH App Check or change local env. Any malformed key
+causes STOP; correction/deletion needs an exact separate approved operation.

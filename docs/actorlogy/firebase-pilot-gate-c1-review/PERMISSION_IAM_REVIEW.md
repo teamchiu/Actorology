@@ -32,3 +32,10 @@ of scope. No principal was guessed.
 Sources checked 2026-09-04: [Service Usage IAM](https://cloud.google.com/service-usage/docs/access-control),
 [reCAPTCHA key guidance](https://firebase.google.com/docs/app-check/recaptcha-keys),
 [Firebase App Check IAM](https://cloud.google.com/iam/docs/roles-permissions/firebaseappcheck).
+
+## HAP-044 correction after C1A
+
+C1A verified the current unconditional Owner binding and all 11 required
+permissions, including service bind. C1-B03 is resolved. No new binding is
+needed or proposed for C1B; Owner-derived permissions must not be granted again.
+`roles/firebaseappcheck.tokenVerifier` remains a separate future gate.

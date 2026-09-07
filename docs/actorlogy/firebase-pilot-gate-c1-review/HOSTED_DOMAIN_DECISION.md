@@ -22,3 +22,8 @@ checked 2026-09-04.
 
 Sources checked 2026-09-04: [Firebase Hosting](https://firebase.google.com/docs/hosting),
 [Hosting resources](https://firebase.google.com/docs/hosting/manage-hosting-resources).
+
+## HAP-044 corrected decision
+
+The exact two-domain set is retained for C1B: no localhost, custom domain,
+wildcard or allow-all. This is key configuration, not App Check registration.

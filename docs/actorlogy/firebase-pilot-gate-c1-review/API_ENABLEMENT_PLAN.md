@@ -23,3 +23,9 @@ project number or project ID in its resource path. Repository defaults are
 prohibited.
 
 Source checked 2026-09-04: [Service Usage enablement](https://cloud.google.com/service-usage/docs/enable-disable).
+
+## HAP-044 correction
+
+C1A resolved pre-state and permission uncertainty. Future C1B may request the
+minimum API enablement needed for key preparation, but config PATCH is excluded.
+API operations remain unauthorized until explicit C1B approval.

@@ -21,3 +21,11 @@ Threat controlled: wrong-project mutation. The target principal is the
 approved Product Owner account and the target resources are the exact Pilot
 project, its sole active Web App and one dedicated key. Any identity or
 read-back mismatch denies continuation.
+
+## HAP-044 corrected boundary
+
+C1B owns key preparation only; C1C owns config PATCH only. No authorization may
+bundle them. Enforcement remains OFF throughout C1B, C1C and local integration.
+The unbound service-account side effect stays `UNVERIFIED`; unchanged IAM policy,
+bound identity set and restored APIs justify only the documented non-blocking
+review disposition, not a claim of absence.

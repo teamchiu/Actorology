@@ -39,3 +39,11 @@ Rechecked 2026-09-07:
 [Enterprise config API](https://firebase.google.com/docs/reference/appcheck/rest/v1/projects.apps.recaptchaEnterpriseConfig),
 [key PATCH](https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.keys/patch).
 Checked 2026-09-04: [Manage keys](https://cloud.google.com/recaptcha/docs/manage-keys).
+
+## HAP-044 final rollback correction
+
+`EXACT_ABSENCE_ROLLBACK_AVAILABLE = FALSE`. C1B preserves State A by never
+PATCHing App Check. C1C is a separate one-way metadata gate. After registration,
+the supported containment is `OPERATIONAL_SAFE_STOP`: enforcement OFF, no
+deployment/Pilot activation/served site-key use, and retain dormant referenced
+config/key pending separate review. This is explicitly not exact rollback.

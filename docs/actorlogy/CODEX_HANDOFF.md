@@ -886,3 +886,11 @@ Approval: `docs/actorlogy/HUMAN-APPROVAL-043_v1.0.0_Gate-C1A-External-State-Disc
 Audit commit pending. Diagnostic discovery found zero keys, an empty Enterprise
 config, and no App Check service enforcement records. Both authorized APIs were
 restored DISABLED. No actual App Check mutation is authorized.
+<!-- ACTORLOGY_GATE_C1_REVIEW_CORRECTION_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — GATE C1 REVIEW CORRECTION
+
+Approval: `docs/actorlogy/HUMAN-APPROVAL-044_v1.0.0_Gate-C1-Review-Correction-After-External-Discovery.md`.
+C1A resolved hidden state and permission evidence. Final corrected design splits
+C1B key-only preparation from separately authorized C1C one-way metadata PATCH;
+exact absence rollback is unavailable. No external mutation is active.

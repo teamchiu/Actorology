@@ -21,3 +21,10 @@ registration, the config must be read back and all service enforcement modes
 must be read and remain unenforced.
 
 Source checked 2026-09-04: [RecaptchaEnterpriseConfig REST resource](https://firebase.google.com/docs/reference/appcheck/rest/v1/projects.apps.recaptchaEnterpriseConfig).
+
+## HAP-044 correction — C1C only
+
+The registration candidate is removed from C1B and assigned exclusively to a
+separate C1C authorization. C1C must acknowledge that PATCH transitions State A
+(UNCONFIGURED metadata) to State B and documented exact reversal to State A is
+not guaranteed because this resource has no DELETE. Enforcement stays OFF.

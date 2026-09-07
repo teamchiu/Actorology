@@ -17,3 +17,9 @@ custom tuning is approved here.
 
 Sources checked 2026-09-04: [Firebase Enterprise setup](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider),
 [REST TTL and risk fields](https://firebase.google.com/docs/reference/appcheck/rest/v1/projects.apps.recaptchaEnterpriseConfig).
+
+## HAP-044 verification
+
+Official resource specification rechecked 2026-09-07: unset/default TTL is
+3600s, valid range 1800s–604800s, and default minimum score is 0.5. C1A's empty
+config observation matches these defaults. These values apply to C1C only.

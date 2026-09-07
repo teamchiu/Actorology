@@ -26,3 +26,10 @@ evidence of external-change eligibility and does not approve staged enablement.
 11. An independent external-state acceptance audit is required after execution.
 
 No mutation is authorized by this plan itself.
+
+## HAP-044 corrected acceptance split
+
+This combined checklist is superseded. Gate C1B accepts only verified key
+preparation with siteKey still absent and enforcement OFF. Gate C1C separately
+accepts the exact config PATCH only after explicit Product Owner acknowledgment
+that exact UNCONFIGURED-state rollback is unavailable. Local env/deploy remain later.
