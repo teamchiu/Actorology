@@ -1,3 +1,17 @@
+<!-- ACTORLOGY_GATE_C1_EXTERNAL_APP_CHECK_CHANGE_REVIEW_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1 EXTERNAL APP CHECK CHANGE REVIEW
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-042_v1.0.0_Gate-C1-External-App-Check-Change-Review.md`
+
+This phase is review-only. Read-only external state discovery, official-source
+review, deterministic change planning, review evidence, Manifest reconciliation
+and a reviewed local commit are authorized. Google Cloud/Firebase mutation,
+IAM, App Check enforcement, environment, Runtime, Rules, dependencies, Hosted
+E2E and deployment remain prohibited.
+
 <!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_INDEPENDENT_AUDIT_OVERRIDE -->
 
 # ACTIVE PRODUCT OWNER OVERRIDE — GATE C0 INDEPENDENT IMPLEMENTATION AUDIT

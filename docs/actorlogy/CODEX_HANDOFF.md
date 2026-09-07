@@ -1,3 +1,23 @@
+<!-- ACTORLOGY_GATE_C1_EXTERNAL_APP_CHECK_CHANGE_REVIEW_HANDOFF -->
+
+# ACTIVE EXECUTION HANDOFF — GATE C1 EXTERNAL APP CHECK CHANGE REVIEW
+
+Approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-042_v1.0.0_Gate-C1-External-App-Check-Change-Review.md`
+
+Review and freeze the exact external App Check change plan for project
+`actorlogy-pilot-kr-01`, project number `157749312265`, and Web App ID
+`1:157749312265:web:4a1035e9f5fb5dda9c31d8`. Read external state only. Do not
+enable APIs, create keys, register providers, change IAM or environment files,
+enable enforcement, run Hosted E2E or deploy.
+
+2026-09-07 disposition: GATE C1 EXTERNAL APP CHECK CHANGE REVIEW BLOCKED.
+The package records C1-B01 hidden external state, C1-B02 incomplete restoration,
+and C1-B03 service-level enablement permission evidence. Local package integrity
+does not imply review PASS. See firebase-pilot-gate-c1-review/FINAL_REVIEW_EVIDENCE.md.
+All external authorities remain false; no external-change plan is frozen.
+
 <!-- ACTORLOGY_GATE_C0_ENTERPRISE_PROVIDER_INDEPENDENT_AUDIT_HANDOFF -->
 
 # ACTIVE EXECUTION HANDOFF — GATE C0 INDEPENDENT IMPLEMENTATION AUDIT
