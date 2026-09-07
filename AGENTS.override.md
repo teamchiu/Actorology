@@ -790,3 +790,14 @@ direction.
 Do verify that every repository change remains inside the explicit scope above.
 
 Report truthfully what was modified and what remains unauthorized.
+<!-- ACTORLOGY_GATE_C1A_EXTERNAL_STATE_DISCOVERY_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1A EXTERNAL STATE DISCOVERY
+
+Authoritative approval:
+`docs/actorlogy/HUMAN-APPROVAL-043_v1.0.0_Gate-C1A-External-State-Discovery.md`
+
+Only temporary enablement and restoration of firebaseappcheck.googleapis.com
+and recaptchaenterprise.googleapis.com plus read-only diagnostic inventory are
+authorized. Key/config/enforcement/IAM/Runtime/Rules/dependency/deploy mutation
+remain prohibited.

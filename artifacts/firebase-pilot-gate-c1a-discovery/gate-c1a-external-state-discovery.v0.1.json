@@ -1,0 +1,655 @@
+{
+  "gate": "C1A",
+  "authority": "HUMAN-APPROVAL-043",
+  "parent": "c31a32dc58b83561c5e7e21d217a92b0f6ff0fc2",
+  "branch": "audit/gate-c1a-external-state-discovery-v0.1",
+  "startedAt": "2026-09-07T10:41:59.024Z",
+  "target": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265",
+    "appId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8"
+  },
+  "status": "PASS",
+  "finalGate": "ELIGIBLE_FOR_GATE_C1_REVIEW_CORRECTION",
+  "cloudMutationSummary": {
+    "temporaryApiEnable": 2,
+    "apiRestoreDisable": 2,
+    "key": 0,
+    "appCheckConfig": 0,
+    "enforcement": 0,
+    "iam": 0,
+    "deploy": 0
+  },
+  "limitations": [
+    "IAM_SERVICE_ACCOUNT_LIST_UNVERIFIED_HTTP_403",
+    "UNBOUND_SERVICE_ACCOUNT_SIDE_EFFECT_NOT_ASSERTED_ABSENT",
+    "EXACT_ABSENCE_ROLLBACK_UNSUPPORTED"
+  ],
+  "mode": "DISCOVER_AND_RESTORE",
+  "mutationAttempts": [
+    {
+      "api": "firebaseappcheck.googleapis.com",
+      "action": "enable",
+      "startedAt": "2026-09-07T10:42:03.907Z",
+      "readBack": "ENABLED",
+      "status": "VERIFIED"
+    },
+    {
+      "api": "recaptchaenterprise.googleapis.com",
+      "action": "enable",
+      "startedAt": "2026-09-07T10:42:08.507Z",
+      "readBack": "ENABLED",
+      "status": "VERIFIED"
+    },
+    {
+      "api": "firebaseappcheck.googleapis.com",
+      "action": "disable",
+      "startedAt": "2026-09-07T10:42:21.922Z",
+      "readBack": "DISABLED",
+      "status": "VERIFIED"
+    },
+    {
+      "api": "recaptchaenterprise.googleapis.com",
+      "action": "disable",
+      "startedAt": "2026-09-07T10:42:26.816Z",
+      "readBack": "DISABLED",
+      "status": "VERIFIED"
+    }
+  ],
+  "readFailures": [],
+  "requestLedger": [
+    {
+      "at": "2026-09-07T10:41:59.034Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:41:59.041Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:00.716Z",
+      "service": "rm",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:01.131Z",
+      "service": "fb",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/webApps",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:01.784Z",
+      "service": "rm",
+      "method": "POST",
+      "resource": "/projects/actorlogy-pilot-kr-01:getIamPolicy",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:02.135Z",
+      "service": "iam",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/serviceAccounts",
+      "error": {
+        "httpStatus": 403,
+        "reason": "REQUEST_FAILED_REDACTED"
+      }
+    },
+    {
+      "at": "2026-09-07T10:42:03.577Z",
+      "service": "rm",
+      "method": "POST",
+      "resource": "/projects/actorlogy-pilot-kr-01:testIamPermissions",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:03.908Z",
+      "service": "su",
+      "method": "POST",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com:enable",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:07.317Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/operations/acat.p2-157749312265-875ee29a-e8d2-4442-848c-d5587a1f4fd1",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:07.638Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:08.508Z",
+      "service": "su",
+      "method": "POST",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com:enable",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:10.976Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/operations/acat.p2-157749312265-9fef97bd-c27a-411a-bca6-634d439e003c",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:11.492Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:12.335Z",
+      "service": "rc",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/keys",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:13.027Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/apps/1:157749312265:web:4a1035e9f5fb5dda9c31d8/recaptchaEnterpriseConfig",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:14.361Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/services",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:15.390Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/oauth2.googleapis.com/resourcePolicies",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:16.553Z",
+      "service": "rm",
+      "method": "POST",
+      "resource": "/projects/actorlogy-pilot-kr-01:getIamPolicy",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:17.035Z",
+      "service": "iam",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/serviceAccounts",
+      "error": {
+        "httpStatus": 403,
+        "reason": "REQUEST_FAILED_REDACTED"
+      }
+    },
+    {
+      "at": "2026-09-07T10:42:18.432Z",
+      "service": "rc",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/keys",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:18.860Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/apps/1:157749312265:web:4a1035e9f5fb5dda9c31d8/recaptchaEnterpriseConfig",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:20.330Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/services",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:20.806Z",
+      "service": "ac",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/oauth2.googleapis.com/resourcePolicies",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:21.923Z",
+      "service": "su",
+      "method": "POST",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com:disable",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:25.316Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/operations/acat.p17-157749312265-f004a9b3-bf4b-4fb0-b440-7a87682b3da3",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:25.633Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:26.818Z",
+      "service": "su",
+      "method": "POST",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com:disable",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:29.240Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/operations/acat.p17-157749312265-0a6e09e2-bba7-46ab-9084-32de933a66ec",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:29.551Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:30.149Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/firebaseappcheck.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:30.149Z",
+      "service": "su",
+      "method": "GET",
+      "resource": "/projects/157749312265/services/recaptchaenterprise.googleapis.com",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:31.408Z",
+      "service": "rm",
+      "method": "POST",
+      "resource": "/projects/actorlogy-pilot-kr-01:getIamPolicy",
+      "status": 200
+    },
+    {
+      "at": "2026-09-07T10:42:31.824Z",
+      "service": "iam",
+      "method": "GET",
+      "resource": "/projects/actorlogy-pilot-kr-01/serviceAccounts",
+      "error": {
+        "httpStatus": 403,
+        "reason": "REQUEST_FAILED_REDACTED"
+      }
+    }
+  ],
+  "forbiddenMutationCount": 0,
+  "priorRestoredAttempt": {
+    "evidenceHash": "a8ed7f5638793d9990076bde795c81949d1de7b99315aa885153075d3eac57db",
+    "status": "BLOCKED",
+    "postApiState": {
+      "firebaseappcheck.googleapis.com": "DISABLED",
+      "recaptchaenterprise.googleapis.com": "DISABLED"
+    },
+    "attempts": [
+      {
+        "api": "firebaseappcheck.googleapis.com",
+        "action": "enable",
+        "status": "FAILED"
+      },
+      {
+        "api": "firebaseappcheck.googleapis.com",
+        "action": "disable",
+        "status": "FAILED"
+      },
+      {
+        "api": "recaptchaenterprise.googleapis.com",
+        "action": "disable",
+        "status": "FAILED"
+      }
+    ]
+  },
+  "preApiState": {
+    "firebaseappcheck.googleapis.com": "DISABLED",
+    "recaptchaenterprise.googleapis.com": "DISABLED"
+  },
+  "identityVerified": true,
+  "preIam": {
+    "bindings": [
+      {
+        "role": "roles/firebase.sdkAdminServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/iam.serviceAccountTokenCreator",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebaserules.system",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "753ad2b21f186c58afa160a91aeb093f26e90caecb40c26fde233bb25f267c6a",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/owner",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "913ee2694a5c0ed1dd24482fe878df97d151f78fa37b77cbd85973310c787ab9",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebase.managementServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+            "googleManaged": true
+          }
+        ]
+      },
+      {
+        "role": "roles/firestore.serviceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c",
+            "googleManaged": true
+          }
+        ]
+      }
+    ],
+    "bindingsHash": "697f1a7c1bd6ef54344e48dc1abfd8eccbf1ae12d709908d9cb37fd2afeabeaf",
+    "serviceAccountList": "UNVERIFIED_HTTP_403",
+    "serviceAccounts": [],
+    "serviceAccountsHash": null,
+    "boundGoogleManagedIdentityHashes": [
+      "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+      "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c"
+    ],
+    "boundGoogleManagedIdentityHashesHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "auditConfigsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "currentAccountHash": "c8cb7a7d205d6f3902d11cd678b15d69b8081263d1abfaccc1d87679a9c03c3d",
+    "currentAccountUnconditionalOwner": true
+  },
+  "ownerRoleEvidence": {
+    "checkedOn": "2026-09-07",
+    "role": "roles/owner",
+    "sources": [
+      "https://docs.cloud.google.com/service-usage/docs/access-control",
+      "https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement",
+      "https://docs.cloud.google.com/iam/docs/roles-permissions/recaptchaenterprise",
+      "https://docs.cloud.google.com/iam/docs/roles-permissions/firebase"
+    ],
+    "requestedPermissions": {
+      "serviceusage.services.enable": true,
+      "serviceusage.services.disable": true,
+      "servicemanagement.services.bind": true,
+      "recaptchaenterprise.keys.create": true,
+      "recaptchaenterprise.keys.get": true,
+      "recaptchaenterprise.keys.list": true,
+      "recaptchaenterprise.keys.update": true,
+      "recaptchaenterprise.keys.delete": true,
+      "firebaseappcheck.recaptchaEnterpriseConfig.get": true,
+      "firebaseappcheck.recaptchaEnterpriseConfig.update": true,
+      "firebaseappcheck.services.get": true
+    }
+  },
+  "permissionTest": {
+    "permissions": [
+      "firebaseappcheck.recaptchaEnterpriseConfig.get",
+      "firebaseappcheck.recaptchaEnterpriseConfig.update",
+      "firebaseappcheck.services.get",
+      "recaptchaenterprise.keys.create",
+      "recaptchaenterprise.keys.delete",
+      "recaptchaenterprise.keys.get",
+      "recaptchaenterprise.keys.list",
+      "recaptchaenterprise.keys.update",
+      "servicemanagement.services.bind",
+      "serviceusage.services.disable",
+      "serviceusage.services.enable"
+    ]
+  },
+  "localEnvHashes": {
+    ".env": "4953db6423603c9db38776a8b6062b0edf4c827d4453a6abbbe97b3baf215b55",
+    ".env.pilot": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    ".env.development": "2a1ef5df5e8e17a17716989644a3254fd98125380c8ce0cbf6d74a51e9f57b59",
+    ".env.production": "9940d277026d91d09fb078c739a795eb7f9a10bbd03d1ffe27c46e71e3700384"
+  },
+  "firstDiscovery": {
+    "keys": {
+      "count": 0,
+      "keys": []
+    },
+    "config": {
+      "classification": "UNCONFIGURED/EMPTY",
+      "resource": "projects/157749312265/apps/1:157749312265:web:4a1035e9f5fb5dda9c31d8/recaptchaEnterpriseConfig",
+      "siteKeyPresent": false,
+      "siteKeySuffix": null,
+      "siteKeyHash": null,
+      "tokenTtl": "3600s",
+      "minValidScore": 0.5,
+      "rawConfigHash": "4600020d4a5a6a9d75c337ef3cdc0ca7a73f37bad0e9fc28c87630e843fd07ce"
+    },
+    "enforcement": {
+      "services": [],
+      "resourcePolicySupportedService": "oauth2.googleapis.com",
+      "resourcePolicies": []
+    }
+  },
+  "enabledIam": {
+    "bindings": [
+      {
+        "role": "roles/firebase.sdkAdminServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/iam.serviceAccountTokenCreator",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebaserules.system",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "753ad2b21f186c58afa160a91aeb093f26e90caecb40c26fde233bb25f267c6a",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/owner",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "913ee2694a5c0ed1dd24482fe878df97d151f78fa37b77cbd85973310c787ab9",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebase.managementServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+            "googleManaged": true
+          }
+        ]
+      },
+      {
+        "role": "roles/firestore.serviceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c",
+            "googleManaged": true
+          }
+        ]
+      }
+    ],
+    "bindingsHash": "697f1a7c1bd6ef54344e48dc1abfd8eccbf1ae12d709908d9cb37fd2afeabeaf",
+    "serviceAccountList": "UNVERIFIED_HTTP_403",
+    "serviceAccounts": [],
+    "serviceAccountsHash": null,
+    "boundGoogleManagedIdentityHashes": [
+      "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+      "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c"
+    ],
+    "boundGoogleManagedIdentityHashesHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "auditConfigsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "currentAccountHash": "c8cb7a7d205d6f3902d11cd678b15d69b8081263d1abfaccc1d87679a9c03c3d",
+    "currentAccountUnconditionalOwner": true
+  },
+  "finalEnabledDiscovery": {
+    "keys": {
+      "count": 0,
+      "keys": []
+    },
+    "config": {
+      "classification": "UNCONFIGURED/EMPTY",
+      "resource": "projects/157749312265/apps/1:157749312265:web:4a1035e9f5fb5dda9c31d8/recaptchaEnterpriseConfig",
+      "siteKeyPresent": false,
+      "siteKeySuffix": null,
+      "siteKeyHash": null,
+      "tokenTtl": "3600s",
+      "minValidScore": 0.5,
+      "rawConfigHash": "4600020d4a5a6a9d75c337ef3cdc0ca7a73f37bad0e9fc28c87630e843fd07ce"
+    },
+    "enforcement": {
+      "services": [],
+      "resourcePolicySupportedService": "oauth2.googleapis.com",
+      "resourcePolicies": []
+    }
+  },
+  "discoveredStateUnchanged": true,
+  "postApiState": {
+    "firebaseappcheck.googleapis.com": "DISABLED",
+    "recaptchaenterprise.googleapis.com": "DISABLED"
+  },
+  "postIam": {
+    "bindings": [
+      {
+        "role": "roles/firebase.sdkAdminServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/iam.serviceAccountTokenCreator",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebaserules.system",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "753ad2b21f186c58afa160a91aeb093f26e90caecb40c26fde233bb25f267c6a",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/owner",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "913ee2694a5c0ed1dd24482fe878df97d151f78fa37b77cbd85973310c787ab9",
+            "googleManaged": false
+          }
+        ]
+      },
+      {
+        "role": "roles/firebase.managementServiceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+            "googleManaged": true
+          }
+        ]
+      },
+      {
+        "role": "roles/firestore.serviceAgent",
+        "conditionHash": null,
+        "members": [
+          {
+            "hash": "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c",
+            "googleManaged": true
+          }
+        ]
+      }
+    ],
+    "bindingsHash": "697f1a7c1bd6ef54344e48dc1abfd8eccbf1ae12d709908d9cb37fd2afeabeaf",
+    "serviceAccountList": "UNVERIFIED_HTTP_403",
+    "serviceAccounts": [],
+    "serviceAccountsHash": null,
+    "boundGoogleManagedIdentityHashes": [
+      "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35",
+      "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c"
+    ],
+    "boundGoogleManagedIdentityHashesHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "auditConfigsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "currentAccountHash": "c8cb7a7d205d6f3902d11cd678b15d69b8081263d1abfaccc1d87679a9c03c3d",
+    "currentAccountUnconditionalOwner": true
+  },
+  "finishedAt": "2026-09-07T10:42:33.068Z",
+  "auditedAt": "2026-09-07T10:50:00.000Z"
+}
