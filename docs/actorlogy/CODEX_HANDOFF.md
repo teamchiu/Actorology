@@ -902,3 +902,10 @@ Approval: `docs/actorlogy/HUMAN-APPROVAL-045_v1.0.0_Gate-C1B-Enterprise-Key-Prep
 C1B is BLOCKED / ROLLED BACK after gcloud service-enable timeout. Key creation
 was not reached; both APIs were restored DISABLED; IAM/env/App Check/enforcement
 and deploy mutation are zero. Do not retry without new explicit correction authority.
+
+# GATE C1B ASYNC CORRECTION — BLOCKED / ROLLED BACK
+
+HAP-046 authorized one corrected attempt from commit
+`3831c20ca4e78c6ce72bc6badc774edbb264719f`. The two Service Usage enable LROs passed,
+but the single key create timed out and reconciliation returned zero keys. Both
+APIs were restored DISABLED. Do not retry without new Product Owner authority.

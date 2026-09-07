@@ -821,3 +821,15 @@ Authoritative approval:
 Gate result: BLOCKED / ROLLED BACK. No retry is authorized without a new Product
 Owner correction. Both APIs are restored DISABLED; no key was created. App
 Check, enforcement, IAM, env, Runtime, Rules and deploy mutation remain prohibited.
+<!-- ACTORLOGY_GATE_C1B_ASYNC_OPERATION_CORRECTION_RETRY_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1B ASYNC CORRECTION
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-046_v1.0.0_Gate-C1B-Async-Operation-Correction-Retry.md`
+
+The single HAP-046 correction attempt is complete and BLOCKED / ROLLED BACK.
+Both APIs were restored DISABLED and no Enterprise key exists. No further retry
+is authorized under HAP-046. App Check, enforcement, IAM, env, Runtime, Rules,
+dependencies, Hosted E2E, deployment and Production Pilot remain prohibited.

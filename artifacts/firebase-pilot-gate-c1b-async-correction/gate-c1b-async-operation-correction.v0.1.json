@@ -1,0 +1,262 @@
+{
+  "gate": "C1B_ASYNC_CORRECTION",
+  "authority": "HUMAN-APPROVAL-046",
+  "failedParent": "3831c20ca4e78c6ce72bc6badc774edbb264719f",
+  "frozenDesign": "6665605e1c3f33f2ffd64009b786ba05373ec4c5",
+  "branch": "fix/gate-c1b-async-operation-retry-v0.1",
+  "target": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265",
+    "appId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8"
+  },
+  "status": "BLOCKED_ROLLED_BACK",
+  "startedAt": "2026-09-07T11:42:12.763Z",
+  "priorOperationId": "NOT_CAPTURED",
+  "priorOperationEvidenceHash": "c0ce88ac49110577f1905c333683127075aacaa5b029fb66e551c191cbb1d2bb",
+  "preApiState": {
+    "recaptchaenterprise.googleapis.com": "DISABLED",
+    "firebaseappcheck.googleapis.com": "DISABLED"
+  },
+  "preHiddenState": {
+    "evidenceBasis": "C1A_FROZEN_DISCOVERY_PLUS_HAP045_NO_KEY_CREATE_AND_RESTORED_APIS",
+    "keyCount": 0,
+    "siteKeyPresent": false,
+    "tokenTtl": "3600s",
+    "minValidScore": 0.5,
+    "enforcementCount": 0
+  },
+  "preIam": {
+    "policyHash": "bbf673e5e8f8604f05e436a5e6ee210e83c874ed193736c9e93047f28e25bf1d",
+    "boundGoogleManagedIdentitySetHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "boundGoogleManagedIdentityCount": 2,
+    "currentAccountOwner": true
+  },
+  "preEnvHashes": {
+    ".env": "4953db6423603c9db38776a8b6062b0edf4c827d4453a6abbbe97b3baf215b55",
+    ".env.pilot": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    ".env.development": "2a1ef5df5e8e17a17716989644a3254fd98125380c8ce0cbf6d74a51e9f57b59",
+    ".env.production": "9940d277026d91d09fb078c739a795eb7f9a10bbd03d1ffe27c46e71e3700384"
+  },
+  "accountHash": "c8cb7a7d205d6f3902d11cd678b15d69b8081263d1abfaccc1d87679a9c03c3d",
+  "ledger": [
+    {
+      "kind": "PREFLIGHT_VERIFIED",
+      "at": "2026-09-07T11:42:12.769Z"
+    },
+    {
+      "kind": "ENABLE_SUBMIT",
+      "at": "2026-09-07T11:42:29.148Z",
+      "service": "recaptchaenterprise.googleapis.com"
+    },
+    {
+      "kind": "OPERATION_POLL",
+      "at": "2026-09-07T11:42:40.235Z",
+      "service": "recaptchaenterprise.googleapis.com",
+      "action": "enable",
+      "done": true,
+      "errorPresent": false
+    },
+    {
+      "kind": "SERVICE_STATE_READBACK",
+      "at": "2026-09-07T11:42:47.613Z",
+      "service": "recaptchaenterprise.googleapis.com",
+      "state": "ENABLED"
+    },
+    {
+      "kind": "ENABLE_SUBMIT",
+      "at": "2026-09-07T11:42:56.678Z",
+      "service": "firebaseappcheck.googleapis.com"
+    },
+    {
+      "kind": "OPERATION_POLL",
+      "at": "2026-09-07T11:43:07.688Z",
+      "service": "firebaseappcheck.googleapis.com",
+      "action": "enable",
+      "done": true,
+      "errorPresent": false
+    },
+    {
+      "kind": "SERVICE_STATE_READBACK",
+      "at": "2026-09-07T11:43:15.751Z",
+      "service": "firebaseappcheck.googleapis.com",
+      "state": "ENABLED"
+    },
+    {
+      "kind": "PRE_KEY_CHECK_VERIFIED",
+      "at": "2026-09-07T11:43:57.206Z"
+    },
+    {
+      "kind": "EXACT_KEY_CREATE_SUBMIT",
+      "at": "2026-09-07T11:44:06.251Z",
+      "projectExplicit": true,
+      "argumentsHash": "1107f2a64655cad35534bb53656277d36157154003d2790d56e107e92cb8ff9d",
+      "outcome": "AMBIGUOUS_OR_ERROR",
+      "error": {
+        "status": null,
+        "code": null,
+        "reason": "ERROR_DETAILS_REDACTED"
+      }
+    },
+    {
+      "kind": "KEY_INVENTORY_RECONCILIATION",
+      "at": "2026-09-07T11:45:14.129Z",
+      "count": 0
+    },
+    {
+      "kind": "DISABLE_SUBMIT",
+      "at": "2026-09-07T11:45:24.435Z",
+      "service": "firebaseappcheck.googleapis.com"
+    },
+    {
+      "kind": "OPERATION_POLL",
+      "at": "2026-09-07T11:45:33.339Z",
+      "service": "firebaseappcheck.googleapis.com",
+      "action": "disable",
+      "done": true,
+      "errorPresent": false
+    },
+    {
+      "kind": "SERVICE_STATE_READBACK",
+      "at": "2026-09-07T11:45:41.367Z",
+      "service": "firebaseappcheck.googleapis.com",
+      "state": "DISABLED"
+    },
+    {
+      "kind": "DISABLE_SUBMIT",
+      "at": "2026-09-07T11:45:48.582Z",
+      "service": "recaptchaenterprise.googleapis.com"
+    },
+    {
+      "kind": "OPERATION_POLL",
+      "at": "2026-09-07T11:45:55.592Z",
+      "service": "recaptchaenterprise.googleapis.com",
+      "action": "disable",
+      "done": true,
+      "errorPresent": false
+    },
+    {
+      "kind": "SERVICE_STATE_READBACK",
+      "at": "2026-09-07T11:46:02.844Z",
+      "service": "recaptchaenterprise.googleapis.com",
+      "state": "DISABLED"
+    },
+    {
+      "kind": "FINAL_BLOCKED_ROLLBACK_STATE_VERIFIED",
+      "at": "2026-09-07T11:46:38.063Z"
+    }
+  ],
+  "enableOperations": {
+    "recaptchaenterprise.googleapis.com": {
+      "name": "operations/acat.p2-157749312265-de67336d-a6c3-413d-a020-cd9005085f6d",
+      "submittedAt": "2026-09-07T11:42:29.148Z",
+      "done": true,
+      "errorPresent": false,
+      "pollCount": 1,
+      "lastPolledAt": "2026-09-07T11:42:40.235Z",
+      "error": null,
+      "confirmedState": "ENABLED",
+      "confirmedAt": "2026-09-07T11:42:47.613Z"
+    },
+    "firebaseappcheck.googleapis.com": {
+      "name": "operations/acat.p2-157749312265-d2083210-2471-48e2-a2ea-b9f6e078ffd1",
+      "submittedAt": "2026-09-07T11:42:56.678Z",
+      "done": true,
+      "errorPresent": false,
+      "pollCount": 1,
+      "lastPolledAt": "2026-09-07T11:43:07.688Z",
+      "error": null,
+      "confirmedState": "ENABLED",
+      "confirmedAt": "2026-09-07T11:43:15.751Z"
+    }
+  },
+  "disableOperations": {
+    "firebaseappcheck.googleapis.com": {
+      "name": "operations/acat.p17-157749312265-71cec0b9-e991-4366-963a-9c31ee1dd08c",
+      "submittedAt": "2026-09-07T11:45:24.435Z",
+      "done": true,
+      "errorPresent": false,
+      "pollCount": 1,
+      "lastPolledAt": "2026-09-07T11:45:33.339Z",
+      "error": null,
+      "confirmedState": "DISABLED",
+      "confirmedAt": "2026-09-07T11:45:41.367Z"
+    },
+    "recaptchaenterprise.googleapis.com": {
+      "name": "operations/acat.p17-157749312265-817b4101-0e29-42ce-830c-cf975f3a374d",
+      "submittedAt": "2026-09-07T11:45:48.582Z",
+      "done": true,
+      "errorPresent": false,
+      "pollCount": 1,
+      "lastPolledAt": "2026-09-07T11:45:55.592Z",
+      "error": null,
+      "confirmedState": "DISABLED",
+      "confirmedAt": "2026-09-07T11:46:02.844Z"
+    }
+  },
+  "enableSubmitCount": {
+    "recaptchaenterprise.googleapis.com": 1,
+    "firebaseappcheck.googleapis.com": 1
+  },
+  "disableSubmitCount": {
+    "firebaseappcheck.googleapis.com": 1,
+    "recaptchaenterprise.googleapis.com": 1
+  },
+  "keyCreateAttemptCount": 1,
+  "cloudMutations": {
+    "apiEnableRequests": 2,
+    "apiDisableRequests": 2,
+    "keyCreateRequests": 1,
+    "keyDeleteRequests": 0,
+    "appCheckPatch": 0,
+    "enforcement": 0,
+    "iam": 0,
+    "env": 0,
+    "deploy": 0
+  },
+  "limitations": [
+    "UNBOUND_SERVICE_ACCOUNT_SIDE_EFFECT = UNVERIFIED"
+  ],
+  "lastFailure": {
+    "status": null,
+    "code": null,
+    "reason": "SERVICE_NOT_ALLOWED"
+  },
+  "preCreate": {
+    "keyCount": 0,
+    "appCheck": {
+      "classification": "UNCONFIGURED/EMPTY",
+      "siteKeyPresent": false,
+      "siteKeyHash": null,
+      "tokenTtl": "3600s",
+      "minValidScore": 0.5,
+      "rawHash": "4600020d4a5a6a9d75c337ef3cdc0ca7a73f37bad0e9fc28c87630e843fd07ce"
+    },
+    "enforcement": {
+      "count": 0,
+      "records": []
+    }
+  },
+  "postCreateInventoryCount": 0,
+  "finalApiState": {
+    "recaptchaenterprise.googleapis.com": "DISABLED",
+    "firebaseappcheck.googleapis.com": "DISABLED"
+  },
+  "finalKeyCount": 0,
+  "finalIam": {
+    "policyHash": "bbf673e5e8f8604f05e436a5e6ee210e83c874ed193736c9e93047f28e25bf1d",
+    "boundGoogleManagedIdentitySetHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "boundGoogleManagedIdentityCount": 2,
+    "currentAccountOwner": true
+  },
+  "finalEnvHashes": {
+    ".env": "4953db6423603c9db38776a8b6062b0edf4c827d4453a6abbbe97b3baf215b55",
+    ".env.pilot": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    ".env.development": "2a1ef5df5e8e17a17716989644a3254fd98125380c8ce0cbf6d74a51e9f57b59",
+    ".env.production": "9940d277026d91d09fb078c739a795eb7f9a10bbd03d1ffe27c46e71e3700384"
+  },
+  "finishedAt": "2026-09-07T11:46:38.062Z",
+  "finalGate": "NOT_ELIGIBLE_FOR_INDEPENDENT_GATE_C1B_EXTERNAL_STATE_AUDIT",
+  "failureDisposition": "NO_RETRY_UNDER_HUMAN_APPROVAL_046"
+}
