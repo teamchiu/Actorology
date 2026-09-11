@@ -916,3 +916,9 @@ HAP-046 was terminated by the local 60-second harness before any service-observe
 CreateKey; the deeper gcloud hang cause is unknown. Result: PARTIALLY RESOLVED.
 A direct REST retry design is safe for a new Product Owner authorization review,
 but no retry or cloud mutation is currently authorized.
+## Gate C1B Direct REST Retry — PASS
+
+HAP-048 created exactly one approved Enterprise key using direct REST after both
+Service Usage LRO enables were verified. Independent LIST/GET matched the exact
+specification. Both APIs remain enabled; App Check is unconfigured and
+enforcement is off. Eligible only for independent Gate C1B external-state audit.

@@ -845,3 +845,15 @@ The read-only diagnosis is complete: root cause is PARTIALLY RESOLVED and a
 future direct-REST retry design is safe for separate authorization review. No
 API enablement, CreateKey, DeleteKey, App Check, IAM, env, Runtime, Rules,
 dependency, Hosted E2E, deployment or Production Pilot authority is active.
+<!-- ACTORLOGY_GATE_C1B_DIRECT_REST_KEY_RETRY_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1B DIRECT REST RETRY
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-048_v1.0.0_Gate-C1B-Direct-REST-Key-Creation-Retry.md`
+
+The single HAP-048 CreateKey attempt passed. Both approved APIs and one exact
+Enterprise key remain as the frozen C1B state for independent audit. App Check
+configuration/enforcement, IAM, env, Runtime, Rules, dependencies, Hosted E2E,
+deployment and Production Pilot remain prohibited.
