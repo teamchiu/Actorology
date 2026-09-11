@@ -683,7 +683,7 @@
       "precedence_rank": 3,
       "implementation_authority": false,
       "real_data_authorized": false,
-      "sha256": "2bb1b478451803a767e8ebb426a550b6a13250d5106cbd41f059657c291fd5a8"
+      "sha256": "67fb20c3224d2373739a5cc34fc62236afef298dd44eb4d32d6777e3bbbb2cd5"
     },
     {
       "document_id": "PCI-STAGED-AUTHORIZATION",
@@ -783,7 +783,7 @@
       "precedence_rank": 7,
       "implementation_authority": true,
       "real_data_authorized": false,
-      "sha256": "8fa67196064e68ec0165f1af4d5117639ab0c42d9c080562d76a69b8d2f1b252"
+      "sha256": "e32f8fd8dd642e698c1ba4cb3a405ae4d1ee782d0c15e3aba9d404f74c5565a6"
     },
     {
       "document_id": "RUNTIME-DATA-CONTRACT-001",
@@ -6540,6 +6540,222 @@
       "external_change_authority": false,
       "production_authority": false,
       "sha256": "ecafa225a004bcd63b20a3feb74fb2cd29b5395330be9b357e9d1cd14beaaaf5"
+    },
+    {
+      "document_id": "HUMAN-APPROVAL-047",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/HUMAN-APPROVAL-047_v1.0.0_Gate-C1B-Key-Create-Timeout-Root-Cause-Diagnostic.md",
+      "classification": "AUTHORITATIVE_PRODUCT_DIRECTION",
+      "precedence_rank": 1,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "b1f49f7336936a6aaa611143fd4087bc30d038d9c73f9cd8e1a2870b5cb5282f"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-ARTIFACT",
+      "version": "1.0.0",
+      "path": "artifacts/firebase-pilot-gate-c1b-root-cause/gate-c1b-key-create-timeout-root-cause.v0.1.json",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "388a2235ded587ee2a553e878ec0190fbc94945680e0aac2378cb359c102f295"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-1",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/ROOT_CAUSE_EXECUTIVE_SUMMARY.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "60b84a4a9e7d0a279b405d7fdba3702eb85d22cbaee504442496568a875df3ce"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-2",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/CREATEKEY_API_CONTRACT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "0c320d12688474183281fedd0115e3ae60dda1fb9e82326c73039b09788a3a5b"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-3",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/CURRENT_STATE_RECHECK.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "24d5c6ba2faba869cb4bb2a707992e413fd97d986ce0916799bee75c4996f30c"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-4",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/ADMIN_ACTIVITY_AUDIT.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "de9e3935c31ef4a18a105416c399493d5eb72959da6f0369dec9e25a8bd6592a"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-5",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/ATTEMPT_045_CLASSIFICATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "891b233b9d2cfc9a11bdafea392f0cc9d537fc79cc641273f913fc8d0177a493"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-6",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/ATTEMPT_046_CLASSIFICATION.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "3ed77ebf3320a40bba04e62c75b0e34faf27b14b1f475bd22a950ca23db0a7d6"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-7",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/LOCAL_GCLOUD_LOG_ANALYSIS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "d730fbf8833b8a505171db6b89a1a64ad15f5efa019308a4777f1c4b19ae1853"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-8",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/TIMEOUT_LAYER_ANALYSIS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "ef037b738d7c6b5ac170b785b4119ac66f54b07cd406667f292a08cfa6961451"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-9",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/CLI_SYNTAX_RECHECK.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "a0c6ba8ee7fb991da64b2eeac8760e82161fa13e4287898dd03f4fdd5a4e9133"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-10",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/DIRECT_REST_CREATE_DESIGN.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "8d07145d87da74cac9de9e1c0e93998cd68c0eec60878a45ee3f5f8c0138e840"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-11",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/RETRY_SAFETY_MODEL.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "0497247aadc3243583452b0bdb7f3c4e03dee15eedf6be658d515f66b8318d1d"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-12",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/ROOT_CAUSE_LIMITATIONS.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "37a4ddd4f26ca406b4eed35f6a1605638513c3ef45004de022dfa53584377c79"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-13",
+      "version": "1.0.0",
+      "path": "docs/actorlogy/firebase-pilot-gate-c1b-root-cause/FINAL_ROOT_CAUSE_EVIDENCE.md",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "b686bec7b2ef56e85dd70349e6a408111a424671c1fed723bf145914337426d2"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-SCRIPT-1",
+      "version": "1.0.0",
+      "path": "scripts/firebase-pilot-gate-c1b-root-cause-diagnostic.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "006c3e7401f1ba2a3e54e7a76f4e716bef6fd4b34c0d0a0a116304c01adf4cc8"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-SCRIPT-2",
+      "version": "1.0.0",
+      "path": "scripts/firebase-pilot-gate-c1b-root-cause-manifest.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "9084f0fd63915ec5673fdd6dec1abca3b86c76c618afad779afa4142f7e8bdde"
+    },
+    {
+      "document_id": "GATE-C1B-ROOT-CAUSE-SCRIPT-3",
+      "version": "1.0.0",
+      "path": "scripts/firebase-pilot-gate-c1b-root-cause-validate.mjs",
+      "classification": "AUTHORITATIVE_PROVISIONAL",
+      "precedence_rank": 9,
+      "implementation_authority": false,
+      "real_data_authorized": false,
+      "external_change_authority": false,
+      "production_authority": false,
+      "sha256": "12799304619d799ff656d4af3f47a6f5a08ad2fb009cd7a925d8d273bd2fafbd"
     }
   ],
   "proposal_archive": {

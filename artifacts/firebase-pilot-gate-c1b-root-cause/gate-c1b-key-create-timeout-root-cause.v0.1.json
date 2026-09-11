@@ -1,0 +1,155 @@
+{
+  "gate": "C1B_KEY_CREATE_ROOT_CAUSE",
+  "authority": "HUMAN-APPROVAL-047",
+  "parent": "bbc9f21237cc4fee9c629fa5b9a86ccdd883a596",
+  "branch": "audit/gate-c1b-key-create-timeout-root-cause-v0.1",
+  "target": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265"
+  },
+  "mode": "READ_ONLY_DIAGNOSTIC",
+  "capturedAt": "2026-09-07T12:08:57.648Z",
+  "cloudMutationCount": 0,
+  "createKeyRetryCount": 0,
+  "deleteKeyCount": 0,
+  "apiEnableCount": 0,
+  "officialContract": {
+    "method": "POST",
+    "resource": "projects/actorlogy-pilot-kr-01/keys",
+    "requestBody": "Key",
+    "successResponse": "Key",
+    "longRunningOperation": false,
+    "requiredPermission": "recaptchaenterprise.keys.create",
+    "sources": [
+      "https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.keys/create",
+      "https://docs.cloud.google.com/recaptcha/docs/reference/rpc/google.cloud.recaptchaenterprise.v1"
+    ]
+  },
+  "currentState": {
+    "apiState": {
+      "recaptchaenterprise.googleapis.com": "DISABLED",
+      "firebaseappcheck.googleapis.com": "DISABLED"
+    },
+    "keyProbe": {
+      "verified": false,
+      "error": {
+        "status": 403,
+        "code": null,
+        "classification": "READ_FAILED_REDACTED"
+      }
+    },
+    "configProbe": {
+      "verified": false,
+      "error": {
+        "status": 403,
+        "code": null,
+        "classification": "READ_FAILED_REDACTED"
+      }
+    },
+    "enforcementProbe": {
+      "verified": false,
+      "error": {
+        "status": 403,
+        "code": null,
+        "classification": "READ_FAILED_REDACTED"
+      }
+    },
+    "derivedKeyCount": 0,
+    "derivedSiteKeyPresent": false,
+    "derivedEnforcementCount": 0,
+    "evidenceBasis": "HAP046_LIVE_ZERO_BEFORE_ROLLBACK_PLUS_NO_CREATE_SUCCESS_AND_FINAL_DISABLED"
+  },
+  "adminActivity": {
+    "verified": true,
+    "count": 0,
+    "events": []
+  },
+  "attempts": {
+    "hap045": {
+      "window": {
+        "start": "2026-09-07T11:20:00.000Z",
+        "end": "2026-09-07T11:30:00.000Z"
+      },
+      "classification": "REQUEST_NOT_OBSERVED_IN_ADMIN_ACTIVITY",
+      "localEvidence": "KEY_CREATE_NOT_REACHED"
+    },
+    "hap046": {
+      "window": {
+        "start": "2026-09-07T11:40:00.000Z",
+        "end": "2026-09-07T11:50:00.000Z"
+      },
+      "classification": "REQUEST_NOT_OBSERVED_IN_ADMIN_ACTIVITY",
+      "localEvidence": "ONE_GCLOUD_CREATE_SUBMITTED_THEN_ORCHESTRATION_TIMEOUT_AND_LIVE_COUNT_ZERO"
+    }
+  },
+  "localGcloudLogs": {
+    "candidateDirectoryHash": "ccaaf9404cc9746f5308f0cb30e6259b568ef32d58c8a99628592ce88366fca1",
+    "matchingLogCount": 0,
+    "entries": []
+  },
+  "timeoutLayer": {
+    "hap045": "LOCAL_ORCHESTRATION_TIMEOUT_ON_SERVICE_ENABLE_NOT_CREATEKEY",
+    "hap046": "LOCAL_ORCHESTRATION_TIMEOUT",
+    "serviceRequestObservation": "REQUEST_NOT_OBSERVED_IN_ADMIN_ACTIVITY"
+  },
+  "cliSyntax": {
+    "installedHelpRead": true,
+    "helpReadError": null,
+    "flags": {
+      "--web": true,
+      "--integration-type": true,
+      "--domains": true,
+      "--display-name": true,
+      "--project": true
+    },
+    "previousCommandFlagsValid": true,
+    "independentReadAt": "2026-09-07T12:10:00.981Z"
+  },
+  "iam": {
+    "currentAccountOwner": true,
+    "permissionTest": [
+      "recaptchaenterprise.keys.create",
+      "recaptchaenterprise.keys.get",
+      "recaptchaenterprise.keys.list"
+    ],
+    "createPermissionPresent": true
+  },
+  "directRestCandidate": {
+    "sendAuthorized": false,
+    "method": "POST",
+    "url": "https://recaptchaenterprise.googleapis.com/v1/projects/actorlogy-pilot-kr-01/keys",
+    "body": {
+      "displayName": "Actorlogy Pilot Web App Check",
+      "webSettings": {
+        "allowedDomains": [
+          "actorlogy-pilot-kr-01.web.app",
+          "actorlogy-pilot-kr-01.firebaseapp.com"
+        ],
+        "allowAllDomains": false,
+        "allowAmpTraffic": false,
+        "integrationType": "SCORE"
+      }
+    },
+    "testingOptionsPresent": false,
+    "wafSettingsPresent": false,
+    "challengeSettingsPresent": false,
+    "schemaValid": true,
+    "explicitAllowAllDomainsFalsePreferred": true
+  },
+  "retrySafety": {
+    "ambiguousThenList": true,
+    "count1Exact": "RECONCILED_SUCCESS",
+    "count0": "BLOCK",
+    "countGreaterThan1": "BLOCK"
+  },
+  "criticalContradiction": false,
+  "rootCauseStatus": "PARTIALLY_RESOLVED",
+  "rootCauseFinding": "GCLOUD_PROCESS_WAS_TERMINATED_BY_LOCAL_60_SECOND_ORCHESTRATION_TIMEOUT_BEFORE_ANY_CREATEKEY_ADMIN_ACTIVITY_WAS_OBSERVED;_UNDERLYING_GCLOUD_HANG_CAUSE_UNRESOLVED",
+  "directRestRetryDesignSafe": true,
+  "eligibleForNewC1BRetryAuthorization": true,
+  "limitations": [
+    "DISABLED_APIS_PREVENT_LIVE_KEY_CONFIG_ENFORCEMENT_GET",
+    "UNBOUND_SERVICE_ACCOUNT_SIDE_EFFECT_UNVERIFIED",
+    "NO_RAW_LOCAL_GCLOUD_LOG_FOR_CREATE_ATTEMPT_IF_MATCHING_LOG_COUNT_ZERO"
+  ]
+}

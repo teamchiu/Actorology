@@ -833,3 +833,15 @@ The single HAP-046 correction attempt is complete and BLOCKED / ROLLED BACK.
 Both APIs were restored DISABLED and no Enterprise key exists. No further retry
 is authorized under HAP-046. App Check, enforcement, IAM, env, Runtime, Rules,
 dependencies, Hosted E2E, deployment and Production Pilot remain prohibited.
+<!-- ACTORLOGY_GATE_C1B_KEY_CREATE_ROOT_CAUSE_DIAGNOSTIC_OVERRIDE -->
+
+# ACTIVE PRODUCT OWNER OVERRIDE — GATE C1B ROOT-CAUSE DIAGNOSTIC
+
+Authoritative approval:
+
+`docs/actorlogy/HUMAN-APPROVAL-047_v1.0.0_Gate-C1B-Key-Create-Timeout-Root-Cause-Diagnostic.md`
+
+The read-only diagnosis is complete: root cause is PARTIALLY RESOLVED and a
+future direct-REST retry design is safe for separate authorization review. No
+API enablement, CreateKey, DeleteKey, App Check, IAM, env, Runtime, Rules,
+dependency, Hosted E2E, deployment or Production Pilot authority is active.

@@ -909,3 +909,10 @@ HAP-046 authorized one corrected attempt from commit
 `3831c20ca4e78c6ce72bc6badc774edbb264719f`. The two Service Usage enable LROs passed,
 but the single key create timed out and reconciliation returned zero keys. Both
 APIs were restored DISABLED. Do not retry without new Product Owner authority.
+## Gate C1B Key Create Root-Cause Diagnostic
+
+HAP-047 read-only diagnosis found zero CreateKey/DeleteKey Admin Activity events.
+HAP-046 was terminated by the local 60-second harness before any service-observed
+CreateKey; the deeper gcloud hang cause is unknown. Result: PARTIALLY RESOLVED.
+A direct REST retry design is safe for a new Product Owner authorization review,
+but no retry or cloud mutation is currently authorized.
