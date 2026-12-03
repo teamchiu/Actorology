@@ -1,13 +1,12 @@
 import registry from '../../shared/measurement-registry/master-registry.json';
 import definitions from '../../shared/questionnaire-definition/questionnaire-definition.v0.1.json';
 import { apiClient } from '../api/apiClient';
-import type { MorningCheckSubmission } from './checkinSubmission';
+import { MORNING_INTAKE_VERSION as MORNING_VERSION, type MorningCheckSubmission } from '../../shared/protocol/contracts';
+import { isOperationalDate, isProtocolRecord } from '../../shared/protocol/validation';
 import type { MorningDraft } from '../utils/encryptedMorningDraft';
 
-export const MORNING_VERSION = 'ASDC_MORNING_V1' as const;
-export type MorningResponse = { responseState: 'ANSWERED'; value: number | string } |
-  { responseState: 'MISSING'; missingCode: string };
-export type MorningAnswers = Record<string, MorningResponse>;
+export { MORNING_VERSION };
+export type { MorningAnswers, MorningResponse } from '../../shared/protocol/contracts';
 export const morningQuestions = registry.questions.filter(q => q.questionnaireVersion === 'ASDC-Q-0.1');
 export const morningDefinitions = definitions;
 
@@ -31,13 +30,8 @@ export function serializeMorningCheck(draft: MorningDraft): MorningCheckSubmissi
 export async function getMorningServerDate(): Promise<string | null> {
   try {
     const window = await apiClient('/api/me/window');
-    const date = window?.serverDate;
-    if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-        Number.isFinite(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date) {
-      return date;
-    }
+    return isProtocolRecord(window) && isOperationalDate(window.serverDate) ? window.serverDate : null;
   } catch {
     return null;
   }
-  return null;
 }

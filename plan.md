@@ -457,7 +457,8 @@ for (const ext of Object.keys(limits)) {
   - [x] 서버 작품 체크인 응답에 권위 `date`를 실어 `mapOperationalCheckin`이 이를 사용하게 한다. 날짜가 없는 구서버/기록은 불명으로 표시하고 `last_checkin` UTC 슬라이싱으로 대체하지 않는다. 구형 DTO의 timestamp는 감사·시각 표시용으로 유지한다.
   - [x] Auth/Settings 전체 구독을 필요한 selector로 교체하고 `TrendsPage`의 `lang` 변경이 원격 재조회를 일으키지 않게 한다. 체크인 입력의 로컬 렌더와 원격 상태를 독립 확인한다.
   - 구현 후 검증: 앱·Node·Functions `tsc --noEmit` 모두 통과. 전체 Vitest 587개 통과, 142개 건너뜀, 실패 0개. 테스트 파일 61개 통과, 16개 건너뜀.
-- [ ] **2. 공용 TS 계약과 서버 경계 확정.** `prebuild`에서 공용 TS 3개를 `_shared/`로 복사·검증하고, CI는 복사 전 diff를 확인한다. `rootDir` 범위와 `main: lib/index.js`를 유지하며, 저장소 상위 폴더 없이 `functions/` 독립 빌드 및 진입점 로딩을 검증한다. 내보내는 계약, rate-limit, scoped/legacy 슬롯, 저장 필드와 ACK를 유지하며 필요한 서버 책임만 추출한다.
+- [x] **2. 공용 TS 계약과 서버 경계 확정.** `prebuild`에서 공용 TS 3개를 `_shared/`로 복사·검증하고, CI는 복사 전 diff를 확인한다. `rootDir` 범위와 `main: lib/index.js`를 유지하며, 저장소 상위 폴더 없이 `functions/` 독립 빌드 및 진입점 로딩을 검증한다. 내보내는 계약, rate-limit, scoped/legacy 슬롯, 저장 필드와 ACK를 유지하며 필요한 서버 책임만 추출한다.
+  - 검증 결과: 공용 파일 바이트 일치 및 불일치·누락·추가 파일 거절, Functions 독립 빌드와 진입점 로딩, 타입 검사 3개, 단위·회귀 테스트 207개, 로컬 에뮬레이터 통합 테스트 53개 통과(Morning 6, 레거시 rollout 5, rolling 6, scoped identity/contention 14, Pilot create-once 22).
 - [ ] **3. 체크인 화면을 평탄한 feature로 교체.** 동일 `/me/checkin`에서 규칙·게이트웨이·훅/UI를 연결한다. `flushNow()` 대기 중 연타, 실패 후 잠금 해제, 온라인 저장 실패 후 제출 1회, 오프라인 저장 실패 시 큐 적재 0회, scope 변경·언마운트 후 350ms 타이머 정리를 확인한다.
 - [ ] **4. 기록·운영 조회 교체.** `/me/today`의 HTTP 1회·Firestore 최대 3 reads와 `/me/trends` 전용 28일 조회를 검증한다. 같은 키를 쓰는 두 구독자 중 한쪽 해제, 마지막 구독자 해제에 따른 실제 AbortSignal 전달, 기간 왕복 시 완료 캐시 재사용, 권한 변경과 신규 ACK 시 캐시 폐기를 검증한다. 구버전 endpoint는 호환 검증 전까지 유지한다.
 - [ ] **5. Quiet Luxury 및 PWA 수용 검증.** CSS 5개 통합, 모바일 접근성·KR/EN, 성능 예산 전체, 버전 스큐 및 로그아웃/권한 철회·잠금의 저장 수명을 검증한다. `npm run build` 후 배우 홈·체크인 각각의 `dist/assets/` 초기 JS·CSS gzip 실측값과 180KB·25KB 상한의 통과 여부를 숫자로 남긴다. 앱 셸·현재 초안을 보존하는 업데이트 절차와 중복 제출 보호도 복수 탭에서 점검한다.

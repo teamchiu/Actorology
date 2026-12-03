@@ -1,7 +1,8 @@
 import { selectDailyCheck } from './dailyCheckIdentity';
+import { SCOPED_DAILY_CHECK_CAPABILITY } from './protocol/_shared/contracts';
 
 export type DailyCheckStorageMode = 'LEGACY_COMPAT' | 'ROLLING_COMPAT' | 'SCOPED_DC2';
-export const SCOPED_DAILY_CHECK_CAPABILITY = 'daily_check_scoped_identity_v1';
+export { SCOPED_DAILY_CHECK_CAPABILITY } from './protocol/_shared/contracts';
 
 export type DailyCheckStorageDecision =
   | { kind: 'existing'; record: FirebaseFirestore.DocumentData }

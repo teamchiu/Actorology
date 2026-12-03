@@ -2,13 +2,9 @@ import { Router } from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import { FieldValue } from 'firebase-admin/firestore';
 import { db, localDateStr, currentWeekStartKst, isNonActorRole } from '../helpers';
-import { assertRateLimit, DAILY_CHECK_RATE_LIMIT, HEALTH_RECORD_RATE_LIMIT, GROWTH_RATE_LIMIT } from '../rateLimit';
+import { assertRateLimit, HEALTH_RECORD_RATE_LIMIT, GROWTH_RATE_LIMIT } from '../rateLimit';
 import {
-  normalizeDailyAnswers,
-  buildServerDailyMetrics,
-  applyPersonalHistory,
   summarizeHealthRecord,
-  LEGACY_DAILY_CHECK_CONTRACT,
   isWeeklyGrowthGoal,
   normalizeMissionCompletions,
   loadGrowthMissionHistory,
@@ -17,21 +13,10 @@ import {
 } from '../scienceEngine';
 import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
 import type { RequesterProfile, GrowthMissionCompletion, GrowthMissionId, WeeklyGrowthGoal } from '../types';
-import { REQUIRED_SERVICE_CONSENT_VERSION, validateRequiredServiceConsent } from '../serviceConsent';
-import { buildPrivacySafeWriteAuditEvent, emitPrivacySafeWriteAudit } from '../writePath/auditEvent';
-import { classifyCanonicalReconciliation } from '../writePath/reconciliation';
-import { buildVerifiedCanonicalAuthority } from '../writePath/serverAuthorityGate';
-import { coordinateEmulatorCanonicalWrite } from '../writePath/canonicalWriteCoordinator';
-import { evaluatePreproductionHardeningGate } from '../writePath/preproductionHardeningGate';
-import { getCanonicalWriteFeatureGates } from '../writePath/featureGates';
-import type { AppCheckOutcome } from '../writePath/types';
-import { CanonicalWriteError } from '../writePath/types';
 import { dailyCheckId } from '../dailyCheckIdentity';
-import { dailyCheckStorageMode, decideDailyCheckStorage, hasScopedDailyCheckCapability } from '../dailyCheckStorageMode';
-import { MORNING_INTAKE_VERSION, normalizeMorningAnswers } from '../morningIntake';
-import { dailyCheckRateLimitMode } from '../dailyCheckRateLimitMode';
-import { reconcileDailyCheckContention } from '../dailyCheckContention';
-import { assertExactDailyCheckAuthority, createScopedDailyCheckOnce, pilotScopedCreateOnceEligible } from '../dailyCheckCreateOnce';
+import { decideDailyCheckStorage } from '../dailyCheckStorageMode';
+
+import { submitDailyCheck } from '../protocol/dailyCheckService';
 
 export const meRouter = Router();
 
@@ -67,239 +52,20 @@ meRouter.post('/me/checkin', (_req: Request, res: Response) => {
 // POST /me/daily-check
 meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const requesterProfile = res.locals.requesterProfile as RequesterProfile | null;
-    if (!requesterProfile || requesterProfile.role !== 'actor' || requesterProfile.status !== 'approved') {
-      const err = new Error('FORBIDDEN');
-      (err as Error & { status?: number }).status = 403;
-      next(err);
-      return;
-    }
-
-    const actorId = res.locals.uid;
-    const requestedProductionId = typeof req.body.productionId === 'string'
-      ? req.body.productionId.trim()
-      : '';
-    if (!requestedProductionId || !requesterProfile.productionIds.includes(requestedProductionId)) {
-      const err = new Error('FORBIDDEN');
-      (err as Error & { status?: number }).status = 403;
-      next(err);
-      return;
-    }
-    const productionId = requestedProductionId;
-
-    const consentSnap = await db().doc(
-      `users/${actorId}/consents/${REQUIRED_SERVICE_CONSENT_VERSION}`,
-    ).get();
-    const consentError = validateRequiredServiceConsent(consentSnap.exists ? consentSnap.data() : null);
-    if (consentError) {
-      const err = new Error(consentError);
-      (err as Error & { status?: number }).status = 403;
-      next(err);
-      return;
-    }
-
-    const morning = req.body.questionnaireVersion === MORNING_INTAKE_VERSION;
-    if (req.body.questionnaireVersion !== undefined && !morning) {
-      const error = new Error('INVALID_DAILY_CHECK_QUESTIONNAIRE_VERSION');
-      (error as Error & { status: number }).status = 422;
-      throw error;
-    }
-    // Reject malformed Morning input even on an existing-record retry, before
-    // any authoritative write or Canonical candidate invocation.
-    const morningAnswers = morning ? normalizeMorningAnswers(req.body.answers) : null;
-    const date = localDateStr();
-    const storageMode = dailyCheckStorageMode();
-    const createOnceEligible = pilotScopedCreateOnceEligible(storageMode);
-    const scopedCapable = hasScopedDailyCheckCapability(req.body?.clientCapability);
-    const checkinRef = db().doc(`checkins/${dailyCheckId(actorId, productionId, date)}`);
-    const legacyRef = db().doc(`checkins/${actorId}_${date}`);
-    const assertExistingCheckinValid = (existing: FirebaseFirestore.DocumentData) => {
-      if (!existing?.metrics) {
-        throw new Error('DAILY_CHECK_EXISTING_RECORD_INVALID');
-      }
-    };
-    const respondWithExistingCheckin = (existing: FirebaseFirestore.DocumentData) => {
-      assertExistingCheckinValid(existing);
-      res.json({
-        success: true,
-        existing: true,
-        userId: actorId,
-        date: existing.date || date,
-        productionId: existing.productionId || productionId,
-        metrics: existing.metrics,
-        questionnaireVersion: existing.questionnaireVersion ?? null,
-      });
-    };
-    const runCanonicalAfterLegacySuccess = async () => {
-      try {
-        const canonicalAuthority = buildVerifiedCanonicalAuthority({
-          authenticatedUid: actorId,
-          requestedProjectId: productionId,
-          requesterProfile,
-          serviceConsentVerified: true,
-          serviceConsentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
-        });
-        const gates = getCanonicalWriteFeatureGates();
-        const rawCanonicalSubmission = req.body.canonicalSubmission;
-        if (gates.canonicalWriteEnabled && rawCanonicalSubmission !== undefined) {
-          const rawContractVersion = typeof rawCanonicalSubmission === 'object' && rawCanonicalSubmission !== null &&
-            'contractVersion' in rawCanonicalSubmission
-            ? (rawCanonicalSubmission as { contractVersion?: unknown }).contractVersion
-            : undefined;
-          const hardening = evaluatePreproductionHardeningGate({
-            appCheckOutcome: (res.locals.appCheckOutcome as AppCheckOutcome | undefined) ?? 'CONFIG_MISSING',
-            authorityVerified: canonicalAuthority.authenticationVerified &&
-              canonicalAuthority.actorRoleVerified &&
-              canonicalAuthority.approvalStatusVerified &&
-              canonicalAuthority.projectMembershipVerified &&
-              canonicalAuthority.serviceConsentVerified,
-            versionMatches: rawContractVersion === 'ACRDC-0.1-DRAFT',
-          });
-          if (!hardening.canonicalCandidateEligible) {
-            emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
-              resultCode: 'HARDENING_GATE_BLOCKED',
-              failureCode: hardening.failureCode,
-              appCheckOutcome: hardening.appCheckOutcome,
-              environmentGuardOutcome: hardening.environmentGuardOutcome,
-              projectGuardOutcome: hardening.projectGuardOutcome,
-              featureGateOutcome: hardening.featureGateOutcome,
-            }));
-            if (hardening.failureCode !== 'VERSION_MISMATCH') return true;
-          } else {
-            emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
-              resultCode: 'HARDENING_GATE_ALLOWED',
-              appCheckOutcome: hardening.appCheckOutcome,
-              environmentGuardOutcome: hardening.environmentGuardOutcome,
-              projectGuardOutcome: hardening.projectGuardOutcome,
-              featureGateOutcome: hardening.featureGateOutcome,
-            }));
-          }
-        }
-        await coordinateEmulatorCanonicalWrite({
-          firestore: db(),
-          rawSubmission: rawCanonicalSubmission,
-          authority: canonicalAuthority,
-        });
-        return true;
-      } catch (error) {
-        if (error instanceof CanonicalWriteError && error.status < 500) {
-          res.status(error.status).json({
-            error_code: error.code,
-            message: error.code,
-            request_id: res.locals.requestId || 'unknown',
-          });
-          return false;
-        }
-
-        const reconciliation = classifyCanonicalReconciliation({
-          legacyCommitted: true,
-          candidateCommitted: false,
-        });
-        emitPrivacySafeWriteAudit(buildPrivacySafeWriteAuditEvent({
-          resultCode: reconciliation.operatorReviewRequired
-            ? `${reconciliation.state}_OPERATOR_REVIEW_REQUIRED`
-            : reconciliation.state,
-          failureCode: error instanceof CanonicalWriteError
-            ? error.code
-            : 'CANONICAL_INTERNAL_FAILURE',
-          idempotencyOutcome: 'FAILED_AFTER_LEGACY_SUCCESS',
-        }));
-        return true;
-      }
-    };
-
-    const [scopedBeforeRateLimit, legacyBeforeRateLimit] = await Promise.all([
-      checkinRef.get(), legacyRef.get(),
-    ]);
-    const beforeRateLimit = decideDailyCheckStorage(storageMode, scopedCapable,
-      scopedBeforeRateLimit.data(), legacyBeforeRateLimit.data(), actorId, productionId, date);
-    if (beforeRateLimit.kind === 'reject') throw new Error(beforeRateLimit.code);
-    if (beforeRateLimit.kind === 'existing') {
-      const existing = beforeRateLimit.record;
-      assertExistingCheckinValid(existing);
-      if (createOnceEligible) assertExactDailyCheckAuthority(existing, actorId, productionId, date);
-      if (!await runCanonicalAfterLegacySuccess()) return;
-      respondWithExistingCheckin(existing);
-      return;
-    }
-
-    if (dailyCheckRateLimitMode() === 'LEGACY_TRANSACTIONAL') {
-      await assertRateLimit('daily_check_actor', actorId, DAILY_CHECK_RATE_LIMIT);
-    }
-
-    const answers = morningAnswers ?? normalizeDailyAnswers(req.body.answers || {});
-    const legacyMetrics = async () => {
-    const [historySnap, healthSnap] = await Promise.all([
-      db().collection('checkins')
-        .where('userId', '==', actorId)
-        .where('productionId', '==', productionId)
-        .orderBy('date', 'desc')
-        .limit(28)
-        .get(),
-      db().doc(`actor_health_records/${actorId}`).get(),
-    ]);
-    const healthSummary = summarizeHealthRecord(healthSnap.exists ? healthSnap.data() : null);
-    const metrics = applyPersonalHistory(
-      buildServerDailyMetrics(normalizeDailyAnswers(req.body.answers || {}), date),
-      historySnap.docs.map((doc) => doc.data()).filter((item) =>
-        item.date !== date && item.questionnaireVersion !== MORNING_INTAKE_VERSION),
-      healthSummary,
-    );
-    return metrics;
-    };
-    const metrics = morning ? { date, questionnaireVersion: MORNING_INTAKE_VERSION } : await legacyMetrics();
-    const readAuthority = async (): Promise<[FirebaseFirestore.DocumentData | undefined, FirebaseFirestore.DocumentData | undefined]> => {
-      const [scoped, legacy] = await Promise.all([checkinRef.get(), legacyRef.get()]);
-      return [scoped.data(), legacy.data()];
-    };
-    const transactionResult = createOnceEligible
-      ? await createScopedDailyCheckOnce(() => checkinRef.create({
-        userId: actorId, date, answers, metrics, productionId,
-        ...(morning ? { questionnaireVersion: MORNING_INTAKE_VERSION, registryVersion: 'AMR-1.0-DRAFT' } : LEGACY_DAILY_CHECK_CONTRACT),
-        createdAt: FieldValue.serverTimestamp(), computedBy: 'server', updatedAt: FieldValue.serverTimestamp(),
-      }), readAuthority, scopedCapable, actorId, productionId, date)
-      : await reconcileDailyCheckContention(() => db().runTransaction(async (tx) => {
-      const [scoped, legacy] = await Promise.all([tx.get(checkinRef), tx.get(legacyRef)]);
-      const decision = decideDailyCheckStorage(storageMode, scopedCapable,
-        scoped.data(), legacy.data(), actorId, productionId, date);
-      if (decision.kind === 'reject') throw new Error(decision.code);
-      if (decision.kind === 'existing') return { existing: decision.record };
-      tx.create(decision.target === 'scoped' ? checkinRef : legacyRef, {
-        userId: actorId,
-        date,
-        answers,
-        metrics,
-        productionId,
-        ...(morning ? { questionnaireVersion: MORNING_INTAKE_VERSION, registryVersion: 'AMR-1.0-DRAFT' } : LEGACY_DAILY_CHECK_CONTRACT),
-        createdAt: FieldValue.serverTimestamp(),
-        computedBy: 'server',
-        updatedAt: FieldValue.serverTimestamp(),
-      });
-      return {} as { existing?: FirebaseFirestore.DocumentData };
-    }), readAuthority, storageMode, scopedCapable, actorId, productionId, date);
-
-    if ('existing' in transactionResult) {
-      assertExistingCheckinValid(transactionResult.existing || {});
-    }
-
-    if (!await runCanonicalAfterLegacySuccess()) return;
-
-    if ('existing' in transactionResult) {
-      respondWithExistingCheckin(transactionResult.existing || {});
-      return;
-    }
-
-    res.json({
-      success: true,
-      existing: false,
-      userId: actorId,
-      date,
-      productionId,
-      metrics,
-      questionnaireVersion: morning ? MORNING_INTAKE_VERSION : null,
+    const result = await submitDailyCheck({
+      actorId: res.locals.uid,
+      requesterProfile: res.locals.requesterProfile,
+      body: req.body,
+      appCheckOutcome: res.locals.appCheckOutcome ?? 'CONFIG_MISSING',
+      requestId: res.locals.requestId || 'unknown',
     });
-  } catch (e: unknown) {
-    next(e instanceof Error ? e : new Error('DAILY_CHECK_FAILED'));
+    if ('status' in result) {
+      res.status(result.status).json(result.body);
+    } else {
+      res.json(result.body);
+    }
+  } catch (error) {
+    next(error instanceof Error ? error : new Error('DAILY_CHECK_FAILED'));
   }
 });
 
