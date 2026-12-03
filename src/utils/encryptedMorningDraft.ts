@@ -41,11 +41,12 @@ export async function hasMorningCiphertextForActor(actorId: string): Promise<boo
     await completed; return count > 0;
   } finally { db.close(); }
 }
-export async function saveMorningDraft(draft: MorningDraft): Promise<void> {
+export async function saveMorningDraft(draft: MorningDraft, isCurrent = () => true): Promise<void> {
   const snapshot = structuredClone(draft);
   const epoch = epochs.get(draft.actorId) ?? 0;
   return serial(id(draft.actorId, draft.productionId), async () => {
-    if ((epochs.get(draft.actorId) ?? 0) !== epoch) throw new Error('DRAFT_SCOPE_CHANGED');
+    const canWrite = () => isCurrent() && (epochs.get(draft.actorId) ?? 0) === epoch;
+    if (!canWrite()) throw new Error('DRAFT_SCOPE_CHANGED');
     const db = await open();
     try {
       const read = db.transaction('drafts', 'readonly'); const readDone = done(read);
@@ -57,7 +58,7 @@ export async function saveMorningDraft(draft: MorningDraft): Promise<void> {
       // Never silently replace unreadable ciphertext with a new partial draft.
       if (prior) await decryptActorPayload(draft.actorId, prior);
       const sealed = await encryptActorPayload(draft.actorId, snapshot, count > 0);
-      if ((epochs.get(draft.actorId) ?? 0) !== epoch) throw new Error('DRAFT_SCOPE_CHANGED');
+      if (!canWrite()) throw new Error('DRAFT_SCOPE_CHANGED');
       const tx = db.transaction('drafts', 'readwrite'); const complete = done(tx);
       tx.objectStore('drafts').put({ id: id(draft.actorId, draft.productionId), actorId: draft.actorId,
         productionId: draft.productionId, revision: draft.revision, ...sealed } satisfies StoredDraft);

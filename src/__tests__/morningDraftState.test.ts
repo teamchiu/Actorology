@@ -1,6 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { useAuthStore } from '../stores/useAuthStore';
 import { useMorningDraftStore } from '../stores/useMorningDraftStore';
+import { createDraftPersistence } from '../features/checkin/draftPersistence';
 import { saveMorningDraft, loadMorningDraft, clearMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 vi.mock('../utils/encryptedMorningDraft', () => ({ saveMorningDraft: vi.fn().mockResolvedValue(undefined),
   loadMorningDraft: vi.fn().mockResolvedValue(null), clearMorningDraft: vi.fn().mockResolvedValue(true),
@@ -14,10 +15,10 @@ beforeEach(() => {
   useAuthStore.setState({ user: { uid: 'synthetic-A' } as never, isLocked: false });
   useMorningDraftStore.setState({ draft: null, storageFailed: false, loading: false, restored: false });
 });
-it('persists meaningful edits while retaining memory', async () => {
-  const value = draft(); useMorningDraftStore.getState().edit(value);
+it('reflects a saved draft without starting a duplicate storage write', () => {
+  const value = draft(); useMorningDraftStore.getState().remember(value);
   expect(useMorningDraftStore.getState().draft).toEqual(value);
-  expect(saveMorningDraft).toHaveBeenCalledWith(value);
+  expect(saveMorningDraft).not.toHaveBeenCalled();
 });
 it('restores the exact actor/production and keeps local date as UX metadata', async () => {
   const value = draft(); vi.mocked(loadMorningDraft).mockResolvedValueOnce(value);
@@ -26,7 +27,7 @@ it('restores the exact actor/production and keeps local date as UX metadata', as
   expect(value).not.toHaveProperty('serverDate');
 });
 it('never edits another actor draft', () => {
-  useMorningDraftStore.getState().edit({ ...draft(), actorId: 'synthetic-B' });
+  useMorningDraftStore.getState().remember({ ...draft(), actorId: 'synthetic-B' });
   expect(saveMorningDraft).not.toHaveBeenCalled(); expect(useMorningDraftStore.getState().draft).toBeNull();
 });
 it('discards stale hydration after a production switch', async () => {
@@ -42,11 +43,27 @@ it('decryption/storage failure is non-destructive and explicit', async () => {
   expect(useMorningDraftStore.getState().storageFailed).toBe(true); expect(clearMorningDraft).not.toHaveBeenCalled();
 });
 it('flush or save is not an acknowledgement', async () => {
-  useMorningDraftStore.getState().edit(draft()); await useMorningDraftStore.getState().flush();
-  expect(clearMorningDraft).not.toHaveBeenCalled(); expect(useMorningDraftStore.getState().draft).not.toBeNull();
+  const value = draft();
+  const store = useMorningDraftStore.getState();
+  const persistence = createDraftPersistence(() => true, vi.fn(), { async save(snapshot, isCurrent) {
+    await saveMorningDraft(snapshot, isCurrent);
+    store.remember(snapshot);
+  } });
+  const unbind = store.bindFlush(persistence.flushNow);
+  try {
+    persistence.schedule(value);
+    await store.flush();
+    await store.flush();
+    expect(saveMorningDraft).toHaveBeenCalledExactlyOnceWith(value, expect.any(Function));
+    expect(clearMorningDraft).not.toHaveBeenCalled();
+    expect(useMorningDraftStore.getState().draft).toEqual(value);
+  } finally {
+    unbind();
+    persistence.dispose();
+  }
 });
 it('clears matching revision only after explicit verified-success acknowledgement', async () => {
-  const value = draft(); useMorningDraftStore.getState().edit(value);
+  const value = draft(); useMorningDraftStore.getState().remember(value);
   await useMorningDraftStore.getState().acknowledge(value.actorId, value.productionId, value.revision);
   expect(clearMorningDraft).toHaveBeenCalledWith(value.actorId, value.productionId, value.revision);
   expect(useMorningDraftStore.getState().draft).toBeNull();

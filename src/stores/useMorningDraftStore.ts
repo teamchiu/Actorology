@@ -1,12 +1,14 @@
 import { create } from 'zustand';
-import { loadMorningDraft, saveMorningDraft, clearMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
+import { loadMorningDraft, clearMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 import { useAuthStore } from './useAuthStore';
 
 let hydration = 0;
+let activeFlush: (() => Promise<void>) | undefined;
 interface MorningDraftState {
   draft: MorningDraft | null; storageFailed: boolean; loading: boolean; restored: boolean;
   hydrate: (actorId: string, productionId: string) => Promise<void>;
-  edit: (draft: MorningDraft) => void;
+  remember: (draft: MorningDraft) => void;
+  bindFlush: (flush: () => Promise<void>) => () => void;
   flush: () => Promise<void>;
   acknowledge: (actorId: string, productionId: string, revision: string) => Promise<void>;
 }
@@ -25,17 +27,15 @@ export const useMorningDraftStore = create<MorningDraftState>((set, get) => ({
       if (request === hydration && useAuthStore.getState().user?.uid === actorId) set({ loading: false, storageFailed: true });
     }
   },
-  edit: (draft) => {
+  remember: (draft) => {
     if (useAuthStore.getState().user?.uid !== draft.actorId || useAuthStore.getState().isLocked) return;
-    set({ draft });
-    void saveMorningDraft(draft).then(() => {
-      if (get().draft?.revision === draft.revision) set({ storageFailed: false });
-    }).catch(() => { if (get().draft?.actorId === draft.actorId) set({ storageFailed: true }); });
+    set({ draft, storageFailed: false });
   },
-  flush: async () => {
-    const draft = get().draft;
-    if (draft) await saveMorningDraft(draft);
+  bindFlush: (flush) => {
+    activeFlush = flush;
+    return () => { if (activeFlush === flush) activeFlush = undefined; };
   },
+  flush: async () => { await activeFlush?.(); },
   acknowledge: async (actorId, productionId, revision) => {
     const cleared = await clearMorningDraft(actorId, productionId, revision);
     if (cleared && get().draft?.actorId === actorId && get().draft?.productionId === productionId &&

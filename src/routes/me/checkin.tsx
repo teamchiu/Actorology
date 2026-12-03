@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import MorningCheckPage from '../../components/actor/MorningCheckPage';
-export default MorningCheckPage;
+import CheckinWizard from '../../features/checkin/CheckinWizard';
+export default CheckinWizard;
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Activity, Battery, Brain, ChevronLeft, MapPin, Video, Zap } from 'lucide-react';
