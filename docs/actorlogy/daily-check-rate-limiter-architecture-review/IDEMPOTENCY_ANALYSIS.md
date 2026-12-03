@@ -1,0 +1,9 @@
+# Limiter versus Daily Check idempotency
+
+Current route checks exact scoped/legacy authority before limiter. A retry after a successful authority commit returns existing without another limiter charge. If a concurrent request misses that early read, it can consume a limiter admission and only later find existing in the authority transaction. There is no refund. If limiter commits but authority fails or response disappears before authority commit, a retry can consume another admission.
+
+The ordinary client `submitDailyCheck` body contains date, productionId, answers and scoped capability; it does **not** contain a stable limiter request key or Canonical submission. Express `res.locals.requestId` is server-generated per HTTP invocation, hence not stable across retries. Optional Canonical `idempotencyKey` belongs to a separate gated contract and cannot be assumed present or safely reused by the ordinary route. Neither productionId alone nor actor/date alone identifies a distinct new-submission attempt; the latter would let two productions share a permit.
+
+If future design adds admission idempotency, it must bind a stable logical request key to authenticated actor, verified production, server-authoritative date, and an immutable request identity without storing health payload. A raw client key cannot authorize bypass: malicious reuse on distinct requests or across actors must fail. Lost-response reconciliation must check whether (1) only permit committed, (2) authority committed, (3) Canonical candidate committed. Reservation reuse must be atomic and bounded to the same logical request. A hash of health answers is not an acceptable unreviewed limiter field.
+
+No such stable ordinary-request contract exists today. Whether to retain V1 double-charge or authorize a new idempotent admission contract is an open Product Owner decision. RL-INV-09 cannot be certified until this is resolved.

@@ -177,9 +177,9 @@ function SummaryTile({ label, value, tone }: { label: string; value: string | nu
 export default function StaffActorHealthProfile() {
   const { actorId = '' } = useParams();
   const navigate = useNavigate();
-  const { profile } = useAuthStore();
+  const productionIds = useAuthStore((state) => state.profile?.productionIds);
   const decodedActorId = decodeURIComponent(actorId);
-  const [record, setRecord] = useState<HealthPayload>(() => emptyPayload(profile?.productionIds ?? []));
+  const [record, setRecord] = useState<HealthPayload>(() => emptyPayload(productionIds ?? []));
   const [summary, setSummary] = useState<ActorHealthSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -201,7 +201,7 @@ export default function StaffActorHealthProfile() {
         if (cancelled) return;
         const nextRecord = response.record ?? {};
         setRecord({
-          productionIds: nextRecord.productionIds ?? profile?.productionIds ?? [],
+          productionIds: nextRecord.productionIds ?? productionIds ?? [],
           injuryHistory: nextRecord.injuryHistory ?? [],
           carePlans: nextRecord.carePlans ?? [],
           treatmentLog: nextRecord.treatmentLog ?? [],
@@ -217,7 +217,7 @@ export default function StaffActorHealthProfile() {
     }
     loadHealthRecord();
     return () => { cancelled = true; };
-  }, [decodedActorId, profile?.productionIds]);
+  }, [decodedActorId, productionIds]);
 
   const save = async () => {
     setSaving(true);

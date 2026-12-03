@@ -11,8 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run --globals --exclude functions/lib/**",
-    "test:watch": "vitest --globals --exclude functions/lib/**",
+    "test": "vitest run --globals --exclude functions/lib/** --exclude .agents/**",
+    "test:watch": "vitest --globals --exclude functions/lib/** --exclude .agents/**",
     "qa:predeploy": "npm run test -- --run && npm run lint && npm run build && npm --prefix functions run build",
     "emulators": "cross-env FUNCTIONS_DISCOVERY_TIMEOUT=30 firebase emulators:start --only auth,firestore,functions",
     "seed:demo": "node scripts/seed-demo.mjs --emulator",
@@ -79,6 +79,9 @@
     "pilot-readiness:manifest": "node scripts/pilot-readiness-implementation-manifest.mjs"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@stylexjs/stylex": "^0.19.2",
     "firebase": "^12.11.0",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.8.0",
@@ -90,6 +93,7 @@
     "zustand": "^5.0.12"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.17",
     "@eslint/js": "^9.39.4",
     "@firebase/rules-unit-testing": "^5.0.1",
     "@playwright/test": "^1.61.1",

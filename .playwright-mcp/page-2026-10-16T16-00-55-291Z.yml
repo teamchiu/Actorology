@@ -1,0 +1,26 @@
+- main [ref=e14]:
+  - generic [ref=e16]:
+    - strong [ref=e17] [cursor=pointer]: ACTOROLOGY
+    - generic [ref=e18]: TEAM CHIU
+  - generic [ref=e19]:
+    - generic [aria-hidden] [ref=e20]:
+      - generic [ref=e25]:
+        - text: 88%
+        - generic [ref=e26]: SCENE READY
+        - generic [ref=e27]: BIOMETRIC PRIME
+      - generic [ref=e28]:
+        - generic [ref=e31]:
+          - generic [ref=e32]: 신경근 가동성 양호
+          - generic [ref=e33]: 경추 · 요추 가동성 안정 상태
+        - generic [ref=e34]: 30초 체크인
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: 촬영 전 컨디션 체크
+        - heading "오늘의 컨디션을 조용히 기록합니다" [level=1] [ref=e38]
+        - paragraph [ref=e39]:
+          - text: 30초 체크인으로 배우 본인의 상태를 정리하고,
+          - generic [ref=e40]: 승인된 TEAM CHIU 운영진만 필요한 현장 신호를 확인합니다.
+      - generic [ref=e41]:
+        - generic [ref=e42]: 배우의 기록은 본인과 승인된 TEAM CHIU 운영 화면에서만 사용됩니다.
+        - button "본인 확인" [active] [ref=e47] [cursor=pointer]
+        - generic [ref=e51]: 개인 기록 보호 · 승인된 현장만 접근

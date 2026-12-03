@@ -15,12 +15,23 @@ export interface DecryptedQueueItem {
   date: string;
   enqueuedAt: number;
   payload: Record<string, unknown>;
+  revision?: string;
 }
 
 const DB_NAME = 'actorology-secure-queue';
 const DB_VERSION = 1;
 const QUEUE_STORE = 'queue';
 const KEY_STORE = 'keys';
+
+export class EncryptedQueueStorageError extends Error {
+  readonly code: 'KEY_UNAVAILABLE' | 'DECRYPTION_FAILED';
+
+  constructor(code: 'KEY_UNAVAILABLE' | 'DECRYPTION_FAILED') {
+    super(code);
+    this.code = code;
+    this.name = 'EncryptedQueueStorageError';
+  }
+}
 
 function requestResult<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -60,21 +71,39 @@ function openDatabase(): Promise<IDBDatabase> {
 }
 
 async function getOrCreateKey(database: IDBDatabase, userId: string): Promise<CryptoKey> {
-  const readTransaction = database.transaction(KEY_STORE, 'readonly');
-  const existing = await requestResult<{ userId: string; key: CryptoKey } | undefined>(
-    readTransaction.objectStore(KEY_STORE).get(userId),
-  );
-  await transactionDone(readTransaction);
+  const readTransaction = database.transaction([KEY_STORE, QUEUE_STORE], 'readonly');
+  const readDone = transactionDone(readTransaction);
+  const [existing, draftCount] = await Promise.all([
+    requestResult<{ userId: string; key: CryptoKey } | undefined>(readTransaction.objectStore(KEY_STORE).get(userId)),
+    requestResult<number>(readTransaction.objectStore(QUEUE_STORE).index('userId').count(userId)),
+  ]);
+  await readDone;
   if (existing?.key) return existing.key;
+  if (draftCount) throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
 
   const key = await crypto.subtle.generateKey(
     { name: 'AES-GCM', length: 256 },
     false,
     ['encrypt', 'decrypt'],
   );
-  const writeTransaction = database.transaction(KEY_STORE, 'readwrite');
-  writeTransaction.objectStore(KEY_STORE).put({ userId, key });
-  await transactionDone(writeTransaction);
+  // Generate outside the live transaction. IndexedDB serializes overlapping
+  // readwrite scopes across connections/tabs; re-read the winner before add.
+  const writeTransaction = database.transaction([KEY_STORE, QUEUE_STORE], 'readwrite');
+  const writeDone = transactionDone(writeTransaction);
+  const [winner, currentDraftCount] = await Promise.all([
+    requestResult<{ userId: string; key: CryptoKey } | undefined>(writeTransaction.objectStore(KEY_STORE).get(userId)),
+    requestResult<number>(writeTransaction.objectStore(QUEUE_STORE).index('userId').count(userId)),
+  ]);
+  if (winner?.key) {
+    await writeDone;
+    return winner.key;
+  }
+  if (currentDraftCount || winner) {
+    await writeDone;
+    throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
+  }
+  writeTransaction.objectStore(KEY_STORE).add({ userId, key });
+  await writeDone;
   return key;
 }
 
@@ -82,9 +111,7 @@ export async function persistEncryptedQueueItem(item: Omit<DecryptedQueueItem, '
   const database = await openDatabase();
   try {
     const key = await getOrCreateKey(database, item.userId);
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const plaintext = new TextEncoder().encode(JSON.stringify(item.payload));
-    const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext);
+    const { iv, ciphertext } = await encryptPayload(key, item.payload);
     const id = `${item.userId}:${item.productionId}:${item.date}`;
     const transaction = database.transaction(QUEUE_STORE, 'readwrite');
     transaction.objectStore(QUEUE_STORE).put({
@@ -93,7 +120,7 @@ export async function persistEncryptedQueueItem(item: Omit<DecryptedQueueItem, '
       productionId: item.productionId,
       date: item.date,
       enqueuedAt: item.enqueuedAt,
-      iv: iv.buffer,
+      iv,
       ciphertext,
     } satisfies StoredQueueItem);
     await transactionDone(transaction);
@@ -102,7 +129,52 @@ export async function persistEncryptedQueueItem(item: Omit<DecryptedQueueItem, '
   }
 }
 
-export async function loadEncryptedQueue(userId: string): Promise<DecryptedQueueItem[]> {
+export interface ActorCiphertext { iv: ArrayBuffer; ciphertext: ArrayBuffer }
+
+async function encryptPayload(key: CryptoKey, payload: unknown): Promise<ActorCiphertext> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const plaintext = new TextEncoder().encode(JSON.stringify(payload));
+  const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext);
+  return { iv: iv.buffer, ciphertext };
+}
+
+// Partial drafts share the proven non-extractable actor key, not queue records.
+// If ciphertext already exists, loss of its key must never trigger rotation.
+export async function encryptActorPayload(userId: string, payload: unknown, requireExistingKey: boolean): Promise<ActorCiphertext> {
+  const database = await openDatabase();
+  try {
+    let key: CryptoKey;
+    if (requireExistingKey) {
+      const tx = database.transaction(KEY_STORE, 'readonly');
+      const done = transactionDone(tx);
+      const stored = await requestResult<{ key: CryptoKey } | undefined>(tx.objectStore(KEY_STORE).get(userId));
+      await done;
+      if (!stored?.key) throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
+      key = stored.key;
+    } else key = await getOrCreateKey(database, userId);
+    return await encryptPayload(key, payload);
+  } finally { database.close(); }
+}
+
+export async function decryptActorPayload(userId: string, sealed: ActorCiphertext): Promise<unknown> {
+  const database = await openDatabase();
+  try {
+    const tx = database.transaction(KEY_STORE, 'readonly');
+    const done = transactionDone(tx);
+    const stored = await requestResult<{ key: CryptoKey } | undefined>(tx.objectStore(KEY_STORE).get(userId));
+    await done;
+    if (!stored?.key) throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
+    try {
+      const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(sealed.iv) }, stored.key, sealed.ciphertext);
+      return JSON.parse(new TextDecoder().decode(plaintext));
+    } catch { throw new EncryptedQueueStorageError('DECRYPTION_FAILED'); }
+  } finally { database.close(); }
+}
+
+export async function inspectEncryptedQueue(userId: string): Promise<{
+  items: DecryptedQueueItem[];
+  failures: Array<{ id: string; code: 'DECRYPTION_FAILED' }>;
+}> {
   const database = await openDatabase();
   try {
     const key = await getOrCreateKey(database, userId);
@@ -113,6 +185,7 @@ export async function loadEncryptedQueue(userId: string): Promise<DecryptedQueue
     await transactionDone(transaction);
 
     const items: DecryptedQueueItem[] = [];
+    const failures: Array<{ id: string; code: 'DECRYPTION_FAILED' }> = [];
     for (const item of stored) {
       try {
         const plaintext = await crypto.subtle.decrypt(
@@ -126,24 +199,43 @@ export async function loadEncryptedQueue(userId: string): Promise<DecryptedQueue
           productionId: item.productionId,
           date: item.date,
           enqueuedAt: item.enqueuedAt,
+          revision: Array.from(new Uint8Array(item.iv)).join(','),
           payload: JSON.parse(new TextDecoder().decode(plaintext)) as Record<string, unknown>,
         });
       } catch {
-        await deleteEncryptedQueueItem(item.id);
+        // Never destroy ciphertext merely because its key/data is unavailable.
+        failures.push({ id: item.id, code: 'DECRYPTION_FAILED' });
       }
     }
-    return items.sort((a, b) => a.enqueuedAt - b.enqueuedAt);
+    return { items: items.sort((a, b) => a.enqueuedAt - b.enqueuedAt), failures };
   } finally {
     database.close();
   }
 }
 
-export async function deleteEncryptedQueueItem(id: string): Promise<void> {
+export async function loadEncryptedQueue(userId: string): Promise<DecryptedQueueItem[]> {
+  const result = await inspectEncryptedQueue(userId);
+  // Existing queue callers fail closed: failed ciphertext is not an empty or
+  // successfully acknowledged queue. Inspection can still read healthy drafts.
+  if (result.failures.length) throw new EncryptedQueueStorageError('DECRYPTION_FAILED');
+  return result.items;
+}
+
+export async function deleteEncryptedQueueItem(id: string, expectedRevision?: string): Promise<boolean> {
   const database = await openDatabase();
   try {
     const transaction = database.transaction(QUEUE_STORE, 'readwrite');
+    const done = transactionDone(transaction);
+    if (expectedRevision !== undefined) {
+      const current = await requestResult<StoredQueueItem | undefined>(transaction.objectStore(QUEUE_STORE).get(id));
+      if (!current || Array.from(new Uint8Array(current.iv)).join(',') !== expectedRevision) {
+        await done;
+        return false;
+      }
+    }
     transaction.objectStore(QUEUE_STORE).delete(id);
-    await transactionDone(transaction);
+    await done;
+    return true;
   } finally {
     database.close();
   }

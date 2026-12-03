@@ -1,0 +1,5 @@
+# Root-cause and closure status
+
+Outcome B: `ROOT CAUSE UNRESOLVED BUT FAILURE REPRODUCED WITH NEW COMPLETE EVIDENCE` for request outcomes and immediate Firestore postcondition. A fresh emulator without accumulated audit workload failed; a later separately traced fresh emulator passed. Failed-session logs confirm Functions emulator ~30-second function timeouts/socket hang-ups and one application-logged sterile 500, but do not expose its internal exception. The trace run passed and cannot identify that failed 500's stack. Application code, Firestore contention, emulator load and host-resource pressure remain distinguishable hypotheses, not proven causes. A 30-iteration/10-session stability gate was not completed because fail-stop fired at the first valid clean iteration.
+
+`RUNTIME DEFECT = NOT CONFIRMED`; `ORIGINAL HARNESS DEFECT = NOT CONFIRMED`; `EMULATOR/ENVIRONMENT DEFECT = NOT CONFIRMED`. The diagnostic-only serialization typo was corrected and its run excluded. Historical independent audit and final acceptance stay BLOCKED; implementation commit and deployment remain ineligible. A separate governance decision is required before correction or acceptance.

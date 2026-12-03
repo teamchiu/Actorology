@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Governance Guard"
+  short_description: "Enforce Actorology governance and safety boundaries"
+  default_prompt: "Use $actorology-governance-guard to check this Actorology change against active governance."

@@ -10,6 +10,8 @@ export interface ProductionSummary {
 }
 
 export interface ProductionCheckinSummary {
+  /** A check-in exists, but the server did not supply a valid operational date. */
+  dateUnavailable?: boolean;
   id: string;
   userId: string;
   actorName?: string;

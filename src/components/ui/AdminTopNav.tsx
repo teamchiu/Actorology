@@ -30,11 +30,11 @@ function isActiveRoute(pathname: string, item: NavItem) {
 
 export default function AdminTopNav() {
   const location = useLocation();
-  const { profile } = useAuthStore();
-  const isAdmin = profile?.role === 'admin';
+  const role = useAuthStore((state) => state.profile?.role);
+  const displayName = useAuthStore((state) => state.profile?.displayName || state.profile?.email || 'TEAM CHIU');
+  const isAdmin = role === 'admin';
   const navItems = isAdmin ? adminNavItems : staffNavItems;
   const roleLabel = isAdmin ? '관리자' : 'TEAM CHIU';
-  const displayName = profile?.displayName || profile?.email || 'TEAM CHIU';
 
   return (
     <>

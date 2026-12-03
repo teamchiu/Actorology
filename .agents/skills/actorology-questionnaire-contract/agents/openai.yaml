@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Questionnaire Contract"
+  short_description: "Trace questionnaire contracts across every surface"
+  default_prompt: "Use $actorology-questionnaire-contract to audit this questionnaire field across contracts and consumers."

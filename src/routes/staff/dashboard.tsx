@@ -14,7 +14,8 @@ function actorLabel(item: ProductionCheckinSummary) {
 export default function StaffDashboard() {
   const navigate = useNavigate();
   const logout = useAuthStore((state) => state.logout);
-  const { activeProductionId, setActiveProductionId } = useSettingsStore();
+  const activeProductionId = useSettingsStore((state) => state.activeProductionId);
+  const setActiveProductionId = useSettingsStore((state) => state.setActiveProductionId);
   const [productions, setProductions] = useState<ProductionSummary[]>([]);
   const [checkins, setCheckins] = useState<ProductionCheckinSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -79,7 +80,7 @@ export default function StaffDashboard() {
             {checkins.map((item) => (
               <button key={item.userId} type="button" className="premium-glass-card" style={{ padding: 16, textAlign: 'left' }} onClick={() => navigate(`/staff/actor/${encodeURIComponent(item.userId)}`)}>
                 <strong>{actorLabel(item)}</strong>
-                <span style={{ display: 'block', marginTop: 6 }}>{item.date === 'MISSING' ? '미제출' : `제출 · ${item.date}`}</span>
+                <span style={{ display: 'block', marginTop: 6 }}>{item.dateUnavailable ? '제출일 확인 불가' : item.date === 'MISSING' ? '미제출' : `제출 · ${item.date}`}</span>
                 {item.date !== 'MISSING' && <small>v1 · 피로 {item.answers.fatigue} · 긴장 {item.answers.mentalTension} · 에너지 {item.answers.energyLevel}</small>}
               </button>
             ))}

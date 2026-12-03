@@ -1,0 +1,78 @@
+{
+  "kind": "validation",
+  "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/validation-1790920922389",
+  "commands": [
+    {
+      "name": "unit",
+      "exe": "node",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--globals",
+        "--exclude",
+        "functions/lib/**",
+        "--maxWorkers=2"
+      ],
+      "code": 0
+    },
+    {
+      "name": "focused",
+      "exe": "node",
+      "args": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/__tests__/smoke.test.tsx",
+        "src/__tests__/actorPilotUx.test.tsx",
+        "src/__tests__/actorHistoryPrivacy.test.tsx",
+        "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+        "src/__tests__/morningCheckClient.test.tsx",
+        "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+        "src/__tests__/actorOfflineBootstrap.test.ts",
+        "src/__tests__/morningDraftState.test.ts",
+        "src/__tests__/encryptedQueueKeySafety.test.ts",
+        "--maxWorkers=2"
+      ],
+      "code": 0
+    },
+    {
+      "name": "lint",
+      "exe": "node",
+      "args": [
+        "node_modules/eslint/bin/eslint.js",
+        "."
+      ],
+      "code": 0
+    },
+    {
+      "name": "build",
+      "exe": "cmd",
+      "args": [
+        "/d",
+        "/c",
+        "npm.cmd run build"
+      ],
+      "code": 0
+    },
+    {
+      "name": "functions-typescript",
+      "exe": "node",
+      "args": [
+        "node_modules/typescript/bin/tsc",
+        "--project",
+        "functions/tsconfig.json",
+        "--noEmit"
+      ],
+      "code": 0
+    },
+    {
+      "name": "diff-check",
+      "exe": "git",
+      "args": [
+        "diff",
+        "--check"
+      ],
+      "code": 0
+    }
+  ],
+  "code": 0
+}

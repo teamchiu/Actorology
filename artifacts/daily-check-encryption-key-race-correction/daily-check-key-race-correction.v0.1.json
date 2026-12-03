@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "0.1",
+  "date": "2026-09-27",
+  "scope": "DC-AUDIT-001_ONLY",
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "verdict": "DAILY CHECK ENCRYPTION KEY INITIALIZATION CORRECTION PASS",
+  "finalLocalAcceptance": "NOT_GRANTED",
+  "nextGate": "DAILY_CHECK_SNAPSHOT_RECONCILIATION",
+  "preFix": {
+    "browser": "Edge",
+    "isolated": true,
+    "runs": 2,
+    "verdict": "FAIL",
+    "keyCreationAttempts": 2,
+    "keyPersistenceOperations": 2,
+    "ciphertextBefore": 2,
+    "decryptSuccess": 1,
+    "decryptFailure": 1,
+    "deletions": 1,
+    "recoverableAfter": 1,
+    "draftIds": [
+      "synthetic_key_creation_race:A:2026-09-26",
+      "synthetic_key_creation_race:B:2026-09-26"
+    ]
+  },
+  "postFix": {
+    "sameContext": {
+      "iterations": 3,
+      "concurrentDrafts": 20,
+      "persistedKeys": 1,
+      "recoverable": 20,
+      "failure": 0,
+      "loss": 0
+    },
+    "multiPage": {
+      "iterations": 3,
+      "pages": 2,
+      "deterministicBarrier": true,
+      "persistedKeys": 1,
+      "recoverablePerReloadedPage": 2,
+      "failure": 0,
+      "deletion": 0
+    },
+    "existingKey": {
+      "generated": 0,
+      "added": 0,
+      "replaced": 0,
+      "recoverable": 3
+    },
+    "corruption": {
+      "typedCode": "DECRYPTION_FAILED",
+      "stored": 2,
+      "deleted": 0,
+      "healthyReadableViaInspection": 1
+    },
+    "missingKey": {
+      "typedCode": "KEY_UNAVAILABLE",
+      "stored": 2,
+      "generated": 0,
+      "replaced": 0
+    },
+    "plaintextCopies": 0
+  },
+  "tests": {
+    "nativeRace": {
+      "pass": 6,
+      "fail": 0
+    },
+    "applicationOfflineBrowser": {
+      "pass": 1
+    },
+    "focused": {
+      "pass": 58
+    },
+    "scoped": {
+      "pass": 14
+    },
+    "compat": {
+      "pass": 5
+    },
+    "rolling": {
+      "pass": 6
+    },
+    "rules": {
+      "pass": 7
+    },
+    "fullUnit": {
+      "pass": 397,
+      "skip": 66,
+      "fail": 0
+    },
+    "lint": {
+      "exitCode": 0
+    },
+    "build": {
+      "exitCode": 0,
+      "interimFailure": "TS1294 parameter property corrected; rerun PASS"
+    },
+    "functionsNoEmit": {
+      "exitCode": 0
+    },
+    "diffCheck": {
+      "exitCode": 0
+    }
+  },
+  "files": [
+    {
+      "path": "src/utils/encryptedQueueStorage.ts",
+      "oldSha256": "b958ddd0a22c4724daa628cd6dc8c5e189b8d946a5e5314ced3c19c9f71fb819",
+      "sha256": "70edc41cfc664439aef5aa23f3131657251ebde8ff6daaff633a64f5c38aa5ca"
+    },
+    {
+      "path": "src/__tests__/encryptedQueueKeySafety.test.ts",
+      "sha256": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8"
+    },
+    {
+      "path": "tests/e2e/daily-check-key-race.spec.mjs",
+      "sha256": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5"
+    },
+    {
+      "path": "playwright.daily-check-key-race.config.mjs",
+      "sha256": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb"
+    }
+  ],
+  "manifest": {
+    "modified": false,
+    "sha256": "65af7f4387013c8af4198fc040065dee83a08fb9ff5456291510554089098823",
+    "preExistingIntendedMismatches": 4,
+    "reconciliation": "REQUIRED"
+  },
+  "preservation": {
+    "capturedBaselineFiles": 44,
+    "changedBaselinePaths": [
+      "src/utils/encryptedQueueStorage.ts"
+    ],
+    "unchangedGroups": [
+      ".agents/",
+      ".serena/",
+      "agency-agents/",
+      "functions/lib/"
+    ],
+    "stageCount": 0
+  },
+  "cloudMutationCount": 0,
+  "migrationCount": 0,
+  "commitCount": 0,
+  "deploymentEligibility": false,
+  "memoriesWritten": 0,
+  "limitations": [
+    "Edge only; no worker/other-engine execution",
+    "No crash/quota exhaustive verification",
+    "No historical lost-key recovery or repair UI",
+    "Existing explicit cleanup policies unchanged",
+    "Prior acceptance blocked and manifest snapshot require reconciliation and independent re-audit"
+  ],
+  "documents": [
+    "DC_AUDIT_001_ROOT_CAUSE.md",
+    "KEY_INITIALIZATION_CONCURRENCY_DESIGN.md",
+    "NON_DESTRUCTIVE_DECRYPT_FAILURE.md",
+    "SAME_CONTEXT_CONCURRENCY_EVIDENCE.md",
+    "MULTI_TAB_CONCURRENCY_EVIDENCE.md",
+    "EXISTING_KEY_STABILITY.md",
+    "BROWSER_ACCEPTANCE.md",
+    "SECURITY_REGRESSION.md",
+    "DAILY_CHECK_REGRESSION.md",
+    "CORRECTION_LIMITATIONS.md",
+    "FINAL_CORRECTION_EVIDENCE.md"
+  ]
+}

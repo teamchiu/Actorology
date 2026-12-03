@@ -15,14 +15,16 @@ vi.mock('../firebase/config', () => ({
 const mockSignIn = vi.fn();
 const mockSignUp = vi.fn();
 
-vi.mock('../stores/useAuthStore', () => ({
-  useAuthStore: vi.fn(() => ({
+const mockState = {
     signIn: mockSignIn,
     signUp: mockSignUp,
     user: null,
     profile: null,
     loading: false,
-  }))
+};
+
+vi.mock('../stores/useAuthStore', () => ({
+  useAuthStore: vi.fn(<T,>(selector: (state: typeof mockState) => T) => selector(mockState)),
 }));
 
 describe('AuthScreen Transitions and Intermediate Cards', () => {

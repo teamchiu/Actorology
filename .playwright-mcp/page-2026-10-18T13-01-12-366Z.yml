@@ -1,0 +1,63 @@
+- main [ref=f14e248]:
+  - generic [ref=f14e249]:
+    - generic [ref=f14e250]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=f14e251] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=f14e252]: TEAM CHIU
+      - generic [ref=f14e253]: 데모 프로덕션
+    - generic [ref=f14e254]:
+      - generic [ref=f14e255]:
+        - generic [ref=f14e256]: STEP 1 OF 4
+        - generic [ref=f14e259]:
+          - heading "수면" [active] [level=1] [ref=f14e260]
+          - generic [ref=f14e261]: 약 30초 소요
+        - progressbar "1 / 4" [ref=f14e265]
+      - paragraph [ref=f14e266]: 30초 정도면 끝나요. 필요하면 TEAM CHIU에 지원 요청을 남길 수 있어요.
+      - group "가장 최근의 주 수면에서 실제로 잠든 시간은 총 몇 분이었나요?" [ref=f14e267]:
+        - generic [ref=f14e269]:
+          - generic [ref=f14e270]:
+            - generic [ref=f14e271]:
+              - generic [ref=f14e272]: 수면 시간
+              - generic [ref=f14e276]:
+                - generic [ref=f14e277]: "0"
+                - generic [ref=f14e278]: 시간
+                - generic [ref=f14e279]: "0"
+                - generic [ref=f14e280]: 분
+              - paragraph [ref=f14e281]: 슬라이더 또는 빠른 선택으로 설정
+            - generic [ref=f14e282]: 빠른 선택
+            - generic [ref=f14e283]:
+              - button "6시간" [ref=f14e284] [cursor=pointer]
+              - button "7시간" [ref=f14e285] [cursor=pointer]
+              - button "8시간" [ref=f14e286] [cursor=pointer]
+              - button "9시간" [ref=f14e287] [cursor=pointer]
+            - generic [ref=f14e288]:
+              - generic [ref=f14e289] [cursor=pointer]:
+                - generic [ref=f14e290]: 수면 시간 직접 조절 (분)
+                - slider "수면 시간 (분)" [ref=f14e291]: "0"
+              - generic [ref=f14e292]:
+                - generic [ref=f14e293]: 0시간
+                - generic [ref=f14e294]:
+                  - button "수면 1분 줄이기" [ref=f14e295] [cursor=pointer]: −1분
+                  - button "수면 1분 늘리기" [ref=f14e296] [cursor=pointer]: +1분
+                - generic [ref=f14e297]: 24시간
+          - group [ref=f14e298]:
+            - generic "지금 답하기 어렵다면" [ref=f14e299] [cursor=pointer]
+        - paragraph [ref=f14e303]: 시간과 분을 합산한 분 단위로 기록합니다.
+      - group "가장 최근의 주 수면의 질은 전반적으로 어떠했나요?" [ref=f14e304]:
+        - generic [ref=f14e306]:
+          - generic [ref=f14e307]:
+            - generic [ref=f14e308]:
+              - button "1" [ref=f14e309] [cursor=pointer]
+              - button "2" [ref=f14e310] [cursor=pointer]
+              - button "3" [ref=f14e311] [cursor=pointer]
+              - button "4" [ref=f14e312] [cursor=pointer]
+              - button "5" [ref=f14e313] [cursor=pointer]
+            - generic [ref=f14e314]:
+              - generic [ref=f14e315]: "1: 매우 좋지 않음"
+              - generic [ref=f14e316]: "5: 매우 좋음"
+          - group [ref=f14e317]:
+            - generic "지금 답하기 어렵다면" [ref=f14e318] [cursor=pointer]
+      - generic [ref=f14e322]:
+        - button "뒤로" [ref=f14e323] [cursor=pointer]
+        - button "다음" [ref=f14e324] [cursor=pointer]

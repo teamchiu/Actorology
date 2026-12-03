@@ -18,7 +18,8 @@ function RoleBadge({ role }: { role?: string }) {
 }
 
 export default function AdminMembersPage() {
-  const { user: currentUser, profile } = useAuthStore();
+  const uid = useAuthStore((state) => state.user?.uid);
+  const role = useAuthStore((state) => state.profile?.role);
   const [productions, setProductions] = useState<ProductionSummary[]>([]);
   const [users, setUsers] = useState<UserProfileSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +31,7 @@ export default function AdminMembersPage() {
   const [tab, setTab] = useState<Tab>('pending');
   const [confirmation, setConfirmation] = useState<ConfirmationAction | null>(null);
 
-  const isAdmin = profile?.role === 'admin';
+  const isAdmin = role === 'admin';
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,7 +92,7 @@ export default function AdminMembersPage() {
   };
 
   const markUnavailable = async (target: UserProfileSummary) => {
-    if (target.id === currentUser?.uid) {
+    if (target.id === uid) {
       setError('본인 계정은 접근 불가 처리할 수 없습니다.');
       return;
     }
@@ -133,7 +134,7 @@ export default function AdminMembersPage() {
 
   const removeMember = async (target: UserProfileSummary) => {
     if (!selectedProductionId) return;
-    if (target.id === currentUser?.uid) {
+    if (target.id === uid) {
       setError('본인 계정은 프로덕션에서 제거할 수 없습니다.');
       return;
     }
@@ -262,7 +263,7 @@ export default function AdminMembersPage() {
                     <UserBlock user={target} statusClass="active" />
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
                       <RoleBadge role={target.role} />
-                      {target.id === currentUser?.uid ? (
+                      {target.id === uid ? (
                         <span style={{ fontSize: 11, color: 'var(--t-muted)' }}>본인</span>
                       ) : isAdmin ? (
                         <ActionButton disabled={saving} onClick={() => setConfirmation({ kind: 'remove', target })} tone="reset" icon={<UserX size={14} />} label="제거" />
@@ -285,7 +286,7 @@ export default function AdminMembersPage() {
                     <UserBlock user={target} statusClass="active" />
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
                       <RoleBadge role={target.role} />
-                      {target.id === currentUser?.uid ? (
+                      {target.id === uid ? (
                         <span style={{ fontSize: 11, color: 'var(--t-muted)' }}>본인</span>
                       ) : (
                         <div style={{ display: 'flex', gap: 8 }}>

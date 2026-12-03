@@ -12,8 +12,9 @@ export default function ConsentScreen() {
   const navigate = useNavigate();
   const t = useT();
   const lang = useI18nStore((state) => state.lang);
-  const { user, profile } = useAuthStore();
-  const { activeProductionId } = useSettingsStore();
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
+  const activeProductionId = useSettingsStore((state) => state.activeProductionId);
   
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);

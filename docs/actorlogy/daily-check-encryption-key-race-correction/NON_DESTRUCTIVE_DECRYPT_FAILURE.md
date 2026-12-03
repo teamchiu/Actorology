@@ -1,0 +1,5 @@
+# Non-destructive failure policy
+Old loader catch deleted the encrypted row. New inspectEncryptedQueue (src/utils/encryptedQueueStorage.ts:134) retains IV/ciphertext and reports only id plus DECRYPTION_FAILED; healthy decrypted drafts remain available through its explicit result API.
+loadEncryptedQueue:176 preserves its items[] successful contract but throws typed DECRYPTION_FAILED when any row fails. It does not silently complete, cache success, delete or return an empty success. KEY_UNAVAILABLE propagates when ciphertext has no key. No automatic replacement or plaintext recovery copy.
+Forced synthetic byte corruption retained both stored rows; delete count 0; strict load failed with the safe typed code; inspection recovered the unrelated healthy row. Test-only removal of the key retained ciphertext and produced KEY_UNAVAILABLE with generation/add/replace/deletion counts 0.
+Existing queue callers fail closed; a recovery/quarantine UI and any destructive repair require a separate gate.

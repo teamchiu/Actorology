@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useI18nStore } from '../../i18n';
+import { useMorningDraftStore } from '../../stores/useMorningDraftStore';
+import { useOfflineQueueStore } from '../../stores/useOfflineQueueStore';
 
 const protectedDraftRoutes = ['/me/checkin', '/me/consent', '/me/health'];
 
 export default function AppUpdatePrompt() {
   const location = useLocation();
   const lang = useI18nStore((state) => state.lang);
+  const partial = useMorningDraftStore(state => state.draft);
+  const pending = useOfflineQueueStore(state => state.pendingCount);
   const [updating, setUpdating] = useState(false);
   const automaticUpdateStarted = useRef(false);
   const {
@@ -20,7 +24,7 @@ export default function AppUpdatePrompt() {
     },
   });
 
-  const protectsUnsavedDraft = protectedDraftRoutes.some((route) => location.pathname.startsWith(route));
+  const protectsUnsavedDraft = Boolean(partial) || pending > 0 || protectedDraftRoutes.some((route) => location.pathname.startsWith(route));
   const isReadOnlyMonitor = location.pathname.startsWith('/staff');
 
   useEffect(() => {

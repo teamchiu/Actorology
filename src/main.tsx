@@ -29,6 +29,10 @@ if (import.meta.env.DEV && 'serviceWorker' in navigator) {
         .catch((error) => console.warn('[Dev] Failed to clear caches:', error));
     }
   });
+
+  import('./stores/useAuthStore').then(({ useAuthStore }) => {
+    (window as unknown as { __useAuthStore?: unknown }).__useAuthStore = useAuthStore;
+  });
 }
 
 ReactDOM.createRoot(root).render(

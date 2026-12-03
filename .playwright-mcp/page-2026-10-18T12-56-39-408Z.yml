@@ -1,0 +1,91 @@
+- generic [ref=f13e15]:
+  - main [ref=f13e17]:
+    - generic [ref=f13e18]:
+      - generic [ref=f13e19]:
+        - generic [ref=f13e20]:
+          - generic [ref=f13e21]: ACTOR VITALITY · TEAM CHIU
+          - heading "오늘" [level=1] [ref=f13e22]
+        - generic [ref=f13e23]: 실시간 현장 모드
+      - generic [ref=f13e26]:
+        - generic [ref=f13e31]:
+          - generic [ref=f13e32]: READY
+          - generic [ref=f13e33]: DAILY CHECK
+          - generic [ref=f13e34]: ON-SET PROTOCOL
+        - button "이어하기" [ref=f13e36] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f13e40]: 30s
+        - generic [ref=f13e41]:
+          - generic [ref=f13e42]:
+            - generic [ref=f13e43]: SLEEP & REST
+            - generic [ref=f13e47]: 미기록
+            - generic [ref=f13e48]: 체크 시 반영
+          - generic [ref=f13e49]:
+            - generic [ref=f13e50]: ON-SET STRAIN
+            - generic [ref=f13e54]: 대기 중
+            - generic [ref=f13e55]: 콜타임 전
+          - button "RECOVERY 3분 케어 가동성 가이드 →" [ref=f13e56] [cursor=pointer]:
+            - generic [ref=f13e57]: RECOVERY
+            - generic [ref=f13e62]: 3분 케어
+            - generic [ref=f13e63]: 가동성 가이드 →
+        - button "변화 및 주간 리듬 차트 보기" [ref=f13e64] [cursor=pointer]:
+          - generic [ref=f13e69]:
+            - strong [ref=f13e70]: "최근 연속 기록: 2일 완료"
+            - text: 주간 바이오리듬 및 누적 추이 보기 →
+      - generic [ref=f13e73]:
+        - generic [ref=f13e74]:
+          - heading "RECOVERY FOCUS" [level=3] [ref=f13e75]
+          - generic [ref=f13e76]: KINETIC CHAIN
+        - generic [ref=f13e77]:
+          - generic:
+            - img "3D Kinetic Muscle Anatomy Model"
+          - generic [ref=f13e78]:
+            - button "목 부위 상세 가이드" [ref=f13e79] [cursor=pointer]
+            - generic [ref=f13e82] [cursor=pointer]:
+              - strong [ref=f13e83]: Neck
+              - generic [ref=f13e84]: (Cervical)
+          - generic [ref=f13e85]:
+            - button "어깨 부위 상세 가이드" [ref=f13e86] [cursor=pointer]
+            - generic [ref=f13e89] [cursor=pointer]:
+              - strong [ref=f13e90]: Shoulders
+              - generic [ref=f13e91]: (Deltoids)
+          - generic [ref=f13e92]:
+            - button "허리 부위 상세 가이드" [ref=f13e93] [cursor=pointer]
+            - generic [ref=f13e96] [cursor=pointer]:
+              - strong [ref=f13e97]: Lower Back
+              - generic [ref=f13e98]: (Lumbar)
+          - generic [ref=f13e99]:
+            - button "골반/둔근 부위 상세 가이드" [ref=f13e100] [cursor=pointer]
+            - generic [ref=f13e103] [cursor=pointer]:
+              - strong [ref=f13e104]: Hips
+              - generic [ref=f13e105]: (Pelvic Girdle)
+          - generic [ref=f13e106]:
+            - button "대퇴부 부위 상세 가이드" [ref=f13e107] [cursor=pointer]
+            - generic [ref=f13e110] [cursor=pointer]:
+              - strong [ref=f13e111]: Quads
+              - generic [ref=f13e112]: (Quadriceps)
+        - paragraph [ref=f13e113]: 발광 노드를 터치하여 부위별 스포츠의학 이완 가이드를 확인하세요
+      - generic [ref=f13e114]:
+        - generic [ref=f13e115]:
+          - heading "RECOVERY RITUALS" [level=3] [ref=f13e116]
+          - generic [ref=f13e117]: HOOPER INDEX
+        - generic [ref=f13e118]:
+          - generic [ref=f13e119] [cursor=pointer]:
+            - strong [ref=f13e124]: CERVICAL DECOMPRESSION
+            - generic [ref=f13e125]: 4 Min | Relieve tension
+          - generic [ref=f13e126] [cursor=pointer]:
+            - strong [ref=f13e131]: SCAPULAR MOBILITY
+            - generic [ref=f13e132]: 5 Min | Reset alignment
+          - generic [ref=f13e133] [cursor=pointer]:
+            - strong [ref=f13e138]: HIP FLEXOR RELEASE
+            - generic [ref=f13e139]: 4 Min | Improve fluidity
+      - generic [ref=f13e140]:
+        - button "최근 기록 보기 2" [ref=f13e142] [cursor=pointer]:
+          - generic [ref=f13e145]: 최근 기록 보기
+          - generic [ref=f13e146]: "2"
+        - generic [ref=f13e147]: 배우의 모든 응답은 암호화되며, 프로덕션 간 또는 배우 간 열람이 엄격히 차단됩니다.
+  - navigation "배우 하단 메뉴" [ref=f13e148]:
+    - generic [ref=f13e149]:
+      - button "오늘" [ref=f13e150] [cursor=pointer]
+      - button "체크" [ref=f13e158] [cursor=pointer]
+      - button "변화" [ref=f13e165] [cursor=pointer]
+      - button "건강" [ref=f13e171] [cursor=pointer]
+      - button "설정" [ref=f13e177] [cursor=pointer]

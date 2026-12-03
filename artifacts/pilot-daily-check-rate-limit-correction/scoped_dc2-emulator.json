@@ -1,0 +1,2705 @@
+{
+  "evidenceClass": "REAL_EMULATOR_HTTP",
+  "storageMode": "SCOPED_DC2",
+  "rateLimitMode": "PILOT_IDEMPOTENT_ONLY",
+  "clientTimeoutMs": 55000,
+  "testTimeoutMs": 60000,
+  "records": [
+    {
+      "label": "single-reuse-sentinel",
+      "requests": 2,
+      "distribution": {
+        "200": 2
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 4568,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 0,
+          "elapsedMs": 96,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": true
+    },
+    {
+      "label": "20-way-1",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 551,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 10341,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 8023,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 10464,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 8414,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 9256,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 10838,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 10640,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 10749,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 10917,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 10818,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 10592,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 10910,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 10757,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 9492,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 10771,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 11013,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 10900,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 10980,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 11128,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-2",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 4356,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3121,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 4234,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3092,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3666,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3129,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3042,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3490,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2989,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2904,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3244,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3535,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3777,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3192,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3565,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3638,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2985,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3855,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 4220,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3377,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-3",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 6963,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 7769,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 7486,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 6889,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 5944,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 7528,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 5811,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 6598,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 7403,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 6793,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 7058,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 7058,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 5841,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 7697,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 6134,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 6683,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 6204,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 6369,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 5700,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 7011,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-4",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3053,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2808,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3562,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2776,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3543,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3397,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 2927,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3217,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2972,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3234,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3786,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3570,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3554,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3320,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3315,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3490,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3607,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2951,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-5",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2879,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3420,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2823,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2876,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2981,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3416,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3041,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3331,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3742,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2885,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3617,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2837,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3446,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2821,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3637,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3132,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3428,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2903,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2337,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-6",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3682,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3097,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3606,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3618,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3268,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3251,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3701,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3042,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3363,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3086,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3371,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3418,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2990,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3676,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2848,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3723,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3855,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3369,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3319,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3138,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-7",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3087,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2809,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3428,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2810,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3081,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2991,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3243,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 2965,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2926,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2785,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3122,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3365,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2770,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3026,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2767,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3561,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2863,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3389,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3128,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2260,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-8",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3641,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2977,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3271,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3422,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3391,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3211,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2890,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3626,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2979,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2849,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3528,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2806,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3502,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3353,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3504,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3500,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2297,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3268,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3652,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-9",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 5678,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 7020,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 6299,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 6820,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 6047,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 6278,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 5978,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 6710,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 6297,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 5979,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 6985,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 6428,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 7204,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 6553,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 6166,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 7450,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 7156,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 6712,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 6260,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 7665,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-10",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3404,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3484,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3567,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3775,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2976,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2882,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3497,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3274,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3078,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2842,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2984,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3021,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3436,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3412,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3273,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3603,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3165,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3002,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3617,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3451,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "100-way-robustness",
+      "requests": 100,
+      "distribution": {
+        "200": 100
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 11339,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 11044,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 11107,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 12660,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 12618,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 12903,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 10822,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 13046,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 11737,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 11096,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 10853,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 11991,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 10435,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 10296,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 11149,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 12027,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 9814,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 11333,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 11785,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 11755,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 20,
+          "elapsedMs": 14331,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 21,
+          "elapsedMs": 14247,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 22,
+          "elapsedMs": 13771,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 23,
+          "elapsedMs": 13939,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 24,
+          "elapsedMs": 13762,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 25,
+          "elapsedMs": 14416,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 26,
+          "elapsedMs": 14002,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 27,
+          "elapsedMs": 13769,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 28,
+          "elapsedMs": 13744,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 29,
+          "elapsedMs": 14611,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 30,
+          "elapsedMs": 14570,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 31,
+          "elapsedMs": 14571,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 32,
+          "elapsedMs": 14324,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 33,
+          "elapsedMs": 14834,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 34,
+          "elapsedMs": 14800,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 35,
+          "elapsedMs": 14799,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 36,
+          "elapsedMs": 14899,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 37,
+          "elapsedMs": 14649,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 38,
+          "elapsedMs": 14518,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 39,
+          "elapsedMs": 15119,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 40,
+          "elapsedMs": 13929,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 41,
+          "elapsedMs": 14640,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 42,
+          "elapsedMs": 14832,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 43,
+          "elapsedMs": 14483,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 44,
+          "elapsedMs": 15012,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 45,
+          "elapsedMs": 14690,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 46,
+          "elapsedMs": 14610,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 47,
+          "elapsedMs": 15129,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 48,
+          "elapsedMs": 14813,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 49,
+          "elapsedMs": 15009,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 50,
+          "elapsedMs": 10043,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 51,
+          "elapsedMs": 10132,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 52,
+          "elapsedMs": 10369,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 53,
+          "elapsedMs": 10546,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 54,
+          "elapsedMs": 10692,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 55,
+          "elapsedMs": 10586,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 56,
+          "elapsedMs": 10734,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 57,
+          "elapsedMs": 10846,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 58,
+          "elapsedMs": 10860,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 59,
+          "elapsedMs": 11116,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 60,
+          "elapsedMs": 11134,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 61,
+          "elapsedMs": 11305,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 62,
+          "elapsedMs": 11288,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 63,
+          "elapsedMs": 11399,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 64,
+          "elapsedMs": 11719,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 65,
+          "elapsedMs": 11907,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 66,
+          "elapsedMs": 11921,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 67,
+          "elapsedMs": 11779,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 68,
+          "elapsedMs": 11973,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 69,
+          "elapsedMs": 11771,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 70,
+          "elapsedMs": 12195,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 71,
+          "elapsedMs": 12107,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 72,
+          "elapsedMs": 12366,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 73,
+          "elapsedMs": 12396,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 74,
+          "elapsedMs": 12342,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 75,
+          "elapsedMs": 12597,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 76,
+          "elapsedMs": 12454,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 77,
+          "elapsedMs": 12587,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 78,
+          "elapsedMs": 12635,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 79,
+          "elapsedMs": 12482,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 80,
+          "elapsedMs": 12567,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 81,
+          "elapsedMs": 12649,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 82,
+          "elapsedMs": 12686,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 83,
+          "elapsedMs": 12727,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 84,
+          "elapsedMs": 12662,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 85,
+          "elapsedMs": 12805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 86,
+          "elapsedMs": 12749,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 87,
+          "elapsedMs": 12762,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 88,
+          "elapsedMs": 12825,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 89,
+          "elapsedMs": 12822,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 90,
+          "elapsedMs": 12862,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 91,
+          "elapsedMs": 12869,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 92,
+          "elapsedMs": 12824,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 93,
+          "elapsedMs": 12951,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 94,
+          "elapsedMs": 12993,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 95,
+          "elapsedMs": 12950,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 96,
+          "elapsedMs": 12990,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 97,
+          "elapsedMs": 12997,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 98,
+          "elapsedMs": 12988,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 99,
+          "elapsedMs": 12992,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-0",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 256,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-1",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 1,
+          "elapsedMs": 283,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-2",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 2,
+          "elapsedMs": 281,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-3",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 3,
+          "elapsedMs": 247,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-4",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 4,
+          "elapsedMs": 220,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-5",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 5,
+          "elapsedMs": 267,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-6",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 6,
+          "elapsedMs": 231,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-7",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 7,
+          "elapsedMs": 272,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-8",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 8,
+          "elapsedMs": 284,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-9",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 9,
+          "elapsedMs": 281,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-10",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 10,
+          "elapsedMs": 310,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-11",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 11,
+          "elapsedMs": 278,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-12",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 12,
+          "elapsedMs": 265,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-13",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 13,
+          "elapsedMs": 251,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-14",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 14,
+          "elapsedMs": 283,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-15",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 15,
+          "elapsedMs": 249,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-16",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 16,
+          "elapsedMs": 265,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-17",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 17,
+          "elapsedMs": 279,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-18",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 18,
+          "elapsedMs": 276,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-actor-19",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 19,
+          "elapsedMs": 281,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "different-production",
+      "requests": 2,
+      "distribution": {
+        "200": 2
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 2,
+      "canonical": 2,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 136,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 0,
+          "elapsedMs": 92,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-unauthenticated",
+      "requests": 1,
+      "distribution": {
+        "401": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 5,
+          "status": 401,
+          "timeout": false,
+          "code": "401"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-unapproved",
+      "requests": 1,
+      "distribution": {
+        "403": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 19,
+          "status": 403,
+          "timeout": false,
+          "code": "403"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-non-actor",
+      "requests": 1,
+      "distribution": {
+        "403": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 27,
+          "status": 403,
+          "timeout": false,
+          "code": "403"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-membership",
+      "requests": 1,
+      "distribution": {
+        "403": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 17,
+          "status": 403,
+          "timeout": false,
+          "code": "403"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-consent",
+      "requests": 1,
+      "distribution": {
+        "403": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 48,
+          "status": 403,
+          "timeout": false,
+          "code": "CONSENT_INVALID"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "deny-malformed",
+      "requests": 1,
+      "distribution": {
+        "422": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 0,
+      "canonical": 0,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 27,
+          "status": 422,
+          "timeout": false,
+          "code": "INVALID_DAILY_CHECK_MORNING_INPUT"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "spoof-hints",
+      "requests": 1,
+      "distribution": {
+        "200": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 145,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "stale-client",
+      "requests": 1,
+      "distribution": {
+        "503": 1
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 59,
+          "status": 503,
+          "timeout": false,
+          "code": "CLIENT_UPGRADE_REQUIRED"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    }
+  ]
+}

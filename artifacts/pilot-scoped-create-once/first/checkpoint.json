@@ -1,0 +1,6042 @@
+{
+  "records": [
+    {
+      "label": "20-way-1",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 15688,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 15619,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 15333,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 15452,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 15850,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 15353,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 15922,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 16016,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 16030,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 15966,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 15408,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 15714,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 15552,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 15844,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 15745,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 15182,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 15616,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 16039,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 15430,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 15562,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-2",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2898,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3282,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2837,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3175,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2948,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3237,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3411,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3427,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3611,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3546,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3138,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3270,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3057,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3400,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3857,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 2909,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3264,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3733,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2343,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-3",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2799,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2759,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2861,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3224,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3166,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2270,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3463,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3619,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3558,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3193,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3777,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3395,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2891,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 2925,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3110,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 2865,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3492,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2933,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3159,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3141,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-4",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3093,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3288,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3056,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3696,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2789,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2834,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2759,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3435,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3443,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3023,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2931,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3628,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3524,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3242,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2816,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3482,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3460,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3740,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3539,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3090,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-5",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3357,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3140,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3095,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3599,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2934,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3163,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2827,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3117,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3603,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3065,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3534,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2737,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3251,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3158,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3317,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2895,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3487,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2762,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2821,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-6",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3475,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3114,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2872,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3301,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3078,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3409,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 2972,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3498,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3517,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2791,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3765,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3310,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3374,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2285,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3070,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3018,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2915,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3612,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2989,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-7",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3598,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3097,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3393,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3466,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3487,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3051,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2988,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3654,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2972,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3531,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3627,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3178,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3549,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 2966,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3522,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3519,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2875,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3466,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2283,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3464,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-8",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2874,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2851,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2740,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3003,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3000,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3626,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3253,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 2834,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3527,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3286,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3718,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3686,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3694,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3543,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2965,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3623,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2871,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3090,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2297,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2834,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-9",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3412,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3721,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3159,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3537,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3145,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3081,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3159,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3539,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3705,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3410,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3685,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3361,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3345,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2984,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 2750,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2226,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2882,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3015,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2746,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-10",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3320,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2862,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3579,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2932,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3285,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2957,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3331,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3124,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3102,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3659,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3434,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2920,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3686,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3099,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3023,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3269,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3765,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3431,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3573,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2230,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-11",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2951,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3188,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3640,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3485,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 2808,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3081,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3546,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3647,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3280,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3646,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3010,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2922,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3438,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3248,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3563,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3374,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3762,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2853,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2276,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-12",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3521,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2858,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3271,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2863,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3343,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2988,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3539,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3538,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3208,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2912,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2828,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3420,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3195,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3178,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2997,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 2223,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2956,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2843,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3051,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3505,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-13",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2807,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3439,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3422,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2736,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3667,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2717,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3592,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 2963,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2794,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2789,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2961,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3069,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3209,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 2883,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3070,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3529,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3068,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3560,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3307,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3069,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-14",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3552,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3349,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3201,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3300,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3068,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3453,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3639,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3634,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2963,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3267,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3139,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3507,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2887,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3666,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3157,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3256,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2825,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3444,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2953,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3685,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-15",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 137,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 130,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 113,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 140,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 149,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 138,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 146,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 141,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 132,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 132,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 164,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 164,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 147,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 166,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 146,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 163,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 161,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-16",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 101,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 111,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 115,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 111,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 109,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 109,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 111,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 111,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 119,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 117,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 118,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 117,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 119,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 145,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 119,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 117,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 144,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 145,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 159,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-17",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2996,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3538,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3443,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3487,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3345,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3041,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3249,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3676,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3158,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3072,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3648,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3140,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 2991,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3076,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3123,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 2759,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3121,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2721,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2850,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3438,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-18",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 175,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 175,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 194,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 193,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 171,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 170,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 186,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 193,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 193,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 169,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 166,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 188,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 186,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 196,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 211,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 188,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 211,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-19",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 213,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 143,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 219,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 213,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 201,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 212,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 217,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 217,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 212,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 214,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 208,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 198,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 210,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 215,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 214,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 201,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 168,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 206,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 211,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-20",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3326,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3350,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2934,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2744,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3311,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2758,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2726,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3059,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2696,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2774,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2790,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3214,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3043,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3557,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3230,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3182,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3309,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3293,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2172,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3134,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-21",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 170,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 167,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 183,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 177,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 176,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 130,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 167,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 175,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 141,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 180,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 154,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 170,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 188,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 177,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 163,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 171,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 146,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 180,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 172,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-22",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3167,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3621,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2930,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2976,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3334,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3021,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3425,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3036,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3003,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2719,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3426,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2904,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3069,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3000,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3210,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3441,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3634,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3636,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2166,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3659,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-23",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2762,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3645,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 2984,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3105,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3130,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3299,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3038,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3000,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 3597,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3352,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2892,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3461,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3208,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3118,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3723,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3347,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2242,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3523,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3667,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3684,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-24",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 133,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 170,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 146,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 138,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 149,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 150,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 130,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 167,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 135,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 168,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 173,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 162,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 163,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 171,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 162,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 191,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 193,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-25",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3291,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3472,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3626,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2928,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3486,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3030,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2932,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3459,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2770,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3136,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2818,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3492,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3207,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3531,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3002,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3675,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 2713,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3064,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 2987,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2199,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-26",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3101,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 2924,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3064,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3322,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3484,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 2758,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3525,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3484,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2743,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3513,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 3019,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 3515,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3347,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 3633,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 2880,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3512,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3567,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 2155,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3410,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 2714,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-27",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3268,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3317,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3625,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 2953,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3617,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3250,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 2865,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3568,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2709,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 2930,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2793,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3545,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 2986,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3268,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3591,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3291,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3662,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3648,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3366,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-28",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 3012,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 3683,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 3543,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 3564,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 3241,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 3338,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 3600,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 3461,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 2960,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 3180,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 2871,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 2796,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 3305,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 2961,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 3029,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 3194,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 3134,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 3136,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 3065,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 3132,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-29",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 181,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 228,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 228,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 218,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 227,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 218,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 189,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 187,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 223,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 180,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 222,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 224,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 226,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 242,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 232,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 225,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 242,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "20-way-30",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 223,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 220,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 215,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 220,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 190,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 219,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 215,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 210,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 207,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 204,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 198,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 233,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 219,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 216,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 231,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 219,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 218,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 219,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 218,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "100-way-1",
+      "requests": 100,
+      "distribution": {
+        "200": 100
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 6327,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 6375,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 4391,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 5974,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 4481,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 4483,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 4189,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 4281,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 4384,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 4473,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 4342,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 4412,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 4426,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 4813,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 4389,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 4387,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 4432,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 4440,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 4245,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 5547,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 20,
+          "elapsedMs": 22037,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 21,
+          "elapsedMs": 22491,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 22,
+          "elapsedMs": 24165,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 23,
+          "elapsedMs": 21852,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 24,
+          "elapsedMs": 24290,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 25,
+          "elapsedMs": 21589,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 26,
+          "elapsedMs": 23853,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 27,
+          "elapsedMs": 21316,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 28,
+          "elapsedMs": 23715,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 29,
+          "elapsedMs": 23457,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 30,
+          "elapsedMs": 24455,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 31,
+          "elapsedMs": 23701,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 32,
+          "elapsedMs": 24324,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 33,
+          "elapsedMs": 23949,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 34,
+          "elapsedMs": 24366,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 35,
+          "elapsedMs": 23506,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 36,
+          "elapsedMs": 24353,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 37,
+          "elapsedMs": 23572,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 38,
+          "elapsedMs": 24471,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 39,
+          "elapsedMs": 24267,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 40,
+          "elapsedMs": 24606,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 41,
+          "elapsedMs": 23597,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 42,
+          "elapsedMs": 24443,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 43,
+          "elapsedMs": 23875,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 44,
+          "elapsedMs": 24439,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 45,
+          "elapsedMs": 24075,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 46,
+          "elapsedMs": 24457,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 47,
+          "elapsedMs": 24228,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 48,
+          "elapsedMs": 24548,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 49,
+          "elapsedMs": 24544,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 50,
+          "elapsedMs": 5565,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 51,
+          "elapsedMs": 5661,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 52,
+          "elapsedMs": 5550,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 53,
+          "elapsedMs": 5614,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 54,
+          "elapsedMs": 5728,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 55,
+          "elapsedMs": 5900,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 56,
+          "elapsedMs": 5805,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 57,
+          "elapsedMs": 6036,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 58,
+          "elapsedMs": 5773,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 59,
+          "elapsedMs": 6188,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 60,
+          "elapsedMs": 6170,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 61,
+          "elapsedMs": 6161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 62,
+          "elapsedMs": 6409,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 63,
+          "elapsedMs": 6423,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 64,
+          "elapsedMs": 6394,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 65,
+          "elapsedMs": 6541,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 66,
+          "elapsedMs": 7372,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 67,
+          "elapsedMs": 6548,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 68,
+          "elapsedMs": 6553,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 69,
+          "elapsedMs": 6711,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 70,
+          "elapsedMs": 6923,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 71,
+          "elapsedMs": 6841,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 72,
+          "elapsedMs": 7285,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 73,
+          "elapsedMs": 7395,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 74,
+          "elapsedMs": 7319,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 75,
+          "elapsedMs": 7743,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 76,
+          "elapsedMs": 7491,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 77,
+          "elapsedMs": 7422,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 78,
+          "elapsedMs": 7465,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 79,
+          "elapsedMs": 7508,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 80,
+          "elapsedMs": 7772,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 81,
+          "elapsedMs": 7823,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 82,
+          "elapsedMs": 7444,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 83,
+          "elapsedMs": 7555,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 84,
+          "elapsedMs": 7712,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 85,
+          "elapsedMs": 7880,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 86,
+          "elapsedMs": 7977,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 87,
+          "elapsedMs": 7886,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 88,
+          "elapsedMs": 7977,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 89,
+          "elapsedMs": 7998,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 90,
+          "elapsedMs": 8039,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 91,
+          "elapsedMs": 8103,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 92,
+          "elapsedMs": 8120,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 93,
+          "elapsedMs": 8088,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 94,
+          "elapsedMs": 8137,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 95,
+          "elapsedMs": 8142,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 96,
+          "elapsedMs": 8145,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 97,
+          "elapsedMs": 8160,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 98,
+          "elapsedMs": 8153,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 99,
+          "elapsedMs": 8164,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "100-way-2",
+      "requests": 100,
+      "distribution": {
+        "200": 100
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 6047,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 5859,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 5957,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 5806,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 5978,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 5713,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 5858,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 5712,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 6001,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 5423,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 6009,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 5541,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 6000,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 5857,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 5997,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 5597,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 5841,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 6033,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 5816,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 5654,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 20,
+          "elapsedMs": 4092,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 21,
+          "elapsedMs": 3831,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 22,
+          "elapsedMs": 3619,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 23,
+          "elapsedMs": 3305,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 24,
+          "elapsedMs": 3886,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 25,
+          "elapsedMs": 5849,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 26,
+          "elapsedMs": 2831,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 27,
+          "elapsedMs": 5815,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 28,
+          "elapsedMs": 2920,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 29,
+          "elapsedMs": 3754,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 30,
+          "elapsedMs": 3147,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 31,
+          "elapsedMs": 3337,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 32,
+          "elapsedMs": 2554,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 33,
+          "elapsedMs": 2963,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 34,
+          "elapsedMs": 3758,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 35,
+          "elapsedMs": 2993,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 36,
+          "elapsedMs": 3966,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 37,
+          "elapsedMs": 3320,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 38,
+          "elapsedMs": 4271,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 39,
+          "elapsedMs": 4161,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 40,
+          "elapsedMs": 4008,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 41,
+          "elapsedMs": 3366,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 42,
+          "elapsedMs": 5375,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 43,
+          "elapsedMs": 5701,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 44,
+          "elapsedMs": 5548,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 45,
+          "elapsedMs": 5564,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 46,
+          "elapsedMs": 5848,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 47,
+          "elapsedMs": 5733,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 48,
+          "elapsedMs": 5843,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 49,
+          "elapsedMs": 5372,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 50,
+          "elapsedMs": 2648,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 51,
+          "elapsedMs": 2748,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 52,
+          "elapsedMs": 2901,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 53,
+          "elapsedMs": 2946,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 54,
+          "elapsedMs": 3083,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 55,
+          "elapsedMs": 3274,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 56,
+          "elapsedMs": 3168,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 57,
+          "elapsedMs": 3356,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 58,
+          "elapsedMs": 3333,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 59,
+          "elapsedMs": 3637,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 60,
+          "elapsedMs": 3604,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 61,
+          "elapsedMs": 3542,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 62,
+          "elapsedMs": 3746,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 63,
+          "elapsedMs": 3663,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 64,
+          "elapsedMs": 3644,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 65,
+          "elapsedMs": 3916,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 66,
+          "elapsedMs": 3681,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 67,
+          "elapsedMs": 3811,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 68,
+          "elapsedMs": 3839,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 69,
+          "elapsedMs": 4113,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 70,
+          "elapsedMs": 4102,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 71,
+          "elapsedMs": 4147,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 72,
+          "elapsedMs": 4301,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 73,
+          "elapsedMs": 4242,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 74,
+          "elapsedMs": 4324,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 75,
+          "elapsedMs": 4368,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 76,
+          "elapsedMs": 4510,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 77,
+          "elapsedMs": 4558,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 78,
+          "elapsedMs": 4469,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 79,
+          "elapsedMs": 4567,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 80,
+          "elapsedMs": 4565,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 81,
+          "elapsedMs": 4674,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 82,
+          "elapsedMs": 4726,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 83,
+          "elapsedMs": 4777,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 84,
+          "elapsedMs": 4778,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 85,
+          "elapsedMs": 4836,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 86,
+          "elapsedMs": 5031,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 87,
+          "elapsedMs": 5030,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 88,
+          "elapsedMs": 4855,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 89,
+          "elapsedMs": 5012,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 90,
+          "elapsedMs": 4945,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 91,
+          "elapsedMs": 5031,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 92,
+          "elapsedMs": 5058,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 93,
+          "elapsedMs": 5125,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 94,
+          "elapsedMs": 5075,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 95,
+          "elapsedMs": 5364,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 96,
+          "elapsedMs": 5162,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 97,
+          "elapsedMs": 5129,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 98,
+          "elapsedMs": 5130,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 99,
+          "elapsedMs": 5363,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    },
+    {
+      "label": "100-way-3",
+      "requests": 100,
+      "distribution": {
+        "200": 100
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 529,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 562,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 557,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 550,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 566,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 578,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 538,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 574,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 563,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 558,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 561,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 587,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 578,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 586,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 587,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 587,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 595,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 588,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 600,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 603,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 20,
+          "elapsedMs": 606,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 21,
+          "elapsedMs": 620,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 22,
+          "elapsedMs": 615,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 23,
+          "elapsedMs": 617,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 24,
+          "elapsedMs": 608,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 25,
+          "elapsedMs": 610,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 26,
+          "elapsedMs": 1045,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 27,
+          "elapsedMs": 622,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 28,
+          "elapsedMs": 1063,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 29,
+          "elapsedMs": 640,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 30,
+          "elapsedMs": 625,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 31,
+          "elapsedMs": 626,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 32,
+          "elapsedMs": 1056,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 33,
+          "elapsedMs": 1067,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 34,
+          "elapsedMs": 652,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 35,
+          "elapsedMs": 1060,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 36,
+          "elapsedMs": 657,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 37,
+          "elapsedMs": 654,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 38,
+          "elapsedMs": 645,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 39,
+          "elapsedMs": 774,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 40,
+          "elapsedMs": 731,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 41,
+          "elapsedMs": 747,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 42,
+          "elapsedMs": 711,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 43,
+          "elapsedMs": 677,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 44,
+          "elapsedMs": 761,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 45,
+          "elapsedMs": 822,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 46,
+          "elapsedMs": 826,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 47,
+          "elapsedMs": 738,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 48,
+          "elapsedMs": 843,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 49,
+          "elapsedMs": 861,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 50,
+          "elapsedMs": 1061,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 51,
+          "elapsedMs": 1057,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 52,
+          "elapsedMs": 1085,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 53,
+          "elapsedMs": 1102,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 54,
+          "elapsedMs": 1085,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 55,
+          "elapsedMs": 847,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 56,
+          "elapsedMs": 798,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 57,
+          "elapsedMs": 863,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 58,
+          "elapsedMs": 845,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 59,
+          "elapsedMs": 859,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 60,
+          "elapsedMs": 874,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 61,
+          "elapsedMs": 920,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 62,
+          "elapsedMs": 902,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 63,
+          "elapsedMs": 918,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 64,
+          "elapsedMs": 906,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 65,
+          "elapsedMs": 888,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 66,
+          "elapsedMs": 893,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 67,
+          "elapsedMs": 892,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 68,
+          "elapsedMs": 883,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 69,
+          "elapsedMs": 886,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 70,
+          "elapsedMs": 928,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 71,
+          "elapsedMs": 931,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 72,
+          "elapsedMs": 930,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 73,
+          "elapsedMs": 924,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 74,
+          "elapsedMs": 937,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 75,
+          "elapsedMs": 936,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 76,
+          "elapsedMs": 950,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 77,
+          "elapsedMs": 966,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 78,
+          "elapsedMs": 997,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 79,
+          "elapsedMs": 995,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 80,
+          "elapsedMs": 1004,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 81,
+          "elapsedMs": 1007,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 82,
+          "elapsedMs": 970,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 83,
+          "elapsedMs": 992,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 84,
+          "elapsedMs": 970,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 85,
+          "elapsedMs": 1003,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 86,
+          "elapsedMs": 1005,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 87,
+          "elapsedMs": 990,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 88,
+          "elapsedMs": 991,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 89,
+          "elapsedMs": 1007,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 90,
+          "elapsedMs": 1004,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 91,
+          "elapsedMs": 1004,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 92,
+          "elapsedMs": 1003,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 93,
+          "elapsedMs": 1005,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 94,
+          "elapsedMs": 1004,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 95,
+          "elapsedMs": 1012,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 96,
+          "elapsedMs": 1013,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 97,
+          "elapsedMs": 1004,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 98,
+          "elapsedMs": 1012,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 99,
+          "elapsedMs": 1017,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false,
+      "winnerPayloadUnchanged": true,
+      "winnerMatchesOneSubmittedPayload": true
+    }
+  ],
+  "process": {
+    "pid": 48052,
+    "uptime": 144.9073771,
+    "memoryUsage": {
+      "rss": 92737536,
+      "heapTotal": 64020480,
+      "heapUsed": 40355752,
+      "external": 4130447,
+      "arrayBuffers": 392521
+    }
+  }
+}

@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": "daily-check-scoped-stress-diagnostic.v0.1",
+  "diagnosticDate": "2026-09-27..2026-09-29",
+  "verdict": "ROOT_CAUSE_UNRESOLVED",
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "implementationSnapshot": "8f7781d9399418b66bd8a5bd545fd3a44b14de59d0e008187f196e0ad7505d53",
+  "finalIntegrity": {
+    "implementationFilesChecked": 32,
+    "implementationHashDrift": [],
+    "priorBaselineEntries": 180,
+    "priorBaselineRegularFilesChecked": 179,
+    "priorBaselineFileDrift": [],
+    "manifestBytesUnchanged": true,
+    "stagedFiles": 0,
+    "diagnosticDocuments": 17,
+    "reportSections": 40
+  },
+  "governance": {
+    "diagnosticOnly": true,
+    "functionalChanges": 0,
+    "manifestUpdates": 0,
+    "stage": 0,
+    "commit": 0,
+    "push": 0,
+    "pr": 0,
+    "merge": 0,
+    "deploy": 0,
+    "cloudMutation": 0,
+    "migration": 0,
+    "realUserData": 0,
+    "dcAudit001": "INDEPENDENTLY_RESOLVED",
+    "independentAudit": "BLOCKED",
+    "localAcceptance": "BLOCKED",
+    "commitEligible": false,
+    "deploymentEligible": false
+  },
+  "originalAudit": {
+    "scopedSuiteAttempts": 2,
+    "failures": 2,
+    "passingTestsEach": 13,
+    "failingTestsEach": 1,
+    "fetchTimeout": true,
+    "http500Observed": true,
+    "exactException": "UNAVAILABLE",
+    "timedOutServerFinalState": "UNVERIFIED"
+  },
+  "currentCleanOriginal": {
+    "status": "PASS",
+    "testsPassed": 14,
+    "testsFailed": 0,
+    "firstStress": {
+      "requests": 20,
+      "status200": 12,
+      "status429": 8,
+      "authoritative": 1,
+      "candidate": 1
+    },
+    "otherScenarioHttp500Count": 2,
+    "otherScenario500Explanation": "corrupt legacy identity tests, distinct from stress",
+    "sourceLog": "unmodified-original-suite.log"
+  },
+  "sandboxStartupFailure": {
+    "status": "EPERM_BEFORE_REQUESTS",
+    "detailFile": "sandbox-startup-failure.json",
+    "notHistoricalCause": true
+  },
+  "direct": {
+    "status": "PASS",
+    "success": 20,
+    "fail": 0,
+    "maxLatencyMs": 3702,
+    "final": {
+      "authoritative": 1,
+      "legacy": 0,
+      "scoped": 1,
+      "candidates": 0
+    },
+    "candidateApplicable": false
+  },
+  "experiment": {
+    "runs": [
+      {
+        "kind": "fresh",
+        "round": 1,
+        "n": 20,
+        "distribution": {
+          "200": 20,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 16683,
+        "maxLatencyMs": 16645,
+        "status": "PASS"
+      },
+      {
+        "kind": "fresh",
+        "round": 2,
+        "n": 20,
+        "distribution": {
+          "200": 12,
+          "429": 8,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 18357,
+        "maxLatencyMs": 18327,
+        "status": "PASS"
+      },
+      {
+        "kind": "fresh",
+        "round": 3,
+        "n": 20,
+        "distribution": {
+          "200": 13,
+          "429": 7,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3728,
+        "maxLatencyMs": 3709,
+        "status": "PASS"
+      },
+      {
+        "kind": "fresh",
+        "round": 4,
+        "n": 20,
+        "distribution": {
+          "200": 12,
+          "429": 8,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 7614,
+        "maxLatencyMs": 7584,
+        "status": "PASS"
+      },
+      {
+        "kind": "fresh",
+        "round": 5,
+        "n": 20,
+        "distribution": {
+          "200": 12,
+          "429": 8,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 7335,
+        "maxLatencyMs": 7302,
+        "status": "PASS"
+      },
+      {
+        "kind": "existing",
+        "round": 1,
+        "n": 20,
+        "distribution": {
+          "200": 20,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 244,
+        "maxLatencyMs": 222,
+        "status": "PASS"
+      },
+      {
+        "kind": "existing",
+        "round": 2,
+        "n": 20,
+        "distribution": {
+          "200": 20,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 270,
+        "maxLatencyMs": 250,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 1,
+        "distribution": {
+          "200": 1,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 201,
+        "maxLatencyMs": 175,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 2,
+        "distribution": {
+          "200": 2,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3450,
+        "maxLatencyMs": 3425,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 4,
+        "distribution": {
+          "200": 4,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3324,
+        "maxLatencyMs": 3297,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 8,
+        "distribution": {
+          "200": 8,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3721,
+        "maxLatencyMs": 3694,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 12,
+        "distribution": {
+          "200": 12,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3782,
+        "maxLatencyMs": 3764,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 16,
+        "distribution": {
+          "200": 12,
+          "429": 4,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3625,
+        "maxLatencyMs": 3609,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 1,
+        "n": 20,
+        "distribution": {
+          "200": 12,
+          "429": 8,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 7750,
+        "maxLatencyMs": 7720,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 1,
+        "distribution": {
+          "200": 1,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 187,
+        "maxLatencyMs": 155,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 2,
+        "distribution": {
+          "200": 2,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 2878,
+        "maxLatencyMs": 2863,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 4,
+        "distribution": {
+          "200": 4,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3524,
+        "maxLatencyMs": 3499,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 8,
+        "distribution": {
+          "200": 8,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3453,
+        "maxLatencyMs": 3434,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 12,
+        "distribution": {
+          "200": 12,
+          "429": 0,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3692,
+        "maxLatencyMs": 3667,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 16,
+        "distribution": {
+          "200": 12,
+          "429": 4,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 3586,
+        "maxLatencyMs": 3559,
+        "status": "PASS"
+      },
+      {
+        "kind": "ramp",
+        "round": 2,
+        "n": 20,
+        "distribution": {
+          "200": 12,
+          "429": 8,
+          "500": 0,
+          "other4xx": 0,
+          "other": 0,
+          "timeout": 0
+        },
+        "final": {
+          "authoritative": 1,
+          "legacy": 0,
+          "scoped": 1,
+          "candidates": 1
+        },
+        "wallMs": 12864,
+        "maxLatencyMs": 12847,
+        "status": "PASS"
+      }
+    ],
+    "totalRequests": 266,
+    "fresh20Runs": 5,
+    "fresh20Failures": 0,
+    "existing20Runs": 2,
+    "existing20Failures": 0,
+    "rampRuns": 14,
+    "rampFailures": 0,
+    "highestObservedMs": 18327,
+    "status500": 0,
+    "clientTimeouts": 0,
+    "allFinalStatesAuthoritativeOne": true,
+    "allFinalStatesCandidateOne": true
+  },
+  "trace": {
+    "firstFresh20Timeline": [
+      {
+        "ordinal": 1,
+        "label": "fresh-1-20-1",
+        "start": "2026-09-28T07:23:27.149Z",
+        "firstServer": "2026-09-28T07:23:27.170Z",
+        "transactionStart": "2026-09-28T07:23:43.598Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:43.631Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:43.626Z",
+        "elapsedMs": 16477,
+        "timeout": false
+      },
+      {
+        "ordinal": 2,
+        "label": "fresh-1-20-2",
+        "start": "2026-09-28T07:23:27.150Z",
+        "firstServer": "2026-09-28T07:23:27.195Z",
+        "transactionStart": "2026-09-28T07:23:43.557Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:43.610Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:43.606Z",
+        "elapsedMs": 16456,
+        "timeout": false
+      },
+      {
+        "ordinal": 3,
+        "label": "fresh-1-20-3",
+        "start": "2026-09-28T07:23:27.151Z",
+        "firstServer": "2026-09-28T07:23:27.213Z",
+        "transactionStart": "2026-09-28T07:23:43.235Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:43.291Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:43.288Z",
+        "elapsedMs": 16137,
+        "timeout": false
+      },
+      {
+        "ordinal": 4,
+        "label": "fresh-1-20-4",
+        "start": "2026-09-28T07:23:27.151Z",
+        "firstServer": "2026-09-28T07:23:27.228Z",
+        "transactionStart": "2026-09-28T07:23:41.632Z",
+        "transactions": 3,
+        "attempts": 3,
+        "readCollections": [
+          "_rate_limits",
+          "checkins",
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:41.859Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:41.855Z",
+        "elapsedMs": 14704,
+        "timeout": false
+      },
+      {
+        "ordinal": 5,
+        "label": "fresh-1-20-5",
+        "start": "2026-09-28T07:23:27.152Z",
+        "firstServer": "2026-09-28T07:23:27.248Z",
+        "transactionStart": "2026-09-28T07:23:42.124Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.181Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.176Z",
+        "elapsedMs": 15024,
+        "timeout": false
+      },
+      {
+        "ordinal": 6,
+        "label": "fresh-1-20-6",
+        "start": "2026-09-28T07:23:27.153Z",
+        "firstServer": "2026-09-28T07:23:27.271Z",
+        "transactionStart": "2026-09-28T07:23:42.038Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.057Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.053Z",
+        "elapsedMs": 14900,
+        "timeout": false
+      },
+      {
+        "ordinal": 7,
+        "label": "fresh-1-20-7",
+        "start": "2026-09-28T07:23:27.153Z",
+        "firstServer": "2026-09-28T07:23:27.294Z",
+        "transactionStart": "2026-09-28T07:23:41.985Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.021Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.016Z",
+        "elapsedMs": 14863,
+        "timeout": false
+      },
+      {
+        "ordinal": 8,
+        "label": "fresh-1-20-8",
+        "start": "2026-09-28T07:23:27.154Z",
+        "firstServer": "2026-09-28T07:23:27.315Z",
+        "transactionStart": "2026-09-28T07:23:43.767Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:43.803Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:43.799Z",
+        "elapsedMs": 16645,
+        "timeout": false
+      },
+      {
+        "ordinal": 9,
+        "label": "fresh-1-20-9",
+        "start": "2026-09-28T07:23:27.155Z",
+        "firstServer": "2026-09-28T07:23:27.333Z",
+        "transactionStart": "2026-09-28T07:23:42.496Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.545Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.540Z",
+        "elapsedMs": 15385,
+        "timeout": false
+      },
+      {
+        "ordinal": 10,
+        "label": "fresh-1-20-10",
+        "start": "2026-09-28T07:23:27.155Z",
+        "firstServer": "2026-09-28T07:23:27.359Z",
+        "transactionStart": "2026-09-28T07:23:42.328Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.370Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.367Z",
+        "elapsedMs": 15212,
+        "timeout": false
+      },
+      {
+        "ordinal": 11,
+        "label": "fresh-1-20-11",
+        "start": "2026-09-28T07:23:27.155Z",
+        "firstServer": "2026-09-28T07:23:27.383Z",
+        "transactionStart": "2026-09-28T07:23:41.792Z",
+        "transactions": 3,
+        "attempts": 3,
+        "readCollections": [
+          "_rate_limits",
+          "checkins",
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.004Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:41.999Z",
+        "elapsedMs": 14844,
+        "timeout": false
+      },
+      {
+        "ordinal": 12,
+        "label": "fresh-1-20-12",
+        "start": "2026-09-28T07:23:27.155Z",
+        "firstServer": "2026-09-28T07:23:27.411Z",
+        "transactionStart": "2026-09-28T07:23:42.967Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.995Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.992Z",
+        "elapsedMs": 15837,
+        "timeout": false
+      },
+      {
+        "ordinal": 13,
+        "label": "fresh-1-20-13",
+        "start": "2026-09-28T07:23:27.155Z",
+        "firstServer": "2026-09-28T07:23:27.431Z",
+        "transactionStart": "2026-09-28T07:23:42.184Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.253Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.248Z",
+        "elapsedMs": 15093,
+        "timeout": false
+      },
+      {
+        "ordinal": 14,
+        "label": "fresh-1-20-14",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.454Z",
+        "transactionStart": "2026-09-28T07:23:42.775Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.826Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.821Z",
+        "elapsedMs": 15665,
+        "timeout": false
+      },
+      {
+        "ordinal": 15,
+        "label": "fresh-1-20-15",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.480Z",
+        "transactionStart": "2026-09-28T07:23:42.549Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.623Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.618Z",
+        "elapsedMs": 15462,
+        "timeout": false
+      },
+      {
+        "ordinal": 16,
+        "label": "fresh-1-20-16",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.503Z",
+        "transactionStart": "2026-09-28T07:23:42.748Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.775Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.771Z",
+        "elapsedMs": 15615,
+        "timeout": false
+      },
+      {
+        "ordinal": 17,
+        "label": "fresh-1-20-17",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.525Z",
+        "transactionStart": "2026-09-28T07:23:42.319Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.379Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.376Z",
+        "elapsedMs": 15220,
+        "timeout": false
+      },
+      {
+        "ordinal": 18,
+        "label": "fresh-1-20-18",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.631Z",
+        "transactionStart": "2026-09-28T07:23:42.637Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.668Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.663Z",
+        "elapsedMs": 15507,
+        "timeout": false
+      },
+      {
+        "ordinal": 19,
+        "label": "fresh-1-20-19",
+        "start": "2026-09-28T07:23:27.156Z",
+        "firstServer": "2026-09-28T07:23:27.658Z",
+        "transactionStart": "2026-09-28T07:23:42.702Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:42.749Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.745Z",
+        "elapsedMs": 15589,
+        "timeout": false
+      },
+      {
+        "ordinal": 20,
+        "label": "fresh-1-20-20",
+        "start": "2026-09-28T07:23:27.157Z",
+        "firstServer": "2026-09-28T07:23:27.688Z",
+        "transactionStart": "2026-09-28T07:23:42.973Z",
+        "transactions": 1,
+        "attempts": 1,
+        "readCollections": [
+          "__emulator_canonical_idempotency"
+        ],
+        "candidateCompleted": 1,
+        "serverFinish": "2026-09-28T07:23:43.003Z",
+        "status": 200,
+        "end": "2026-09-28T07:23:42.998Z",
+        "elapsedMs": 15841,
+        "timeout": false
+      }
+    ],
+    "events": {
+      "preload_ready": 29,
+      "transaction_start": 596,
+      "attempt_start": 931,
+      "transaction_read": 1682,
+      "transaction_complete": 596,
+      "http_received": 536,
+      "candidate_start": 213,
+      "candidate_complete": 213,
+      "http_finished": 536,
+      "http_closed": 536,
+      "application_error": 55
+    },
+    "applicationErrors": {
+      "count": 55,
+      "classes": [
+        "Error"
+      ],
+      "messages": [
+        "TOO_MANY_REQUESTS"
+      ],
+      "stress500": []
+    },
+    "rawHttpEventCountRequiresDeduplication": true,
+    "uniqueDiagnosticLabels": 266,
+    "source": "local-server-events.jsonl"
+  },
+  "classifications": {
+    "stress500": "UNRESOLVED",
+    "historicalTimeout": "UNRESOLVED",
+    "runtimeDefect": "NOT_PROVEN",
+    "harnessDefect": "NOT_PROVEN",
+    "emulatorFailure": "NOT_PROVEN",
+    "rateLimiter": "OBSERVED_EXPECTED",
+    "correctionScope": "NONE_JUSTIFIED_YET",
+    "historicalAcceptance": "BLOCKED"
+  },
+  "files": {
+    "diagnosticScripts": [
+      "scripts/daily-check-scoped-stress-diagnostic.mjs",
+      "scripts/daily-check-scoped-stress-diagnostic-trace.cjs"
+    ],
+    "documents": [
+      "STRESS_DIAGNOSTIC_BASELINE.md",
+      "FAILING_TEST_IDENTIFICATION.md",
+      "REQUEST_PATH_TRACE.md",
+      "HTTP_500_EVIDENCE.md",
+      "REQUEST_TIMELINE.md",
+      "DIRECT_TRANSACTION_ISOLATION.md",
+      "EXISTING_RECORD_HTTP_STRESS.md",
+      "FRESH_IDENTITY_HTTP_STRESS.md",
+      "CONCURRENCY_RAMP.md",
+      "RATE_LIMIT_ANALYSIS.md",
+      "TRANSACTION_CONTENTION_ANALYSIS.md",
+      "CANONICAL_POSTCONDITION_ANALYSIS.md",
+      "EMULATOR_HEALTH.md",
+      "HARNESS_AUDIT.md",
+      "ROOT_CAUSE_CLASSIFICATION.md",
+      "CORRECTION_SCOPE_RECOMMENDATION.md",
+      "FINAL_STRESS_DIAGNOSTIC.md"
+    ],
+    "logs": [
+      "sandbox-startup-failure.json",
+      "clean-start.json",
+      "direct-results.json",
+      "experiment-results.json",
+      "instrumented-experiments.log",
+      "local-server-events.jsonl",
+      "runner-result.json",
+      "unmodified-original-suite.log"
+    ]
+  },
+  "finalReport": [
+    {
+      "number": 1,
+      "name": "Branch/HEAD",
+      "result": "Expected branch and HEAD verified before/after; index empty."
+    },
+    {
+      "number": 2,
+      "name": "Snapshot Integrity",
+      "result": "Independent SHA256 of 32 implementation files matches corrected frozen snapshot; functional drift 0."
+    },
+    {
+      "number": 3,
+      "name": "Failing Test",
+      "result": "`tests/daily-check-identity.integration.test.ts` A/H at lines 59–76; runner `node scripts/daily-check-emulator-run.mjs`; 20 requests to local Functions `/me/daily-check`; expected 200/429 only, one authoritative and one candidate."
+    },
+    {
+      "number": 4,
+      "name": "Original Failure Reproduction",
+      "result": "Prior audit: two unchanged scoped executions each 13 PASS/1 FAIL, both fetch timeout, HTTP500 observed in concurrent workload. Current clean-start original suite 14/14 PASS; its first test recorded 12×200, 8×429, authoritative1/candidate1."
+    },
+    {
+      "number": 5,
+      "name": "Request Path",
+      "result": "20 HTTP clients → Functions emulator → App Check/auth middleware → approved actor/trusted membership/consent → scoped+legacy pre-read → existing short-circuit or rate-limit transaction → history/health read → scoped+legacy authoritative transaction → post-commit Canonical coordinator → HTTP response. Exact source `functions/src/routes/me.ts:63-268`."
+    },
+    {
+      "number": 6,
+      "name": "HTTP 500 Reproduction",
+      "result": "Scoped stress 500 NOT REPRODUCED in clean suite or 266 instrumented requests. Two 500 logs in the clean original suite were from separate intentionally corrupted-legacy rejection tests, not A/H stress; no client health payload printed."
+    },
+    {
+      "number": 7,
+      "name": "HTTP 500 Exception",
+      "result": "Historical stress-500 exception class/message/stack UNAVAILABLE (old middleware emits sterile code only). Instrumented stress captured no 500 exception; all 55 instrumented application errors were `Error: TOO_MANY_REQUESTS`."
+    },
+    {
+      "number": 8,
+      "name": "HTTP 500 Root Source",
+      "result": "Historical stress-500 origin UNRESOLVED. The two current non-stress 500s follow `decideDailyCheckStorage` damaged legacy guard (`DAILY_CHECK_EXISTING_RECORD_INVALID`) and generic error mapper; do not attribute historical stress-500 to them."
+    },
+    {
+      "number": 9,
+      "name": "Fetch Timeout Reproduction",
+      "result": "Not reproduced in one clean original suite or 5 fresh +2 existing +14 ramp runs (266 total requests); prior two fetch timeouts preserved as evidence."
+    },
+    {
+      "number": 10,
+      "name": "Timeout Classification",
+      "result": "UNRESOLVED for historical failures. No per-request completion telemetry was retained in those runs, so `SERVER_EVENTUALLY_COMPLETED` versus `SERVER_HUNG` cannot be determined. Current timeouts 0."
+    },
+    {
+      "number": 11,
+      "name": "Per-Request Timeline",
+      "result": "20-row table in `REQUEST_TIMELINE.md`; one fully observed fresh run, all 200, max 16645 ms. No failing 20-request run with ordinal telemetry exists; do not substitute passing table as failure trace."
+    },
+    {
+      "number": 12,
+      "name": "Requests Sent/Received/Completed",
+      "result": "Instrumented experiments sent266 distinct labeled submissions, 266 seen and 266 responses; preload sees two layers per request (536 raw `http_received`/`finished` events), which must not be counted as separate submissions. Historical failing run received/transaction/completed counts UNVERIFIED."
+    },
+    {
+      "number": 13,
+      "name": "Direct Transaction Stress",
+      "result": "PASS: 20 concurrent callback operations; success20/failure0; max3702ms; authoritative1 scoped/legacy0; candidate0 because HTTP/Canonical intentionally excluded. Uses route-equivalent read-both/redecide/create-one, default SDK attempts."
+    },
+    {
+      "number": 14,
+      "name": "Existing-Record HTTP Stress",
+      "result": "2 independent ×20: 40×200, 500/timeout0, one scoped authoritative and candidate each. Existing short-circuit precedes limiter."
+    },
+    {
+      "number": 15,
+      "name": "Fresh-Identity HTTP Stress",
+      "result": "5 independent ×20: all PASS; status distributions 20/0, 12/8, 13/7, 12/8, 12/8 (200/429); 500/timeout0; each final authoritative1 scoped, candidate1."
+    },
+    {
+      "number": 16,
+      "name": "Five-Run Reproducibility",
+      "result": "Current fresh20: 0/5 failure, 5/5 pass. Prior independent audit: 2/2 scoped suite failures. They are different observations; current success does not erase prior failure."
+    },
+    {
+      "number": 17,
+      "name": "Concurrency Ramp",
+      "result": "1,2,4,8,12,16,20 repeated twice (14 runs), all PASS; 500/timeout0. Expected 429 begins at 16 in both ramp rounds. No reproducible failure threshold up to20 in this clean environment."
+    },
+    {
+      "number": 18,
+      "name": "Rate Limiter Behavior",
+      "result": "Policy max12 requests/hour, 15-min lockout. Fresh path pre-reads before limiter; once a concurrent request commits, later arrivals take existing-record shortcut and bypass limiter. Thus clean original 12×200/8×429, clean fresh first round 20×200, others 12/8 or13/7 are possible. No observed intended429 became500/timeout in instrumented runs."
+    },
+    {
+      "number": 19,
+      "name": "Transaction Contention",
+      "result": "Route authoritative tx reads scoped and legacy refs then creates one; rate limiter separately transacts on shared `_rate_limits` doc. Candidate idempotency is outside authoritative tx, only after accepted authority. Instrumented 596 transaction starts/931 callbacks over all runs show actual retries; all complete, no transaction exception. This does not prove historical contention absent."
+    },
+    {
+      "number": 20,
+      "name": "Candidate Ordering/Postcondition",
+      "result": "All 21 instrumented HTTP runs: final authoritative1, legacy0, scoped1, candidate1. Candidate coordinator is after transaction; 213 candidate_start/complete events observed; no candidate error in instrumented trace. Historical timed-out requests' postconditions UNVERIFIED."
+    },
+    {
+      "number": 21,
+      "name": "Final Authoritative Record Count",
+      "result": "Current 5 fresh +2 existing +14 ramp: exactly1 each. Historical failing run count not recorded because Promise.all aborted before assertions."
+    },
+    {
+      "number": 22,
+      "name": "Final Canonical Candidate Count",
+      "result": "Current 5 fresh +2 existing +14 ramp: exactly1 each. Direct transaction causal isolation candidate0 by design. Historical failing run count UNVERIFIED."
+    },
+    {
+      "number": 23,
+      "name": "Firestore Emulator Health",
+      "result": "Target ports verified free before clean start. No unexpected Firestore process exit in current completed logs. `SIGKILL` occurs only during Firebase CLI normal emulator teardown after script success. No emitted current memory/EBUSY/refused evidence. Prior socket resets cannot be assigned causal role."
+    },
+    {
+      "number": 24,
+      "name": "Functions Emulator Health",
+      "result": "Clean original and instrumented runs completed; no observed worker crash/restart in captured logs. 266 labeled requests all returned. Historical failing invocation queue/worker state unobserved."
+    },
+    {
+      "number": 25,
+      "name": "Port/Process Clean-Start Result",
+      "result": "Ports 18080,19099,15001,14400,14500 verified free before local clean start; original suite14/14 PASS. Initial sandbox attempt failed before requests (`EPERM` Firebase configstore read), separately retained and rerun with approved unsandboxed local diagnostic."
+    },
+    {
+      "number": 26,
+      "name": "Harness Audit",
+      "result": "Original harness uses synchronous child orchestration with inherited stdio; no unconsumed child pipe in original runner. No Promise.race/manual sleep in A/H; fetch uses `AbortSignal.timeout(55000)`, Vitest60000. No confirmed readiness/teardown/port-reuse defect. Harness contribution POSSIBLE, not proven."
+    },
+    {
+      "number": 27,
+      "name": "Abort/Timeout Configuration",
+      "result": "Client55,000ms; Vitest test/hook60,000ms; unchanged. A client timeout cannot be called test-only when server completion is unknown."
+    },
+    {
+      "number": 28,
+      "name": "Emulator Teardown Analysis",
+      "result": "After successful `emulators:exec`, Firebase CLI shuts down Firestore (SIGKILL emitted). No evidence teardown preceded any current request. Prior failing run teardown occurred after test failure; not proven cause."
+    },
+    {
+      "number": 29,
+      "name": "Root Cause Classification",
+      "result": "Historical stress server500: UNRESOLVED (allowed category). Historical client timeout: UNRESOLVED. Clean current experiments show normal convergence but cannot classify prior fault as flake."
+    },
+    {
+      "number": 30,
+      "name": "Runtime Code Defect Status",
+      "result": "NOT PROVEN. No current observed hidden duplicate/candidate side effect. Historical server500/timeout could still involve runtime and need instrumented failure reproduction."
+    },
+    {
+      "number": 31,
+      "name": "Test Harness Defect Status",
+      "result": "NOT PROVEN. Timeout 55s may be insufficient under exceptional contention, but legitimate worst-case duration is not established. No timeout change authorized."
+    },
+    {
+      "number": 32,
+      "name": "Emulator/Environment Defect Status",
+      "result": "NOT PROVEN for historical stress. Current sandbox EPERM was a distinct startup failure, not stress; current emulator had no unexpected failure."
+    },
+    {
+      "number": 33,
+      "name": "Required Correction Scope",
+      "result": "No implementation or harness correction justified yet. Next separately authorized step: capture an actual failing 20-request run with per-request server exception/transaction/candidate/poststate telemetry, preserving 55s timeout; only then choose runtime vs harness correction. No fix performed."
+    },
+    {
+      "number": 34,
+      "name": "Diagnostic-Introduced Functional Diff",
+      "result": "0; 32 hashes exactly match snapshot. Only two diagnostic scripts, 17 diagnostic documents, and synthetic artifact/log files created."
+    },
+    {
+      "number": 35,
+      "name": "Production Cloud Mutation Count",
+      "result": "0. All targets demo-actorology-step2f and 127.0.0.1 emulator ports. No IAM/App Check/deploy/real-data operation."
+    },
+    {
+      "number": 36,
+      "name": "Migration Count",
+      "result": "0. Only disposable synthetic emulator users/records."
+    },
+    {
+      "number": 37,
+      "name": "Independent Audit Status",
+      "result": "REMAINS BLOCKED."
+    },
+    {
+      "number": 38,
+      "name": "Local Acceptance Status",
+      "result": "BLOCKED."
+    },
+    {
+      "number": 39,
+      "name": "Commit Eligibility",
+      "result": "NOT ELIGIBLE; index empty and no commit."
+    },
+    {
+      "number": 40,
+      "name": "Deployment/Activation Eligibility",
+      "result": "NO."
+    }
+  ]
+}

@@ -3,6 +3,10 @@ import {
   REQUIRED_SERVICE_CONSENT_VERSION,
   validateRequiredServiceConsent,
 } from '../../functions/src/serviceConsent';
+import {
+  REQUIRED_SERVICE_CONSENT_VERSION as sharedVersion,
+  validateRequiredServiceConsent as validateSharedConsent,
+} from '../../shared/protocol/serviceConsent';
 
 const validConsent = {
   consentType: 'daily_check_privacy',
@@ -30,5 +34,14 @@ describe('service consent validation', () => {
 
   it('accepts the repository v1 consent shape', () => {
     expect(validateRequiredServiceConsent(validConsent)).toBeNull();
+  });
+
+  it('uses the same consent decisions in browser bootstrap and the current Functions build', () => {
+    expect(sharedVersion).toBe(REQUIRED_SERVICE_CONSENT_VERSION);
+    const vectors = [null, {}, validConsent, { ...validConsent, consentVersion: 'v0' },
+      { ...validConsent, accepted: false }, { ...validConsent, revokedAt: '2026-08-05' },
+      { ...validConsent, acceptedAt: 'not-a-date' }, { ...validConsent, acceptedAt: '2099-01-01' },
+      { ...validConsent, acceptedAt: { toDate: () => new Date(validConsent.acceptedAt) } }];
+    for (const vector of vectors) expect(validateSharedConsent(vector)).toBe(validateRequiredServiceConsent(vector));
   });
 });

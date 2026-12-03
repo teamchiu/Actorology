@@ -11,12 +11,16 @@ describe('production launch blocker regressions', () => {
     const storage = read('src/utils/encryptedQueueStorage.ts');
     const queue = read('src/stores/useOfflineQueueStore.ts');
     const checkin = read('src/routes/me/checkin.tsx');
+    const submissionState = read('src/components/actor/ActorSubmissionState.tsx');
 
     expect(storage).toContain("name: 'AES-GCM'");
     expect(storage).toContain("indexedDB.open(DB_NAME");
     expect(queue).toContain('persistEncryptedQueueItem');
     expect(queue).toContain('hasPendingCheckin');
-    expect(checkin).toContain("'daily_check.queued_title'");
+    expect(checkin).toContain('ActorSubmissionState');
+    expect(submissionState).toContain('pending ?');
+    expect(submissionState).toContain('Saved securely on this device');
+    expect(submissionState).toContain('Today’s check is complete');
     expect(checkin).not.toContain('saveTodayMetricsCache(prodId, optimisticMetrics)');
   });
 

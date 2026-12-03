@@ -1,6 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Activity, ChevronRight, Lock, Mail, ShieldCheck, User } from 'lucide-react';
+import { ChevronRight, Lock, Mail, ShieldCheck, User } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { ChiuPerformanceTheme } from '../ui/ChiuPerformanceTheme';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useI18nStore } from '../../i18n';
 import { sendPasswordResetEmail } from 'firebase/auth';
@@ -199,7 +201,15 @@ function Landing({ onStart, lang }: { onStart: () => void; lang: 'ko' | 'en' }) 
           transition={{ delay: 0.18, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="auth-character-glow" />
-          <img src="/trainer-character.webp" alt="" className="auth-character-img" width="720" height="1280" />
+          <motion.img
+            src="/trainer-character.webp"
+            alt="TEAM CHIU Athletic Trainer"
+            className="auth-character-img"
+            width="720"
+            height="1280"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+          />
           <span className="auth-character-reflection" />
           <span className="auth-character-pulse" />
           <div className="auth-character-status">
@@ -237,10 +247,8 @@ function Landing({ onStart, lang }: { onStart: () => void; lang: 'ko' | 'en' }) 
               <ShieldCheck size={15} aria-hidden="true" />
               <span>{c.footer}</span>
             </div>
-            <button type="button" className="auth-primary-btn auth-btn-cinematic" onClick={onStart}>
-              <span>{c.start}</span>
-              <ChevronRight size={18} />
-            </button>
+            <Button variant="primary" className="auth-primary-btn chiu-performance-action" label={c.start}
+              endContent={<ChevronRight size={18} aria-hidden="true" />} onClick={onStart} />
             <div className="auth-privacy-line">
               <ShieldCheck size={13} />
               <span>{c.private} · {c.trusted}</span>
@@ -253,7 +261,8 @@ function Landing({ onStart, lang }: { onStart: () => void; lang: 'ko' | 'en' }) 
 }
 
 export function AuthScreen() {
-  const { signIn, signUp } = useAuthStore();
+  const signIn = useAuthStore((state) => state.signIn);
+  const signUp = useAuthStore((state) => state.signUp);
   const lang = useI18nStore((state) => state.lang);
   const c = copy[lang];
   const initialMode = window.location.pathname === '/login' ? 'login' : 'landing';
@@ -313,7 +322,8 @@ export function AuthScreen() {
   };
 
   return (
-    <div className="auth-root" lang={lang}>
+    <ChiuPerformanceTheme>
+    <div className="auth-root chiu-performance-auth" lang={lang}>
       <AnimatePresence mode="wait">
         {mode === 'landing' ? (
           <Landing onStart={() => setMode('login')} lang={lang} />
@@ -388,21 +398,10 @@ export function AuthScreen() {
                 </button>
               )}
 
-              <button type="submit" disabled={authLoading} aria-busy={authLoading} className="auth-primary-btn">
-                {authLoading ? (
-                  <>
-                    <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}>
-                      <Activity size={18} />
-                    </motion.span>
-                    {c.loading}
-                  </>
-                ) : (
-                  <>
-                    {mode === 'login' ? c.loginSubmit : c.signupSubmit}
-                    <ChevronRight size={17} />
-                  </>
-                )}
-              </button>
+              <Button type="submit" variant="primary" isDisabled={authLoading} aria-busy={authLoading}
+                className="auth-primary-btn chiu-performance-action"
+                label={authLoading ? c.loading : mode === 'login' ? c.loginSubmit : c.signupSubmit}
+                endContent={authLoading ? undefined : <ChevronRight size={17} aria-hidden="true" />} />
             </form>
 
             <footer className="auth-footer">{c.footer}</footer>
@@ -410,5 +409,6 @@ export function AuthScreen() {
         )}
       </AnimatePresence>
     </div>
+    </ChiuPerformanceTheme>
   );
 }

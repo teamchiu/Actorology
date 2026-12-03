@@ -1,0 +1,985 @@
+{
+  "schemaVersion": "daily-check-rate-limiter-formal-proof-results.v0.1",
+  "classification": "RESEARCH_CANDIDATE",
+  "reviewDate": "2026-09-30",
+  "authorization": "Design/model-only semantics closure attachment 63bc3543-eba7-419a-82b1-5a095daead71; continuation to complete authorized work",
+  "manifestRegistered": false,
+  "commands": [
+    {
+      "command": "node --check scripts/daily-check-rate-limiter-semantics-model.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check scripts/daily-check-rate-limiter-semantics-proof.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-rate-limiter-semantics-model.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-rate-limiter-semantics-proof.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-rate-limiter-semantics-proof.mjs --integrity",
+      "exitCode": 0
+    }
+  ],
+  "runtimeImportReferenceCount": 0,
+  "proof": {
+    "classification": "MODEL_ONLY",
+    "baselineAssertions": 27,
+    "boundedBoundaryStates": 180,
+    "occupancyTransitions": 49152,
+    "probeReachabilityCases": 49152,
+    "scheduleCount": 70,
+    "schedules": [
+      {
+        "requestCount": 20,
+        "schedule": "ROUND_ROBIN",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "REVERSE",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "HOT_FIRST",
+        "steps": 186,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 124,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 126,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 123,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 123,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 126,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 122,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 122,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 122,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 122,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 121,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 20,
+        "schedule": "SEEDED",
+        "steps": 120,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "ROUND_ROBIN",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "REVERSE",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "HOT_FIRST",
+        "steps": 1226,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1161,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1161,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1161,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1165,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1160,
+        "admitted": 12,
+        "confirmedSlots": 12
+      },
+      {
+        "requestCount": 100,
+        "schedule": "SEEDED",
+        "steps": 1162,
+        "admitted": 12,
+        "confirmedSlots": 12
+      }
+    ],
+    "failureInjection": [
+      {
+        "point": "BEFORE_CREATE",
+        "output": "INTERNAL_FAILURE",
+        "permits": 0
+      },
+      {
+        "point": "AFTER_CREATE_BEFORE_RESPONSE",
+        "output": "UNKNOWN",
+        "permits": 1
+      },
+      {
+        "point": "LOOKUP",
+        "output": "INTERNAL_FAILURE",
+        "permits": 0
+      },
+      {
+        "point": "RETRY",
+        "output": "INTERNAL_FAILURE",
+        "permits": 0
+      },
+      {
+        "point": "DURING_LOCK_CREATE",
+        "output": "INTERNAL_FAILURE",
+        "lockEvents": 0,
+        "scope": "One pre-elected immutable cycle only; renewal and window election unproved"
+      },
+      {
+        "point": "AFTER_LOCK_CREATE_BEFORE_RESPONSE",
+        "output": "UNKNOWN",
+        "lockEvents": 1,
+        "scope": "One pre-elected immutable cycle only; renewal and window election unproved"
+      }
+    ],
+    "unresolvedFailurePoints": [
+      "LOCK_CYCLE_ELECTION",
+      "LOCK_RENEWAL_WINDOW_CROSSOVER"
+    ],
+    "barrierPredicateCases": 16,
+    "witnesses": [
+      {
+        "id": "HTTP_RETRY_CONDITIONAL",
+        "first": {
+          "state": {
+            "windowStart": 1000,
+            "count": 1,
+            "lockedUntil": 0
+          },
+          "output": "ADMIT"
+        },
+        "authorityAbsentRetry": {
+          "state": {
+            "windowStart": 1000,
+            "count": 2,
+            "lockedUntil": 0
+          },
+          "output": "ADMIT"
+        },
+        "authorityCommittedRetry": {
+          "state": {
+            "windowStart": 1000,
+            "count": 1,
+            "lockedUntil": 0
+          },
+          "output": "REUSE_EXISTING"
+        }
+      },
+      {
+        "id": "CAPTURED_TIME_COMMIT_ORDER_INVERSION",
+        "before": {
+          "windowStart": 0,
+          "count": 12,
+          "lockedUntil": 0
+        },
+        "newerCommitsFirst": [
+          {
+            "state": {
+              "windowStart": 3600000,
+              "count": 1,
+              "lockedUntil": 0
+            },
+            "output": "ADMIT"
+          },
+          {
+            "state": {
+              "windowStart": 3600000,
+              "count": 2,
+              "lockedUntil": 0
+            },
+            "output": "ADMIT"
+          }
+        ],
+        "olderCommitsFirst": [
+          {
+            "state": {
+              "windowStart": 0,
+              "count": 13,
+              "lockedUntil": 4499999
+            },
+            "output": "RATE_LIMIT_429"
+          },
+          {
+            "state": {
+              "windowStart": 0,
+              "count": 13,
+              "lockedUntil": 4499999
+            },
+            "output": "RATE_LIMIT_429"
+          }
+        ]
+      },
+      {
+        "id": "BUCKET_RESET_VIOLATES_CROSSOVER",
+        "crossingLock": {
+          "state": {
+            "windowStart": 0,
+            "count": 13,
+            "lockedUntil": 4499999
+          },
+          "output": "RATE_LIMIT_429"
+        },
+        "afterBoundary": {
+          "state": {
+            "windowStart": 0,
+            "count": 13,
+            "lockedUntil": 4499999
+          },
+          "output": "RATE_LIMIT_429"
+        },
+        "naiveNewBucket": {
+          "output": "ADMIT",
+          "violates": "V1_LOCK_BEFORE_WINDOW_RESET"
+        }
+      },
+      {
+        "id": "LOCK_ELECTION_NEEDS_LINEARIZATION",
+        "winnerCapturedAt": 900010,
+        "loserCapturedAt": 900000,
+        "observed": {
+          "state": {
+            "windowStart": 0,
+            "count": 13,
+            "lockedUntil": 1800010
+          },
+          "output": "RATE_LIMIT_429"
+        },
+        "conclusion": "Captured-time order must not be assumed."
+      },
+      {
+        "id": "UNKNOWN_CREATE_BLIND_PROBING",
+        "blindPermits": 12,
+        "sameSlotReadbackPermits": 1
+      },
+      {
+        "id": "MIXED_VERSION_DOUBLE_QUOTA",
+        "oldAdmissions": 12,
+        "newAdmissions": 12,
+        "total": 24
+      },
+      {
+        "id": "UNFENCED_GENERATION_ELECTION",
+        "generationOneAdmissions": 12,
+        "generationTwoAdmissions": 12,
+        "total": 24,
+        "conclusion": "Two independently elected active anchors violate one-window cap."
+      },
+      {
+        "id": "MAX_ANCHORED_WINDOW_LOCK_HORIZON",
+        "lastOldWindowAttemptAt": 3599999,
+        "lockedUntil": 4499999,
+        "stillLocked": {
+          "state": {
+            "windowStart": 0,
+            "count": 13,
+            "lockedUntil": 4499999
+          },
+          "output": "RATE_LIMIT_429"
+        },
+        "firstNextWindow": {
+          "state": {
+            "windowStart": 4499999,
+            "count": 1,
+            "lockedUntil": 0
+          },
+          "output": "ADMIT"
+        },
+        "quiescentBoundAfterLatestCapturedV1TimeMs": 3600000,
+        "assumptions": [
+          "No further V1 writers or in-flight commits",
+          "Finite valid state",
+          "Known maximum captured time and bounded clock skew"
+        ]
+      }
+    ],
+    "exhaustiveScope": "All 4096 fixed-generation occupancy masks and 12 atomic slots/probe starts; not all 100-request schedules.",
+    "fullArchitectureProof": false,
+    "selectedArchitecture": "NONE",
+    "verdict": "BLOCKED"
+  },
+  "integrity": {
+    "protectedFileCount": 446,
+    "protectedAggregateSha256": "c1dcfb4394eaf90d1e193c8b9b57bc6ab13448922d56891b1742795645d1d9d6",
+    "implementationFileCount": 32,
+    "implementationPins": [
+      {
+        "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+        "sha256": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f"
+      },
+      {
+        "path": "functions/src/dailyCheckIdentity.ts",
+        "sha256": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0"
+      },
+      {
+        "path": "functions/src/dailyCheckStorageMode.ts",
+        "sha256": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb"
+      },
+      {
+        "path": "functions/src/middleware.ts",
+        "sha256": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2"
+      },
+      {
+        "path": "functions/src/routes/me.ts",
+        "sha256": "c7e57631703de40de8b0ceb6b2e66475fe8decd9a39658711d28ae920b9d62a5"
+      },
+      {
+        "path": "playwright.daily-check-key-race.config.mjs",
+        "sha256": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb"
+      },
+      {
+        "path": "playwright.daily-check.config.ts",
+        "sha256": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352"
+      },
+      {
+        "path": "scripts/daily-check-audit-identity.mjs",
+        "sha256": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947"
+      },
+      {
+        "path": "scripts/daily-check-emulator-run.mjs",
+        "sha256": "e4463520d528bbbf4d85213b680ff0a8c802054eb6ab4a1bdd3213989bc492d7"
+      },
+      {
+        "path": "scripts/release-audit.mjs",
+        "sha256": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b"
+      },
+      {
+        "path": "src/__tests__/dailyCheckAuditId.test.ts",
+        "sha256": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8"
+      },
+      {
+        "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+        "sha256": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d"
+      },
+      {
+        "path": "src/__tests__/dailyCheckIdentity.test.ts",
+        "sha256": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e"
+      },
+      {
+        "path": "src/__tests__/dailyCheckLookup.test.ts",
+        "sha256": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf"
+      },
+      {
+        "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+        "sha256": "2c03b6158ad4188bc8358751420cf85b7de075422fdf344bf571e43a26437379"
+      },
+      {
+        "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+        "sha256": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526"
+      },
+      {
+        "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+        "sha256": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c"
+      },
+      {
+        "path": "src/__tests__/encryptedQueueKeySafety.test.ts",
+        "sha256": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8"
+      },
+      {
+        "path": "src/firebase/config.ts",
+        "sha256": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5"
+      },
+      {
+        "path": "src/routes/me/checkin.tsx",
+        "sha256": "7fef40fb9610733492f36e12a697cd373a75a4b3b9d2975880af8c9048b9cf5f"
+      },
+      {
+        "path": "src/routes/me/flow.tsx",
+        "sha256": "45e20f93427328c87a8aad2e1d19ac5c70672945adcec8e3129f7b3f8647f40c"
+      },
+      {
+        "path": "src/services/checkinSubmission.ts",
+        "sha256": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2"
+      },
+      {
+        "path": "src/services/firebaseService.ts",
+        "sha256": "e2a209b0a9cbdf21a7eb9e9071dd79463d871b37468f6de30745756141ff10b1"
+      },
+      {
+        "path": "src/services/growthService.ts",
+        "sha256": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272"
+      },
+      {
+        "path": "src/stores/useOfflineQueueStore.ts",
+        "sha256": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02"
+      },
+      {
+        "path": "src/utils/encryptedQueueStorage.ts",
+        "sha256": "70edc41cfc664439aef5aa23f3131657251ebde8ff6daaff633a64f5c38aa5ca"
+      },
+      {
+        "path": "tests/daily-check-identity.integration.test.ts",
+        "sha256": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049"
+      },
+      {
+        "path": "tests/daily-check-rolling.integration.test.ts",
+        "sha256": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6"
+      },
+      {
+        "path": "tests/daily-check-rollout.integration.test.ts",
+        "sha256": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732"
+      },
+      {
+        "path": "tests/daily-check.vitest.config.ts",
+        "sha256": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c"
+      },
+      {
+        "path": "tests/e2e/daily-check-key-race.spec.mjs",
+        "sha256": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5"
+      },
+      {
+        "path": "tests/e2e/daily-check-offline.spec.ts",
+        "sha256": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076"
+      }
+    ],
+    "implementationDrift": [],
+    "implementationSnapshotSha256": "8f7781d9399418b66bd8a5bd545fd3a44b14de59d0e008187f196e0ad7505d53",
+    "manifestSha256": "65af7f4387013c8af4198fc040065dee83a08fb9ff5456291510554089098823",
+    "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+    "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+    "staged": "",
+    "trackedDiffSha256": "39577ab6addc7fbb4626f5bca2ae0bb8cd17d141ec49fbcbf4d80ccd0a981f50"
+  },
+  "protectedAggregateUnchanged": true,
+  "preExistingTrackedDiffUnchanged": true,
+  "evidencePins": [
+    {
+      "path": "artifacts/daily-check-rate-limiter-semantics-closure/daily-check-rate-limiter-semantics-closure.v0.1.json",
+      "sha256": "cce48a6b662baf9b71849f9372bedbe8d70ee7d60f7d5f670c54b3b5f69c6dc3"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/ARCHITECTURE_DECISION_MATRIX.md",
+      "sha256": "049b8d7e63b0922f9cd6f6f8cacf2b2682e5019b685604b5bb60d1e101c18dcf"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/BOUNDARY_TRANSITIONS.md",
+      "sha256": "dc6628b180f75b3d21405362fe59c0eb974beb33772fec70774dacbf666cb926"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/FAILURE_INJECTION.md",
+      "sha256": "3376a252b3f0f7b940f9f70aceabfb463a059adce2272e2a6e3532f0b78661bc"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/FINAL_SEMANTICS_CLOSURE_REPORT.md",
+      "sha256": "0542fed1fb422401d5ccb838b055ed8277c93c1657813b583dc91f27f1040e40"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/FORMAL_STATE_MACHINE.md",
+      "sha256": "162527d485b23fbd62df6e238b4cb0d5805be0f3a790fbb768f5f15b6c333b6c"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/IMPLEMENTATION_CONTRACT.md",
+      "sha256": "3363941e0da22964405b59571f0c511b9e2e2bed1fdfa2069e5e368e411093fd"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/LOCKOUT_STATE_MACHINE.md",
+      "sha256": "6c0bf58e5a689808c7bc43af15baa33e6d95768f353af5f1251371953ba2c033"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/LOCK_WINDOW_CROSSOVER.md",
+      "sha256": "ab81d4f84e121f018d84a6341ee7fcf96bd5abad9a0c04bade7fe7e0be23a0e4"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/MIXED_SERVER_DEPLOYMENT.md",
+      "sha256": "8ff181d72e96ae8a03679dc4228de9158f10b052e0e4e303e179dd0f253173d0"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/MODEL_PROPERTIES.md",
+      "sha256": "c4f65a22f438232cccc227fb64c199e54a32f73e65f42b567c4e1d8e1f3c6093"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/MODEL_TEST_RESULTS.md",
+      "sha256": "112b1e82d8ab082141319b579e08752327376a14d87e016aef98f798b13eea55"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/PERMIT_SLOT_MODEL.md",
+      "sha256": "45a639a73b5d444117330f4af42f141af97df15db986940d3c7e5514bfdc617d"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/POLICY_AMBIGUITIES.md",
+      "sha256": "7a133fd6239da3a0f7ccc7c81cbd7d494726fdb72f0741c0ec097a747ac65a8c"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/RATE_LIMIT_POLICY_V1.md",
+      "sha256": "0bf6c57ea7cf9f4f55fe8eb64f8bef9eaffb1220a739f43db4949f8aba2c7094"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/RATE_LIMIT_POLICY_V1_FINAL.md",
+      "sha256": "80b446fb627967114d0235b4f4680a1d8eb378fbea44490b334db23c6ac0da4b"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/RED_TEAM_RESULTS.md",
+      "sha256": "db2509856264c3d1f12c7c55fc8cddcc64ec60a9115a4a6ef87617ddcda6e4ec"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/RETRY_SEMANTICS.md",
+      "sha256": "ddded5be46d8939ad9c47748ecbf80dc9b288f704b2090ea77cad24abee2355e"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/SELECTED_ARCHITECTURE.md",
+      "sha256": "4fa024c488420f9b0882e8af384cc0a308b451f6eced820394ef771181a39504"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/SLOT_SELECTION_ANALYSIS.md",
+      "sha256": "670caefccb195734dada518f058af3f7b88f823b884407a7cccb4b45b515c860"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/UNKNOWN_OUTCOME_ANALYSIS.md",
+      "sha256": "963d1fe1d5303b549790bf359b07f347fb7cc98f6ee3de275347306b6b16ce01"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/V1_V2_TRANSITION.md",
+      "sha256": "fefd6e0a69e36f15bafd631413b24131de47f1efd2d4fc123b23bab5bb6eeaf0"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-semantics-closure/WINDOW_ROLLOVER.md",
+      "sha256": "4f34d4b4bbbe6ed4917b7825bb6b1c5f9ec79a3cb144a11f11895f58bece6e85"
+    },
+    {
+      "path": "scripts/daily-check-rate-limiter-semantics-model.mjs",
+      "sha256": "ae5f42515940005169adb64e0ac1373ff470876dc65cc0c3029beab9de92fd39"
+    },
+    {
+      "path": "scripts/daily-check-rate-limiter-semantics-proof.mjs",
+      "sha256": "43b262d0a39c6b6c8927022334f0660f29dd0e237587f3c0aae3a6593295d10e"
+    }
+  ],
+  "selfHash": "EXCLUDED_TO_AVOID_CIRCULAR_HASH",
+  "fullRuntimeSuiteExecuted": false,
+  "functionalModifications": 0,
+  "manifestModifications": 0,
+  "stageCount": 0,
+  "commitCount": 0,
+  "cloudMutationCount": 0,
+  "migrationCount": 0,
+  "selectedArchitecture": "NONE",
+  "implementationEligible": false,
+  "finalVerdict": "BLOCKED"
+}

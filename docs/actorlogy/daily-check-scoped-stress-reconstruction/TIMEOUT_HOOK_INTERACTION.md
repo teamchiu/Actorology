@@ -1,0 +1,3 @@
+# 55-second client / 60-second test-hook interaction
+
+The original A/H helper uses `AbortSignal.timeout(55000)`; the runner passes `--testTimeout=60000 --hookTimeout=60000`. Thus only five seconds separate client abort from test/hook timeout. Original `Promise.all` rejects as soon as one fetch aborts, before assertion/postcondition capture. In the new failed wrapper, nine requests aborted at ~55 seconds while Functions emulator subsequently logged further function timeouts/socket hang-ups; in-flight server work can outlive client observation. Because this wrapper does not run the original Vitest hook, actual historical teardown-before-completion is not established. Classification: `60_SECOND_HOOK_INTERACTION = POSSIBLE`, not CONFIRMED. No timeout was changed.

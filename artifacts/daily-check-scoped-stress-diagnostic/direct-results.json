@@ -1,0 +1,132 @@
+{
+  "results": [
+    {
+      "ordinal": 1,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3090
+    },
+    {
+      "ordinal": 2,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3702
+    },
+    {
+      "ordinal": 3,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2988
+    },
+    {
+      "ordinal": 4,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2858
+    },
+    {
+      "ordinal": 5,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3070
+    },
+    {
+      "ordinal": 6,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3699
+    },
+    {
+      "ordinal": 7,
+      "status": "PASS",
+      "attempts": 1,
+      "elapsedMs": 2243
+    },
+    {
+      "ordinal": 8,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2984
+    },
+    {
+      "ordinal": 9,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3598
+    },
+    {
+      "ordinal": 10,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3142
+    },
+    {
+      "ordinal": 11,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3216
+    },
+    {
+      "ordinal": 12,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3550
+    },
+    {
+      "ordinal": 13,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3679
+    },
+    {
+      "ordinal": 14,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3294
+    },
+    {
+      "ordinal": 15,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3671
+    },
+    {
+      "ordinal": 16,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3456
+    },
+    {
+      "ordinal": 17,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 3425
+    },
+    {
+      "ordinal": 18,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2852
+    },
+    {
+      "ordinal": 19,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2984
+    },
+    {
+      "ordinal": 20,
+      "status": "PASS",
+      "attempts": 2,
+      "elapsedMs": 2791
+    }
+  ],
+  "final": {
+    "authoritative": 1,
+    "legacy": 0,
+    "scoped": 1,
+    "candidates": 0
+  },
+  "candidateApplicable": false,
+  "status": "PASS"
+}

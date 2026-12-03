@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'functions/lib', 'chiu-scene-ready', 'node-v22.14.0-win-x64', 'public']),
+  globalIgnores(['dist', 'functions/lib', 'chiu-scene-ready', 'node-v22.14.0-win-x64', 'public', '.agents']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

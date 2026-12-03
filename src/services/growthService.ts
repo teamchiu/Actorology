@@ -1,5 +1,6 @@
 import { apiClient } from '../api/apiClient';
 import type { ActorGrowthState, GrowthMissionId, WeeklyGrowthGoal } from '../types/growth';
+import { useSettingsStore } from '../stores/useSettingsStore';
 
 function normalizeGrowthState(state: ActorGrowthState): ActorGrowthState {
   return {
@@ -22,9 +23,10 @@ export const growthService = {
   },
 
   completeMission(missionId: GrowthMissionId): Promise<ActorGrowthState> {
+    const productionId = useSettingsStore.getState().activeProductionId;
     return apiClient('/api/me/growth/mission', {
       method: 'POST',
-      body: JSON.stringify({ missionId }),
+      body: JSON.stringify({ missionId, productionId }),
     }).then(normalizeGrowthState);
   },
 };

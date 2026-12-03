@@ -1,0 +1,194 @@
+- main [ref=f14e248]:
+  - generic [ref=f14e249]:
+    - generic [ref=f14e250]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=f14e251] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=f14e252]: TEAM CHIU
+      - generic [ref=f14e253]: 데모 프로덕션
+    - generic [ref=f14e254]:
+      - generic [ref=f14e255]:
+        - generic [ref=f14e256]: STEP 2 OF 4
+        - heading "오늘 컨디션" [level=1] [ref=f14e329]
+        - progressbar "2 / 4" [ref=f14e330]
+      - group "지금 느끼는 전반적인 피로는 어느 정도인가요?" [ref=f14e331]:
+        - generic [ref=f14e333]:
+          - generic [ref=f14e334]:
+            - generic [ref=f14e335]:
+              - button "0" [ref=f14e336] [cursor=pointer]
+              - button "1" [ref=f14e337] [cursor=pointer]
+              - button "2" [ref=f14e338] [cursor=pointer]
+              - button "3" [ref=f14e339] [cursor=pointer]
+              - button "4" [ref=f14e340] [cursor=pointer]
+              - button "5" [ref=f14e341] [cursor=pointer]
+              - button "6" [ref=f14e342] [cursor=pointer]
+              - button "7" [ref=f14e343] [cursor=pointer]
+              - button "8" [ref=f14e344] [cursor=pointer]
+              - button "9" [ref=f14e345] [cursor=pointer]
+              - button "10" [ref=f14e346] [cursor=pointer]
+            - generic [ref=f14e347]:
+              - generic [ref=f14e348]: "0: 피로 없음"
+              - generic [ref=f14e349]: "10: 매우 심한 피로"
+          - group [ref=f14e350]:
+            - generic "지금 답하기 어렵다면" [ref=f14e351] [cursor=pointer]
+      - group "지금 몸의 불편감은 어느 정도인가요?" [ref=f14e355]:
+        - generic [ref=f14e357]:
+          - generic [ref=f14e358]:
+            - generic [ref=f14e359]:
+              - button "0" [ref=f14e360] [cursor=pointer]
+              - button "1" [ref=f14e361] [cursor=pointer]
+              - button "2" [ref=f14e362] [cursor=pointer]
+              - button "3" [ref=f14e363] [cursor=pointer]
+              - button "4" [ref=f14e364] [cursor=pointer]
+              - button "5" [ref=f14e365] [cursor=pointer]
+              - button "6" [ref=f14e366] [cursor=pointer]
+              - button "7" [ref=f14e367] [cursor=pointer]
+              - button "8" [ref=f14e368] [cursor=pointer]
+              - button "9" [ref=f14e369] [cursor=pointer]
+              - button "10" [ref=f14e370] [cursor=pointer]
+            - generic [ref=f14e371]:
+              - generic [ref=f14e372]: "0: 불편감 없음"
+              - generic [ref=f14e373]: "10: 매우 큰 불편감"
+            - generic [ref=f14e437]:
+              - generic [ref=f14e438]:
+                - heading "신체 불편감 부위 및 양상 (자가 체크)" [level=3] [ref=f14e442]
+                - paragraph [ref=f14e443]: 어느 부위가 어떻게 불편한지 구체적으로 짚어두면, 상태 변화를 정밀하게 추적합니다.
+              - generic [ref=f14e444]:
+                - button "앞면 (전면)" [pressed] [ref=f14e445] [cursor=pointer]
+                - button "뒷면 (후면)" [ref=f14e446] [cursor=pointer]
+              - generic [ref=f14e447]:
+                - img "인체 앞면 해부학적 부위 선택 맵" [ref=f14e449]:
+                  - button "목 / 경추 선택 해제" [pressed] [ref=f14e577] [cursor=pointer]:
+                    - generic: 목
+                  - button "왼쪽 어깨 선택" [ref=f14e462] [cursor=pointer]:
+                    - generic: 왼쪽 어깨
+                  - button "오른쪽 어깨 선택" [ref=f14e465] [cursor=pointer]:
+                    - generic: 오른쪽 어깨
+                  - button "가슴 / 복부 선택" [ref=f14e468] [cursor=pointer]:
+                    - generic: 가슴·복부
+                  - button "허리 / 요추 선택" [ref=f14e471] [cursor=pointer]:
+                    - generic: 허리·요추
+                  - button "왼쪽 팔·손목 선택" [ref=f14e474] [cursor=pointer]:
+                    - generic: 왼팔·손목
+                  - button "오른쪽 팔·손목 선택" [ref=f14e477] [cursor=pointer]:
+                    - generic: 오른팔·손목
+                  - button "골반 / 고관절 선택" [ref=f14e480] [cursor=pointer]:
+                    - generic: 골반·고관절
+                  - button "왼쪽 무릎·허벅지 선택" [ref=f14e483] [cursor=pointer]:
+                    - generic: 왼쪽 무릎
+                  - button "오른쪽 무릎·허벅지 선택" [ref=f14e486] [cursor=pointer]:
+                    - generic: 오른쪽 무릎
+                  - button "왼쪽 발목·발 선택" [ref=f14e489] [cursor=pointer]:
+                    - generic: 왼쪽 발목
+                  - button "오른쪽 발목·발 선택" [ref=f14e492] [cursor=pointer]:
+                    - generic: 오른쪽 발목
+                - generic [ref=f14e495]:
+                  - generic [ref=f14e496]:
+                    - generic [ref=f14e497]: 부위 터치 선택
+                    - generic [ref=f14e498]: 1개 선택
+                  - generic [ref=f14e499]:
+                    - button "목 / 경추" [active] [pressed] [ref=f14e500] [cursor=pointer]
+                    - button "왼쪽 어깨" [ref=f14e503] [cursor=pointer]
+                    - button "오른쪽 어깨" [ref=f14e506] [cursor=pointer]
+                    - button "등 상부 / 흉추" [ref=f14e509] [cursor=pointer]
+                    - button "가슴 / 복부" [ref=f14e512] [cursor=pointer]
+                    - button "허리 / 요추" [ref=f14e515] [cursor=pointer]
+                    - button "왼쪽 팔·손목" [ref=f14e518] [cursor=pointer]
+                    - button "오른쪽 팔·손목" [ref=f14e521] [cursor=pointer]
+                    - button "골반 / 고관절" [ref=f14e524] [cursor=pointer]
+                    - button "왼쪽 무릎·허벅지" [ref=f14e527] [cursor=pointer]
+                    - button "오른쪽 무릎·허벅지" [ref=f14e530] [cursor=pointer]
+                    - button "왼쪽 발목·발" [ref=f14e533] [cursor=pointer]
+                    - button "오른쪽 발목·발" [ref=f14e536] [cursor=pointer]
+              - generic [ref=f14e539]:
+                - generic [ref=f14e540]: 어떤 느낌이 드나요? (통증·불편 양상)
+                - generic [ref=f14e542]:
+                  - button "⚡ 근육 뭉침·뻐근함" [ref=f14e543] [cursor=pointer]:
+                    - generic [ref=f14e544]: ⚡
+                    - generic [ref=f14e545]: 근육 뭉침·뻐근함
+                  - button "🎯 찌릿함·날카로운 통증" [ref=f14e546] [cursor=pointer]:
+                    - generic [ref=f14e547]: 🎯
+                    - generic [ref=f14e548]: 찌릿함·날카로운 통증
+                  - button "🔄 관절 뻑뻑함·가동범위 제한" [ref=f14e549] [cursor=pointer]:
+                    - generic [ref=f14e550]: 🔄
+                    - generic [ref=f14e551]: 관절 뻑뻑함·가동범위 제한
+                  - button "🩹 타박·멍·쓸림" [ref=f14e552] [cursor=pointer]:
+                    - generic [ref=f14e553]: 🩹
+                    - generic [ref=f14e554]: 타박·멍·쓸림
+                  - button "💤 무거움·둔통" [ref=f14e555] [cursor=pointer]:
+                    - generic [ref=f14e556]: 💤
+                    - generic [ref=f14e557]: 무거움·둔통
+              - generic [ref=f14e558]:
+                - generic [ref=f14e559]: 오늘 움직임이나 촬영에 미치는 영향
+                - generic [ref=f14e561]:
+                  - button "🏃 달리기·도약 부담" [ref=f14e562] [cursor=pointer]:
+                    - generic [ref=f14e563]: 🏃
+                    - generic [ref=f14e564]: 달리기·도약 부담
+                  - button "🧘 숙이기·비틀기 부담" [ref=f14e565] [cursor=pointer]:
+                    - generic [ref=f14e566]: 🧘
+                    - generic [ref=f14e567]: 숙이기·비틀기 부담
+                  - button "🦺 의상·와이어·장비 압박" [ref=f14e568] [cursor=pointer]:
+                    - generic [ref=f14e569]: 🦺
+                    - generic [ref=f14e570]: 의상·와이어·장비 압박
+                  - button "⏱️ 장시간 기립·대기 부담" [ref=f14e571] [cursor=pointer]:
+                    - generic [ref=f14e572]: ⏱️
+                    - generic [ref=f14e573]: 장시간 기립·대기 부담
+                  - button "✨ 일상 움직임은 무리 없음" [ref=f14e574] [cursor=pointer]:
+                    - generic [ref=f14e575]: ✨
+                    - generic [ref=f14e576]: 일상 움직임은 무리 없음
+              - generic [ref=f14e581]:
+                - generic [ref=f14e582]:
+                  - generic [ref=f14e583]: 기록된 자가 신체 상태 요약
+                  - button "신체 선택 전체 초기화" [ref=f14e588] [cursor=pointer]:
+                    - generic [ref=f14e592]: 초기화
+                - generic [ref=f14e594]:
+                  - generic [ref=f14e595]: 부위
+                  - generic [ref=f14e596]: 목 / 경추
+          - group [ref=f14e381]:
+            - generic "지금 답하기 어렵다면" [ref=f14e382] [cursor=pointer]
+        - paragraph [ref=f14e386]: 진단이나 부상 여부가 아니라 현재 느끼는 불편감을 묻습니다.
+      - group "지금 오늘의 촬영을 생각했을 때, 느끼는 부담은 어느 정도인가요?" [ref=f14e387]:
+        - generic [ref=f14e389]:
+          - generic [ref=f14e390]:
+            - generic [ref=f14e391]:
+              - button "0" [ref=f14e392] [cursor=pointer]
+              - button "1" [ref=f14e393] [cursor=pointer]
+              - button "2" [ref=f14e394] [cursor=pointer]
+              - button "3" [ref=f14e395] [cursor=pointer]
+              - button "4" [ref=f14e396] [cursor=pointer]
+              - button "5" [ref=f14e397] [cursor=pointer]
+              - button "6" [ref=f14e398] [cursor=pointer]
+              - button "7" [ref=f14e399] [cursor=pointer]
+              - button "8" [ref=f14e400] [cursor=pointer]
+              - button "9" [ref=f14e401] [cursor=pointer]
+              - button "10" [ref=f14e402] [cursor=pointer]
+            - generic [ref=f14e403]:
+              - generic [ref=f14e404]: "0: 부담 없음"
+              - generic [ref=f14e405]: "10: 매우 큰 부담"
+          - group [ref=f14e406]:
+            - generic "지금 답하기 어렵다면" [ref=f14e407] [cursor=pointer]
+        - paragraph [ref=f14e411]: 정신건강 선별이나 진단을 위한 질문이 아닙니다.
+      - group "지금 전반적인 컨디션은 어느 정도인가요?" [ref=f14e412]:
+        - generic [ref=f14e414]:
+          - generic [ref=f14e415]:
+            - generic [ref=f14e416]:
+              - button "0" [ref=f14e417] [cursor=pointer]
+              - button "1" [ref=f14e418] [cursor=pointer]
+              - button "2" [ref=f14e419] [cursor=pointer]
+              - button "3" [ref=f14e420] [cursor=pointer]
+              - button "4" [ref=f14e421] [cursor=pointer]
+              - button "5" [ref=f14e422] [cursor=pointer]
+              - button "6" [ref=f14e423] [cursor=pointer]
+              - button "7" [ref=f14e424] [cursor=pointer]
+              - button "8" [ref=f14e425] [cursor=pointer]
+              - button "9" [ref=f14e426] [cursor=pointer]
+              - button "10" [ref=f14e427] [cursor=pointer]
+            - generic [ref=f14e428]:
+              - generic [ref=f14e429]: "0: 매우 좋지 않음"
+              - generic [ref=f14e430]: "10: 매우 좋음"
+          - group [ref=f14e431]:
+            - generic "지금 답하기 어렵다면" [ref=f14e432] [cursor=pointer]
+        - paragraph [ref=f14e436]: 촬영 가능 여부나 준비도를 묻는 질문이 아닙니다.
+      - generic [ref=f14e322]:
+        - button "뒤로" [ref=f14e323] [cursor=pointer]
+        - button "다음" [ref=f14e324] [cursor=pointer]

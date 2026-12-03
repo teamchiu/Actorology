@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "DEADLINE",
+  "startedAt": "2026-09-29T13:00:33.866Z",
+  "runs": [
+    {
+      "result": {
+        "id": "DEADLINE-1",
+        "start": "2026-09-29T13:00:44.303Z",
+        "end": "2026-09-29T13:01:20.163Z",
+        "elapsedMs": 35860,
+        "status": 500,
+        "code": null,
+        "requestId": null,
+        "diagnosticSuccess": false
+      },
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "limiter": null
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T13:01:20.295Z"
+}

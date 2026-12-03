@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { assessLocalAuditCheckinRecords, localAuditCheckinIds } from './daily-check-audit-identity.mjs';
 
 const root = process.cwd();
 const baseUrl = process.env.ACTOROLOGY_WEB_URL || 'http://127.0.0.1:5173';
@@ -168,10 +169,25 @@ async function resetLocalAuditCheckin(actorId) {
     .digest('hex')
     .slice(0, 40);
   await Promise.all([
-    firestore.doc(`checkins/${actorId}_${currentKstDate()}`).delete(),
+    ...localAuditCheckinIds(actorId, productionId, currentKstDate())
+      .map((id) => firestore.doc(`checkins/${id}`).delete()),
     firestore.doc(`_rate_limits/daily_check_actor_${rateLimitKey}`).delete(),
   ]);
   return true;
+}
+
+async function readLocalAuditCheckinState(actorId, date) {
+  if (!localAudit) return null;
+  process.env.FIRESTORE_EMULATOR_HOST ||= '127.0.0.1:8080';
+  const [{ getApps, initializeApp }, { getFirestore }] = await Promise.all([
+    import('firebase-admin/app'), import('firebase-admin/firestore'),
+  ]);
+  const app = getApps().find((candidate) => candidate.name === 'actorology-release-audit')
+    ?? initializeApp({ projectId: 'team-chiu-os' }, 'actorology-release-audit');
+  const ids = localAuditCheckinIds(actorId, productionId, date);
+  const snapshots = await Promise.all(ids.map((id) => getFirestore(app).doc(`checkins/${id}`).get()));
+  return { legacy: snapshots[0].exists ? snapshots[0].data() : null,
+    scoped: snapshots[1].exists ? snapshots[1].data() : null };
 }
 
 async function checkFrontend() {
@@ -234,6 +250,7 @@ async function checkAuthAndApi() {
       headers: freshActorHeaders,
       body: JSON.stringify({
         productionId,
+        clientCapability: 'daily_check_scoped_identity_v1',
         answers: {
           perceivedRecovery: 4,
           fatigue: 2,
@@ -247,8 +264,39 @@ async function checkAuthAndApi() {
     const { response: actorPostResponse, body: actorPost } = await fetchResult(`${apiBase}/me/daily-check`, dailyCheckRequest);
     if (actorPostResponse.ok && actorPost?.success === true) {
       pass('Actor Daily Check creates a new Firestore record', actorPost.date);
+      if (actorPost.userId === freshActorLogin.localId && actorPost.productionId === productionId &&
+          actorPost.date === currentKstDate() && actorPost.metrics?.date === actorPost.date) {
+        pass('Actor Daily Check response identity matches request and server date');
+      } else {
+        fail('Actor Daily Check response identity matches request and server date');
+      }
+      const storage = await readLocalAuditCheckinState(freshActorLogin.localId, actorPost.date);
+      if (storage) {
+        const mode = process.env.ACTOROLOGY_DAILY_CHECK_STORAGE_MODE || 'LEGACY_COMPAT';
+        if (assessLocalAuditCheckinRecords(mode, storage.legacy, storage.scoped,
+          freshActorLogin.localId, productionId, actorPost.date) === 'PASS') {
+          pass('Actor Daily Check phase-aware authoritative storage', mode);
+        } else {
+          fail('Actor Daily Check phase-aware authoritative storage', `${mode}: legacy=${Boolean(storage.legacy)}, scoped=${Boolean(storage.scoped)}`);
+        }
+        if (mode === 'ROLLING_COMPAT' || mode === 'SCOPED_DC2') {
+          const oldClientRequest = { ...dailyCheckRequest, body: JSON.stringify({
+            ...JSON.parse(dailyCheckRequest.body), clientCapability: undefined,
+          }) };
+          const { response: staleResponse, body: staleBody } = await fetchResult(`${apiBase}/me/daily-check`, oldClientRequest);
+          const afterStale = await readLocalAuditCheckinState(freshActorLogin.localId, actorPost.date);
+          if (staleResponse.status === 503 && staleBody?.error_code === 'CLIENT_UPGRADE_REQUIRED' &&
+            !afterStale?.legacy && Boolean(afterStale?.scoped)) {
+            pass('Stale old client cannot create a duplicate authoritative record');
+          } else {
+            fail('Stale old client cannot create a duplicate authoritative record', `${staleResponse.status} ${JSON.stringify(staleBody)}`);
+          }
+        }
+      }
       const { response: retryResponse, body: retryBody } = await fetchResult(`${apiBase}/me/daily-check`, dailyCheckRequest);
-      if (retryResponse.ok && retryBody?.success === true && retryBody?.existing === true) {
+      if (retryResponse.ok && retryBody?.success === true && retryBody?.existing === true &&
+          retryBody.userId === actorPost.userId && retryBody.productionId === actorPost.productionId &&
+          retryBody.date === actorPost.date && JSON.stringify(retryBody.metrics) === JSON.stringify(actorPost.metrics)) {
         pass('Actor Daily Check retry is idempotent', 'existing record acknowledged');
       } else {
         fail('Actor Daily Check retry is idempotent', `${retryResponse.status} ${JSON.stringify(retryBody)}`);

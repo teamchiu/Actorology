@@ -1,0 +1,11 @@
+{
+  "kind": "compat",
+  "code": 0,
+  "mode": "PILOT_IDEMPOTENT_ONLY",
+  "emulatorOnly": true,
+  "historicalSourcesUnmodified": true,
+  "args": [
+    "--compat"
+  ],
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-AREub6"
+}

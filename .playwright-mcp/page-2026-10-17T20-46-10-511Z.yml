@@ -1,0 +1,20 @@
+- main [ref=f18e14]:
+  - generic [ref=f18e16]:
+    - strong [ref=f18e17] [cursor=pointer]: ACTOROLOGY
+    - generic [ref=f18e18]: TEAM CHIU
+  - generic [ref=f18e19]:
+    - generic [ref=f18e23]:
+      - generic [ref=f18e24]: 준비됨
+      - strong [ref=f18e26]: 30초 체크인
+    - generic [ref=f18e27]:
+      - generic [ref=f18e28]:
+        - generic [ref=f18e29]: 촬영 전 컨디션 체크
+        - heading "오늘의 컨디션을 조용히 기록합니다" [level=1] [ref=f18e30]
+        - paragraph [ref=f18e31]:
+          - text: 30초 체크인으로 배우 본인의 상태를 정리하고,
+          - generic [ref=f18e32]: 승인된 TEAM CHIU 운영진만 필요한 현장 신호를 확인합니다.
+      - generic [ref=f18e33]:
+        - generic [ref=f18e34]: 배우의 기록은 본인과 승인된 TEAM CHIU 운영 화면에서만 사용됩니다.
+        - button "본인 확인" [ref=f18e39] [cursor=pointer]
+        - button "데모 계정으로 리뉴얼 화면 둘러보기" [ref=f18e43] [cursor=pointer]
+        - generic [ref=f18e47]: 개인 기록 보호 · 승인된 현장만 접근

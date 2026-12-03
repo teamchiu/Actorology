@@ -1,0 +1,16 @@
+{
+  "mode": "D",
+  "exitCode": 0,
+  "status": "COMPLETE",
+  "runCount": 5,
+  "restored": true,
+  "resultPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-limiter-deadline-isolation\\d-2026-09-29T12-34-53-282Z.json",
+  "logPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-limiter-deadline-isolation\\d-2026-09-29T12-34-53-282Z.emulator.log",
+  "auditPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-limiter-deadline-isolation\\d-2026-09-29T12-34-53-282Z.restoration.json",
+  "scratch": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-limiter-isolation-9yjSzG",
+  "timeoutSeconds": 30,
+  "concurrency": 20,
+  "maxInstances": 20,
+  "clientTimeoutMs": 55000,
+  "cloudMutationCount": 0
+}

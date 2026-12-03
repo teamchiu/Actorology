@@ -1,0 +1,14 @@
+{
+  "kind": "functions-ts",
+  "args": [
+    "C:\\Users\\강민균\\Desktop\\Actorology\\functions\\node_modules\\typescript\\bin\\tsc",
+    "--noEmit",
+    "--project",
+    "functions/tsconfig.json"
+  ],
+  "code": 1,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-SLa7xT",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

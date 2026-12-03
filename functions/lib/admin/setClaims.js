@@ -55,10 +55,10 @@ async function setRole() {
     try {
         const claims = role === 'null' ? null : { role };
         await admin.auth().setCustomUserClaims(uid, claims);
-        console.log(`Successfully set claims for ${uid}:`, claims);
+        console.log('Successfully updated role claims for the requested account.');
         // Verification check
         const user = await admin.auth().getUser(uid);
-        console.log('Current claims:', user.customClaims);
+        console.log('Role claim verification completed.', { hasClaims: Boolean(user.customClaims) });
     }
     catch (error) {
         console.error('Error setting claims:', error);

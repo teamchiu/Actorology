@@ -38,8 +38,11 @@ export let appCheck: AppCheck | null = null;
 const useEmulator = !import.meta.env.PROD && import.meta.env.VITE_USE_EMULATOR === 'true';
 
 if (useEmulator) {
+  // Optional local-test ports; production never enters this branch.
+  const authEmulatorPort = Number(import.meta.env.VITE_AUTH_EMULATOR_PORT || 9099);
+  const firestoreEmulatorPort = Number(import.meta.env.VITE_FIRESTORE_EMULATOR_PORT || 8080);
   try {
-    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectAuthEmulator(auth, `http://127.0.0.1:${authEmulatorPort}`, { disableWarnings: true });
   } catch (err: unknown) {
     const e = err as { message?: string; code?: string };
     if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
@@ -48,7 +51,7 @@ if (useEmulator) {
   }
 
   try {
-    connectFirestoreEmulator(db, '127.0.0.1', 8080);
+    connectFirestoreEmulator(db, '127.0.0.1', firestoreEmulatorPort);
   } catch (err: unknown) {
     const e = err as { message?: string; code?: string };
     if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
@@ -56,7 +59,7 @@ if (useEmulator) {
     }
   }
 
-  console.info('[Firebase] 🔧 에뮬레이터 모드 (Auth: 9099, Firestore: 8080)');
+  console.info('[Firebase] 🔧 에뮬레이터 모드');
 } else if (!import.meta.env.PROD) {
   console.info('[Firebase] ✅ 실제 Firebase 프로덕션에 연결');
 }

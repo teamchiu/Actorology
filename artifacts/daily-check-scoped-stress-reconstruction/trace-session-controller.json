@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "0.1",
+  "prefix": "trace-session",
+  "sessions": 1,
+  "rounds": 1,
+  "startedAt": "2026-09-29T00:16:35.119Z",
+  "results": [
+    {
+      "session": "trace-session-01",
+      "childPid": 18356,
+      "exitCode": 0,
+      "status": "PASS",
+      "iterations": 1,
+      "failure": null,
+      "logPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-stress-reconstruction\\trace-session-01.emulator.log"
+    }
+  ],
+  "finishedAt": "2026-09-29T00:18:58.325Z"
+}

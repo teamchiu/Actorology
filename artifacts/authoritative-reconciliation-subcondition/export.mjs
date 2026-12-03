@@ -1,0 +1,25 @@
+import{readFile,writeFile,mkdir,copyFile}from'node:fs/promises';import{readFileSync,existsSync,statSync}from'node:fs';import{createHash}from'node:crypto';import{execFileSync}from'node:child_process';import path from'node:path';
+const root='C:/Users/강민균/Desktop/Actorology',base='C:/Users/강민균/AppData/Local/Temp/actorology-reconciliation-20261002';
+const{runDir}=JSON.parse(await readFile(path.join(base,'latest.json'),'utf8'));
+const{dir}=JSON.parse(await readFile(path.join(base,'latest-validation.json'),'utf8'));
+const out=path.join(root,'artifacts/authoritative-reconciliation-subcondition');await mkdir(out,{recursive:true});
+for(const file of['baseline.json','checkpoint.json','http-results.json','session.json','functions-and-test.log','firestore-debug.log'])await copyFile(path.join(runDir,file),path.join(out,file));
+for(const file of['diagnostic.mjs','instrument.mjs','validate.mjs','export.mjs'])await copyFile(path.join(base,file),path.join(out,file));
+const validations=JSON.parse(await readFile(path.join(dir,'results.json'),'utf8'));
+for(const item of validations){await copyFile(item.log,path.join(out,item.name+'.log'));item.log='artifacts/authoritative-reconciliation-subcondition/'+item.name+'.log';}
+const baseline=JSON.parse(await readFile(path.join(runDir,'baseline.json'),'utf8'));
+const hash=f=>createHash('sha256').update(readFileSync(path.resolve(root,f))).digest('hex');
+const drift=baseline.files.filter(f=>!existsSync(path.resolve(root,f.path))||hash(f.path)!==f.sha256).map(f=>f.path);
+const pins=baseline.pins.map(f=>({...f,postSha256:hash(f.path),unchanged:hash(f.path)===f.sha256}));
+const http=JSON.parse(await readFile(path.join(runDir,'http-results.json'),'utf8'));
+const text=await readFile(path.join(runDir,'functions-and-test.log'),'utf8');
+const captures=text.split('\n').filter(s=>s.includes('"event":"LOCAL_RECONCILIATION_500"')).map(s=>JSON.parse(s.slice(s.indexOf('{'))));
+const counts=Object.fromEntries(Array.from({length:10},(_,i)=>['R'+(i+1),captures.filter(x=>x.classification.startsWith('R'+(i+1)+'_')).length]));
+const unit=await readFile(path.join(dir,'unit.log'),'utf8');
+const sourceHashes=baseline.files.filter(f=>f.path.startsWith('src/')||f.path.startsWith('functions/src/')).map(f=>({...f,postSha256:hash(f.path),unchanged:hash(f.path)===f.sha256}));
+const currentFiles=execFileSync('git',['-c','core.quotepath=false','ls-files','--cached','--others','--exclude-standard'],{cwd:root,encoding:'utf8'}).trim().split('\n');
+const introducedFiles=currentFiles.filter(f=>existsSync(path.resolve(root,f))&&statSync(path.resolve(root,f)).isFile()&&!baseline.files.some(p=>p.path===f));
+const unexplainedFiles=introducedFiles.filter(f=>!f.startsWith('docs/actorlogy/authoritative-reconciliation-subcondition/')&&!f.startsWith('artifacts/authoritative-reconciliation-subcondition/'));
+await writeFile(path.join(out,'SOURCE_HASH_AUDIT.json'),JSON.stringify({sourceHashes,introducedFiles,unexplainedFiles,baselineFileDrift:drift},null,2));
+const result={verdict:'BLOCKED',rootSubcondition:'UNRESOLVED',reproduction:'NOT_REPRODUCED',diagnosticRuns:http.records.length,diagnosticRequests:http.records.reduce((n,r)=>n+r.requests,0),captured500:captures.length,http500:http.records.reduce((n,r)=>n+r.server500,0),timeouts:http.records.reduce((n,r)=>n+r.timeouts,0),R:counts,H1:'NOT_PROVEN',functionalCorrectionSelected:false,postCorrectionReliabilityRequests:0,requiredReliabilityRequests:1100,sourcePins:pins,baselineFileDrift:drift,validations,unitSummary:unit.split('\n').filter(x=>/Test Files|Tests /.test(x)),diagnosticMarkersRemaining:JSON.parse(await readFile(path.join(runDir,'session.json'),'utf8')).markersRemaining,manifestUnchanged:hash('docs/actorlogy/spec-manifest.json')===baseline.files.find(f=>f.path==='docs/actorlogy/spec-manifest.json').sha256,staged:execFileSync('git',['diff','--cached','--name-only'],{cwd:root,encoding:'utf8'}).trim(),head:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),captureDistribution:captures};
+await writeFile(path.join(out,'FINAL_DIAGNOSTIC_EVIDENCE.v0.1.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({...result,sourcePins:{count:pins.length,drift:pins.filter(f=>!f.unchanged)},captureDistribution:undefined}));

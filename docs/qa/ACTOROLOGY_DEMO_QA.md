@@ -4,34 +4,37 @@
 
 ## 실행
 
-1. Emulator 실행
+1. 엑톨로지 폴더의 Windows PowerShell에서 Emulator를 시작하고 창을 열어둔다.
 
-```bash
-npm run emulators
+```powershell
+Set-Location -LiteralPath "$env:USERPROFILE\Desktop\Actorology"
+npm.cmd run emulators
 ```
 
-2. 데모 데이터 입력
+2. 같은 폴더의 새 PowerShell에서 로컬 합성 계정용 비밀번호를 정하고 데모 데이터를 만든다.
 
-```bash
-npm run seed:demo
+```powershell
+$env:ACTOROLOGY_DEMO_PASSWORD = Read-Host '로컬 데모 전용 비밀번호 입력 (6자 이상)'
+npm.cmd run seed:demo
 ```
 
-3. 프론트 실행
+3. 같은 폴더의 별도 PowerShell에서 프런트엔드를 실행한다.
 
-```bash
-npm run dev:demo
+```powershell
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:5001/team-chiu-os/asia-northeast3/api'
+npm.cmd run dev:emulator -- --host 127.0.0.1 --port 5173
 ```
 
-4. 자동 릴리즈 감사 실행
+4. 2단계에서 비밀번호를 설정한 PowerShell에서 자동 릴리즈 감사를 실행한다.
 
-```bash
-npm run qa:release
+```powershell
+npm.cmd run qa:release
 ```
 
-5. 브라우저 파일럿 리허설 실행
+5. 같은 PowerShell에서 브라우저 파일럿 리허설을 실행한다.
 
-```bash
-npm run qa:pilot
+```powershell
+npm.cmd run qa:pilot
 ```
 
 브라우저 리허설은 모바일 배우 화면과 데스크톱 Staff/Admin 화면을 열고, 깨진 한글 및 배우 화면의 과도한 내부 판단 문구를 확인한다. 스크린샷은 `docs/qa/screenshots/`에 로컬 증거로 저장된다.
@@ -42,9 +45,17 @@ npm run qa:pilot
 http://127.0.0.1:5173
 ```
 
+### 배우 아침 체크 자동 검증
+
+5173 포트에 실행 중인 프런트엔드가 있으면 해당 창에서 종료한 뒤, 엑톨로지 폴더의 Windows PowerShell에서 실행한다. 이 검증은 별도의 `demo-actorology-step2f` 합성 프로젝트와 로컬 에뮬레이터를 시작한다.
+
+```powershell
+node scripts/daily-check-emulator-run.mjs --morning-browser
+```
+
 ## 데모 계정
 
-모든 계정 비밀번호는 `ActorologyDemo123!` 이다.
+아래 로컬 합성 계정에는 2단계에서 지정한 비밀번호를 사용한다. 첫 화면에서 **본인 확인**을 눌러 로그인한다.
 
 | 역할 | 이메일 | 목적 |
 | --- | --- | --- |
@@ -77,7 +88,7 @@ http://127.0.0.1:5173
 
 ## 저장 경로 합격 기준
 
-- 배우가 Daily Check를 제출하면 `checkins/{actorId}_{date}` 문서가 하루 한 번만 생성되어야 하며 같은 날 덮어쓰기는 거부되어야 한다.
+- 배우가 Daily Check를 제출하면 `checkins/dc2:{encodeURIComponent(actorId)}:{encodeURIComponent(productionId)}:{서버 KST 날짜}` 문서가 배우·제작·서버 날짜별로 하나만 생성되어야 한다. 같은 제작의 기존 `checkins/{actorId}_{date}` 문서는 그대로 재사용하고, 다른 제작의 기존 문서는 변경하지 않는다. 같은 범위 재제출은 기존 기록을 반환하며 덮어쓰지 않는다.
 - `answers`에는 배우가 직접 입력한 6개 핵심 항목이 남아야 한다.
 - `metrics`는 서버 또는 검증된 로컬 계산 경로에서 생성되어야 한다.
 - Functions emulator가 꺼져 있으면 새 API 저장은 실패하거나 오프라인 큐에 남을 수 있다. 공식 검증은 emulator 또는 배포된 Functions에서 진행한다.

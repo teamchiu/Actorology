@@ -1,0 +1,892 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "controls",
+  "startedAt": "2026-09-29T00:38:36.266Z",
+  "stages": [
+    {
+      "name": "RL_A_SAME_ACTOR",
+      "actorId": "synthetic_origin_rlsame_1790642316269_38400_0",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ERROR",
+          "elapsedMs": 53,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 2,
+          "status": "ERROR",
+          "elapsedMs": 46,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 3,
+          "status": "ERROR",
+          "elapsedMs": 43,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 4,
+          "status": "ERROR",
+          "elapsedMs": 40,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 5,
+          "status": "ERROR",
+          "elapsedMs": 38,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 6,
+          "status": "ERROR",
+          "elapsedMs": 37,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 7,
+          "status": "ERROR",
+          "elapsedMs": 36,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 8,
+          "status": "ERROR",
+          "elapsedMs": 35,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 9,
+          "status": "ERROR",
+          "elapsedMs": 33,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 10,
+          "status": "ERROR",
+          "elapsedMs": 31,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 11,
+          "status": "ERROR",
+          "elapsedMs": 29,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 12,
+          "status": "ERROR",
+          "elapsedMs": 28,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 13,
+          "status": "ERROR",
+          "elapsedMs": 27,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 14,
+          "status": "ERROR",
+          "elapsedMs": 26,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 15,
+          "status": "ERROR",
+          "elapsedMs": 25,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 16,
+          "status": "ERROR",
+          "elapsedMs": 24,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 17,
+          "status": "ERROR",
+          "elapsedMs": 23,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 18,
+          "status": "ERROR",
+          "elapsedMs": 22,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 19,
+          "status": "ERROR",
+          "elapsedMs": 21,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 20,
+          "status": "ERROR",
+          "elapsedMs": 20,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [],
+        "authorityCreateTimes": [],
+        "candidateCreateTimes": [],
+        "limiter": null
+      },
+      "summary": {
+        "accepted": 0,
+        "rejected": 0,
+        "errors": 20
+      }
+    },
+    {
+      "name": "RL_B_DIFFERENT_ACTORS",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ERROR",
+          "elapsedMs": 102,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 2,
+          "status": "ERROR",
+          "elapsedMs": 96,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 3,
+          "status": "ERROR",
+          "elapsedMs": 89,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 4,
+          "status": "ERROR",
+          "elapsedMs": 85,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 5,
+          "status": "ERROR",
+          "elapsedMs": 83,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 6,
+          "status": "ERROR",
+          "elapsedMs": 81,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 7,
+          "status": "ERROR",
+          "elapsedMs": 80,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 8,
+          "status": "ERROR",
+          "elapsedMs": 76,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 9,
+          "status": "ERROR",
+          "elapsedMs": 74,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 10,
+          "status": "ERROR",
+          "elapsedMs": 72,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 11,
+          "status": "ERROR",
+          "elapsedMs": 68,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 12,
+          "status": "ERROR",
+          "elapsedMs": 65,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 13,
+          "status": "ERROR",
+          "elapsedMs": 63,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 14,
+          "status": "ERROR",
+          "elapsedMs": 61,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 15,
+          "status": "ERROR",
+          "elapsedMs": 59,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 16,
+          "status": "ERROR",
+          "elapsedMs": 56,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 17,
+          "status": "ERROR",
+          "elapsedMs": 49,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 18,
+          "status": "ERROR",
+          "elapsedMs": 47,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 19,
+          "status": "ERROR",
+          "elapsedMs": 43,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 20,
+          "status": "ERROR",
+          "elapsedMs": 41,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        }
+      ],
+      "summary": {
+        "accepted": 0,
+        "rejected": 0,
+        "errors": 20
+      }
+    },
+    {
+      "name": "AUTHORITATIVE_TX_ONLY",
+      "actorId": "synthetic_origin_txonly_1790642328032_38400_21",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ACCEPTED",
+          "elapsedMs": 3945,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 2,
+          "status": "ACCEPTED",
+          "elapsedMs": 4108,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 3,
+          "status": "ACCEPTED",
+          "elapsedMs": 4243,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 4,
+          "status": "ACCEPTED",
+          "elapsedMs": 3772,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 5,
+          "status": "ACCEPTED",
+          "elapsedMs": 3423,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 6,
+          "status": "ACCEPTED",
+          "elapsedMs": 4271,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 7,
+          "status": "ACCEPTED",
+          "elapsedMs": 3419,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 8,
+          "status": "ACCEPTED",
+          "elapsedMs": 3711,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 9,
+          "status": "ACCEPTED",
+          "elapsedMs": 4230,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 10,
+          "status": "ACCEPTED",
+          "elapsedMs": 3447,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 11,
+          "status": "ACCEPTED",
+          "elapsedMs": 3547,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 12,
+          "status": "ACCEPTED",
+          "elapsedMs": 3650,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 13,
+          "status": "ACCEPTED",
+          "elapsedMs": 3644,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 14,
+          "status": "ACCEPTED",
+          "elapsedMs": 3946,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 15,
+          "status": "ACCEPTED",
+          "elapsedMs": 3493,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 16,
+          "status": "ACCEPTED",
+          "elapsedMs": 2786,
+          "transactionAttempts": 1
+        },
+        {
+          "ordinal": 17,
+          "status": "ACCEPTED",
+          "elapsedMs": 3540,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 18,
+          "status": "ACCEPTED",
+          "elapsedMs": 3379,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 19,
+          "status": "ACCEPTED",
+          "elapsedMs": 3630,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 20,
+          "status": "ACCEPTED",
+          "elapsedMs": 3708,
+          "transactionAttempts": 2
+        }
+      ],
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [
+          "dc2:synthetic_origin_txonly_1790642328032_38400_21:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:38:50.732Z"
+        ],
+        "candidateCreateTimes": [],
+        "limiter": null
+      },
+      "summary": {
+        "completed": 20,
+        "errors": 0
+      }
+    },
+    {
+      "name": "COMPOSED_DIRECT",
+      "actorId": "synthetic_origin_composed_1790642332378_38400_22",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ERROR",
+          "elapsedMs": 77,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 2,
+          "status": "ERROR",
+          "elapsedMs": 72,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 3,
+          "status": "ERROR",
+          "elapsedMs": 70,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 4,
+          "status": "ERROR",
+          "elapsedMs": 68,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 5,
+          "status": "ERROR",
+          "elapsedMs": 66,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 6,
+          "status": "ERROR",
+          "elapsedMs": 64,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 7,
+          "status": "ERROR",
+          "elapsedMs": 63,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 8,
+          "status": "ERROR",
+          "elapsedMs": 59,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 9,
+          "status": "ERROR",
+          "elapsedMs": 57,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 10,
+          "status": "ERROR",
+          "elapsedMs": 56,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 11,
+          "status": "ERROR",
+          "elapsedMs": 54,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 12,
+          "status": "ERROR",
+          "elapsedMs": 52,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 13,
+          "status": "ERROR",
+          "elapsedMs": 50,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 14,
+          "status": "ERROR",
+          "elapsedMs": 48,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 15,
+          "status": "ERROR",
+          "elapsedMs": 47,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 16,
+          "status": "ERROR",
+          "elapsedMs": 45,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 17,
+          "status": "ERROR",
+          "elapsedMs": 43,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 18,
+          "status": "ERROR",
+          "elapsedMs": 41,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 19,
+          "status": "ERROR",
+          "elapsedMs": 39,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        },
+        {
+          "ordinal": 20,
+          "status": "ERROR",
+          "elapsedMs": 37,
+          "errorName": "Error",
+          "code": "app/no-app",
+          "message": "The default Firebase app does not exist. Make sure you call initializeApp() before using any of the Firebase services."
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [],
+        "authorityCreateTimes": [],
+        "candidateCreateTimes": [],
+        "limiter": null
+      },
+      "summary": {
+        "accepted": 0,
+        "rejected": 0,
+        "errors": 20
+      }
+    },
+    {
+      "name": "EXISTING_HTTP",
+      "actorId": "synthetic_origin_existing_1790642332492_38400_23",
+      "requests": [
+        {
+          "diagnosticRequestId": "existing-001-01",
+          "start": "2026-09-29T00:38:53.075Z",
+          "end": "2026-09-29T00:39:48.109Z",
+          "elapsedMs": 55034,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-02",
+          "start": "2026-09-29T00:38:53.079Z",
+          "end": "2026-09-29T00:39:48.112Z",
+          "elapsedMs": 55033,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-03",
+          "start": "2026-09-29T00:38:53.080Z",
+          "end": "2026-09-29T00:39:48.119Z",
+          "elapsedMs": 55039,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-04",
+          "start": "2026-09-29T00:38:53.082Z",
+          "end": "2026-09-29T00:39:48.121Z",
+          "elapsedMs": 55039,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-05",
+          "start": "2026-09-29T00:38:53.084Z",
+          "end": "2026-09-29T00:39:48.137Z",
+          "elapsedMs": 55053,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-06",
+          "start": "2026-09-29T00:38:53.086Z",
+          "end": "2026-09-29T00:39:48.138Z",
+          "elapsedMs": 55052,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-07",
+          "start": "2026-09-29T00:38:53.087Z",
+          "end": "2026-09-29T00:39:48.145Z",
+          "elapsedMs": 55058,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-08",
+          "start": "2026-09-29T00:38:53.089Z",
+          "end": "2026-09-29T00:39:48.176Z",
+          "elapsedMs": 55087,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-09",
+          "start": "2026-09-29T00:38:53.091Z",
+          "end": "2026-09-29T00:39:48.180Z",
+          "elapsedMs": 55089,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-10",
+          "start": "2026-09-29T00:38:53.093Z",
+          "end": "2026-09-29T00:39:48.182Z",
+          "elapsedMs": 55089,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-11",
+          "start": "2026-09-29T00:38:53.093Z",
+          "end": "2026-09-29T00:39:48.184Z",
+          "elapsedMs": 55091,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-12",
+          "start": "2026-09-29T00:38:53.094Z",
+          "end": "2026-09-29T00:39:48.185Z",
+          "elapsedMs": 55091,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-13",
+          "start": "2026-09-29T00:38:53.094Z",
+          "end": "2026-09-29T00:39:48.186Z",
+          "elapsedMs": 55092,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-14",
+          "start": "2026-09-29T00:38:53.094Z",
+          "end": "2026-09-29T00:39:48.188Z",
+          "elapsedMs": 55094,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-15",
+          "start": "2026-09-29T00:38:53.095Z",
+          "end": "2026-09-29T00:39:48.191Z",
+          "elapsedMs": 55096,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-16",
+          "start": "2026-09-29T00:38:53.095Z",
+          "end": "2026-09-29T00:39:48.192Z",
+          "elapsedMs": 55097,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-17",
+          "start": "2026-09-29T00:38:53.096Z",
+          "end": "2026-09-29T00:39:48.193Z",
+          "elapsedMs": 55097,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-18",
+          "start": "2026-09-29T00:38:53.096Z",
+          "end": "2026-09-29T00:39:48.194Z",
+          "elapsedMs": 55098,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-19",
+          "start": "2026-09-29T00:38:53.097Z",
+          "end": "2026-09-29T00:39:48.194Z",
+          "elapsedMs": 55097,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        },
+        {
+          "diagnosticRequestId": "existing-001-20",
+          "start": "2026-09-29T00:38:53.099Z",
+          "end": "2026-09-29T00:39:48.199Z",
+          "elapsedMs": 55100,
+          "status": null,
+          "timeout": true,
+          "errorName": "TimeoutError"
+        }
+      ],
+      "distribution": {
+        "ok": 0,
+        "rateLimited": 0,
+        "internal": 0,
+        "timeouts": 20,
+        "other": 0
+      },
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [
+          "dc2:synthetic_origin_existing_1790642332492_38400_23:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:38:53.074Z"
+        ],
+        "candidateCreateTimes": [],
+        "limiter": null
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T00:39:48.303Z"
+}

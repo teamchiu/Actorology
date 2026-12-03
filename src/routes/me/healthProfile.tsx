@@ -15,6 +15,7 @@ import {
 import { firebaseService, summarizeActorHealthRecord, type ActorHealthRecord, type HealthEventEntry } from '../../services/firebaseService';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useHealthDraftStore } from '../../stores/useHealthDraftStore';
+import { JonyIveBioVitality } from '../../components/actor/JonyIveBioVitality';
 
 type HealthForm = Omit<ActorHealthRecord, 'actorId' | 'updatedAt'>;
 
@@ -85,12 +86,31 @@ function uid(prefix: string) {
 
 function Panel({ icon: Icon, title, caption, children }: { icon: LucideIcon; title: string; caption?: string; children: ReactNode }) {
   return (
-    <section className="tactile-panel premium-glass-card health-profile-panel">
-      <div className="health-profile-panel__header">
-        <Icon size={18} color="var(--c-info)" style={{ marginTop: 1 }} />
+    <section className="tactile-panel premium-glass-card health-profile-panel" style={{
+      borderRadius: 22,
+      border: '1px solid rgba(255, 255, 255, 0.08)',
+      background: 'rgba(13, 20, 32, 0.75)',
+      padding: '24px 20px',
+      marginBottom: 20,
+      backdropFilter: 'blur(20px)',
+      boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45)',
+    }}>
+      <div className="health-profile-panel__header" style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 18 }}>
+        <div style={{
+          width: 34,
+          height: 34,
+          borderRadius: 10,
+          background: 'rgba(0, 210, 255, 0.12)',
+          border: '1px solid rgba(0, 210, 255, 0.25)',
+          display: 'grid',
+          placeItems: 'center',
+          flexShrink: 0,
+        }}>
+          <Icon size={18} color="#00D2FF" />
+        </div>
         <div>
-          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 900 }}>{title}</h2>
-          {caption && <p style={{ margin: '5px 0 0', color: 'var(--t-muted)', fontSize: 11, lineHeight: 1.45 }}>{caption}</p>}
+          <h2 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>{title}</h2>
+          {caption && <p style={{ margin: '5px 0 0', color: '#94A3B8', fontSize: 12.5, lineHeight: 1.55 }}>{caption}</p>}
         </div>
       </div>
       {children}
@@ -107,7 +127,7 @@ function Field({ label, value, onChange, placeholder, type = 'text' }: {
 }) {
   return (
     <label style={fieldWrapStyle}>
-      <span className="instrument-label">{label}</span>
+      <span className="instrument-label" style={{ fontSize: 12, fontWeight: 700, color: '#CBD5E1', letterSpacing: '0.02em' }}>{label}</span>
       <input
         type={type}
         value={value}
@@ -127,13 +147,13 @@ function TextArea({ label, value, onChange, placeholder }: {
 }) {
   return (
     <label style={fieldWrapStyle}>
-      <span className="instrument-label">{label}</span>
+      <span className="instrument-label" style={{ fontSize: 12, fontWeight: 700, color: '#CBD5E1', letterSpacing: '0.02em' }}>{label}</span>
       <textarea
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         rows={3}
-        style={{ ...inputStyle, minHeight: 82, height: 'auto', paddingTop: 12, lineHeight: 1.5, resize: 'vertical' }}
+        style={{ ...inputStyle, minHeight: 90, height: 'auto', paddingTop: 12, lineHeight: 1.6, resize: 'vertical' }}
       />
     </label>
   );
@@ -152,23 +172,43 @@ function ToggleRow({ title, caption, checked, onChange }: {
       role="switch"
       aria-checked={checked}
       className={`tactile-control health-consent-row ${checked ? 'is-active' : ''}`}
+      style={{
+        padding: '14px 16px',
+        borderRadius: 12,
+        background: checked ? 'rgba(56, 189, 248, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+        border: `1px solid ${checked ? 'rgba(56, 189, 248, 0.3)' : 'rgba(255, 255, 255, 0.07)'}`,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 16,
+        textAlign: 'left',
+        cursor: 'pointer',
+      }}
     >
-      <span>
-        <span style={{ display: 'block', fontSize: 13, fontWeight: 900, color: 'var(--t-primary)' }}>{title}</span>
-        <span style={{ display: 'block', marginTop: 4, fontSize: 11, lineHeight: 1.45, color: 'var(--t-muted)' }}>{caption}</span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em' }}>{title}</span>
+        <span style={{ display: 'block', marginTop: 4, fontSize: 12.5, lineHeight: 1.55, color: '#94A3B8' }}>{caption}</span>
       </span>
       <span style={{
-        width: 38,
-        height: 24,
+        width: 44,
+        height: 26,
         borderRadius: 999,
-        border: `1px solid ${checked ? 'rgba(126,241,196,0.5)' : 'var(--b-subtle)'}`,
-        background: checked ? 'rgba(126,241,196,0.16)' : 'rgba(255,255,255,0.025)',
+        border: `1px solid ${checked ? 'rgba(56, 189, 248, 0.6)' : 'rgba(255, 255, 255, 0.15)'}`,
+        background: checked ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.05)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: checked ? 'flex-end' : 'flex-start',
         padding: 3,
+        transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+        flexShrink: 0,
       }}>
-        <span style={{ width: 16, height: 16, borderRadius: 999, background: checked ? 'var(--c-peak)' : 'rgba(248,247,243,0.32)' }} />
+        <span style={{
+          width: 18,
+          height: 18,
+          borderRadius: 999,
+          background: checked ? '#38BDF8' : 'rgba(255, 255, 255, 0.4)',
+          boxShadow: checked ? '0 0 10px rgba(56, 189, 248, 0.8)' : 'none',
+        }} />
       </span>
     </button>
   );
@@ -182,13 +222,17 @@ function Pill({ active, label, onClick }: { active: boolean; label: string; onCl
       aria-pressed={active}
       className={`tactile-control ${active ? 'is-active' : ''}`}
       style={{
-        minHeight: 36,
-        padding: '0 12px',
-        borderRadius: 8,
+        minHeight: 44,
+        padding: '0 18px',
+        borderRadius: 999,
         cursor: 'pointer',
-        fontSize: 12,
-        fontWeight: 850,
-        color: active ? 'var(--t-primary)' : 'var(--t-secondary)',
+        fontSize: 13,
+        fontWeight: active ? 700 : 550,
+        color: active ? '#38BDF8' : '#CBD5E1',
+        background: active ? 'rgba(56, 189, 248, 0.14)' : 'rgba(255, 255, 255, 0.035)',
+        border: `1px solid ${active ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.08)'}`,
+        boxShadow: active ? '0 0 16px rgba(56, 189, 248, 0.15)' : 'none',
+        transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
       {label}
@@ -203,32 +247,85 @@ function ItemNote({ value, onChange, placeholder }: {
 }) {
   const [open, setOpen] = useState(Boolean(value.trim()));
   return (
-    <div className={`health-item-note ${open ? 'is-open' : ''}`}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(current => !current)}>
-        {value.trim() ? '직접 입력한 내용 보기·수정' : '선택지에 없는 내용 직접 입력'}
+    <div className={`health-item-note ${open ? 'is-open' : ''}`} style={{ marginTop: 8 }}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(current => !current)}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: 8,
+          padding: '8px 14px',
+          color: '#38BDF8',
+          fontSize: 12.5,
+          fontWeight: 650,
+          cursor: 'pointer',
+          transition: 'all 0.15s ease',
+        }}
+      >
+        <span>{value.trim() ? '직접 입력한 내용 보기·수정' : '선택지에 없는 내용 직접 입력'}</span>
       </button>
-      {open && <TextArea label="기타 내용 (선택)" value={value} placeholder={placeholder} onChange={onChange} />}
+      {open && (
+        <div style={{ marginTop: 10 }}>
+          <TextArea label="기타 내용 (선택)" value={value} placeholder={placeholder} onChange={onChange} />
+        </div>
+      )}
     </div>
   );
 }
 
 function BaselineGroup({ step, title, caption, children }: { step: number; title: string; caption: string; children: ReactNode }) {
+  const stepFormatted = step < 10 ? `0${step}` : `${step}`;
   return (
-    <section className="health-baseline-group">
-      <header>
-        <span>{step}</span>
-        <div>
-          <h3>{title}</h3>
-          <p>{caption}</p>
+    <section className="health-baseline-group" style={{
+      borderRadius: 20,
+      background: 'rgba(13, 20, 32, 0.75)',
+      border: '1px solid rgba(255, 255, 255, 0.08)',
+      backdropFilter: 'blur(20px)',
+      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+      overflow: 'hidden',
+      marginBottom: 20,
+    }}>
+      <header style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 14,
+        padding: '20px 22px 16px',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+      }}>
+        <span style={{
+          width: 32,
+          height: 32,
+          borderRadius: 10,
+          background: 'rgba(56, 189, 248, 0.12)',
+          border: '1px solid rgba(56, 189, 248, 0.3)',
+          color: '#38BDF8',
+          display: 'grid',
+          placeItems: 'center',
+          fontSize: 12.5,
+          fontWeight: 800,
+          fontVariantNumeric: 'tabular-nums',
+          flexShrink: 0,
+        }}>{stepFormatted}</span>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.015em' }}>{title}</h3>
+          <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#94A3B8', wordBreak: 'keep-all' }}>{caption}</p>
         </div>
       </header>
-      <div className="health-baseline-group__body">{children}</div>
+      <div className="health-baseline-group__body" style={{ padding: '20px 22px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {children}
+      </div>
     </section>
   );
 }
 
 export default function MyHealthProfilePage() {
-  const { user, profile } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
   const [form, setForm] = useState<HealthForm>(() => emptyForm(profile?.productionIds ?? []));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -262,7 +359,10 @@ export default function MyHealthProfilePage() {
       setLoading(true);
       setError('');
       try {
-        const record = await firebaseService.getActorHealthRecord(user.uid);
+        const record = await Promise.race([
+          firebaseService.getActorHealthRecord(user.uid),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
+        ]).catch(() => null);
         if (cancelled) return;
 
         const productionIds = profile?.productionIds ?? (profile?.activeProductionId ? [profile.activeProductionId] : []);
@@ -451,11 +551,15 @@ export default function MyHealthProfilePage() {
   }
 
   return (
-    <main className="health-screen health-profile-page">
-      <header className="health-header health-profile-header">
-        <span className="instrument-label">건강 프로필</span>
-        <h1 style={{ margin: '8px 0 0', fontSize: 29, fontWeight: 620 }}>몸 상태의 기준점</h1>
-        <p style={{ margin: '10px 0 0', fontSize: 12, lineHeight: 1.65, color: 'var(--t-muted)' }}>
+    <main className="health-screen health-profile-page" style={{ paddingBottom: '260px', maxWidth: 840, margin: '0 auto', paddingLeft: 16, paddingRight: 16 }}>
+      <section style={{ marginBottom: 36 }}>
+        <JonyIveBioVitality actorName={profile?.displayName ?? '배우님'} />
+      </section>
+
+      <header className="health-header health-profile-header" style={{ marginBottom: 24 }}>
+        <span className="instrument-label" style={{ color: '#38BDF8', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em' }}>건강 프로필</span>
+        <h1 style={{ margin: '8px 0 0', fontSize: 32, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.025em' }}>몸 상태의 기준점</h1>
+        <p style={{ margin: '10px 0 0', fontSize: 13.5, lineHeight: 1.6, color: '#94A3B8' }}>
           기저질환, 병원 방문, 검진 기록을 쌓아두면 매일 체크인이 더 개인화됩니다.
         </p>
       </header>
@@ -483,6 +587,7 @@ export default function MyHealthProfilePage() {
           <SummaryTile label="주의영역" value={summary.riskAreas.length || 0} tone="var(--c-moderate)" />
         </div>
       </section>
+
 
       <Panel
         icon={ShieldCheck}
@@ -677,21 +782,25 @@ export default function MyHealthProfilePage() {
         onClick={save}
         style={{
           width: '100%',
-          minHeight: 52,
-          borderRadius: 8,
-          border: '1px solid rgba(126,241,196,0.22)',
-          background: saving ? 'rgba(255,255,255,0.04)' : 'rgba(126,241,196,0.12)',
-          color: saving ? 'var(--t-muted)' : 'var(--c-peak)',
-          fontWeight: 950,
-          fontSize: 13,
+          minHeight: 56,
+          marginTop: 20,
+          borderRadius: 14,
+          border: '1px solid rgba(56, 189, 248, 0.45)',
+          background: saving ? 'rgba(255,255,255,0.04)' : 'linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(52, 211, 153, 0.18) 100%)',
+          boxShadow: saving ? 'none' : '0 8px 32px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+          color: saving ? 'var(--t-muted)' : '#FFFFFF',
+          fontWeight: 750,
+          fontSize: 14.5,
+          letterSpacing: '-0.01em',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 9,
+          gap: 10,
           cursor: saving ? 'wait' : 'pointer',
+          transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        {saving ? <HeartPulse size={17} /> : <Save size={17} />}
+        {saving ? <HeartPulse size={18} /> : <Save size={18} />}
         {saving ? '저장 중...' : '건강 프로필 저장'}
       </button>
     </main>
@@ -701,17 +810,20 @@ export default function MyHealthProfilePage() {
 function SummaryTile({ label, value, tone }: { label: string; value: string | number; tone: string }) {
   return (
     <div style={{
-      minHeight: 62,
-      borderRadius: 8,
-      border: '1px solid var(--b-subtle)',
-      background: 'rgba(255,255,255,0.022)',
-      padding: '11px 9px',
+      minHeight: 74,
+      borderRadius: 14,
+      border: '1px solid rgba(255, 255, 255, 0.08)',
+      background: 'rgba(255, 255, 255, 0.03)',
+      padding: '14px 16px',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: tone, fontSize: 17, fontWeight: 950 }}>
-        {label === '핵심기록' && value === '7/7' ? <CheckCircle2 size={15} /> : null}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: tone, fontSize: 22, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>
+        {label === '핵심기록' && value === '7/7' ? <CheckCircle2 size={18} /> : null}
         {value}
       </div>
-      <div className="instrument-label" style={{ marginTop: 5 }}>{label}</div>
+      <div className="instrument-label" style={{ marginTop: 4, color: '#94A3B8', fontSize: 11.5, fontWeight: 600, letterSpacing: '0.04em' }}>{label}</div>
     </div>
   );
 }
@@ -719,21 +831,24 @@ function SummaryTile({ label, value, tone }: { label: string; value: string | nu
 const fieldWrapStyle: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  gap: 6,
+  gap: 8,
+  width: '100%',
 };
 
 const inputStyle: CSSProperties = {
   width: '100%',
-  minHeight: 42,
+  minHeight: 46,
   boxSizing: 'border-box',
-  borderRadius: 8,
-  border: '1px solid var(--b-subtle)',
-  background: 'rgba(255,255,255,0.025)',
-  color: 'var(--t-primary)',
-  padding: '0 12px',
-  fontSize: 13,
-  fontWeight: 720,
+  borderRadius: 12,
+  border: '1px solid rgba(255, 255, 255, 0.12)',
+  background: 'rgba(255, 255, 255, 0.035)',
+  color: '#FFFFFF',
+  padding: '0 14px',
+  fontSize: 14,
+  fontWeight: 500,
+  lineHeight: 1.5,
   outline: 'none',
+  transition: 'all 0.2s ease',
 };
 
 const addButtonStyle: CSSProperties = {

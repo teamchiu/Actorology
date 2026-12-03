@@ -1,0 +1,5 @@
+# Conditional permit-slot model (not selected)
+
+For authenticated actor A and first-request-anchored generation G, define N=12 create-only permit keys `(A,G,slot)` for slots 0..11. A successful atomic create of exactly one free slot admits one fresh miss. `ALREADY_EXISTS` means probe remaining slots; only twelve confirmed occupied keys may justify a capacity rejection. `UNAVAILABLE`, unresolved create outcome or failed lookup is `INTERNAL_FAILURE`/unknown, never quota rejection. Actor A and B namespaces are disjoint. No client-selected slot, generation or version has authority.
+
+This proves an isolated generation cannot record more than 12 distinct permits if create-only atomicity holds. It does **not** prove V1 equivalence: window anchoring, lock start on 13th request, lock renewal, cross-window lock, same-request retry, and residual V1 quota all need additional coordination. The 20/100 synthetic Set simulation exercises only the isolated-generation bound. It is not a real Firestore contention or HTTP test.

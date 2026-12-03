@@ -1,0 +1,34 @@
+- main [ref=e70]:
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=e73] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=e74]: TEAM CHIU
+      - generic [ref=e75]: 나의 촬영일
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]: STEP 4 OF 4
+        - heading "마지막 확인" [active] [level=1] [ref=e82]
+        - progressbar "4 / 4" [ref=e83]
+      - generic [ref=e84]:
+        - heading "오늘 기록할 내용" [level=2] [ref=e89]
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - generic [ref=e92]: 수면
+            - generic [ref=e96]: 응답하지 않음
+          - generic [ref=e97]:
+            - generic [ref=e98]: 오늘 컨디션
+            - generic [ref=e102]: 0개 응답 완료
+          - generic [ref=e103]:
+            - generic [ref=e104]: 지원 요청
+            - generic [ref=e108]: 미정
+        - generic [ref=e109] [cursor=pointer]:
+          - checkbox "촬영일 확인 (필수) 작성 시점과 제출 시점의 촬영일이 다를 수 있어요. 답변을 다시 확인했고, 지금 기록으로 제출하겠습니다." [ref=e110]
+          - generic [ref=e111]:
+            - generic [ref=e112]: 촬영일 확인 (필수)
+            - generic [ref=e113]: 작성 시점과 제출 시점의 촬영일이 다를 수 있어요. 답변을 다시 확인했고, 지금 기록으로 제출하겠습니다.
+        - button "수정" [ref=e115] [cursor=pointer]
+      - generic [ref=e116]:
+        - button "뒤로" [ref=e117] [cursor=pointer]
+        - button "오늘 체크 완료하기" [ref=e118] [cursor=pointer]

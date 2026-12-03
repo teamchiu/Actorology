@@ -1,0 +1,2014 @@
+{
+  "schemaVersion": "daily-check-rate-limiter-final-proof.v0.1",
+  "classification": "RESEARCH_CANDIDATE",
+  "manifestRegistered": false,
+  "reviewDate": "2026-09-30",
+  "authorization": "Product Owner attachment 720549ad-af5b-4ea2-af11-49500d2914d1, design/model-only",
+  "productDecisionsFrozen": [
+    "PO-RL-001",
+    "PO-RL-002",
+    "PO-RL-003",
+    "PO-RL-004"
+  ],
+  "policyDecisionsReinterpreted": false,
+  "remainingPolicyAmbiguities": [],
+  "candidate": "ACTOR_WINDOW_DISTRIBUTED_PERMIT_V2",
+  "selectedArchitecture": "NONE",
+  "selectionAssessment": "Tested pre-election-time capture and unfenced lifecycle variants fail; no claim that every possible architecture is impossible.",
+  "modelScript": "scripts/daily-check-rate-limiter-final-proof-model.mjs",
+  "commands": [
+    {
+      "command": "node --check scripts/daily-check-rate-limiter-final-proof-model.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-rate-limiter-final-proof-model.mjs",
+      "exitCode": 0,
+      "meaning": "Expected assertions and counterexample checks executed successfully, not architecture acceptance"
+    },
+    {
+      "command": "node scripts/daily-check-rate-limiter-final-proof-model.mjs --require-pass --summary",
+      "exitCode": 1,
+      "meaning": "Architecture acceptance fails"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "modelResult": {
+    "policyDecisions": [
+      "PO-RL-001",
+      "PO-RL-002",
+      "PO-RL-003",
+      "PO-RL-004"
+    ],
+    "policyAmbiguities": [],
+    "policyCoherence": "Sequential policy coherent; proposed distributed protocol not proven representable in all schedules",
+    "candidate": "ACTOR_WINDOW_DISTRIBUTED_PERMIT_V2",
+    "healthySameTimeSchedules": [
+      {
+        "n": 20,
+        "mode": "ROUND_ROBIN",
+        "steps": 158,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 19,
+        "operations": {
+          "get": 43,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "REVERSE",
+        "steps": 65,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 0,
+        "operations": {
+          "get": 25,
+          "create": 40,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "HASH_COLLISION",
+        "steps": 224,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 19,
+        "operations": {
+          "get": 43,
+          "create": 174,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 143,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 4,
+        "operations": {
+          "get": 28,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 144,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 27,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 147,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 28,
+          "create": 112,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 27,
+          "create": 114,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 153,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 13,
+        "operations": {
+          "get": 37,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 9,
+        "operations": {
+          "get": 32,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 149,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 9,
+        "operations": {
+          "get": 34,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 30,
+          "create": 111,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 154,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 13,
+        "operations": {
+          "get": 37,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 143,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 28,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 155,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 28,
+          "create": 120,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 145,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 6,
+        "operations": {
+          "get": 29,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 150,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 8,
+        "operations": {
+          "get": 32,
+          "create": 111,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 153,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 10,
+        "operations": {
+          "get": 35,
+          "create": 111,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 146,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 4,
+        "operations": {
+          "get": 30,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 144,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 4,
+        "operations": {
+          "get": 29,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 28,
+          "create": 113,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 143,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 28,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 140,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 25,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 149,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 31,
+          "create": 111,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 154,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 32,
+          "create": 115,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 146,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 30,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 152,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 12,
+        "operations": {
+          "get": 35,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 146,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 6,
+        "operations": {
+          "get": 29,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 145,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 30,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 150,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 33,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 147,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 29,
+          "create": 111,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 8,
+        "operations": {
+          "get": 33,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 144,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 29,
+          "create": 108,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 145,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 28,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 148,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 31,
+          "create": 110,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 20,
+        "mode": "SEEDED",
+        "steps": 144,
+        "counts": {
+          "admitted": 12,
+          "rejected": 8,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 28,
+          "create": 109,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "ROUND_ROBIN",
+        "steps": 1358,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 99,
+        "operations": {
+          "get": 203,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "REVERSE",
+        "steps": 142,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 0,
+        "operations": {
+          "get": 104,
+          "create": 38,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "HASH_COLLISION",
+        "steps": 1424,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 99,
+        "operations": {
+          "get": 203,
+          "create": 1134,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1273,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 13,
+        "operations": {
+          "get": 118,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1265,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 4,
+        "operations": {
+          "get": 110,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1262,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 106,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1277,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 16,
+        "operations": {
+          "get": 122,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1280,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 19,
+        "operations": {
+          "get": 124,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1281,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 20,
+        "operations": {
+          "get": 124,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1278,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 15,
+        "operations": {
+          "get": 119,
+          "create": 1072,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1270,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 10,
+        "operations": {
+          "get": 114,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1275,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 14,
+        "operations": {
+          "get": 118,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1268,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 111,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1277,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 19,
+        "operations": {
+          "get": 121,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1266,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 6,
+        "operations": {
+          "get": 110,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1280,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 21,
+        "operations": {
+          "get": 125,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1269,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 10,
+        "operations": {
+          "get": 112,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1272,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 11,
+        "operations": {
+          "get": 115,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1276,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 15,
+        "operations": {
+          "get": 119,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1267,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 9,
+        "operations": {
+          "get": 111,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1252,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 4,
+        "operations": {
+          "get": 110,
+          "create": 1056,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1275,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 29,
+        "operations": {
+          "get": 132,
+          "create": 1057,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1268,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 9,
+        "operations": {
+          "get": 112,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1285,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 24,
+        "operations": {
+          "get": 130,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1275,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 16,
+        "operations": {
+          "get": 120,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1275,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 28,
+        "operations": {
+          "get": 133,
+          "create": 1056,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1268,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 113,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1275,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 13,
+        "operations": {
+          "get": 118,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1270,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 9,
+        "operations": {
+          "get": 113,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1269,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 8,
+        "operations": {
+          "get": 114,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1276,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 13,
+        "operations": {
+          "get": 119,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1266,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 111,
+          "create": 1068,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1267,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 5,
+        "operations": {
+          "get": 111,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1268,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 7,
+        "operations": {
+          "get": 111,
+          "create": 1070,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      },
+      {
+        "n": 100,
+        "mode": "SEEDED",
+        "steps": 1265,
+        "counts": {
+          "admitted": 12,
+          "rejected": 88,
+          "healthyProtocolFailure": 0
+        },
+        "generationCreateConflicts": 3,
+        "operations": {
+          "get": 109,
+          "create": 1069,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1000
+      }
+    ],
+    "healthySameTimeScheduleCount": 70,
+    "reorderedFirstElection": [
+      {
+        "n": 20,
+        "mode": "REVERSE",
+        "steps": 21,
+        "counts": {
+          "admitted": 1,
+          "rejected": 0,
+          "healthyProtocolFailure": 19
+        },
+        "generationCreateConflicts": 0,
+        "operations": {
+          "get": 21,
+          "create": 0,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1019
+      },
+      {
+        "n": 100,
+        "mode": "REVERSE",
+        "steps": 101,
+        "counts": {
+          "admitted": 1,
+          "rejected": 0,
+          "healthyProtocolFailure": 99
+        },
+        "generationCreateConflicts": 0,
+        "operations": {
+          "get": 101,
+          "create": 0,
+          "atomicCreateBatch": 1,
+          "set": 0,
+          "transaction": 0,
+          "query": 0
+        },
+        "windowStart": 1099
+      }
+    ],
+    "occupancyTransitions": 49152,
+    "probeCases": 49152,
+    "failureInjection": [
+      {
+        "point": "PERMIT_COMMITTED_ACK_LOST",
+        "output": "ADMIT",
+        "permitCount": 1,
+        "sameInvocationOwns": 1
+      },
+      {
+        "point": "PERMIT_NOT_COMMITTED_ACK_LOST",
+        "output": "ADMIT",
+        "permitCount": 1,
+        "sameInvocationOwns": 1
+      },
+      {
+        "point": "SLOT_READ_UNAVAILABLE",
+        "output": "INTERNAL_FAILURE",
+        "permitCount": 0,
+        "sameInvocationOwns": 0
+      },
+      {
+        "point": "GENERATION_ALREADY_EXISTS",
+        "output": "OBSERVE_WINNER_CONTINUE",
+        "permitCount": 0,
+        "sameInvocationOwns": 0
+      },
+      {
+        "point": "GENERATION_UNAVAILABLE",
+        "output": "INTERNAL_FAILURE",
+        "permitCount": 0,
+        "sameInvocationOwns": 0
+      },
+      {
+        "point": "LOCK_ALREADY_EXISTS",
+        "output": "OBSERVE_WINNER_CONTINUE",
+        "permitCount": 0,
+        "sameInvocationOwns": 0
+      },
+      {
+        "point": "LOCK_UNAVAILABLE",
+        "output": "INTERNAL_FAILURE",
+        "permitCount": 0,
+        "sameInvocationOwns": 0
+      },
+      {
+        "point": "PROCESS_DEATH_AFTER_PERMIT",
+        "output": "NEW_HTTP_ATTEMPT_MAY_CHARGE_AGAIN",
+        "permitCount": 2,
+        "sameInvocationOwns": 1
+      },
+      {
+        "point": "PROCESS_DEATH_AFTER_AUTHORITY",
+        "output": "REUSE_EXISTING_NO_NEW_PERMIT",
+        "permitCount": 1,
+        "sameInvocationOwns": 1
+      }
+    ],
+    "boundaries": [
+      {
+        "t": 3599998,
+        "output": "RATE_LIMIT_EXCEEDED"
+      },
+      {
+        "t": 3599999,
+        "output": "RATE_LIMIT_LOCKED"
+      },
+      {
+        "t": 3600000,
+        "output": "RATE_LIMIT_LOCKED"
+      },
+      {
+        "t": 4499998,
+        "output": "RATE_LIMIT_LOCKED"
+      },
+      {
+        "t": 4499999,
+        "output": "ADMIT"
+      }
+    ],
+    "lockCycle": {
+      "requestAt": 901000,
+      "output": "RATE_LIMIT_EXCEEDED",
+      "locks": [
+        {
+          "cycle": 0,
+          "start": 1000,
+          "expiry": 901000
+        },
+        {
+          "cycle": 1,
+          "start": 901000,
+          "expiry": 1801000
+        }
+      ]
+    },
+    "properties": [
+      {
+        "id": "RL2-P01",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Fixed-generation cap: inductive create-only slot bound"
+      },
+      {
+        "id": "RL2-P02",
+        "result": "FAIL_MODEL",
+        "evidence": "Same-time 20-way 12/8 passes; reordered captured times yield 1/0/19 protocol failures"
+      },
+      {
+        "id": "RL2-P03",
+        "result": "FAIL_MODEL",
+        "evidence": "Same-time 100-way 12/88 passes; reordered captured times yield 1/0/99 protocol failures"
+      },
+      {
+        "id": "RL2-P04",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "One active pending slot; owned-slot read-back, no next probe on unresolved outcome"
+      },
+      {
+        "id": "RL2-P05",
+        "result": "PASS_MODEL",
+        "evidence": "New HTTP attempt can charge again before authority"
+      },
+      {
+        "id": "RL2-P06",
+        "result": "PASS_MODEL",
+        "evidence": "Existing authority precheck bypasses permit consumption"
+      },
+      {
+        "id": "RL2-P07",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Injected infrastructure failure remains INTERNAL_FAILURE, never false 429"
+      },
+      {
+        "id": "RL2-P08",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Actor is part of immutable generation and slot namespace"
+      },
+      {
+        "id": "RL2-P09",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Probe derives only from server attempt ID; no client choice parameter"
+      },
+      {
+        "id": "RL2-P10",
+        "result": "UNPROVEN",
+        "evidence": "Cached old-generation claim remains possible after successor election; historical attempt handling/fence is not specified"
+      },
+      {
+        "id": "RL2-P11",
+        "result": "FAIL_MODEL",
+        "evidence": "Sequential crossover passes, but independent late-lock/rollover creates violate active-lock precedence"
+      },
+      {
+        "id": "RL2-P12",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Exact expired-lock/active-exhausted-window re-locks and rejects"
+      },
+      {
+        "id": "RL2-P13",
+        "result": "FAIL_MODEL",
+        "evidence": "Unfenced rollover can race a late old-window lock creation"
+      },
+      {
+        "id": "RL2-P14",
+        "result": "PASS_MODEL_SCOPED",
+        "evidence": "Lost acknowledgement reconciles same slot; at most one owned slot per invocation"
+      },
+      {
+        "id": "RL2-P15",
+        "result": "PASS_ROUTE_ORDER_ONLY",
+        "evidence": "Current source: limiter before authority commit and post-legacy Canonical; rejected limiter cannot reach writes"
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "REORDERED_INITIAL_ELECTION",
+        "results": [
+          {
+            "n": 20,
+            "mode": "REVERSE",
+            "steps": 21,
+            "counts": {
+              "admitted": 1,
+              "rejected": 0,
+              "healthyProtocolFailure": 19
+            },
+            "generationCreateConflicts": 0,
+            "operations": {
+              "get": 21,
+              "create": 0,
+              "atomicCreateBatch": 1,
+              "set": 0,
+              "transaction": 0,
+              "query": 0
+            },
+            "windowStart": 1019
+          },
+          {
+            "n": 100,
+            "mode": "REVERSE",
+            "steps": 101,
+            "counts": {
+              "admitted": 1,
+              "rejected": 0,
+              "healthyProtocolFailure": 99
+            },
+            "generationCreateConflicts": 0,
+            "operations": {
+              "get": 101,
+              "create": 0,
+              "atomicCreateBatch": 1,
+              "set": 0,
+              "transaction": 0,
+              "query": 0
+            },
+            "windowStart": 1099
+          }
+        ],
+        "conflict": "Immutable earlier attemptTime is outside later-winning window; rebasing violates PO-RL-003, another window violates election."
+      },
+      {
+        "id": "REORDERED_ROLLOVER_ELECTION",
+        "oldWindowExpiresAt": 3600000,
+        "olderAttemptTime": 3600000,
+        "winnerAttemptTime": 3600001,
+        "winnerWindowStart": 3600001,
+        "olderAttemptWindowActive": false,
+        "conflict": "Same stale-time conflict after a valid rollover."
+      },
+      {
+        "id": "LATE_OLD_GENERATION_CLAIM",
+        "trace": [
+          "A reads old active generation at HOUR-1, free slot 11",
+          "B rolls to next generation at HOUR and claims first permit",
+          "A creates old slot 11 using cached generation without atomic lifecycle fence"
+        ],
+        "oldClaimAfterRollover": true,
+        "output": "ADMIT",
+        "obligation": "RL2-P10 requires a specified lifecycle fence"
+      },
+      {
+        "id": "LATE_LOCK_VS_ROLLOVER",
+        "trace": [
+          "A at HOUR-1 observes all old slots full and no active lock",
+          "B at HOUR observes no lock and creates new generation plus its first permit",
+          "A creates old lock expiring at HOUR+LOCK-1",
+          "C at HOUR+1 observes successor and is admitted AFTER that old lock exists"
+        ],
+        "oldLockActiveAtNewAnchor": true,
+        "follower": {
+          "attemptTime": 3600001,
+          "output": "ADMIT",
+          "oldLockActive": true
+        },
+        "violates": [
+          "RL2-P11",
+          "RL2-P13"
+        ],
+        "remedyNeeded": "Mutually exclusive authoritative lifecycle decision, not two independent creates."
+      }
+    ],
+    "allPropertiesPass": false,
+    "selectedArchitecture": "NONE",
+    "verdict": "BLOCKED",
+    "targetPilotV1LiveState": "NOT_CHECKED_IN_DESIGN_ONLY_GATE",
+    "runtimeImported": false
+  },
+  "initialPilotV1LiveStateCount": "NOT_CHECKED_IN_DESIGN_ONLY_GATE",
+  "liveMigrationInScope": false,
+  "privacy": "SYNTHETIC_OPERATIONAL_METADATA_ONLY",
+  "integrity": {
+    "protectedFileCount": 446,
+    "protectedAggregateSha256": "c1dcfb4394eaf90d1e193c8b9b57bc6ab13448922d56891b1742795645d1d9d6",
+    "implementationFileCount": 32,
+    "implementationPins": [
+      {
+        "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+        "sha256": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f"
+      },
+      {
+        "path": "functions/src/dailyCheckIdentity.ts",
+        "sha256": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0"
+      },
+      {
+        "path": "functions/src/dailyCheckStorageMode.ts",
+        "sha256": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb"
+      },
+      {
+        "path": "functions/src/middleware.ts",
+        "sha256": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2"
+      },
+      {
+        "path": "functions/src/routes/me.ts",
+        "sha256": "c7e57631703de40de8b0ceb6b2e66475fe8decd9a39658711d28ae920b9d62a5"
+      },
+      {
+        "path": "playwright.daily-check-key-race.config.mjs",
+        "sha256": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb"
+      },
+      {
+        "path": "playwright.daily-check.config.ts",
+        "sha256": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352"
+      },
+      {
+        "path": "scripts/daily-check-audit-identity.mjs",
+        "sha256": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947"
+      },
+      {
+        "path": "scripts/daily-check-emulator-run.mjs",
+        "sha256": "e4463520d528bbbf4d85213b680ff0a8c802054eb6ab4a1bdd3213989bc492d7"
+      },
+      {
+        "path": "scripts/release-audit.mjs",
+        "sha256": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b"
+      },
+      {
+        "path": "src/__tests__/dailyCheckAuditId.test.ts",
+        "sha256": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8"
+      },
+      {
+        "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+        "sha256": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d"
+      },
+      {
+        "path": "src/__tests__/dailyCheckIdentity.test.ts",
+        "sha256": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e"
+      },
+      {
+        "path": "src/__tests__/dailyCheckLookup.test.ts",
+        "sha256": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf"
+      },
+      {
+        "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+        "sha256": "2c03b6158ad4188bc8358751420cf85b7de075422fdf344bf571e43a26437379"
+      },
+      {
+        "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+        "sha256": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526"
+      },
+      {
+        "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+        "sha256": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c"
+      },
+      {
+        "path": "src/__tests__/encryptedQueueKeySafety.test.ts",
+        "sha256": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8"
+      },
+      {
+        "path": "src/firebase/config.ts",
+        "sha256": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5"
+      },
+      {
+        "path": "src/routes/me/checkin.tsx",
+        "sha256": "7fef40fb9610733492f36e12a697cd373a75a4b3b9d2975880af8c9048b9cf5f"
+      },
+      {
+        "path": "src/routes/me/flow.tsx",
+        "sha256": "45e20f93427328c87a8aad2e1d19ac5c70672945adcec8e3129f7b3f8647f40c"
+      },
+      {
+        "path": "src/services/checkinSubmission.ts",
+        "sha256": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2"
+      },
+      {
+        "path": "src/services/firebaseService.ts",
+        "sha256": "e2a209b0a9cbdf21a7eb9e9071dd79463d871b37468f6de30745756141ff10b1"
+      },
+      {
+        "path": "src/services/growthService.ts",
+        "sha256": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272"
+      },
+      {
+        "path": "src/stores/useOfflineQueueStore.ts",
+        "sha256": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02"
+      },
+      {
+        "path": "src/utils/encryptedQueueStorage.ts",
+        "sha256": "70edc41cfc664439aef5aa23f3131657251ebde8ff6daaff633a64f5c38aa5ca"
+      },
+      {
+        "path": "tests/daily-check-identity.integration.test.ts",
+        "sha256": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049"
+      },
+      {
+        "path": "tests/daily-check-rolling.integration.test.ts",
+        "sha256": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6"
+      },
+      {
+        "path": "tests/daily-check-rollout.integration.test.ts",
+        "sha256": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732"
+      },
+      {
+        "path": "tests/daily-check.vitest.config.ts",
+        "sha256": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c"
+      },
+      {
+        "path": "tests/e2e/daily-check-key-race.spec.mjs",
+        "sha256": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5"
+      },
+      {
+        "path": "tests/e2e/daily-check-offline.spec.ts",
+        "sha256": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076"
+      }
+    ],
+    "implementationDrift": [],
+    "implementationSnapshotSha256": "8f7781d9399418b66bd8a5bd545fd3a44b14de59d0e008187f196e0ad7505d53",
+    "manifestSha256": "65af7f4387013c8af4198fc040065dee83a08fb9ff5456291510554089098823",
+    "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+    "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+    "staged": "",
+    "trackedDiffSha256": "39577ab6addc7fbb4626f5bca2ae0bb8cd17d141ec49fbcbf4d80ccd0a981f50"
+  },
+  "protectedAggregateUnchanged": true,
+  "preExistingTrackedDiffUnchanged": true,
+  "evidencePins": [
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/ADVERSARIAL_INTERLEAVINGS.md",
+      "sha256": "1798218452cc6cbdbda5cd8a4bd5fb7a569f7bfd5538b229074789b6f3403989"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/ERROR_TAXONOMY.md",
+      "sha256": "db82135a09141973b1aed76beb9d7d61770c6c187303f4ae480c23c35fffb9f1"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/FAILURE_INJECTION_RESULTS.md",
+      "sha256": "18d5668aeac66de9685d616504a98a5ed04688eff9c9c99e6bf713a35021a9dd"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/FINAL_PROOF_REPORT.md",
+      "sha256": "e15a4aea3fc61159600d0587b0a2a36f3f8862406418d0c6d0563328cb8228a9"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/GENERATION_ELECTION.md",
+      "sha256": "a7594db42c76edf020feb20c080340a9647b0d240a077482590da7a6e3f2deaa"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/IMPLEMENTATION_ACCEPTANCE_PLAN.md",
+      "sha256": "69d8ea14e221fa0fbffdf2afeb1299ac4e20ff28b40e903f9c2152a9a13374ad"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/IMPLEMENTATION_CONTRACT.md",
+      "sha256": "7448090de6d5c5a108633e5c63de60ff5bf426debb6f4f1ae5c558ae3634964f"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/INITIAL_PILOT_ACTIVATION.md",
+      "sha256": "31e33bb5fb7db13234b56aa8e541d47b5e45e351cb5965e261d10a4b7ef18990"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/LINEARIZATION_POINTS.md",
+      "sha256": "67029a25f58164fb43ae1331e12466f98c43426e1faf533f1340c94f76fce125"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/LOCK_CYCLE_MODEL.md",
+      "sha256": "ff904c4584affeedf68f4e2b80b09a7894cb92f010464eb041f0ed2a3ca72b50"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/LOCK_PROTOCOL.md",
+      "sha256": "4e05b16325d896c82f217a044854662721ea905b3cf071c1a130e783f9706616"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/MODEL_PROPERTIES.md",
+      "sha256": "1d05f7d719769c01e54aa3d1918cdd72b174825bd02af8df292111f9df4ce99c"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/MODEL_RESULTS.md",
+      "sha256": "01ee95f4f7d6975c69e5d5cb81505a7dc8cba16ca069fcd936b3173ded19bdea"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/PERMIT_PROTOCOL.md",
+      "sha256": "737382f7306397d66179755edf6d7011f99636775f6573645bec95686fba7874"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/PRODUCT_DECISIONS.md",
+      "sha256": "818195ac0205b93a1e1747b38a60ec827b876281f18cf9d269a7d27ee2411277"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/SECURITY_PRIVACY.md",
+      "sha256": "0300b944a7f338c7d72900844bf46dac2651686e58e4c04ccc3795329f82a879"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/SELECTED_ARCHITECTURE.md",
+      "sha256": "6f55d0bc8369aab031eb83bf414ea3f2fa88e755c0c7f81bdf5f33ec17d11b44"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/UNKNOWN_OUTCOME_PROTOCOL.md",
+      "sha256": "6af1bdebcf4d93ca4c35f67b0a9562b972494e0bbc9bfec59c4542df5e1c840f"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/V2_PROTOCOL.md",
+      "sha256": "42e5d8ea0901681db51179553c8935fab4ba929abdb53907f9969acc31d417e5"
+    },
+    {
+      "path": "docs/actorlogy/daily-check-rate-limiter-final-proof/WINDOW_ROLLOVER_MODEL.md",
+      "sha256": "febf3ecb25ea30199cb9e29294edd94690aa9fc112e82b44a7ea2ceb8bb81655"
+    },
+    {
+      "path": "scripts/daily-check-rate-limiter-final-proof-model.mjs",
+      "sha256": "60daca9af6cb2eaf39e2d2314900b05d8f6e897eaf774d908a8931853f7f9f23"
+    }
+  ],
+  "selfHash": "EXCLUDED_TO_AVOID_CIRCULAR_HASH",
+  "runtimeImportReferenceCount": 0,
+  "functionalModificationCount": 0,
+  "manifestModificationCount": 0,
+  "stageCount": 0,
+  "commitCount": 0,
+  "cloudMutationCount": 0,
+  "externalCloudInventoryCount": 0,
+  "migrationCount": 0,
+  "emulatorExecutionCount": 0,
+  "actualHttpExecutionCount": 0,
+  "historical55sClientTimeout": "UNRESOLVED",
+  "dcAudit001": "INDEPENDENTLY_RESOLVED",
+  "correctedIndependentAudit": "BLOCKED",
+  "finalLocalAcceptance": "BLOCKED",
+  "localImplementationCommitEligible": false,
+  "deploymentActivationEligible": false,
+  "finalProofVerdict": "BLOCKED",
+  "architectureReviewVerdict": "BLOCKED",
+  "implementationEligible": false
+}

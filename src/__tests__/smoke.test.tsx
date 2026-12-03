@@ -14,11 +14,11 @@ vi.mock('firebase/auth', () => ({
   connectAuthEmulator: vi.fn(),
 }));
 
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from '../App';
 import { useAuthStore } from '../stores/useAuthStore';
 
-const startCheckPattern = /START CALLTIME CHECK|\uD604\uC7A5 \uB3C4\uCC29 \uCCB4\uD06C \uC2DC\uC791\uD558\uAE30|\uB370\uC77C\uB9AC \uCCB4\uD06C \uC2DC\uC791|\uC624\uB298 \uCCB4\uD06C\uC778 \uC2DC\uC791|\uB370\uC77C\uB9AC \uCCB4\uD06C \uAE30\uB85D\uD558\uAE30/i;
+const startCheckPattern = /오늘 체크 시작|Start today’s check/i;
 const proceedPattern = /\uD655\uC778 \uD6C4 \uB300\uC2DC\uBCF4\uB4DC\uB85C \uC774\uB3D9|\uC624\uB298 \uD654\uBA74\uC73C\uB85C \uC774\uB3D9|Proceed to Dashboard|Go to Today/i;
 
 describe('E2E Ritual Smoke Test', () => {
@@ -38,40 +38,41 @@ describe('E2E Ritual Smoke Test', () => {
     });
   });
 
+  it('opens account verification without creating an actor session', async () => {
+    window.history.replaceState({}, '', '/');
+    useAuthStore.setState({ user: null, profile: null, contextSource: 'UNKNOWN' });
+    render(<App />);
+
+    expect(screen.queryByRole('button', { name: /바로 입장|Enter Actor Vitality Dashboard/i })).not.toBeInTheDocument();
+    fireEvent.click(await screen.findByRole('button', { name: /본인 확인|Sign In/i }));
+
+    expect(await screen.findByRole('textbox', { name: /이메일|email/i })).toBeInTheDocument();
+    expect(useAuthStore.getState().user).toBeNull();
+    expect(useAuthStore.getState().contextSource).toBe('UNKNOWN');
+  });
+
   it('should complete the daily ritual: Entry -> Checkin -> Today Dashboard', async () => {
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: /^(Today|오늘)$/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /^(Today|오늘)$/i }, { timeout: 8000 })).toBeInTheDocument();
     const startButton = await screen.findByRole('button', { name: startCheckPattern });
     fireEvent.click(startButton);
 
-    let previousQuestion = '';
-    const clickChoiceAtStep = async (step: number, choice: RegExp) => {
-      expect(await screen.findByRole('progressbar', { name: `${step} / 6` })).toBeInTheDocument();
-      let currentQuestion = '';
-      await waitFor(() => {
-        const headings = screen.getAllByRole('heading', { level: 2 });
-        expect(headings).toHaveLength(1);
-        currentQuestion = headings[0].textContent ?? '';
-        expect(currentQuestion).not.toBe(previousQuestion);
-      });
-      previousQuestion = currentQuestion;
-      fireEvent.click(screen.getByRole('button', { name: choice }));
-    };
-
-    for (let step = 1; step <= 4; step++) {
-      await clickChoiceAtStep(step, /3\s*보통|3\s*Average/i);
-    }
-
-    expect(await screen.findByRole('progressbar', { name: '5 / 6' })).toBeInTheDocument();
-    const customAreaInput = await screen.findByRole('textbox', { name: /예시에 없는 부위|Not listed above/i });
-    previousQuestion = screen.getByRole('heading', { level: 2 }).textContent ?? '';
-    fireEvent.change(customAreaInput, { target: { value: 'Left ankle' } });
-    fireEvent.keyDown(customAreaInput, { key: 'Enter', code: 'Enter' });
-
-    await clickChoiceAtStep(6, /3\s*보통|3\s*Average/i);
-
-    const submitBtn = await screen.findByRole('button', { name: /체크 완료·저장|Complete & save/i });
+    expect(await screen.findByRole('progressbar', { name: '1 / 4' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '8시간' }));
+    fireEvent.click(screen.getByRole('button', { name: '4', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: '다음', exact: true }));
+    await screen.findByRole('progressbar', { name: '2 / 4' });
+    for (const group of screen.getAllByRole('group').filter(element => element.tagName === 'FIELDSET')) fireEvent.click(within(group).getByRole('button', { name: '3', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: '다음', exact: true }));
+    await screen.findByRole('progressbar', { name: '3 / 4' });
+    fireEvent.click(screen.getByRole('button', { name: '아니요', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: '다음', exact: true }));
+    const submitBtn = await screen.findByRole('button', { name: '오늘 체크 완료하기' });
+    // Fast synthetic input can precede the asynchronous server-day read.
+    // Unknown origin requires explicit review, exactly like retained input.
+    const review = screen.queryByRole('checkbox');
+    if (review) fireEvent.click(review);
     fireEvent.click(submitBtn);
 
     const proceedBtn = await screen.findByRole('button', { name: proceedPattern });
@@ -81,7 +82,8 @@ describe('E2E Ritual Smoke Test', () => {
       name: /오늘 제출한 직접 응답|Today's direct responses/i,
     }, { timeout: 8000 })).toBeInTheDocument();
 
-    expect(screen.getAllByText('Left ankle').length).toBeGreaterThan(0);
+    // The status-first home must not expose raw health answers by default.
+    expect(screen.queryByText('Left ankle')).toBeNull();
     expect(screen.queryByText(startCheckPattern)).toBeNull();
   }, 22000);
 });

@@ -281,6 +281,16 @@ export function setupErrorHandler(app: express.Express) {
       status = 409;
       errorCode = 'DAILY_CHECK_ALREADY_EXISTS';
       publicMessage = 'DAILY_CHECK_ALREADY_EXISTS';
+    } else if (err.message === 'DAILY_CHECK_LEGACY_IDENTITY_CONFLICT') {
+      status = 422;
+      errorCode = 'DAILY_CHECK_LEGACY_IDENTITY_CONFLICT';
+      publicMessage = 'DAILY_CHECK_LEGACY_IDENTITY_CONFLICT';
+    } else if (err.message === 'CLIENT_UPGRADE_REQUIRED') {
+      // An older offline client retains its encrypted draft on 5xx. It must
+      // never receive a success for a scoped record it cannot read.
+      status = 503;
+      errorCode = 'CLIENT_UPGRADE_REQUIRED';
+      publicMessage = 'CLIENT_UPGRADE_REQUIRED';
     } else if (err.message.startsWith('INVALID_DAILY_CHECK_') || err.message.startsWith('INVALID_GROWTH_')) {
       status = 400;
       errorCode = '400';

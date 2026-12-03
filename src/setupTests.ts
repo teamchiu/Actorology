@@ -1,5 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
+// Unit/DOM tests do not establish current server authorization or cold-start E2E.
+vi.mock('./services/actorBootstrap', () => ({
+  verifyActorContext: vi.fn().mockResolvedValue({ profile: {}, context: {} }),
+  bootstrapProfile: vi.fn(),
+}));
 
 // ─── Browser API Polyfills for JSDOM ──────────────────────────────────────────
 
@@ -79,6 +84,11 @@ if (!globalThis.crypto?.subtle) {
 }
 
 let mockTodayCheckinData: unknown = null;
+vi.mock('./services/morningCheck', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./services/morningCheck')>();
+  return { ...actual, getMorningServerDate: vi.fn().mockImplementation(async () =>
+    new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })) };
+});
 
 vi.mock('./services/checkinSubmission', () => ({
   submitDailyCheck: vi.fn().mockImplementation((payload) => {
@@ -119,8 +129,9 @@ vi.mock('./services/checkinSubmission', () => ({
       insight: { ko: '', en: '' },
       answers: payload.answers,
     };
-    mockTodayCheckinData = { metrics, productionId: payload.productionId };
-    return Promise.resolve({ success: true, date: payload.date, productionId: payload.productionId, metrics });
+    mockTodayCheckinData = { metrics, productionId: payload.productionId, questionnaireVersion: payload.questionnaireVersion };
+    return Promise.resolve({ success: true, userId: payload.userId, date: payload.date, productionId: payload.productionId,
+      questionnaireVersion: payload.questionnaireVersion, metrics });
   }),
 }));
 
@@ -133,6 +144,7 @@ vi.mock('./services/firebaseService', () => ({
     }),
     getTodayCheckin: vi.fn().mockImplementation(() => Promise.resolve(mockTodayCheckinData)),
     getRecentCheckins: vi.fn().mockResolvedValue([]),
+    getRecentSubmissionDates: vi.fn().mockResolvedValue([]),
     getProductionLatestCheckins: vi.fn().mockResolvedValue([]),
     uploadUserPhoto: vi.fn().mockResolvedValue('https://example.com/profile.jpg'),
     syncUserProfile: vi.fn().mockResolvedValue(undefined),

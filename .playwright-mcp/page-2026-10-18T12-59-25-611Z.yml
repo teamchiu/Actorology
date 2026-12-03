@@ -1,0 +1,14 @@
+- main [ref=f14e66]:
+  - generic [ref=f14e67]:
+    - generic [ref=f14e68]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=f14e69] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=f14e70]: TEAM CHIU
+      - generic [ref=f14e71]: 데모 프로덕션
+    - generic [ref=f14e73]:
+      - heading "오늘 체크 완료" [level=1] [ref=f14e77]
+      - paragraph [ref=f14e78]: 오늘 기록이 안전하게 저장됐어요.
+      - paragraph [ref=f14e79]:
+        - time [ref=f14e80]: 2026-10-18
+      - button "오늘 화면으로 이동" [ref=f14e81] [cursor=pointer]

@@ -26,6 +26,12 @@ import { evaluatePreproductionHardeningGate } from '../writePath/preproductionHa
 import { getCanonicalWriteFeatureGates } from '../writePath/featureGates';
 import type { AppCheckOutcome } from '../writePath/types';
 import { CanonicalWriteError } from '../writePath/types';
+import { dailyCheckId } from '../dailyCheckIdentity';
+import { dailyCheckStorageMode, decideDailyCheckStorage, hasScopedDailyCheckCapability } from '../dailyCheckStorageMode';
+import { MORNING_INTAKE_VERSION, normalizeMorningAnswers } from '../morningIntake';
+import { dailyCheckRateLimitMode } from '../dailyCheckRateLimitMode';
+import { reconcileDailyCheckContention } from '../dailyCheckContention';
+import { assertExactDailyCheckAuthority, createScopedDailyCheckOnce, pilotScopedCreateOnceEligible } from '../dailyCheckCreateOnce';
 
 export const meRouter = Router();
 
@@ -44,6 +50,7 @@ meRouter.get('/me/window', (_req: Request, res: Response) => {
   };
 
   res.json({
+    serverDate: localDateStr(),
     window_id: `win_${anchorTime.getTime()}`,
     anchor_at: toKSTISO(anchorTime),
     window_start_at: toKSTISO(windowStart),
@@ -91,8 +98,21 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
       return;
     }
 
+    const morning = req.body.questionnaireVersion === MORNING_INTAKE_VERSION;
+    if (req.body.questionnaireVersion !== undefined && !morning) {
+      const error = new Error('INVALID_DAILY_CHECK_QUESTIONNAIRE_VERSION');
+      (error as Error & { status: number }).status = 422;
+      throw error;
+    }
+    // Reject malformed Morning input even on an existing-record retry, before
+    // any authoritative write or Canonical candidate invocation.
+    const morningAnswers = morning ? normalizeMorningAnswers(req.body.answers) : null;
     const date = localDateStr();
-    const checkinRef = db().doc(`checkins/${actorId}_${date}`);
+    const storageMode = dailyCheckStorageMode();
+    const createOnceEligible = pilotScopedCreateOnceEligible(storageMode);
+    const scopedCapable = hasScopedDailyCheckCapability(req.body?.clientCapability);
+    const checkinRef = db().doc(`checkins/${dailyCheckId(actorId, productionId, date)}`);
+    const legacyRef = db().doc(`checkins/${actorId}_${date}`);
     const assertExistingCheckinValid = (existing: FirebaseFirestore.DocumentData) => {
       if (!existing?.metrics) {
         throw new Error('DAILY_CHECK_EXISTING_RECORD_INVALID');
@@ -103,9 +123,11 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
       res.json({
         success: true,
         existing: true,
+        userId: actorId,
         date: existing.date || date,
         productionId: existing.productionId || productionId,
         metrics: existing.metrics,
+        questionnaireVersion: existing.questionnaireVersion ?? null,
       });
     };
     const runCanonicalAfterLegacySuccess = async () => {
@@ -186,18 +208,27 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
       }
     };
 
-    const existingBeforeRateLimit = await checkinRef.get();
-    if (existingBeforeRateLimit.exists) {
-      const existing = existingBeforeRateLimit.data() || {};
+    const [scopedBeforeRateLimit, legacyBeforeRateLimit] = await Promise.all([
+      checkinRef.get(), legacyRef.get(),
+    ]);
+    const beforeRateLimit = decideDailyCheckStorage(storageMode, scopedCapable,
+      scopedBeforeRateLimit.data(), legacyBeforeRateLimit.data(), actorId, productionId, date);
+    if (beforeRateLimit.kind === 'reject') throw new Error(beforeRateLimit.code);
+    if (beforeRateLimit.kind === 'existing') {
+      const existing = beforeRateLimit.record;
       assertExistingCheckinValid(existing);
+      if (createOnceEligible) assertExactDailyCheckAuthority(existing, actorId, productionId, date);
       if (!await runCanonicalAfterLegacySuccess()) return;
       respondWithExistingCheckin(existing);
       return;
     }
 
-    await assertRateLimit('daily_check_actor', actorId, DAILY_CHECK_RATE_LIMIT);
+    if (dailyCheckRateLimitMode() === 'LEGACY_TRANSACTIONAL') {
+      await assertRateLimit('daily_check_actor', actorId, DAILY_CHECK_RATE_LIMIT);
+    }
 
-    const answers = normalizeDailyAnswers(req.body.answers || {});
+    const answers = morningAnswers ?? normalizeDailyAnswers(req.body.answers || {});
+    const legacyMetrics = async () => {
     const [historySnap, healthSnap] = await Promise.all([
       db().collection('checkins')
         .where('userId', '==', actorId)
@@ -209,30 +240,43 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
     ]);
     const healthSummary = summarizeHealthRecord(healthSnap.exists ? healthSnap.data() : null);
     const metrics = applyPersonalHistory(
-      buildServerDailyMetrics(answers, date),
-      historySnap.docs.map((doc) => doc.data()).filter((item) => item.date !== date),
+      buildServerDailyMetrics(normalizeDailyAnswers(req.body.answers || {}), date),
+      historySnap.docs.map((doc) => doc.data()).filter((item) =>
+        item.date !== date && item.questionnaireVersion !== MORNING_INTAKE_VERSION),
       healthSummary,
     );
-    const transactionResult: { existing?: FirebaseFirestore.DocumentData } = {};
-
-    await db().runTransaction(async (tx) => {
-      const existing = await tx.get(checkinRef);
-      if (existing.exists) {
-        transactionResult.existing = existing.data();
-        return;
-      }
-      tx.create(checkinRef, {
+    return metrics;
+    };
+    const metrics = morning ? { date, questionnaireVersion: MORNING_INTAKE_VERSION } : await legacyMetrics();
+    const readAuthority = async (): Promise<[FirebaseFirestore.DocumentData | undefined, FirebaseFirestore.DocumentData | undefined]> => {
+      const [scoped, legacy] = await Promise.all([checkinRef.get(), legacyRef.get()]);
+      return [scoped.data(), legacy.data()];
+    };
+    const transactionResult = createOnceEligible
+      ? await createScopedDailyCheckOnce(() => checkinRef.create({
+        userId: actorId, date, answers, metrics, productionId,
+        ...(morning ? { questionnaireVersion: MORNING_INTAKE_VERSION, registryVersion: 'AMR-1.0-DRAFT' } : LEGACY_DAILY_CHECK_CONTRACT),
+        createdAt: FieldValue.serverTimestamp(), computedBy: 'server', updatedAt: FieldValue.serverTimestamp(),
+      }), readAuthority, scopedCapable, actorId, productionId, date)
+      : await reconcileDailyCheckContention(() => db().runTransaction(async (tx) => {
+      const [scoped, legacy] = await Promise.all([tx.get(checkinRef), tx.get(legacyRef)]);
+      const decision = decideDailyCheckStorage(storageMode, scopedCapable,
+        scoped.data(), legacy.data(), actorId, productionId, date);
+      if (decision.kind === 'reject') throw new Error(decision.code);
+      if (decision.kind === 'existing') return { existing: decision.record };
+      tx.create(decision.target === 'scoped' ? checkinRef : legacyRef, {
         userId: actorId,
         date,
         answers,
         metrics,
         productionId,
-        ...LEGACY_DAILY_CHECK_CONTRACT,
+        ...(morning ? { questionnaireVersion: MORNING_INTAKE_VERSION, registryVersion: 'AMR-1.0-DRAFT' } : LEGACY_DAILY_CHECK_CONTRACT),
         createdAt: FieldValue.serverTimestamp(),
         computedBy: 'server',
         updatedAt: FieldValue.serverTimestamp(),
       });
-    });
+      return {} as { existing?: FirebaseFirestore.DocumentData };
+    }), readAuthority, storageMode, scopedCapable, actorId, productionId, date);
 
     if ('existing' in transactionResult) {
       assertExistingCheckinValid(transactionResult.existing || {});
@@ -248,9 +292,11 @@ meRouter.post('/me/daily-check', async (req: Request, res: Response, next: NextF
     res.json({
       success: true,
       existing: false,
+      userId: actorId,
       date,
       productionId,
       metrics,
+      questionnaireVersion: morning ? MORNING_INTAKE_VERSION : null,
     });
   } catch (e: unknown) {
     next(e instanceof Error ? e : new Error('DAILY_CHECK_FAILED'));
@@ -337,6 +383,15 @@ meRouter.post('/me/growth/mission', async (req: Request, res: Response, next: Ne
     const actorId = requesterProfile.uid;
     const weekStart = currentWeekStartKst();
     const today = localDateStr();
+    const suppliedProductionId = typeof req.body?.productionId === 'string' ? req.body.productionId.trim() : '';
+    const profileSnapshot = suppliedProductionId ? null : await db().doc(`users/${actorId}`).get();
+    const activeProductionId = profileSnapshot?.data()?.activeProductionId;
+    const productionId = suppliedProductionId ||
+      (typeof activeProductionId === 'string' ? activeProductionId : '') ||
+      (requesterProfile.productionIds.length === 1 ? requesterProfile.productionIds[0] : '');
+    if (!productionId || !requesterProfile.productionIds.includes(productionId)) {
+      throw new Error('PRODUCTION_REQUIRED');
+    }
     const ref = db().doc(`actor_growth/${actorId}`);
     let response: { weekStart: string; goal: WeeklyGrowthGoal | null; missionCompletions: GrowthMissionCompletion[] } = {
       weekStart,
@@ -345,9 +400,16 @@ meRouter.post('/me/growth/mission', async (req: Request, res: Response, next: Ne
     };
 
     await db().runTransaction(async (tx) => {
-      const checkinRef = db().doc(`checkins/${actorId}_${today}`);
-      const [snap, checkinSnap] = await Promise.all([tx.get(ref), tx.get(checkinRef)]);
-      if (!checkinSnap.exists) {
+      // Growth state remains actor-wide, but eligibility belongs to the
+      // selected, verified production rather than any same-day submission.
+      const scopedCheckinRef = db().doc(`checkins/${dailyCheckId(actorId, productionId, today)}`);
+      const legacyCheckinRef = db().doc(`checkins/${actorId}_${today}`);
+      const [snap, scopedCheckin, legacyCheckin] = await Promise.all([
+        tx.get(ref), tx.get(scopedCheckinRef), tx.get(legacyCheckinRef),
+      ]);
+      const checkin = decideDailyCheckStorage('ROLLING_COMPAT', true,
+        scopedCheckin.data(), legacyCheckin.data(), actorId, productionId, today);
+      if (checkin.kind !== 'existing') {
         const err = new Error('GROWTH_CHECKIN_REQUIRED');
         (err as Error & { status?: number }).status = 409;
         throw err;

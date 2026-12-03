@@ -1,0 +1,212 @@
+{
+  "gate": "PASS",
+  "runtimePins": [
+    {
+      "file": "functions/src/dailyCheckCreateOnce.ts",
+      "sha256": "36e8d88968653cd06126ff8525b5cd70fd95381fcee09639b359e69454c17c23",
+      "bothAcceptedProcessesMatch": true
+    },
+    {
+      "file": "functions/src/routes/me.ts",
+      "sha256": "92fa08cd7c9692975abe002479fd1512702094bf60a7cfe6aa87a4a4c714ac6f",
+      "bothAcceptedProcessesMatch": true
+    }
+  ],
+  "regressionsPass": true,
+  "screenshotCount": 45,
+  "screenshots": [
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-A-B-real-co-8b1b8--and-recent-private-History/completed.png",
+      "sha256": "f9f7c74da2a50c535195ab298b9c84a312bc760b0acb9fcce3d2e7fffda65a63"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-A-B-real-co-8b1b8--and-recent-private-History/history.png",
+      "sha256": "c9cad28ee7afb5e8402393c53ce71d6044782ccb865b37b70a8931bfdff4bd31"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-A-B-real-co-8b1b8--and-recent-private-History/home.png",
+      "sha256": "15b10702f0d0a4f3d743b75c38a8f63fc4214a103b9992980692ed2f57a77478"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-L-mobile-Home-and-completion-360/completed-360.png",
+      "sha256": "47500f82d47c8c203fd155eaddb82a5926edd1f7d635f72f8d42714ee6dc45ba"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-L-mobile-Home-and-completion-390/completed-390.png",
+      "sha256": "904443cf98e8c7f81bbac2fb768f341f7b9c2a944cf4c899194861506fdf13d1"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-L-mobile-Home-and-completion-393/completed-393.png",
+      "sha256": "416aff70f5f527116cdcc448fdc6ba561d352f2a0715df427edac4845068c551"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/actor-1790953781736/results/actor-pilot-ux-L-mobile-Home-and-completion-430/completed-430.png",
+      "sha256": "58d4c351f708f7b6b65f0faf18162261ccc709dcae2094efa0113addbc758449"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/cold-1790953420374/results/actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement/cold-offline-home.png",
+      "sha256": "05b2f98ccdc78d46ce731ac5b0872935c55f9bc62858f5cf124c9eb499ab5849"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/cold-1790953420374/results/actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement/cold-offline-partial.png",
+      "sha256": "d5b2c5f170ca9eb6ba0fd5c19d749dd953231520e41daea4df95f0df9b79d7ac"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/cold-1790953420374/results/actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement/offline-pending.png",
+      "sha256": "ec3c119c59cdb7b8054a3bb76207938f6b31ee2af46aefc7fd0287329b1e83f6"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/cold-1790953420374/results/actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement/reconnect-completed.png",
+      "sha256": "97473fc33b6fdadeaeb57ee2dd600efd91a0b6b02155c1c4f4bab040fc0d0ab1"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-installed-eb89a-dance-and-no-Morning-access/empty-offline-v1-360.png",
+      "sha256": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-installed-eb89a-dance-and-no-Morning-access/empty-offline-v1-390.png",
+      "sha256": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-installed-eb89a-dance-and-no-Morning-access/empty-offline-v1-393.png",
+      "sha256": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-installed-eb89a-dance-and-no-Morning-access/empty-offline-v1-430.png",
+      "sha256": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/completion-v1-360.png",
+      "sha256": "2089c4b8cd61bbf3e32d141cdaf3fb50d7e0d016cc82ebeda266c59b18415270"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/completion-v1-390.png",
+      "sha256": "249fdc8ce25d6ed65bd9c5be70bfd3832131226e23ed5e65ce89f10bc6aa9f74"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/completion-v1-393.png",
+      "sha256": "b905c2d0373293f05cebeca28f4c03c6b2f0ff2743aebb8a912f75133a9c9107"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/completion-v1-430.png",
+      "sha256": "b3aaee382459c3d7e0d03fa7a05c5d7e47775601221a939497f7fafe675dace8"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/date-review-v1-360.png",
+      "sha256": "58e474ac11534d401736055e447e57e91942a29e08fc61bbd3a2cdbcf925f9bf"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/date-review-v1-390.png",
+      "sha256": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/date-review-v1-393.png",
+      "sha256": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/date-review-v1-430.png",
+      "sha256": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/history-v1-360.png",
+      "sha256": "2dd215c5c477bd575a4cb2b7741578ad1b7af35e3a65529cc409c48e2881df56"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/history-v1-390.png",
+      "sha256": "ffde660c5cddc4a2e6975e976cf24bc2a77cfbbe44d8b7949bf79d3514679ae2"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/history-v1-393.png",
+      "sha256": "9e3b6fcf585a4b1eef9e9a2248243fadb948bc70679508faeb98029376ee0ebc"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/history-v1-430.png",
+      "sha256": "17daf8a9202b263a80c9ed580f995f3142970abbabb8a42299b81d0a78698797"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/home-v1-360.png",
+      "sha256": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/home-v1-390.png",
+      "sha256": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/home-v1-393.png",
+      "sha256": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/home-v1-430.png",
+      "sha256": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/morning-v1-360.png",
+      "sha256": "31d3ffa9603e9492e8a895c1223410829296cab4563d4b7d3d1d13e0a38169c2"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/morning-v1-390.png",
+      "sha256": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/morning-v1-393.png",
+      "sha256": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/morning-v1-430.png",
+      "sha256": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/pending-v1-360.png",
+      "sha256": "07f2bfbeb0157874a2ffca46ee89c2a7a1504dc6338d8d28e7cff1f0e9d1600c"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/pending-v1-390.png",
+      "sha256": "5bc298cf73f25e34a1ffa9d4292fa761aae30af52810b114b43bad7169420382"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/pending-v1-393.png",
+      "sha256": "99da53b57c1b53e41f400b0913e90d767fd9142b6c54e365697c3e8c37a7d43a"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/five-browser-1790953924631/results/actor-final-five-synthetic-ce701-and-private-bounded-History/pending-v1-430.png",
+      "sha256": "265df54cf6f6d407e5a5f1d8f5518fc23fe046fe885c22b3de63939d7ac12b9b"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-isolated-SYN-8509a-ial-and-no-false-completion/error-429-390.png",
+      "sha256": "b91effa74d989df66d456442268081c50cc7cfe6ba486ddeaaf6cda5277306fc"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-isolated-UI--81b42-nal-and-privacy-safe-review/condition-390.png",
+      "sha256": "0cb0da2ca06a641fd9a20fd71a8a710de78d3b8e3202d1120ceb99cf8b1773db"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-isolated-UI--81b42-nal-and-privacy-safe-review/sleep-390.png",
+      "sha256": "39f6f73cd316f060d2610882ba648df2bc4f0334b4fc2acfbfebc5de83f8be58"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-isolated-UI--81b42-nal-and-privacy-safe-review/support-390.png",
+      "sha256": "9f50d311bdb65b15a7ab78426a9756ceed842a301a87d3dcc54909033a9813c7"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-REAL-EMULATO-39ab0-re-and-authoritative-record/offline-sync-review-390.png",
+      "sha256": "748342f78a1d2e2b7e32513cc67ac3127e3cf12e80e56602187b39f85a9f4e46"
+    },
+    {
+      "path": "artifacts/pilot-scoped-create-once/regressions/morning-browser-1790953650623/results/morning-check-REAL-EMULATO-7151c-re-and-authoritative-record/online-support-review-390.png",
+      "sha256": "a8b53256d097c2df3be9ca681c89f89640913072993eff4c358da8c5d656ee1f"
+    }
+  ],
+  "canonicalOperatorReviewEvents": 19,
+  "firestoreLockTimeoutWarningOccurrences": 718,
+  "runtimeDiagnosticMarkers": [],
+  "finalLintExitCode": 0,
+  "finalDiffCheckExitCode": 0,
+  "manifestUpdated": false,
+  "staged": false,
+  "committed": false,
+  "deployed": false,
+  "independentReauditEligible": true,
+  "implementationCommitEligible": false,
+  "deploymentEligible": false,
+  "separateReleaseBlocker": "SUPPORT DELIVERY"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "morning-browser",
+  "args": [
+    "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-9R2vWR\\runner.mjs",
+    "--morning-browser"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-9R2vWR",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

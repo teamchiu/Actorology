@@ -4,14 +4,16 @@ import { useAuthStore } from '../../stores/useAuthStore';
 import { firebaseService } from '../../services/firebaseService';
 
 export function AwaitingApproval() {
-  const { user, profile, logout } = useAuthStore();
+  const uid = useAuthStore((state) => state.user?.uid);
+  const displayName = useAuthStore((state) => state.profile?.displayName);
+  const logout = useAuthStore((state) => state.logout);
   const [approving, setApproving] = useState(false);
 
   const handleDevApprove = async () => {
-    if (!user) return;
+    if (!uid) return;
     setApproving(true);
     try {
-      await firebaseService.syncUserProfile(user.uid, { status: 'approved' });
+      await firebaseService.syncUserProfile(uid, { status: 'approved' });
       window.location.reload();
     } catch (err: unknown) {
       const e = err as Error;
@@ -57,7 +59,7 @@ export function AwaitingApproval() {
         </h2>
         <p style={{ fontSize: 14, color: 'var(--t-secondary)', lineHeight: 1.65, margin: 0 }}>
           등록은 완료되었습니다.<br />
-          <span style={{ color: 'var(--c-peak)', fontWeight: 820 }}>{profile?.displayName || '사용자'}</span>님의
+          <span style={{ color: 'var(--c-peak)', fontWeight: 820 }}>{displayName || '사용자'}</span>님의
           프로덕션 접근 권한을 관리자가 확인하면 바로 사용할 수 있습니다.
         </p>
       </div>

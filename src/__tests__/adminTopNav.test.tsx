@@ -7,14 +7,16 @@ import AdminTopNav from '../components/ui/AdminTopNav';
 const mockLogout = vi.fn();
 let mockRole: 'admin' | 'staff' = 'staff';
 
-vi.mock('../stores/useAuthStore', () => ({
-  useAuthStore: () => ({
+const mockState = () => ({
     logout: mockLogout,
     profile: {
       role: mockRole,
       displayName: '강민균',
     },
-  }),
+});
+
+vi.mock('../stores/useAuthStore', () => ({
+  useAuthStore: <T,>(selector: (state: ReturnType<typeof mockState>) => T) => selector(mockState()),
 }));
 
 describe('AdminTopNav role-aware links', () => {

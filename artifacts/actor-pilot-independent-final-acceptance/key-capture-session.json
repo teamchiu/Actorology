@@ -1,0 +1,14 @@
+{
+  "kind": "key",
+  "args": [
+    "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\@playwright\\test\\cli.js",
+    "test",
+    "--config",
+    "playwright.daily-check-key-race.config.mjs"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-m6afrw",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

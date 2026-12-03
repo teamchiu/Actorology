@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import MorningCheckPage from '../../components/actor/MorningCheckPage';
+export default MorningCheckPage;
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Activity, Battery, Brain, Check, ChevronLeft, Home, LockKeyhole, MapPin, Video, Zap } from 'lucide-react';
+import { Activity, Battery, Brain, ChevronLeft, MapPin, Video, Zap } from 'lucide-react';
 import { calculateReadiness, sanitizeDailyCheckMetrics, type DailyAnswers, type DayMetrics } from '../../utils/scienceEngine';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
@@ -14,6 +16,7 @@ import { firebaseService } from '../../services/firebaseService';
 import { createInitialCheckinAnswers } from '../../utils/checkinInitialState';
 import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
 import { checkinSlideTransform } from '../../utils/checkinMotion';
+import ActorSubmissionState from '../../components/actor/ActorSubmissionState';
 
 type StepId = 'perceivedRecovery' | 'fatigue' | 'mentalTension' | 'energyLevel' | 'focusArea' | 'sceneDemand';
 
@@ -62,6 +65,16 @@ const areaOptions = [
 function submissionErrorMessage(error: unknown, lang: 'ko' | 'en') {
   const apiError = getApiErrorDetails(error);
   if (apiError) {
+    if (apiError.code === 'DAILY_CHECK_RESPONSE_IDENTITY_MISMATCH') {
+      return lang === 'ko'
+        ? '서버 응답의 배우·작품·날짜를 확인하지 못했습니다. 제출 완료로 처리하지 않았습니다. 다시 확인해 주세요.'
+        : 'The response actor, production or date could not be verified. Submission was not confirmed. Please check again.';
+    }
+    if (apiError.code === 'CLIENT_UPGRADE_REQUIRED') {
+      return lang === 'ko'
+        ? '앱 업데이트가 필요합니다. 제출 완료로 처리하지 않았고 답변은 이 화면에 남아 있습니다.'
+        : 'Update the app to submit. Your answers remain here and were not marked complete.';
+    }
     if (apiError.status === 400 || apiError.code.startsWith('INVALID_DAILY_CHECK_')) {
       return lang === 'ko'
         ? '일부 답변을 확인하지 못했습니다. 이전 단계의 선택을 확인한 뒤 다시 저장해 주세요.'
@@ -77,90 +90,28 @@ function submissionErrorMessage(error: unknown, lang: 'ko' | 'en') {
         ? '짧은 시간에 요청이 많았습니다. 잠시 후 다시 저장해 주세요.'
         : 'There were too many requests in a short time. Try saving again shortly.';
     }
+    if (apiError.status === 422 || apiError.status === 409) {
+      return lang === 'ko'
+        ? '이 작품의 기록인지 확인하지 못했어요. 완료로 처리하지 않았습니다. 답변을 유지한 채 다시 확인해 주세요.'
+        : 'This production’s record could not be confirmed. Your answers remain here; please check again.';
+    }
   }
   return lang === 'ko'
     ? '저장 연결이 잠시 끊겼습니다. 답변은 화면에 남아 있으니 다시 저장해 주세요.'
     : 'The save connection was interrupted. Your answers are still here; try saving again.';
 }
 
-function CompletionScreen({ queued, onDone }: { metrics: DayMetrics; queued: boolean; onDone: () => void }) {
-  const t = useT();
+function CompletionScreen({ metrics, queued, onDone }: { metrics: DayMetrics; queued: boolean; onDone: () => void }) {
   const lang = useI18nStore((state) => state.lang);
-  const shouldReduceMotion = useReducedMotion();
-  const enterTransform = shouldReduceMotion ? 'none' : 'translateY(8px)';
-  const settledTransform = 'translateY(0)';
-  const transition = { duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] as const };
-
-  return (
-    <main className="chiu-screen clinical-checkin-screen">
-      <div className="chiu-page clinical-complete">
-        <motion.section
-          className="checkin-state-card is-complete"
-          aria-live="polite"
-          initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.96, filter: shouldReduceMotion ? 'none' : 'blur(6px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: shouldReduceMotion ? 0.16 : 0.35, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <motion.div
-            className="checkin-state-icon"
-            initial={{ opacity: 0, transform: shouldReduceMotion ? 'none' : 'scale(0.95)' }}
-            animate={{ opacity: 1, transform: 'scale(1)' }}
-            transition={transition}
-          >
-            <Check size={25} />
-          </motion.div>
-          <motion.p className="clinical-kicker" initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
-            {t('daily_check.title')}
-          </motion.p>
-          <motion.h1 initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
-            {t(queued ? 'daily_check.queued_title' : 'daily_check.complete_title')}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={transition}>
-            {queued
-              ? (lang === 'ko'
-                  ? '네트워크 연결이 원활하지 않아 기록을 암호화하여 안전하게 기기에 보관했습니다. 연결이 복구되면 즉시 자동 전송됩니다.'
-                  : t('daily_check.queued_body'))
-              : t('daily_check.complete_body')}
-          </motion.p>
-          <motion.button type="button" className="chiu-primary-btn" onClick={onDone} initial={{ opacity: 0, transform: enterTransform }} animate={{ opacity: 1, transform: settledTransform }} transition={transition}>
-            <Home size={16} />
-            {t('daily_check.complete_cta')}
-          </motion.button>
-        </motion.section>
-      </div>
-    </main>
-  );
+  return <ActorSubmissionState pending={queued} date={queued ? undefined : metrics.date} lang={lang} onDone={onDone} />;
 }
 
 function TeamChiuLockedScreen({ onDone }: { onDone: () => void }) {
   const lang = useI18nStore((state) => state.lang);
-
-  return (
-    <main className="chiu-screen clinical-checkin-screen">
-      <div className="chiu-page team-chiu-lock">
-        <section className="checkin-state-card is-locked">
-          <div className="checkin-state-icon" aria-hidden="true">
-            <LockKeyhole size={24} />
-          </div>
-          <p className="clinical-kicker">TEAM CHIU</p>
-          <h1>{lang === 'ko' ? '오늘 체크는 완료됐어요' : 'Today is locked'}</h1>
-          <p>
-            {lang === 'ko'
-              ? '오늘 기록은 안전하게 저장됐습니다. 데이터의 흐름을 지키기 위해 하루에 한 번만 체크할 수 있어요.'
-              : 'Today’s record is safely saved. To keep the trend reliable, check-in is available once per day.'}
-          </p>
-          <div className="checkin-state-note">{lang === 'ko' ? '내일 다시 체크할 수 있어요' : 'Check in again tomorrow'}</div>
-          <button type="button" className="chiu-primary-btn" onClick={onDone}>
-            <Home size={16} />
-            {lang === 'ko' ? '오늘 화면으로 이동' : 'Go to Today'}
-          </button>
-        </section>
-      </div>
-    </main>
-  );
+  return <ActorSubmissionState pending={false} lang={lang} onDone={onDone} />;
 }
 
-export default function CheckinPage() {
+export function LegacyCheckinPage() {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
   const t = useT();
@@ -186,6 +137,7 @@ export default function CheckinPage() {
   const [answers, setAnswers] = useState<Partial<DailyAnswers>>(initialDraft?.answers ?? createInitialCheckinAnswers());
   const [customFocusArea, setCustomFocusArea] = useState(initialDraft?.customFocusArea ?? '');
   const [submitting, setSubmitting] = useState(false);
+  const submissionInFlight = useRef(false);
   const [checkingLock, setCheckingLock] = useState(true);
   const [todayLocked, setTodayLocked] = useState(false);
   const [completedMetrics, setCompletedMetrics] = useState<DayMetrics | null>(null);
@@ -267,7 +219,7 @@ export default function CheckinPage() {
       }
 
       try {
-        const cloudToday = await firebaseService.getTodayCheckin(user.uid, getTodayStr());
+        const cloudToday = await firebaseService.getTodayCheckin(user.uid, getTodayStr(), prodId);
         if (!cancelled && cloudToday && cloudToday.productionId === prodId) {
           useCheckinDraftStore.getState().clearDraft();
           saveTodayMetricsCache(cacheScope, cloudToday.metrics);
@@ -343,13 +295,17 @@ export default function CheckinPage() {
   const currentStep = steps[step] ?? steps[steps.length - 1];
 
   const completeCheckin = async (finalAnswers: Partial<DailyAnswers>) => {
-    if (!user || submitting || !canSubmitActorCheckin) return;
+    if (!user || submissionInFlight.current || submitting || !canSubmitActorCheckin) return;
+    submissionInFlight.current = true;
     setSubmitting(true);
     setError('');
 
     const optimisticMetrics = sanitizeDailyCheckMetrics(calculateReadiness(finalAnswers));
     const dateStr = getTodayStr();
     const prodId = productionId;
+    const submittedDraft = useCheckinDraftStore.getState().draft;
+    const sameSubmission = () => useAuthStore.getState().user?.uid === user.uid &&
+      !useAuthStore.getState().isLocked && useCheckinDraftStore.getState().draft === submittedDraft;
     const focusArea = finalAnswers.customFocusArea?.trim() || String(finalAnswers.focusArea || '').trim();
     const checkinPayload = {
       userId: user.uid,
@@ -367,6 +323,7 @@ export default function CheckinPage() {
     };
 
     const complete = (metrics: DayMetrics, queued = false) => {
+      if (!sameSubmission()) return;
       useCheckinDraftStore.getState().clearDraft();
       setQueuedToday(queued);
       setCompletedMetrics(metrics);
@@ -378,10 +335,12 @@ export default function CheckinPage() {
         complete(optimisticMetrics, true);
       } else {
         const response = await submitDailyCheck(checkinPayload);
-        saveTodayMetricsCache({ uid: user.uid, productionId: prodId }, response.metrics);
+        if (!sameSubmission()) return;
+        saveTodayMetricsCache({ uid: user.uid, productionId: prodId, dateKey: response.date }, response.metrics);
         complete(response.metrics);
       }
     } catch (error) {
+      if (!sameSubmission()) return;
       const apiError = getApiErrorDetails(error);
       if (apiError && ['CONSENT_REQUIRED', 'CONSENT_VERSION_MISMATCH', 'CONSENT_INVALID'].includes(apiError.code)) {
         clearActorSessionCaches(user.uid, prodId);
@@ -391,8 +350,13 @@ export default function CheckinPage() {
         return;
       }
       if (apiError && (apiError.status === 409 || apiError.code === 'DAILY_CHECK_ALREADY_EXISTS' || apiError.message === 'DAILY_CHECK_ALREADY_EXISTS')) {
-        useCheckinDraftStore.getState().clearDraft();
-        setTodayLocked(true);
+        // An error is not an identity-verified acknowledgement.
+        setError(submissionErrorMessage(error, lang));
+        return;
+      }
+
+      if (apiError?.code === 'CLIENT_UPGRADE_REQUIRED') {
+        setError(submissionErrorMessage(error, lang));
         return;
       }
 
@@ -409,6 +373,7 @@ export default function CheckinPage() {
         setError(submissionErrorMessage(error, lang));
       }
     } finally {
+      submissionInFlight.current = false;
       setSubmitting(false);
     }
   };
@@ -465,21 +430,7 @@ export default function CheckinPage() {
   }
   if (todayLocked) return <TeamChiuLockedScreen onDone={() => navigate('/me/today', { replace: true })} />;
   if (queuedToday && !completedMetrics) {
-    return (
-      <main className="chiu-screen clinical-checkin-screen" lang={lang}>
-        <div className="chiu-page clinical-complete">
-          <section className="checkin-state-card is-complete" role="status">
-            <div className="checkin-state-icon"><LockKeyhole size={24} /></div>
-            <p className="clinical-kicker">{t('daily_check.title')}</p>
-            <h1>{t('daily_check.queued_title')}</h1>
-            <p>{t('daily_check.queued_body')}</p>
-            <button type="button" className="chiu-primary-btn" onClick={() => navigate('/me/today')}>
-              <Home size={16} />{t('daily_check.complete_cta')}
-            </button>
-          </section>
-        </div>
-      </main>
-    );
+    return <ActorSubmissionState pending lang={lang} onDone={() => navigate('/me/today')} />;
   }
   if (completedMetrics) return <CompletionScreen metrics={completedMetrics} queued={queuedToday} onDone={() => navigate('/me/today')} />;
 

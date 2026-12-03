@@ -1,0 +1,1 @@
+{"version":3,"file":"dailyCheckRateLimitMode.js","sourceRoot":"","sources":["../src/dailyCheckRateLimitMode.ts"],"names":[],"mappings":";;AAGA,0DAIC;AALD,+EAA+E;AAC/E,SAAgB,uBAAuB,CACrC,KAAK,GAAG,OAAO,CAAC,GAAG,CAAC,sCAAsC;IAE1D,OAAO,KAAK,KAAK,uBAAuB,CAAC,CAAC,CAAC,KAAK,CAAC,CAAC,CAAC,sBAAsB,CAAC;AAC5E,CAAC"}

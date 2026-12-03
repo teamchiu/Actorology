@@ -1,0 +1,12 @@
+{
+  "kind": "build",
+  "args": [
+    "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\vite\\bin\\vite.js",
+    "build"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-T2DJKp",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

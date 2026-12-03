@@ -1,0 +1,19 @@
+{
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790900166579",
+  "restoreCode": 0,
+  "markersRemaining": [],
+  "lockTimeoutWarningCount": 274,
+  "functionalSourceDrift": [
+    "tests/e2e/actor-cold-offline.spec.ts",
+    "tests/e2e/morning-check-isolated.spec.ts",
+    "tests/e2e/morning-check.spec.ts"
+  ],
+  "baselineFileDrift": [
+    "tests/e2e/actor-cold-offline.spec.ts",
+    "tests/e2e/morning-check-isolated.spec.ts",
+    "tests/e2e/morning-check.spec.ts"
+  ],
+  "staged": "",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+}

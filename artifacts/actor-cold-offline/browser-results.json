@@ -1,0 +1,1092 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node-v22.14.0-win-x64\\node.exe",
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.actor-cold-offline.config.ts"
+    ],
+    "configFile": "C:\\Users\\강민균\\Desktop\\Actorology\\playwright.actor-cold-offline.config.ts",
+    "rootDir": "C:/Users/강민균/Desktop/Actorology/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/강민균/Desktop/Actorology/test-results/actor-cold-offline",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/강민균/Desktop/Actorology/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "actor-cold-offline.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/actor-cold-offline/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/actor-cold-offline-preview.mjs",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "actor-cold-offline.spec.ts",
+      "file": "actor-cold-offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-new: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "98"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1123"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "86"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15958,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:11:12.208Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "98"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1123"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "86"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-0ec76b216988a396fa3e",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-resume: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "84"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "585"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "84"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:11:28.684Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "84"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "585"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "84"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-70c03bc26e4133ccc000",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-pending: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "81"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1065"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "88"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:11:38.770Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "81"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1065"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "88"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-95aac88783f2f44668df",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR membership-revoked: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "83"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1085"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "89"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:11:49.088Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "83"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1085"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "89"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-2925618e8480fdf84b46",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR consent-revoked: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "86"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1099"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "88"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:11:58.833Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "86"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1099"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "88"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-088d6ee74f35c804f6f2",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "SYNTHETIC_MOCK 429: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "88"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1091"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "85"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:08.176Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "88"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1091"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "85"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-2aebf529d76aef4e26ca",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "SYNTHETIC_MOCK 503: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "189"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1085"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "82"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:17.613Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "189"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1085"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "82"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-d8f3c86f5a01ba6510dd",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "SYNTHETIC_MOCK 500: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "96"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1072"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "87"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:27.012Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "96"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1072"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "87"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-af17af1db7d7e65372c9",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "SYNTHETIC_MOCK identity-mismatch: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "83"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1099"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "84"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9999,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:36.136Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "83"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1099"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "84"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-be8957280c62fc14343f",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL corrupt-bootstrap: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "80"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:46.149Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "80"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-1209746587ec5c24dd80",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-actor: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "87"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5129,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:51.103Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "87"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-35eeffe079206e274da8",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-actor-draft: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "90"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1121"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:12:56.248Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "90"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1121"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-e5880fe749c232682949",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-production: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "97"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1078"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:13:02.569Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "97"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1078"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-e9f4f87ef26f1d1f3581",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL misleading-online-hint: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "94"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1086"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "86"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8920,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:13:09.039Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "94"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1086"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "86"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-ca40623b3a739bb64d46",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL missing-key: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "82"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:13:17.969Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "82"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-c6528bd76a7c01be430e",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL shell-update: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "SYNTHETIC_MOCK",
+                  "description": "Local static SW update returns 503 once; actual browser lifecycle and subsequent rebuilt shell are used."
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "100"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:13:24.071Z",
+                  "annotations": [
+                    {
+                      "type": "SYNTHETIC_MOCK",
+                      "description": "Local static SW update returns 503 once; actual browser lifecycle and subsequent rebuilt shell are used."
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "100"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-b9c267bbdb36454fff91",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL first-time: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "90"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:41524) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-09-30T13:13:45.492Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "90"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-1f3a00c676bc03506e69",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-09-30T13:11:03.353Z",
+    "duration": 166544.059,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

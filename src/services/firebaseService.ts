@@ -92,8 +92,12 @@ function mapOperationalCheckin(
   const rawBurden = (rawMetrics.burden && typeof rawMetrics.burden === 'object' ? rawMetrics.burden : {}) as Record<string, number>;
   const rawAnswers = (raw.answers && typeof raw.answers === 'object' ? raw.answers : {}) as Record<string, unknown>;
   const userId = String(raw.actor_id || raw.userId || '');
-  const lastCheckin = typeof raw.last_checkin === 'string' ? raw.last_checkin : '';
-  const date = lastCheckin ? lastCheckin.slice(0, 10) : 'MISSING';
+  const operationalDate = raw.date;
+  const date = typeof operationalDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(operationalDate) &&
+    Number.isFinite(Date.parse(`${operationalDate}T00:00:00Z`)) &&
+    new Date(`${operationalDate}T00:00:00Z`).toISOString().slice(0, 10) === operationalDate
+    ? operationalDate : 'MISSING';
+  const hasCheckin = Boolean(raw.last_checkin || raw.metrics || raw.answers || raw.scores || operationalDate);
   const metrics = {
     date,
     readiness: Number(rawMetrics.readiness || 0),
@@ -136,6 +140,7 @@ function mapOperationalCheckin(
     photoURL: typeof raw.photo_url === 'string' ? raw.photo_url : '',
     date,
     productionId,
+    dateUnavailable: date === 'MISSING' && hasCheckin,
     answers,
     metrics,
     createdAt: null,
@@ -260,8 +265,11 @@ export function buildActorHealthSharedView(
 
 export const firebaseService = {
   /**
-   * Save a daily check-in to a top-level unified collection
+   * @deprecated Non-authoritative legacy helper. No production caller uses it;
+   * Firestore Rules deny direct client writes to checkins. Daily Check must use
+   * the verified Functions submission path. Removal requires a separate gate.
    */
+  /** @deprecated Legacy direct-write helper. Do not call: submit through submitDailyCheck / Functions instead. */
   async saveCheckin(userId: string, date: string, answers: DailyAnswers, metrics: DayMetrics, productionId: string = 'DEFAULT_PROD') {
     // Unique ID combining userId and date to prevent duplicate entries for the same day
     const docId = `${userId}_${date}`;
@@ -280,12 +288,23 @@ export const firebaseService = {
   /**
    * Fetch today's check-in from unified collection
    */
-  async getTodayCheckin(userId: string, date: string): Promise<FirestoreCheckin | null> {
-    const docId = `${userId}_${date}`;
-    const checkinRef = doc(db, 'checkins', docId);
-    const snap = await getDoc(checkinRef);
-    if (!snap.exists()) return null;
-    return snap.data() as FirestoreCheckin;
+  async getTodayCheckin(userId: string, date: string, productionId: string): Promise<FirestoreCheckin | null> {
+    const scopedId = `dc2:${encodeURIComponent(userId)}:${encodeURIComponent(productionId)}:${date}`;
+    // Query only this actor/production/date. A direct GET of an absent scoped
+    // document cannot satisfy the resource-based Rules, blocking legacy fallback.
+    const snapshots = await getDocs(query(collection(db, 'checkins'),
+      where('userId', '==', userId), where('productionId', '==', productionId), where('date', '==', date)));
+    for (const id of [scopedId, `${userId}_${date}`]) {
+      const snap = snapshots.docs.find((candidate) => candidate.id === id);
+      if (!snap) continue;
+      const record = snap.data() as FirestoreCheckin;
+      if (id !== scopedId && record.productionId !== productionId) continue;
+      if (record.userId !== userId || record.productionId !== productionId || record.date !== date) {
+        throw new Error('DAILY_CHECK_EXISTING_RECORD_INVALID');
+      }
+      return record;
+    }
+    return null;
   },
 
   /**
@@ -306,6 +325,24 @@ export const firebaseService = {
       .filter((metrics): metrics is DayMetrics => Boolean(metrics && Number.isFinite(metrics.readiness) && metrics.date))
       .sort((a, b) => a.date.localeCompare(b.date))
       .slice(-count);
+  },
+
+  async getRecentSubmissionDates(userId: string, productionId: string): Promise<Array<{ date: string }>> {
+    let snap;
+    try {
+      snap = await getDocs(query(collection(db, 'checkins'), where('userId', '==', userId),
+        where('productionId', '==', productionId), orderBy('date', 'desc'), limit(28)));
+    } catch {
+      try {
+        snap = await getDocs(query(collection(db, 'checkins'), where('userId', '==', userId),
+          where('productionId', '==', productionId), limit(50)));
+      } catch {
+        return [];
+      }
+    }
+    return snap.docs.map(doc => doc.data()).filter(record => record.userId === userId && record.productionId === productionId &&
+      typeof record.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(record.date))
+      .map(record => ({ date: record.date as string })).sort((a, b) => a.date.localeCompare(b.date)).slice(-28);
   },
 
   async getProductionLatestCheckins(productionId: string = 'DEFAULT_PROD', count: number = 120): Promise<ProductionCheckinSummary[]> {
@@ -606,6 +643,6 @@ export const firebaseService = {
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
     const cutOffStr = sevenDaysAgo.toISOString().split('T')[0];
 
-    return checkins.filter(item => item.date >= cutOffStr);
+    return checkins.filter(item => item.date !== 'MISSING' && item.date >= cutOffStr);
   }
 };

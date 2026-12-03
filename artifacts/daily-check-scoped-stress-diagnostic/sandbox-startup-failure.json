@@ -1,0 +1,12 @@
+{
+  "classification": "DIAGNOSTIC_SANDBOX_STARTUP_FAILURE_NOT_ORIGINAL_STRESS_ROOT_CAUSE",
+  "originalRunnerExitCode": 1,
+  "instrumentedRunnerExitCode": 1,
+  "requestsSent": 0,
+  "errorClass": "Error",
+  "code": "EPERM",
+  "message": "Firebase CLI configstore firebase-tools.json read denied by sandbox",
+  "stackOrigin": "node_modules/configstore/index.js:34:25",
+  "escalation": "Same unchanged local-only diagnostic rerun after approved sandbox escalation",
+  "originalHistorical500Cause": "UNRESOLVED"
+}

@@ -1,0 +1,12 @@
+# RATE_LIMIT_POLICY_V1 — observed behavior to preserve or explicitly amend
+
+1. At most **12 accepted fresh-miss limiter admissions** per actor in a first-request-anchored 60-minute window, absent the legacy race/clock edge caveat below. This is neither a rolling trailing 60 minutes nor a wall-clock hour.
+2. The 13th same-window attempt is rejected. It changes internal count 12→13 and starts 15 minutes of lockout. Later attempts during active lock are rejected without incrementing or extending it.
+3. After lock expiry, if the same one-hour window remains, the next attempt is rejected, increments count again, and starts a new 15-minute lock. The lock can span the window boundary. The check for an active lock precedes window reset.
+4. The first eligible attempt after both old lock expiry and old window expiry resets count to 1 and establishes a new window anchored to that attempt's captured `Date.now()`.
+5. An already-authoritative same actor/production/KST-date Daily Check is returned idempotently before limiter and consumes no new limiter admission. A simultaneous miss may already have consumed one before discovering an existing authority record inside its later transaction; the current route does not refund it.
+6. `TOO_MANY_REQUESTS` and active lock are 429. Firestore `ABORTED`, unavailable, or other infrastructure errors remain sanitized 500-class failures; they are not evidence of actual policy rejection.
+7. Limiter is actor-wide across productions and server-selected. No client field may activate, reset, shard-select as authority, or bypass it. Limiter stores no health answers/body.
+8. Current limiter **does not provide request-level idempotency**. A response-lost request that charged a permit but never committed authority may be charged again on retry; a successfully committed authority record short-circuits a retry. `res.locals.requestId` is regenerated each HTTP call. The current client `submitDailyCheck` body has no stable limiter idempotency key; optional Canonical idempotency keys are not part of its ordinary submission body.
+
+Unresolved contract decisions, not silently changed here: (a) whether pre-transaction `now` and out-of-order commits are intended boundary semantics; (b) whether a future permit model must preserve double-charge on unknown outcome or add logical-request deduplication; (c) whether internal count increments during re-locking must remain byte-equivalent or only externally observable admission/429 behavior. Product Owner approval is required to amend V1.

@@ -1,0 +1,1160 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "C",
+  "startedAt": "2026-09-29T12:32:47.319Z",
+  "runs": [
+    {
+      "round": 1,
+      "actorId": "synthetic_isolation_c_1_1790685167333_9444_1",
+      "outcomes": [
+        {
+          "id": "C-1-01",
+          "start": "2026-09-29T12:32:49.505Z",
+          "end": "2026-09-29T12:33:20.716Z",
+          "elapsedMs": 31211,
+          "status": 500,
+          "code": "500",
+          "requestId": "eca493a5-7ceb-4e6b-8e06-519a599b1b0d",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-02",
+          "start": "2026-09-29T12:32:49.506Z",
+          "end": "2026-09-29T12:33:21.798Z",
+          "elapsedMs": 32292,
+          "status": 500,
+          "code": "500",
+          "requestId": "48a28bed-c417-42e4-a5bd-57b3fbb9c642",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-03",
+          "start": "2026-09-29T12:32:49.507Z",
+          "end": "2026-09-29T12:33:18.952Z",
+          "elapsedMs": 29445,
+          "status": 500,
+          "code": "500",
+          "requestId": "23b144b2-1e22-4b21-8977-47b6cc3d24e3",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-04",
+          "start": "2026-09-29T12:32:49.507Z",
+          "end": "2026-09-29T12:33:23.483Z",
+          "elapsedMs": 33976,
+          "status": 500,
+          "code": "500",
+          "requestId": "9246e21d-94d9-45e9-8710-c4ec8dec4265",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-05",
+          "start": "2026-09-29T12:32:49.507Z",
+          "end": "2026-09-29T12:33:20.693Z",
+          "elapsedMs": 31186,
+          "status": 500,
+          "code": "500",
+          "requestId": "8a0e2692-c7f2-4985-861f-a3f1a183b6dc",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-06",
+          "start": "2026-09-29T12:32:49.508Z",
+          "end": "2026-09-29T12:33:21.541Z",
+          "elapsedMs": 32033,
+          "status": 500,
+          "code": "500",
+          "requestId": "0f99f0f9-9b0d-4e9f-976e-70bce6956080",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-07",
+          "start": "2026-09-29T12:32:49.508Z",
+          "end": "2026-09-29T12:33:24.061Z",
+          "elapsedMs": 34553,
+          "status": 500,
+          "code": "500",
+          "requestId": "8273b1f0-bffc-4c84-8e6d-0eb3348c9426",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-08",
+          "start": "2026-09-29T12:32:49.508Z",
+          "end": "2026-09-29T12:33:22.839Z",
+          "elapsedMs": 33331,
+          "status": 500,
+          "code": "500",
+          "requestId": "28dfd9fc-4301-41f9-a689-7f58b0d7ff29",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-09",
+          "start": "2026-09-29T12:32:49.509Z",
+          "end": "2026-09-29T12:33:22.533Z",
+          "elapsedMs": 33024,
+          "status": 500,
+          "code": "500",
+          "requestId": "714229e3-c68c-4a9d-b7ea-04304208a18e",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-10",
+          "start": "2026-09-29T12:32:49.509Z",
+          "end": "2026-09-29T12:33:21.457Z",
+          "elapsedMs": 31948,
+          "status": 500,
+          "code": "500",
+          "requestId": "1db123ef-3c7d-4ab7-89e1-8294822df905",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-11",
+          "start": "2026-09-29T12:32:49.509Z",
+          "end": "2026-09-29T12:33:23.053Z",
+          "elapsedMs": 33544,
+          "status": 500,
+          "code": "500",
+          "requestId": "fa58c88a-3a53-4e1d-91cf-d710e54d522f",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-12",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:21.327Z",
+          "elapsedMs": 31817,
+          "status": 500,
+          "code": "500",
+          "requestId": "8ef123c3-8d2f-4f1c-b54d-d0eff91be539",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-13",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:20.382Z",
+          "elapsedMs": 30872,
+          "status": 500,
+          "code": "500",
+          "requestId": "d7c5bc3e-18b7-441a-ab2c-fd7f82220f38",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-14",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:19.540Z",
+          "elapsedMs": 30030,
+          "status": 500,
+          "code": "500",
+          "requestId": "2bdf9a34-62da-41a5-aadd-dec0d5fae060",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-15",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:21.726Z",
+          "elapsedMs": 32216,
+          "status": 500,
+          "code": "500",
+          "requestId": "d52a84f1-e102-4fa2-8743-f57841f63831",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-16",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:21.384Z",
+          "elapsedMs": 31874,
+          "status": 500,
+          "code": "500",
+          "requestId": "0e29fb6b-4caf-4ecf-8e7a-b21feec7c5f6",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-17",
+          "start": "2026-09-29T12:32:49.510Z",
+          "end": "2026-09-29T12:33:24.067Z",
+          "elapsedMs": 34557,
+          "status": 500,
+          "code": "500",
+          "requestId": "e13ba3a8-184c-4f77-b6fb-6fc770fc1853",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-18",
+          "start": "2026-09-29T12:32:49.511Z",
+          "end": "2026-09-29T12:33:23.787Z",
+          "elapsedMs": 34276,
+          "status": 500,
+          "code": "500",
+          "requestId": "a93f6d74-4de1-45fb-bbb5-40736a4657c1",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-19",
+          "start": "2026-09-29T12:32:49.511Z",
+          "end": "2026-09-29T12:33:23.687Z",
+          "elapsedMs": 34176,
+          "status": 500,
+          "code": "500",
+          "requestId": "28b0334b-393a-44ae-a775-6ea1f18511a7",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-1-20",
+          "start": "2026-09-29T12:32:49.511Z",
+          "end": "2026-09-29T12:33:21.259Z",
+          "elapsedMs": 31748,
+          "status": 500,
+          "code": "500",
+          "requestId": "8a185b59-e8b7-4d73-9066-92f285d4b98c",
+          "diagnosticSuccess": false
+        }
+      ],
+      "distribution": {
+        "ok": 0,
+        "rateLimited": 0,
+        "internal": 20,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": null
+        },
+        "plus5s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": null
+        },
+        "plus15s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": null
+        },
+        "plus30s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": null
+        }
+      },
+      "processState": {
+        "workerPid": 9444,
+        "emulatorPorts": {
+          "auth": true,
+          "firestore": true,
+          "functions": true
+        }
+      }
+    },
+    {
+      "round": 2,
+      "actorId": "synthetic_isolation_c_2_1790685234333_9444_2",
+      "outcomes": [
+        {
+          "id": "C-2-01",
+          "start": "2026-09-29T12:33:54.406Z",
+          "end": "2026-09-29T12:33:57.654Z",
+          "elapsedMs": 3248,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-02",
+          "start": "2026-09-29T12:33:54.407Z",
+          "end": "2026-09-29T12:34:00.887Z",
+          "elapsedMs": 6480,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-03",
+          "start": "2026-09-29T12:33:54.408Z",
+          "end": "2026-09-29T12:34:01.954Z",
+          "elapsedMs": 7546,
+          "status": 429,
+          "code": "429",
+          "requestId": "9f8a15a0-e268-4ab1-a183-3dc50f19cd68",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-04",
+          "start": "2026-09-29T12:33:54.408Z",
+          "end": "2026-09-29T12:33:57.290Z",
+          "elapsedMs": 2882,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-05",
+          "start": "2026-09-29T12:33:54.408Z",
+          "end": "2026-09-29T12:34:01.430Z",
+          "elapsedMs": 7022,
+          "status": 429,
+          "code": "429",
+          "requestId": "4c8a07b8-ebbe-4c6e-b580-e5011f2656e2",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-06",
+          "start": "2026-09-29T12:33:54.409Z",
+          "end": "2026-09-29T12:34:01.081Z",
+          "elapsedMs": 6672,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-07",
+          "start": "2026-09-29T12:33:54.409Z",
+          "end": "2026-09-29T12:33:57.408Z",
+          "elapsedMs": 2999,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-08",
+          "start": "2026-09-29T12:33:54.409Z",
+          "end": "2026-09-29T12:33:57.728Z",
+          "elapsedMs": 3319,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-09",
+          "start": "2026-09-29T12:33:54.409Z",
+          "end": "2026-09-29T12:33:57.682Z",
+          "elapsedMs": 3273,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-10",
+          "start": "2026-09-29T12:33:54.410Z",
+          "end": "2026-09-29T12:34:01.454Z",
+          "elapsedMs": 7044,
+          "status": 429,
+          "code": "429",
+          "requestId": "1d5876b3-da03-4749-8871-60bfd3d3a9b3",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-11",
+          "start": "2026-09-29T12:33:54.410Z",
+          "end": "2026-09-29T12:34:01.033Z",
+          "elapsedMs": 6623,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-12",
+          "start": "2026-09-29T12:33:54.410Z",
+          "end": "2026-09-29T12:34:01.250Z",
+          "elapsedMs": 6841,
+          "status": 429,
+          "code": "429",
+          "requestId": "bd077854-148d-45f0-b66b-3c8839dd8460",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-13",
+          "start": "2026-09-29T12:33:54.410Z",
+          "end": "2026-09-29T12:34:00.726Z",
+          "elapsedMs": 6316,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-14",
+          "start": "2026-09-29T12:33:54.411Z",
+          "end": "2026-09-29T12:34:01.321Z",
+          "elapsedMs": 6910,
+          "status": 429,
+          "code": "429",
+          "requestId": "d0539a51-cdc7-4fdc-871b-66cfab61f13c",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-15",
+          "start": "2026-09-29T12:33:54.411Z",
+          "end": "2026-09-29T12:34:01.500Z",
+          "elapsedMs": 7089,
+          "status": 429,
+          "code": "429",
+          "requestId": "d1b0711a-65ad-4989-bf30-64a46a9f173d",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-16",
+          "start": "2026-09-29T12:33:54.411Z",
+          "end": "2026-09-29T12:34:01.437Z",
+          "elapsedMs": 7026,
+          "status": 429,
+          "code": "429",
+          "requestId": "7bc2e2fd-f2ef-40bf-a23b-a694360cb2e2",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-17",
+          "start": "2026-09-29T12:33:54.411Z",
+          "end": "2026-09-29T12:34:00.320Z",
+          "elapsedMs": 5909,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-18",
+          "start": "2026-09-29T12:33:54.412Z",
+          "end": "2026-09-29T12:34:02.258Z",
+          "elapsedMs": 7846,
+          "status": 429,
+          "code": "429",
+          "requestId": "b3e2f151-89b9-40a5-b8e6-a3a56e1d5b8d",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-2-19",
+          "start": "2026-09-29T12:33:54.412Z",
+          "end": "2026-09-29T12:33:57.439Z",
+          "elapsedMs": 3027,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-2-20",
+          "start": "2026-09-29T12:33:54.413Z",
+          "end": "2026-09-29T12:33:56.853Z",
+          "elapsedMs": 2440,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        }
+      ],
+      "distribution": {
+        "ok": 12,
+        "rateLimited": 8,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 1,
+          "scoped": 1,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 13,
+            "lockedUntil": 1790686134659
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "actorId": "synthetic_isolation_c_3_1790685242307_9444_3",
+      "outcomes": [
+        {
+          "id": "C-3-01",
+          "start": "2026-09-29T12:34:02.356Z",
+          "end": "2026-09-29T12:34:13.397Z",
+          "elapsedMs": 11041,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-02",
+          "start": "2026-09-29T12:34:02.357Z",
+          "end": "2026-09-29T12:34:13.724Z",
+          "elapsedMs": 11367,
+          "status": 429,
+          "code": "429",
+          "requestId": "0fe69337-70b8-4c9d-90bc-e73cb077eba7",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-03",
+          "start": "2026-09-29T12:34:02.358Z",
+          "end": "2026-09-29T12:34:12.814Z",
+          "elapsedMs": 10456,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-04",
+          "start": "2026-09-29T12:34:02.358Z",
+          "end": "2026-09-29T12:34:08.003Z",
+          "elapsedMs": 5645,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-05",
+          "start": "2026-09-29T12:34:02.358Z",
+          "end": "2026-09-29T12:34:12.797Z",
+          "elapsedMs": 10439,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-06",
+          "start": "2026-09-29T12:34:02.359Z",
+          "end": "2026-09-29T12:34:08.600Z",
+          "elapsedMs": 6241,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-07",
+          "start": "2026-09-29T12:34:02.359Z",
+          "end": "2026-09-29T12:34:08.825Z",
+          "elapsedMs": 6466,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-08",
+          "start": "2026-09-29T12:34:02.359Z",
+          "end": "2026-09-29T12:34:05.426Z",
+          "elapsedMs": 3067,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-09",
+          "start": "2026-09-29T12:34:02.360Z",
+          "end": "2026-09-29T12:34:12.026Z",
+          "elapsedMs": 9666,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-10",
+          "start": "2026-09-29T12:34:02.360Z",
+          "end": "2026-09-29T12:34:12.986Z",
+          "elapsedMs": 10626,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-11",
+          "start": "2026-09-29T12:34:02.360Z",
+          "end": "2026-09-29T12:34:13.631Z",
+          "elapsedMs": 11271,
+          "status": 429,
+          "code": "429",
+          "requestId": "947fb040-e06b-444f-b70f-302dafa4d524",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-12",
+          "start": "2026-09-29T12:34:02.360Z",
+          "end": "2026-09-29T12:34:05.228Z",
+          "elapsedMs": 2868,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-13",
+          "start": "2026-09-29T12:34:02.361Z",
+          "end": "2026-09-29T12:34:12.701Z",
+          "elapsedMs": 10340,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-3-14",
+          "start": "2026-09-29T12:34:02.361Z",
+          "end": "2026-09-29T12:34:13.882Z",
+          "elapsedMs": 11521,
+          "status": 429,
+          "code": "429",
+          "requestId": "cff47c90-0ca9-4342-9704-0713677f9413",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-15",
+          "start": "2026-09-29T12:34:02.363Z",
+          "end": "2026-09-29T12:34:14.246Z",
+          "elapsedMs": 11883,
+          "status": 429,
+          "code": "429",
+          "requestId": "33a2531d-0865-41db-a62f-7b3e250d93e9",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-16",
+          "start": "2026-09-29T12:34:02.363Z",
+          "end": "2026-09-29T12:34:13.541Z",
+          "elapsedMs": 11178,
+          "status": 429,
+          "code": "429",
+          "requestId": "11037ad1-972b-481d-b620-80081575b951",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-17",
+          "start": "2026-09-29T12:34:02.364Z",
+          "end": "2026-09-29T12:34:13.636Z",
+          "elapsedMs": 11272,
+          "status": 429,
+          "code": "429",
+          "requestId": "8ddd79b8-14f0-4d24-b0c2-098a61d124ab",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-18",
+          "start": "2026-09-29T12:34:02.365Z",
+          "end": "2026-09-29T12:34:14.254Z",
+          "elapsedMs": 11889,
+          "status": 429,
+          "code": "429",
+          "requestId": "900fce73-a30f-4bc4-8c01-38ef81b8309a",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-19",
+          "start": "2026-09-29T12:34:02.365Z",
+          "end": "2026-09-29T12:34:14.436Z",
+          "elapsedMs": 12071,
+          "status": 429,
+          "code": "429",
+          "requestId": "764ca234-85da-4669-b08d-8f7ed5748a22",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-3-20",
+          "start": "2026-09-29T12:34:02.365Z",
+          "end": "2026-09-29T12:34:04.769Z",
+          "elapsedMs": 2404,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        }
+      ],
+      "distribution": {
+        "ok": 12,
+        "rateLimited": 8,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 1,
+          "scoped": 1,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 13,
+            "lockedUntil": 1790686142531
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "actorId": "synthetic_isolation_c_4_1790685254478_9444_4",
+      "outcomes": [
+        {
+          "id": "C-4-01",
+          "start": "2026-09-29T12:34:14.531Z",
+          "end": "2026-09-29T12:34:22.110Z",
+          "elapsedMs": 7579,
+          "status": 429,
+          "code": "429",
+          "requestId": "716efe83-791a-47e2-8232-1ec92af54c48",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-02",
+          "start": "2026-09-29T12:34:14.532Z",
+          "end": "2026-09-29T12:34:21.685Z",
+          "elapsedMs": 7153,
+          "status": 429,
+          "code": "429",
+          "requestId": "12903f50-ac68-40eb-87f8-e63e1b3fe5b3",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-03",
+          "start": "2026-09-29T12:34:14.532Z",
+          "end": "2026-09-29T12:34:17.799Z",
+          "elapsedMs": 3267,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-04",
+          "start": "2026-09-29T12:34:14.532Z",
+          "end": "2026-09-29T12:34:17.475Z",
+          "elapsedMs": 2943,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-05",
+          "start": "2026-09-29T12:34:14.533Z",
+          "end": "2026-09-29T12:34:17.553Z",
+          "elapsedMs": 3020,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-06",
+          "start": "2026-09-29T12:34:14.533Z",
+          "end": "2026-09-29T12:34:17.671Z",
+          "elapsedMs": 3138,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-07",
+          "start": "2026-09-29T12:34:14.533Z",
+          "end": "2026-09-29T12:34:21.252Z",
+          "elapsedMs": 6719,
+          "status": 429,
+          "code": "429",
+          "requestId": "cb1442fd-6bd6-4e35-886f-c55af0407301",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-08",
+          "start": "2026-09-29T12:34:14.534Z",
+          "end": "2026-09-29T12:34:21.272Z",
+          "elapsedMs": 6738,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-09",
+          "start": "2026-09-29T12:34:14.534Z",
+          "end": "2026-09-29T12:34:16.865Z",
+          "elapsedMs": 2331,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-10",
+          "start": "2026-09-29T12:34:14.534Z",
+          "end": "2026-09-29T12:34:21.102Z",
+          "elapsedMs": 6568,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-11",
+          "start": "2026-09-29T12:34:14.536Z",
+          "end": "2026-09-29T12:34:17.585Z",
+          "elapsedMs": 3049,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-12",
+          "start": "2026-09-29T12:34:14.536Z",
+          "end": "2026-09-29T12:34:21.134Z",
+          "elapsedMs": 6598,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-13",
+          "start": "2026-09-29T12:34:14.536Z",
+          "end": "2026-09-29T12:34:21.983Z",
+          "elapsedMs": 7447,
+          "status": 429,
+          "code": "429",
+          "requestId": "10711fbf-f554-498c-a651-5749557800d2",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-14",
+          "start": "2026-09-29T12:34:14.537Z",
+          "end": "2026-09-29T12:34:21.451Z",
+          "elapsedMs": 6914,
+          "status": 429,
+          "code": "429",
+          "requestId": "af41d044-9fd4-4696-b513-b815707bc660",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-15",
+          "start": "2026-09-29T12:34:14.537Z",
+          "end": "2026-09-29T12:34:17.447Z",
+          "elapsedMs": 2910,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-16",
+          "start": "2026-09-29T12:34:14.538Z",
+          "end": "2026-09-29T12:34:22.314Z",
+          "elapsedMs": 7776,
+          "status": 429,
+          "code": "429",
+          "requestId": "b0da3dc3-cad1-4081-8e25-417c3fe3a701",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-17",
+          "start": "2026-09-29T12:34:14.538Z",
+          "end": "2026-09-29T12:34:21.910Z",
+          "elapsedMs": 7372,
+          "status": 429,
+          "code": "429",
+          "requestId": "f3eabc8e-683b-4e04-8d8c-311e569af05d",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-4-18",
+          "start": "2026-09-29T12:34:14.538Z",
+          "end": "2026-09-29T12:34:20.723Z",
+          "elapsedMs": 6185,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-19",
+          "start": "2026-09-29T12:34:14.538Z",
+          "end": "2026-09-29T12:34:17.797Z",
+          "elapsedMs": 3259,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-4-20",
+          "start": "2026-09-29T12:34:14.539Z",
+          "end": "2026-09-29T12:34:21.308Z",
+          "elapsedMs": 6769,
+          "status": 429,
+          "code": "429",
+          "requestId": "9ade1460-fba1-4aa1-88ec-756ba84cd165",
+          "diagnosticSuccess": false
+        }
+      ],
+      "distribution": {
+        "ok": 12,
+        "rateLimited": 8,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 1,
+          "scoped": 1,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 13,
+            "lockedUntil": 1790686154740
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "actorId": "synthetic_isolation_c_5_1790685262346_9444_5",
+      "outcomes": [
+        {
+          "id": "C-5-01",
+          "start": "2026-09-29T12:34:22.397Z",
+          "end": "2026-09-29T12:34:33.585Z",
+          "elapsedMs": 11188,
+          "status": 429,
+          "code": "429",
+          "requestId": "117ee65c-6383-4e43-bae6-6be708358ad9",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-02",
+          "start": "2026-09-29T12:34:22.398Z",
+          "end": "2026-09-29T12:34:25.385Z",
+          "elapsedMs": 2987,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-03",
+          "start": "2026-09-29T12:34:22.398Z",
+          "end": "2026-09-29T12:34:33.594Z",
+          "elapsedMs": 11196,
+          "status": 429,
+          "code": "429",
+          "requestId": "5c6bd935-d0f4-47bd-8e74-c2350abfd9cd",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-04",
+          "start": "2026-09-29T12:34:22.398Z",
+          "end": "2026-09-29T12:34:34.635Z",
+          "elapsedMs": 12237,
+          "status": 429,
+          "code": "429",
+          "requestId": "d032336b-83c4-46a7-9809-7e8b14b4c067",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-05",
+          "start": "2026-09-29T12:34:22.399Z",
+          "end": "2026-09-29T12:34:24.726Z",
+          "elapsedMs": 2327,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-06",
+          "start": "2026-09-29T12:34:22.399Z",
+          "end": "2026-09-29T12:34:34.668Z",
+          "elapsedMs": 12269,
+          "status": 429,
+          "code": "429",
+          "requestId": "6191f9dc-155f-4974-8696-1b65b66b4d5f",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-07",
+          "start": "2026-09-29T12:34:22.400Z",
+          "end": "2026-09-29T12:34:25.205Z",
+          "elapsedMs": 2805,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-08",
+          "start": "2026-09-29T12:34:22.400Z",
+          "end": "2026-09-29T12:34:34.363Z",
+          "elapsedMs": 11963,
+          "status": 429,
+          "code": "429",
+          "requestId": "45cbdee1-8edc-4419-8996-f5b72d95444b",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-09",
+          "start": "2026-09-29T12:34:22.400Z",
+          "end": "2026-09-29T12:34:33.575Z",
+          "elapsedMs": 11175,
+          "status": 429,
+          "code": "429",
+          "requestId": "bffee309-1cf0-4d5d-bbf8-a760d78731cd",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-10",
+          "start": "2026-09-29T12:34:22.400Z",
+          "end": "2026-09-29T12:34:32.502Z",
+          "elapsedMs": 10102,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-11",
+          "start": "2026-09-29T12:34:22.401Z",
+          "end": "2026-09-29T12:34:28.187Z",
+          "elapsedMs": 5786,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-12",
+          "start": "2026-09-29T12:34:22.403Z",
+          "end": "2026-09-29T12:34:32.263Z",
+          "elapsedMs": 9860,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-13",
+          "start": "2026-09-29T12:34:22.403Z",
+          "end": "2026-09-29T12:34:32.471Z",
+          "elapsedMs": 10068,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-14",
+          "start": "2026-09-29T12:34:22.403Z",
+          "end": "2026-09-29T12:34:33.596Z",
+          "elapsedMs": 11193,
+          "status": 429,
+          "code": "429",
+          "requestId": "90c7fa5c-bc0a-472a-949f-6dd2c4592168",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "C-5-15",
+          "start": "2026-09-29T12:34:22.403Z",
+          "end": "2026-09-29T12:34:25.428Z",
+          "elapsedMs": 3025,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-16",
+          "start": "2026-09-29T12:34:22.404Z",
+          "end": "2026-09-29T12:34:25.357Z",
+          "elapsedMs": 2953,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-17",
+          "start": "2026-09-29T12:34:22.404Z",
+          "end": "2026-09-29T12:34:32.232Z",
+          "elapsedMs": 9828,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-18",
+          "start": "2026-09-29T12:34:22.404Z",
+          "end": "2026-09-29T12:34:33.040Z",
+          "elapsedMs": 10636,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-19",
+          "start": "2026-09-29T12:34:22.405Z",
+          "end": "2026-09-29T12:34:32.194Z",
+          "elapsedMs": 9789,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "C-5-20",
+          "start": "2026-09-29T12:34:22.405Z",
+          "end": "2026-09-29T12:34:34.691Z",
+          "elapsedMs": 12286,
+          "status": 429,
+          "code": "429",
+          "requestId": "e54686e4-a772-4805-b853-992ed617fa1e",
+          "diagnosticSuccess": false
+        }
+      ],
+      "distribution": {
+        "ok": 12,
+        "rateLimited": 8,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 1,
+          "scoped": 1,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 13,
+            "lockedUntil": 1790686162589
+          }
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T12:34:34.732Z"
+}

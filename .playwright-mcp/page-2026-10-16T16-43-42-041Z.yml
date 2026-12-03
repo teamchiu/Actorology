@@ -1,0 +1,67 @@
+- main [ref=f7e17]:
+  - generic [ref=f7e18]:
+    - generic [ref=f7e19]:
+      - generic [ref=f7e20]:
+        - generic [ref=f7e21]: ACTOR VITALITY · TEAM CHIU
+        - heading "오늘" [level=1] [ref=f7e22]
+      - generic [ref=f7e23]: 2026. 10. 17.
+    - generic [ref=f7e28]:
+      - generic [ref=f7e33]:
+        - generic [ref=f7e34]: ···
+        - generic [ref=f7e35]: SCENE READY
+        - generic [ref=f7e36]: RECOVERY STATUS
+      - generic [ref=f7e38]:
+        - heading "오늘 기록을 확인하고 있어요" [level=2] [ref=f7e39]
+        - status [ref=f7e41]: 잠시만 기다려 주세요.
+    - generic [ref=f7e42]:
+      - generic [ref=f7e43]:
+        - heading "RECOVERY FOCUS" [level=3] [ref=f7e44]
+        - generic [ref=f7e45]: KINETIC CHAIN
+      - generic [ref=f7e46]:
+        - generic:
+          - img "3D Kinetic Muscle Anatomy Model"
+        - generic [ref=f7e47]:
+          - button "목 부위 상세 가이드" [ref=f7e48] [cursor=pointer]
+          - generic [ref=f7e51] [cursor=pointer]:
+            - strong [ref=f7e52]: Neck
+            - generic [ref=f7e53]: (Cervical)
+        - generic [ref=f7e54]:
+          - button "어깨 부위 상세 가이드" [ref=f7e55] [cursor=pointer]
+          - generic [ref=f7e58] [cursor=pointer]:
+            - strong [ref=f7e59]: Shoulders
+            - generic [ref=f7e60]: (Deltoids)
+        - generic [ref=f7e61]:
+          - button "허리 부위 상세 가이드" [ref=f7e62] [cursor=pointer]
+          - generic [ref=f7e65] [cursor=pointer]:
+            - strong [ref=f7e66]: Lower Back
+            - generic [ref=f7e67]: (Lumbar)
+        - generic [ref=f7e68]:
+          - button "골반/둔근 부위 상세 가이드" [ref=f7e69] [cursor=pointer]
+          - generic [ref=f7e72] [cursor=pointer]:
+            - strong [ref=f7e73]: Hips
+            - generic [ref=f7e74]: (Pelvic Girdle)
+        - generic [ref=f7e75]:
+          - button "대퇴부 부위 상세 가이드" [ref=f7e76] [cursor=pointer]
+          - generic [ref=f7e79] [cursor=pointer]:
+            - strong [ref=f7e80]: Quads
+            - generic [ref=f7e81]: (Quadriceps)
+      - paragraph [ref=f7e82]: 발광 노드를 터치하여 부위별 스포츠의학 이완 가이드를 확인하세요
+    - generic [ref=f7e83]:
+      - generic [ref=f7e84]:
+        - heading "RECOVERY RITUALS" [level=3] [ref=f7e85]
+        - generic [ref=f7e86]: HOOPER INDEX
+      - generic [ref=f7e87]:
+        - generic [ref=f7e88] [cursor=pointer]:
+          - strong [ref=f7e93]: CERVICAL DECOMPRESSION
+          - generic [ref=f7e94]: 4 Min | Relieve tension
+        - generic [ref=f7e95] [cursor=pointer]:
+          - strong [ref=f7e100]: SCAPULAR MOBILITY
+          - generic [ref=f7e101]: 5 Min | Reset alignment
+        - generic [ref=f7e102] [cursor=pointer]:
+          - strong [ref=f7e107]: HIP FLEXOR RELEASE
+          - generic [ref=f7e108]: 4 Min | Improve fluidity
+    - generic [ref=f7e109]:
+      - button "최근 기록 보기 0" [ref=f7e111] [cursor=pointer]:
+        - generic [ref=f7e114]: 최근 기록 보기
+        - generic [ref=f7e115]: "0"
+      - generic [ref=f7e116]: 배우의 모든 응답은 암호화되며, 프로덕션 간 또는 배우 간 열람이 엄격히 차단됩니다.

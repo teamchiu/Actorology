@@ -13,11 +13,13 @@ vi.mock('react-router-dom', () => ({
   useNavigate: () => navigate,
 }));
 
-vi.mock('../stores/useSettingsStore', () => ({
-  useSettingsStore: () => ({
+const mockSettings = {
     activeProductionId: 'DEFAULT_PROD',
     setActiveProductionId: vi.fn(),
-  }),
+};
+
+vi.mock('../stores/useSettingsStore', () => ({
+  useSettingsStore: <T,>(selector: (state: typeof mockSettings) => T) => selector(mockSettings),
 }));
 
 vi.mock('../i18n', () => ({

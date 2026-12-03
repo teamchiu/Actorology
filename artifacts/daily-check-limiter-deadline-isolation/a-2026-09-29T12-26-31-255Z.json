@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "A",
+  "startedAt": "2026-09-29T12:26:59.735Z",
+  "runs": [
+    {
+      "round": 1,
+      "actorId": "synthetic_isolation_a_1_1790684819744_5656_1",
+      "outcomes": [
+        {
+          "id": "A-1-01",
+          "start": "2026-09-29T12:27:01.619Z",
+          "end": "2026-09-29T12:27:32.729Z",
+          "elapsedMs": 31110,
+          "status": 500,
+          "code": "500",
+          "requestId": "304d88e3-cef9-4b54-9911-d7374e61ea45",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-02",
+          "start": "2026-09-29T12:27:01.621Z",
+          "end": "2026-09-29T12:27:12.256Z",
+          "elapsedMs": 10635,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "A-1-03",
+          "start": "2026-09-29T12:27:01.622Z",
+          "end": "2026-09-29T12:27:30.501Z",
+          "elapsedMs": 28879,
+          "status": 500,
+          "code": "500",
+          "requestId": "ff8dfff4-0e45-42b8-a2b8-b4c7b07dfd8c",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-04",
+          "start": "2026-09-29T12:27:01.622Z",
+          "end": "2026-09-29T12:27:32.299Z",
+          "elapsedMs": 30677,
+          "status": 500,
+          "code": "500",
+          "requestId": "b2242240-47d1-4ea5-bbb7-180504003742",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-05",
+          "start": "2026-09-29T12:27:01.623Z",
+          "end": "2026-09-29T12:27:32.986Z",
+          "elapsedMs": 31363,
+          "status": 500,
+          "code": "500",
+          "requestId": "6a70999e-3982-42ab-a44d-ae57a73cdef5",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-06",
+          "start": "2026-09-29T12:27:01.624Z",
+          "end": "2026-09-29T12:27:33.003Z",
+          "elapsedMs": 31379,
+          "status": 500,
+          "code": "500",
+          "requestId": "29526099-c74b-4988-b0a6-c0c3fc2fd001",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-07",
+          "start": "2026-09-29T12:27:01.624Z",
+          "end": "2026-09-29T12:27:31.924Z",
+          "elapsedMs": 30300,
+          "status": 500,
+          "code": "500",
+          "requestId": "f1075b43-f057-453d-99e7-2b029da74a37",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-08",
+          "start": "2026-09-29T12:27:01.625Z",
+          "end": "2026-09-29T12:27:31.529Z",
+          "elapsedMs": 29904,
+          "status": 500,
+          "code": "500",
+          "requestId": "fb0c907b-6f67-47f5-b35e-fa03f539fb35",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-09",
+          "start": "2026-09-29T12:27:01.626Z",
+          "end": "2026-09-29T12:27:32.186Z",
+          "elapsedMs": 30560,
+          "status": 500,
+          "code": "500",
+          "requestId": "0b53db74-3832-464a-8826-7a29f103d80b",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-10",
+          "start": "2026-09-29T12:27:01.626Z",
+          "end": "2026-09-29T12:27:28.296Z",
+          "elapsedMs": 26670,
+          "status": 500,
+          "code": "500",
+          "requestId": "d9291fcd-f459-4d09-a6ec-0b350ec6f9c8",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-11",
+          "start": "2026-09-29T12:27:01.626Z",
+          "end": "2026-09-29T12:27:31.083Z",
+          "elapsedMs": 29457,
+          "status": 500,
+          "code": "500",
+          "requestId": "64ac1472-8c73-4d3c-a81c-048c3912012e",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-12",
+          "start": "2026-09-29T12:27:01.626Z",
+          "end": "2026-09-29T12:27:31.105Z",
+          "elapsedMs": 29479,
+          "status": 500,
+          "code": "500",
+          "requestId": "0b7503a3-66ae-4c8e-806e-3b822ae61015",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-13",
+          "start": "2026-09-29T12:27:01.626Z",
+          "end": "2026-09-29T12:27:30.526Z",
+          "elapsedMs": 28900,
+          "status": 500,
+          "code": "500",
+          "requestId": "6ff973e9-edcb-41fb-99d6-20cbcb71ac83",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-14",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:31.881Z",
+          "elapsedMs": 30254,
+          "status": 500,
+          "code": "500",
+          "requestId": "febcd578-abbe-4ec2-b49c-c8dceb075706",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-15",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:33.034Z",
+          "elapsedMs": 31407,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "diagnosticSuccess": true
+        },
+        {
+          "id": "A-1-16",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:28.681Z",
+          "elapsedMs": 27054,
+          "status": 500,
+          "code": "500",
+          "requestId": "f548b3a8-bd81-439c-bcb2-bb16c6256b20",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-17",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:31.076Z",
+          "elapsedMs": 29449,
+          "status": 500,
+          "code": "500",
+          "requestId": "967ddeba-ee12-43e2-9221-6eedcbfe2672",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-18",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:33.033Z",
+          "elapsedMs": 31406,
+          "status": 500,
+          "code": "500",
+          "requestId": "60855c11-390e-46b2-9258-e91663d862fa",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-19",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:32.693Z",
+          "elapsedMs": 31066,
+          "status": 500,
+          "code": "500",
+          "requestId": "7a0c86cb-26f1-4c10-a221-1316e0e0d57b",
+          "diagnosticSuccess": false
+        },
+        {
+          "id": "A-1-20",
+          "start": "2026-09-29T12:27:01.627Z",
+          "end": "2026-09-29T12:27:30.398Z",
+          "elapsedMs": 28772,
+          "status": 500,
+          "code": "500",
+          "requestId": "75ad8f01-18a3-468b-97ea-293aeabbcf30",
+          "diagnosticSuccess": false
+        }
+      ],
+      "distribution": {
+        "ok": 2,
+        "rateLimited": 0,
+        "internal": 18,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postconditions": {
+        "immediate": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 2,
+            "lockedUntil": 0
+          }
+        },
+        "plus5s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 2,
+            "lockedUntil": 0
+          }
+        },
+        "plus15s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 2,
+            "lockedUntil": 0
+          }
+        },
+        "plus30s": {
+          "authoritative": 0,
+          "scoped": 0,
+          "legacy": 0,
+          "candidate": 0,
+          "limiter": {
+            "count": 2,
+            "lockedUntil": 0
+          }
+        }
+      },
+      "processState": {
+        "workerPid": 5656,
+        "emulatorPorts": {
+          "auth": true,
+          "firestore": true,
+          "functions": true
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T12:28:03.500Z"
+}

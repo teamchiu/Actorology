@@ -60,9 +60,15 @@ export const apiClient = async (endpoint: string, options: ApiClientOptions = {}
   }
 
   if (user) {
-    // Phase 3 A-01: Attach real ID Token
-    const token = await user.getIdToken();
-    headers['Authorization'] = `Bearer ${token}`;
+    // Phase 3 A-01: Attach real ID Token safely
+    if (typeof user.getIdToken === 'function') {
+      try {
+        const token = await user.getIdToken();
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+      } catch (err) {
+        console.warn('Failed to get ID token:', err);
+      }
+    }
   }
 
   const localReplayTestEnabled = import.meta.env.MODE === 'test' &&

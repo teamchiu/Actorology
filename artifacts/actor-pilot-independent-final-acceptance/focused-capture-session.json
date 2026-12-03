@@ -1,0 +1,29 @@
+{
+  "kind": "focused",
+  "args": [
+    "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "--globals",
+    "--maxWorkers=2",
+    "src/__tests__/dailyCheckRateLimitMode.test.ts",
+    "src/__tests__/dailyCheckPilotRoute.test.ts",
+    "src/__tests__/morningIntake.test.ts",
+    "src/__tests__/morningCheckClient.test.tsx",
+    "src/__tests__/morningDraftState.test.ts",
+    "src/__tests__/dailyCheckIdentity.test.ts",
+    "src/__tests__/dailyCheckStorageMode.test.ts",
+    "src/__tests__/dailyCheckResponseIdentity.test.ts",
+    "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+    "src/__tests__/dailyCheckLookup.test.ts",
+    "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+    "src/__tests__/actorOfflineBootstrap.test.ts",
+    "src/__tests__/encryptedQueueKeySafety.test.ts",
+    "src/__tests__/actorPilotUx.test.tsx",
+    "src/__tests__/secure.test.ts"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-0dE1lZ",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

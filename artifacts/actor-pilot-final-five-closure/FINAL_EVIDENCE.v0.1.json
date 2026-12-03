@@ -1,0 +1,439 @@
+{
+  "version": "0.1",
+  "evidenceClass": "LOCAL_SYNTHETIC_ONLY",
+  "runs": {
+    "warm": {
+      "kind": "warm",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790920651260",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-ICpIjX",
+      "args": [
+        "--browser"
+      ],
+      "sourceRun": "warm-1790920651260"
+    },
+    "cold": {
+      "kind": "cold",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790920719964",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-eEgRuj",
+      "args": [
+        "--cold-browser"
+      ],
+      "sourceRun": "cold-1790920719964"
+    },
+    "five-browser": {
+      "kind": "five-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790921064034",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-QExwlH",
+      "args": [
+        "--cold-browser"
+      ],
+      "sourceRun": "five-browser-1790921064034"
+    },
+    "soak": {
+      "code": 1,
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790921127907",
+      "restoreCode": 0,
+      "markersRemaining": [],
+      "lockTimeoutWarningCount": 101,
+      "functionalSourceDrift": [],
+      "baselineFileDrift": [
+        "artifacts/actor-pilot-final-five-closure/inventory.v0.1.json",
+        "docs/actorlogy/actor-pilot-final-five-closure/FINAL_CLOSURE_REPORT.md"
+      ],
+      "staged": "",
+      "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+      "sourceRun": "soak-1790921127907"
+    },
+    "validation": {
+      "kind": "validation",
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/validation-1790920922389",
+      "commands": [
+        {
+          "name": "unit",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--globals",
+            "--exclude",
+            "functions/lib/**",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "focused",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "src/__tests__/smoke.test.tsx",
+            "src/__tests__/actorPilotUx.test.tsx",
+            "src/__tests__/actorHistoryPrivacy.test.tsx",
+            "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+            "src/__tests__/morningCheckClient.test.tsx",
+            "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+            "src/__tests__/actorOfflineBootstrap.test.ts",
+            "src/__tests__/morningDraftState.test.ts",
+            "src/__tests__/encryptedQueueKeySafety.test.ts",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "lint",
+          "exe": "node",
+          "args": [
+            "node_modules/eslint/bin/eslint.js",
+            "."
+          ],
+          "code": 0
+        },
+        {
+          "name": "build",
+          "exe": "cmd",
+          "args": [
+            "/d",
+            "/c",
+            "npm.cmd run build"
+          ],
+          "code": 0
+        },
+        {
+          "name": "functions-typescript",
+          "exe": "node",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "functions/tsconfig.json",
+            "--noEmit"
+          ],
+          "code": 0
+        },
+        {
+          "name": "diff-check",
+          "exe": "git",
+          "args": [
+            "diff",
+            "--check"
+          ],
+          "code": 0
+        }
+      ],
+      "code": 0,
+      "sourceRun": "validation-1790920922389"
+    },
+    "actor": {
+      "kind": "actor",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/actor-1790901175428",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-uVG3Ou",
+      "args": [
+        "--morning-browser"
+      ],
+      "sourceRun": "actor-1790901175428"
+    },
+    "morning-browser": {
+      "kind": "morning-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/morning-browser-1790901861364",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-Vo66lm",
+      "args": [
+        "--morning-browser"
+      ],
+      "sourceRun": "morning-browser-1790901861364"
+    },
+    "morning": {
+      "kind": "morning",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/morning-1790902173628",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-yHCwV4",
+      "args": [
+        "--morning"
+      ],
+      "sourceRun": "morning-1790902173628"
+    },
+    "key": {
+      "kind": "key",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/key-1790902225427",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-UVOKrV",
+      "args": [],
+      "sourceRun": "key-1790902225427"
+    },
+    "compat": {
+      "kind": "compat",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/compat-1790902014532",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-99O6hY",
+      "args": [
+        "--compat"
+      ],
+      "sourceRun": "compat-1790902014532"
+    },
+    "rolling": {
+      "kind": "rolling",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/rolling-1790902071089",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-5pcbY9",
+      "args": [
+        "--rolling"
+      ],
+      "sourceRun": "rolling-1790902071089"
+    },
+    "scoped": {
+      "kind": "scoped",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/scoped-1790902121504",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-ngiNis",
+      "args": [
+        "--nonstress"
+      ],
+      "sourceRun": "scoped-1790902121504"
+    },
+    "rules": {
+      "kind": "rules",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/rules-1790902212235",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-P9Tz9S",
+      "args": [
+        "--rules"
+      ],
+      "sourceRun": "rules-1790902212235"
+    }
+  },
+  "stress": {
+    "clientTimeoutMs": 55000,
+    "testTimeoutMs": 60000,
+    "workloads": [
+      {
+        "label": "20-way-1",
+        "requests": 20,
+        "distribution": {
+          "200": 20
+        },
+        "server500": 0,
+        "timeouts": 0,
+        "transportFailures": 0,
+        "authoritative": 1,
+        "canonical": 1,
+        "candidateOnly": false,
+        "authorityBeforeCandidate": true,
+        "limiterDocumentExists": false
+      },
+      {
+        "label": "20-way-2",
+        "requests": 20,
+        "distribution": {
+          "200": 2,
+          "500": 18
+        },
+        "server500": 18,
+        "timeouts": 0,
+        "transportFailures": 0,
+        "authoritative": 1,
+        "canonical": 1,
+        "candidateOnly": false,
+        "authorityBeforeCandidate": true,
+        "limiterDocumentExists": false
+      }
+    ],
+    "pass": false
+  },
+  "verdict": "BLOCKED",
+  "independentReAuditEligible": false,
+  "originals": [
+    {
+      "path": "docs/actorlogy/actor-morning-check-completion/condition-390.png",
+      "baseline": "ead20733ac5716a348d0e549782c833659f8876c6e0f46fd3c632991c8c64ec1",
+      "current": "ead20733ac5716a348d0e549782c833659f8876c6e0f46fd3c632991c8c64ec1",
+      "originalRecovery": "UNRECOVERABLE / NOT AVAILABLE"
+    },
+    {
+      "path": "docs/actorlogy/actor-morning-check-completion/error-429-390.png",
+      "baseline": "91fbf8ab58cfb66ae6f51ae3ee7c6ec4d46cac3883c6e38a25b806c2dd23d0e5",
+      "current": "91fbf8ab58cfb66ae6f51ae3ee7c6ec4d46cac3883c6e38a25b806c2dd23d0e5",
+      "originalRecovery": "UNRECOVERABLE / NOT AVAILABLE"
+    },
+    {
+      "path": "docs/actorlogy/actor-morning-check-completion/offline-sync-review-390.png",
+      "baseline": "748342f78a1d2e2b7e32513cc67ac3127e3cf12e80e56602187b39f85a9f4e46",
+      "current": "748342f78a1d2e2b7e32513cc67ac3127e3cf12e80e56602187b39f85a9f4e46",
+      "originalRecovery": "UNRECOVERABLE / NOT AVAILABLE"
+    },
+    {
+      "path": "docs/actorlogy/actor-morning-check-completion/online-support-review-390.png",
+      "baseline": "48fafe6b10595f7de7879a4e1e584a15b4e1210ea67246863caafab9567b63a4",
+      "current": "48fafe6b10595f7de7879a4e1e584a15b4e1210ea67246863caafab9567b63a4",
+      "originalRecovery": "UNRECOVERABLE / NOT AVAILABLE"
+    },
+    {
+      "path": "docs/actorlogy/actor-morning-check-completion/support-390.png",
+      "baseline": "4dbbde2ccdf810cf691c06605a29e503ff45e39cb0c41008b6c52c6f1e4fe98f",
+      "current": "4dbbde2ccdf810cf691c06605a29e503ff45e39cb0c41008b6c52c6f1e4fe98f",
+      "originalRecovery": "UNRECOVERABLE / NOT AVAILABLE"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-360.png",
+      "sha256": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-390.png",
+      "sha256": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-393.png",
+      "sha256": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-430.png",
+      "sha256": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-360.png",
+      "sha256": "c0853dd80c5fd975eb6ad0184624b336c41e46dec2514f460238dbd703cbcb58",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-390.png",
+      "sha256": "c6f28dcb54072a828b58a85ee0c56d308722c589dbbf72d0edc87bb1d378246a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-393.png",
+      "sha256": "26b881c6ddbcb3454d841d12ea1b4621783a5f30dbb2c0de4d4b6f1a5746862f",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-430.png",
+      "sha256": "ad291322be1676c979446923c75d2d38cf159bf620a8642928c4c243eebd53ae",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-360.png",
+      "sha256": "58e474ac11534d401736055e447e57e91942a29e08fc61bbd3a2cdbcf925f9bf",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-390.png",
+      "sha256": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-393.png",
+      "sha256": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-430.png",
+      "sha256": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-360.png",
+      "sha256": "7db6eb5e5b134352606d28de3d001be69e1f1263bf1ef5977979f32dfd466d69",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-390.png",
+      "sha256": "b1714af41b1c658308e144f58cf490c97a782e59dfe7f2a01ce8a667e969fe3d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-393.png",
+      "sha256": "3e06c21c7ca8cde7254d50b8869e43816127139b92101b02be2bf822bb56617b",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-430.png",
+      "sha256": "784b17388b4bc1ce7d37b08f147f9049475022927af20143429c55ee51c51a24",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-360.png",
+      "sha256": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-390.png",
+      "sha256": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-393.png",
+      "sha256": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-430.png",
+      "sha256": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-360.png",
+      "sha256": "74f5c0774c3962d445bd26329efbfe096f08a2ba303cc41fd33338cc8a71df73",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-390.png",
+      "sha256": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-393.png",
+      "sha256": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-430.png",
+      "sha256": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-360.png",
+      "sha256": "07f2bfbeb0157874a2ffca46ee89c2a7a1504dc6338d8d28e7cff1f0e9d1600c",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-390.png",
+      "sha256": "5bc298cf73f25e34a1ffa9d4292fa761aae30af52810b114b43bad7169420382",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-393.png",
+      "sha256": "99da53b57c1b53e41f400b0913e90d767fd9142b6c54e365697c3e8c37a7d43a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-430.png",
+      "sha256": "265df54cf6f6d407e5a5f1d8f5518fc23fe046fe885c22b3de63939d7ac12b9b",
+      "sourceRun": "five-browser-1790921064034"
+    }
+  ],
+  "protectedFileDrift": [],
+  "unexplainedFiles": [],
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "stagedFileCount": 0,
+  "supportDelivery": "RELEASE BLOCKER",
+  "manifestUpdated": false,
+  "commitEligible": false,
+  "commit": false,
+  "deploymentEligible": false,
+  "deployment": false,
+  "cloudMutation": false,
+  "installedUnauthenticatedOfflineScope": true,
+  "uncachedOfflineSupported": false,
+  "serverSideHistoryFieldProjection": false,
+  "interimFailuresRetained": true,
+  "historical900RequestEvidenceRerun": false
+}

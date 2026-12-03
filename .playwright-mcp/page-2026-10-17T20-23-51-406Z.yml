@@ -1,0 +1,253 @@
+- generic [ref=f14e15]:
+  - main [ref=f14e17]:
+    - generic [ref=f14e19]:
+      - generic [ref=f14e21]:
+        - generic [ref=f14e22]: 오직 강민균 배우님님만을 위한 프라이빗 생체 나침반
+        - heading "몸의 본질을 마주하는 시간" [level=1] [ref=f14e26]
+        - paragraph [ref=f14e27]: 데이터가 쌓일수록 몸의 피로 궤적을 예측하고, 부상 없이 온전히 연기에 몰입할 수 있도록 조용히 돌봅니다.
+      - generic [ref=f14e28]:
+        - generic [ref=f14e29]:
+          - generic [ref=f14e30]:
+            - button "전면 (Anterior)" [ref=f14e31] [cursor=pointer]
+            - button "후면 (Posterior)" [ref=f14e32] [cursor=pointer]
+          - generic [ref=f14e33]:
+            - img "정밀 근육 해부학 모델 전면"
+            - generic [ref=f14e34] [cursor=pointer]
+            - generic [ref=f14e37] [cursor=pointer]
+            - generic [ref=f14e40] [cursor=pointer]
+            - generic [ref=f14e43] [cursor=pointer]
+            - generic [ref=f14e46] [cursor=pointer]
+            - generic [ref=f14e49] [cursor=pointer]
+            - generic [ref=f14e52] [cursor=pointer]
+            - generic [ref=f14e55] [cursor=pointer]
+            - generic [ref=f14e58] [cursor=pointer]
+            - generic [ref=f14e61] [cursor=pointer]
+            - generic [ref=f14e64] [cursor=pointer]
+            - generic [ref=f14e67] [cursor=pointer]
+            - generic [ref=f14e70] [cursor=pointer]
+            - generic [ref=f14e73] [cursor=pointer]
+            - generic [ref=f14e76] [cursor=pointer]
+            - generic [ref=f14e79] [cursor=pointer]
+          - generic [ref=f14e82]: 부위를 가볍게 터치하여 맞춤 회복 가이드를 확인하세요
+        - generic [ref=f14e83]:
+          - generic [ref=f14e84]:
+            - generic [ref=f14e89]:
+              - text: "86"
+              - generic [ref=f14e90]: 충전율
+            - generic [ref=f14e91]:
+              - generic [ref=f14e92]: 최적의 리듬 유지 중 (Optimal Resilience)
+              - paragraph [ref=f14e97]:
+                - text: 어젯밤
+                - strong [ref=f14e98]: 7시간 40분
+                - text: 의 안정된 수면과 호르몬 충전으로 근신경계 피로도가 낮게 유지되고 있습니다.
+          - generic [ref=f14e99]:
+            - generic [ref=f14e100]:
+              - generic [ref=f14e101]:
+                - generic [ref=f14e102]:
+                  - heading "목 / 경추" [level=3] [ref=f14e103]
+                  - generic [ref=f14e104]: Neck / Cervical Spine
+                - generic [ref=f14e105]: "주요 근육군: 판상근, 견갑거근, 상부 승모근"
+              - generic [ref=f14e106]: 주의 관찰
+            - generic [ref=f14e107]:
+              - generic [ref=f14e108]: 생체역학적 권장 스트레칭
+              - text: 턱을 가볍게 당기는 친턱(Chin-tuck) 운동 10회 및 흉추 신전 스트레칭
+            - generic [ref=f14e112]: "근거: IOC Consensus (2024) - Cervicothoracic Kinetic Chain"
+          - generic [ref=f14e117]:
+            - generic [ref=f14e119]:
+              - generic [ref=f14e120]: 😴 수면 회복 지수
+              - generic [ref=f14e121]: 90%
+            - generic [ref=f14e125]:
+              - generic [ref=f14e126]: ⚡ 신경근 피로
+              - generic [ref=f14e127]: 2.8 / 10
+            - generic [ref=f14e131]:
+              - generic [ref=f14e132]: 🩹 근육통 (DOMS)
+              - generic [ref=f14e133]: 2.4 / 10
+            - generic [ref=f14e137]:
+              - generic [ref=f14e138]: 🎯 현장 심리적 부담
+              - generic [ref=f14e139]: 2.6 / 10
+      - generic [ref=f14e142]:
+        - generic [ref=f14e143]:
+          - generic [ref=f14e144]:
+            - heading "오늘의 사전 예방 리추얼 (Preventive Care)" [level=2] [ref=f14e145]
+            - text: 최근 3개년 IOC 컨센서스 기반 회복 프로토콜
+          - generic [ref=f14e146]: PERSONALIZED
+        - generic [ref=f14e147]:
+          - generic [ref=f14e148]:
+            - strong [ref=f14e154]: 수분 전해질 밸런스
+            - paragraph [ref=f14e155]: 첫 씬 촬영 전 미온수 500ml 섭취로 근경련을 방지하세요.
+          - generic [ref=f14e156]:
+            - strong [ref=f14e161]: 흉추 및 고관절 모빌리티
+            - paragraph [ref=f14e162]: 폼롤러를 활용한 흉추 신전 10회로 목과 허리의 긴장을 풉니다.
+          - generic [ref=f14e163]:
+            - strong [ref=f14e168]: 온열 요법 웜업
+            - paragraph [ref=f14e169]: 추운 세트장에서 촬영 시 요추 핫팩 10분 적용을 권장합니다.
+          - generic [ref=f14e170]:
+            - strong [ref=f14e186]: 촬영 후 아이싱
+            - paragraph [ref=f14e187]: 고강도 액션 직후 무릎·발목 15분 국소 아이싱으로 열감을 낮춥니다.
+    - generic [ref=f14e188]:
+      - generic [ref=f14e189]: 건강 프로필
+      - heading "몸 상태의 기준점" [level=1] [ref=f14e190]
+      - paragraph [ref=f14e191]: 기저질환, 병원 방문, 검진 기록을 쌓아두면 매일 체크인이 더 개인화됩니다.
+    - generic [ref=f14e193]:
+      - generic [ref=f14e194]:
+        - generic [ref=f14e195]: 0/7
+        - generic [ref=f14e196]: 핵심기록
+      - generic [ref=f14e197]:
+        - generic [ref=f14e198]: "0"
+        - generic [ref=f14e199]: 히스토리
+      - generic [ref=f14e200]:
+        - generic [ref=f14e201]: "0"
+        - generic [ref=f14e202]: 주의영역
+    - generic [ref=f14e203]:
+      - generic [ref=f14e208]:
+        - heading "민감 건강정보 동의" [level=2] [ref=f14e209]
+        - paragraph [ref=f14e210]: 세부 건강정보는 본인과 동의받은 지정 관리자만 볼 수 있고, 운영진에게는 필요한 작업 요약만 공유합니다.
+      - generic [ref=f14e211]:
+        - switch "건강정보 수집 및 맞춤 분석 체크인 질문과 컨디션 해석에 병력/기저질환 맥락을 반영합니다." [ref=f14e212] [cursor=pointer]:
+          - generic [ref=f14e213]:
+            - generic [ref=f14e214]: 건강정보 수집 및 맞춤 분석
+            - generic [ref=f14e215]: 체크인 질문과 컨디션 해석에 병력/기저질환 맥락을 반영합니다.
+        - switch "대표/지정 관리자 세부 열람 대표 또는 건강관리 담당자가 병력, 복용약, 병원 기록의 세부 내용을 볼 수 있습니다." [ref=f14e218] [cursor=pointer]:
+          - generic [ref=f14e219]:
+            - generic [ref=f14e220]: 대표/지정 관리자 세부 열람
+            - generic [ref=f14e221]: 대표 또는 건강관리 담당자가 병력, 복용약, 병원 기록의 세부 내용을 볼 수 있습니다.
+        - switch "TEAM CHIU에게 작업 요약 공개 병명 대신 리허설/촬영 운영에 필요한 주의사항만 공유합니다." [ref=f14e224] [cursor=pointer]:
+          - generic [ref=f14e225]:
+            - generic [ref=f14e226]: TEAM CHIU에게 작업 요약 공개
+            - generic [ref=f14e227]: 병명 대신 리허설/촬영 운영에 필요한 주의사항만 공유합니다.
+        - switch "익명 통계 인사이트 활용 개인을 식별하지 않는 방식으로 작품 단위 컨디션 패턴 개선에 활용합니다." [ref=f14e230] [cursor=pointer]:
+          - generic [ref=f14e231]:
+            - generic [ref=f14e232]: 익명 통계 인사이트 활용
+            - generic [ref=f14e233]: 개인을 식별하지 않는 방식으로 작품 단위 컨디션 패턴 개선에 활용합니다.
+    - generic [ref=f14e236]:
+      - generic [ref=f14e242]:
+        - heading "초기 건강 상태" [level=2] [ref=f14e243]
+        - paragraph [ref=f14e244]: 촬영 전 기준선을 만드는 7개 핵심 확인입니다. 진단이나 촬영 허가를 대신하지 않습니다.
+      - generic "핵심 기록 0/7" [ref=f14e245]:
+        - strong [ref=f14e247]: 0/7
+      - generic [ref=f14e248]:
+        - generic [ref=f14e249]:
+          - generic [ref=f14e250]:
+            - generic [ref=f14e251]: "01"
+            - generic [ref=f14e252]:
+              - heading "지금 불편하거나 치료 중인가요?" [level=3] [ref=f14e253]
+              - paragraph [ref=f14e254]: 통증·부상뿐 아니라 목소리, 호흡, 청력 문제도 포함합니다.
+          - generic [ref=f14e255]:
+            - generic [ref=f14e256]:
+              - button "현재 문제 없음" [ref=f14e257] [cursor=pointer]
+              - button "확인 필요" [ref=f14e258] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e260] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e261]: +
+              - generic [ref=f14e262]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e263]:
+          - generic [ref=f14e264]:
+            - generic [ref=f14e265]: "02"
+            - generic [ref=f14e266]:
+              - heading "활동 중 안전 신호" [level=3] [ref=f14e267]
+              - paragraph [ref=f14e268]: 현재 증상이 심하면 119 또는 응급진료를 우선하고, 과거 신호가 있다면 고강도 촬영 전 의료기관 평가를 권합니다. TEAM CHIU는 연결을 지원합니다.
+          - generic [ref=f14e269]:
+            - generic [ref=f14e270]:
+              - button "해당 없음" [ref=f14e271] [cursor=pointer]
+              - button "활동 중 흉통" [ref=f14e272] [cursor=pointer]
+              - button "이유 없는 실신/어지럼" [ref=f14e273] [cursor=pointer]
+              - button "심한 숨참" [ref=f14e274] [cursor=pointer]
+              - button "두근거림/불규칙 맥박" [ref=f14e275] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e277] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e278]: +
+              - generic [ref=f14e279]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e280]:
+          - generic [ref=f14e281]:
+            - generic [ref=f14e282]: "03"
+            - generic [ref=f14e283]:
+              - heading "반복 통증·부상 부위" [level=3] [ref=f14e284]
+              - paragraph [ref=f14e285]: 같은 부위가 되풀이되거나 작업 강도에 따라 악화되는지 확인합니다.
+          - generic [ref=f14e286]:
+            - generic [ref=f14e287]:
+              - button "해당 없음" [ref=f14e288] [cursor=pointer]
+              - button "있음" [ref=f14e289] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e291] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e292]: +
+              - generic [ref=f14e293]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e294]:
+          - generic [ref=f14e295]:
+            - generic [ref=f14e296]: "04"
+            - generic [ref=f14e297]:
+              - heading "큰 부상·수술·머리 충격 이력" [level=3] [ref=f14e298]
+              - paragraph [ref=f14e299]: 골절, 수술, 뇌진탕과 복귀 후 남은 증상을 확인합니다.
+          - generic [ref=f14e300]:
+            - generic [ref=f14e301]:
+              - button "해당 없음" [ref=f14e302] [cursor=pointer]
+              - button "있음" [ref=f14e303] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e305] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e306]: +
+              - generic [ref=f14e307]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e308]:
+          - generic [ref=f14e309]:
+            - generic [ref=f14e310]: "05"
+            - generic [ref=f14e311]:
+              - heading "질환·약·알레르기" [level=3] [ref=f14e312]
+              - paragraph [ref=f14e313]: 촬영 환경과 회복에 영향을 줄 수 있는 의료 정보를 확인합니다.
+          - generic [ref=f14e314]:
+            - generic [ref=f14e315]:
+              - button "해당 없음" [ref=f14e316] [cursor=pointer]
+              - button "있음" [ref=f14e317] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e319] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e320]: +
+              - generic [ref=f14e321]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e322]:
+          - generic [ref=f14e323]:
+            - generic [ref=f14e324]: "06"
+            - generic [ref=f14e325]:
+              - heading "촬영·훈련 부하와 제한" [level=3] [ref=f14e326]
+              - paragraph [ref=f14e327]: 최근 4주간 갑자기 늘어난 동작·시간·환경 노출을 확인합니다.
+          - generic [ref=f14e328]:
+            - generic [ref=f14e329]:
+              - button "변화·제한 없음" [ref=f14e330] [cursor=pointer]
+              - button "있음" [ref=f14e331] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e333] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e334]: +
+              - generic [ref=f14e335]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e336]:
+          - generic [ref=f14e337]:
+            - generic [ref=f14e338]: "07"
+            - generic [ref=f14e339]:
+              - heading "회복을 방해하는 반복 신호" [level=3] [ref=f14e340]
+              - paragraph [ref=f14e341]: 최근 한 달의 수면·피로·스트레스·영양 신호를 확인합니다.
+          - generic [ref=f14e342]:
+            - generic [ref=f14e343]:
+              - button "해당 없음" [ref=f14e344] [cursor=pointer]
+              - button "지속 피로" [ref=f14e345] [cursor=pointer]
+              - button "수면 문제" [ref=f14e346] [cursor=pointer]
+              - button "높은 스트레스/불안" [ref=f14e347] [cursor=pointer]
+              - button "기분 저하" [ref=f14e348] [cursor=pointer]
+              - button "식사·수분 부족" [ref=f14e349] [cursor=pointer]
+              - button "최근 잦은 질환" [ref=f14e350] [cursor=pointer]
+            - button "+ + 선택지에 없는 내용 직접 입력" [ref=f14e352] [cursor=pointer]:
+              - text: +
+              - generic [ref=f14e353]: +
+              - generic [ref=f14e354]: 선택지에 없는 내용 직접 입력
+        - generic [ref=f14e356]:
+          - generic [ref=f14e357]: 비상시 연락처 (선택)
+          - textbox "비상시 연락처 (선택)" [ref=f14e358]:
+            - /placeholder: 이름 / 관계 / 연락처
+    - generic [ref=f14e359]:
+      - generic [ref=f14e363]:
+        - heading "건강 이벤트 히스토리" [level=2] [ref=f14e364]
+        - paragraph [ref=f14e365]: 건강검진, 병원 방문, 촬영 중 질환, 약 변경을 시간순으로 남깁니다.
+      - button "기록 추가" [ref=f14e366] [cursor=pointer]
+      - generic [ref=f14e368]: 아직 기록된 건강 이벤트가 없습니다.
+    - paragraph [ref=f14e373]: Actorology는 의료 진단이나 치료를 대신하지 않습니다. 급성 통증, 호흡곤란, 실신, 지속되는 증상은 의료진 상담을 우선하세요.
+    - button "건강 프로필 저장" [ref=f14e374] [cursor=pointer]
+  - navigation "배우 하단 메뉴" [ref=f14e379]:
+    - generic [ref=f14e380]:
+      - button "오늘" [ref=f14e381] [cursor=pointer]
+      - button "체크" [ref=f14e389] [cursor=pointer]
+      - button "변화" [ref=f14e396] [cursor=pointer]
+      - button "건강" [ref=f14e402] [cursor=pointer]
+      - button "설정" [ref=f14e408] [cursor=pointer]

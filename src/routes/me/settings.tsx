@@ -90,8 +90,11 @@ function Section({ icon: Icon, title, children }: { icon: typeof User; title: st
 
 export default function SettingsPage() {
   const navigate = useNavigate();
-  const { user, profile, logout } = useAuthStore();
-  const { activeProductionId, setActiveProductionId } = useSettingsStore();
+  const user = useAuthStore((state) => state.user);
+  const profile = useAuthStore((state) => state.profile);
+  const logout = useAuthStore((state) => state.logout);
+  const activeProductionId = useSettingsStore((state) => state.activeProductionId);
+  const setActiveProductionId = useSettingsStore((state) => state.setActiveProductionId);
   const { lang, setLang } = useI18nStore();
   const c = copy[lang];
   const [savingProductionId, setSavingProductionId] = useState('');

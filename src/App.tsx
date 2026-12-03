@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { AuthScreen } from './components/auth/AuthScreen';
@@ -14,6 +14,7 @@ import { useSettingsStore } from './stores/useSettingsStore';
 import { useOfflineQueueStore } from './stores/useOfflineQueueStore';
 import { setPrivacyShield } from './utils/privacyShield';
 import { clearActorSessionCaches } from './utils/storage';
+import './components/actor/actor-pilot.css';
 
 const RitualFlow = lazy(() => import('./routes/me/flow'));
 const ConsentScreen = lazy(() => import('./routes/me/consent'));
@@ -53,12 +54,17 @@ function routeForRole(role?: string) {
 }
 
 function AuthGuard({ children, roles }: { children: ReactNode; roles: string[] }) {
+  const location = useLocation();
+  const source = useAuthStore(state => state.contextSource);
   const user = useAuthStore((state) => state.user);
   const profile = useAuthStore((state) => state.profile);
   const loading = useAuthStore((state) => state.loading);
 
   if (loading) return null;
   if (!user) return <Navigate to="/login" replace />;
+  if (source === 'OFFLINE_VERIFIED_CONTEXT' && !['/me/today', '/me/checkin'].includes(location.pathname)) {
+    return <Navigate to="/me/today" replace />;
+  }
 
   const userRole = profile?.role || 'actor';
   if (roles && !roles.includes(userRole)) {
@@ -127,6 +133,7 @@ function AppShell() {
   const profile = useAuthStore((state) => state.profile);
   const loading = useAuthStore((state) => state.loading);
   const isLocked = useAuthStore((state) => state.isLocked);
+  const contextSource = useAuthStore((state) => state.contextSource);
 
   const theme = useSettingsStore((state) => state.theme);
   const activeProductionId = useSettingsStore((state) => state.activeProductionId);
@@ -135,6 +142,7 @@ function AppShell() {
 
   useOfflineSync();
   useAppLifecycle();
+  const location = useLocation();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -145,8 +153,12 @@ function AppShell() {
     previousProductionId.current = activeProductionId;
     if (!user || previous === activeProductionId) return;
     clearActorSessionCaches(user.uid, previous);
-    void useOfflineQueueStore.getState().clearQueueForUser(user.uid);
-  }, [activeProductionId, user]);
+    // Initial/bootstrap alignment is not an actor-initiated production switch.
+    // Keep encrypted Morning records recoverable; their own scope guards apply.
+    if (previous === profile?.activeProductionId && activeProductionId !== profile.activeProductionId) {
+      void useOfflineQueueStore.getState().clearQueueForUser(user.uid);
+    }
+  }, [activeProductionId, user, profile?.activeProductionId]);
 
   useEffect(() => {
     if (!profile?.activeProductionId) return;
@@ -156,8 +168,22 @@ function AppShell() {
     }
   }, [profile?.role, profile?.activeProductionId, profile?.productionIds, activeProductionId, setActiveProductionId]);
 
+  // An installed but unverified offline shell cannot finish online bootstrap.
+  // Show first-setup guidance immediately; never invent actor context.
+  if (!navigator.onLine && !user) return (
+    <main className="actor-pilot"><div className="actor-pilot__page"><h1>연결을 확인해 주세요</h1>
+      <p role="status">처음 사용하려면 인터넷 연결이 필요해요.</p>
+      <button className="actor-pilot__primary" onClick={() => window.location.reload()}>다시 확인</button>
+    </div></main>
+  );
   if (loading) return <SystemBootLoader />;
   if (user && isLocked) return <SessionLockScreen />;
+  if ((!navigator.onLine && !user) || contextSource === 'BLOCKED') return (
+    <main className="actor-pilot"><div className="actor-pilot__page"><h1>연결을 확인해 주세요</h1>
+      <p role="status">{!navigator.onLine ? '처음 사용하려면 인터넷 연결이 필요해요.' : '배우·작품·동의 상태를 다시 확인해야 해요. 기기에 보관한 답변은 유지됩니다.'}</p>
+      <button className="actor-pilot__primary" onClick={() => window.location.reload()}>다시 확인</button>
+    </div></main>
+  );
 
   const userRole = profile?.role || 'actor';
   const isOpsRole = userRole === 'admin' || userRole === 'staff' || userRole === 'trainer';
@@ -184,9 +210,9 @@ function AppShell() {
           <div className="app-void-bg" />
 
           <div className="app-frame">
-            {isOpsRole && <AdminTopNav />}
+            {isOpsRole && location.pathname !== '/staff' && <AdminTopNav />}
 
-            <div className={isOpsRole ? 'app-main with-ops-nav' : 'app-main'}>
+            <div className={isOpsRole && location.pathname !== '/staff' ? 'app-main with-ops-nav' : 'app-main'}>
               <Suspense fallback={<SystemBootLoader />}>
                 <Routes>
                   <Route path="/me/today" element={<AuthGuard roles={['actor']}><RitualFlow /></AuthGuard>} />
@@ -214,7 +240,7 @@ function AppShell() {
               </Suspense>
             </div>
 
-            {userRole === 'actor' && <BottomNav />}
+            {userRole === 'actor' && location.pathname !== '/me/consent' && location.pathname !== '/me/checkin' && <BottomNav />}
           </div>
         </motion.div>
       )}

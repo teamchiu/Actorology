@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Synthetic E2E"
+  short_description: "Plan safe synthetic end-to-end validation"
+  default_prompt: "Use $actorology-synthetic-e2e to design a synthetic-only local validation flow."

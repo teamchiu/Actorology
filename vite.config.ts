@@ -1,12 +1,19 @@
 /// <reference types="vitest" />
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const isEmulator = env.VITE_USE_EMULATOR === 'true';
+  const apiTarget = isEmulator
+    ? 'http://127.0.0.1:5001/team-chiu-os/asia-northeast3'
+    : (env.VITE_API_BASE_URL || 'https://asia-northeast3-team-chiu-os.cloudfunctions.net');
+
+  return {
   plugins: [
     react(),
     tailwindcss(),
@@ -42,14 +49,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        skipWaiting: true,
+        skipWaiting: false,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        importScripts: ['/sw-force-refresh.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ['index.html', 'assets/*.{js,css}', 'favicon.svg', 'apple-touch-icon.png', 'icons/*.png'],
-        globIgnores: ['**/brand/character.png'], 
+        globIgnores: ['**/brand/character.png', 'assets/dashboard-*.js', 'assets/report-*.js',
+          'assets/actorDetail-*.js', 'assets/controlCenter-*.js', 'assets/members-*.js', 'assets/healthProfile-*.js'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -84,8 +91,9 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:5001/team-chiu-os/asia-northeast3',
+        target: apiTarget,
         changeOrigin: true,
+        secure: false,
       }
     }
   },
@@ -129,6 +137,7 @@ export default defineConfig({
     },
     exclude: [
       '**/node_modules/**',
+      '**/.agents/**',
       // Exclude emulator-only tests (require Java + running emulator)
       'src/__tests__/backendAuthProbe.test.ts',
       'src/__tests__/opsExpansion.test.ts',
@@ -136,4 +145,5 @@ export default defineConfig({
       'tests/backend.contract.test.ts',
     ],
   },
-})
+  };
+});
