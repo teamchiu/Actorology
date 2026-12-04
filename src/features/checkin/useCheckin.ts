@@ -40,11 +40,13 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
   const submittingRef = useRef(false);
   const retainedSource = useRef<{ instanceId: string; revision: string } | null>(null);
   const persistenceRef = useRef<ReturnType<typeof createDraftPersistence> | null>(null);
+  const scopeReads = useRef<AbortController | null>(null);
 
   const reportStorageError = useCallback(() => setSaveFailed(true), []);
   const isCurrentScope = useCallback(() => {
     const auth = useAuthStore.getState();
-    return auth.user?.uid === uid && !auth.isLocked &&
+    return auth.user?.uid === uid && !auth.isLocked && auth.contextSource !== 'BLOCKED' &&
+      auth.profile?.role === 'actor' && auth.profile.status === 'approved' &&
       resolveCheckinProduction(auth.profile?.activeProductionId, auth.profile?.productionIds, useSettingsStore.getState().activeProductionId) === productionId;
   }, [uid, productionId]);
 
@@ -71,7 +73,12 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
     persistenceRef.current = persistence;
     const unbind = bindFlush(persistence.flushNow);
     void hydrate(uid, productionId);
-    if (navigator.onLine) void deps.gateway.getServerDate().then(date => { if (alive()) setServerDate(date); });
+    const reads = new AbortController();
+    scopeReads.current = reads;
+    const stopCheckingAuthority = useAuthStore.subscribe(() => { if (!isCurrentScope()) reads.abort(); });
+    if (navigator.onLine) void deps.gateway.getServerDate(reads.signal).then(date => {
+      if (alive()) setServerDate(date);
+    }).catch(() => { if (alive()) setServerDate(null); });
 
     const onPageHide = () => { void persistence.flushNow().catch(reportIfAlive); };
     const onVisibility = () => { if (document.visibilityState === 'hidden') onPageHide(); };
@@ -79,6 +86,9 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
     window.addEventListener('pagehide', onPageHide);
     return () => {
       active = false;
+      stopCheckingAuthority();
+      reads.abort();
+      scopeReads.current = null;
       persistenceRef.current = null;
       unbind();
       persistence.dispose();
@@ -134,7 +144,8 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
     const submitted = currentDraft();
     const persistence = persistenceRef.current;
     const session = useAuthStore.getState();
-    if (!submitted || !persistence || !session.user || !isCurrentScope() || submittingRef.current) return;
+    const signal = scopeReads.current?.signal;
+    if (!submitted || !persistence || !session.user || !signal || !isCurrentScope() || submittingRef.current) return;
     if (requiresDateReview(submitted, serverDate) && !crossoverReviewed) {
       setError('작성 시점과 현재 촬영일을 확인한 뒤, 아래 확인 항목을 선택해 주세요.');
       setCrossoverHighlight(true);
@@ -164,9 +175,9 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
         return;
       }
 
-      await deps.gateway.verifyContext(session.user, productionId, same);
+      await deps.gateway.verifyContext(session.user, productionId, signal, same);
       if (!same()) return;
-      const currentDate = await deps.gateway.getServerDate();
+      const currentDate = await deps.gateway.getServerDate(signal);
       if (!same()) return;
       if (currentDate === null) {
         setServerDate(null);
@@ -180,9 +191,9 @@ export function useCheckin(uid: string, productionId: string, deps = defaultDeps
         setError('촬영일이 바뀌었어요. 답변을 다시 확인한 뒤 제출해 주세요.');
         return;
       }
-      const current = await deps.gateway.getTodayCheckin(uid, currentDate, productionId);
+      const current = await deps.gateway.getCheckinSlot(productionId, currentDate, signal);
       if (!same()) return;
-      if (current && !current.questionnaireVersion) {
+      if (current.legacy) {
         setError('이 촬영일에는 이전 형식의 기록이 있어요. 기존 기록은 보존하며 새 지원 요청을 제출 완료로 표시하지 않습니다.');
         return;
       }

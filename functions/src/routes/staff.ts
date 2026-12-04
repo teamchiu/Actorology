@@ -10,13 +10,28 @@ import {
   toStringList,
   toRecordList,
   apiError,
+  localDateStr,
 } from '../helpers';
 import { summarizeHealthRecord, buildTrendSummary } from '../scienceEngine';
 import { sanitizeHealthRecordBody, buildSharedHealthRecord, buildAdminHealthRecord } from '../healthRecord';
 import { auditLogData } from '../middleware';
 import type { RequesterProfile, ActorHealthSummary } from '../types';
+import { readProtocolSubmissionStatus } from '../protocol/firestoreCheckins';
 
 export const staffRouter = Router();
+
+staffRouter.get('/staff/production/:productionId/submission-status', async (req, res, next) => {
+  try {
+    const { productionId } = req.params;
+    const profile: RequesterProfile | null = res.locals.requesterProfile;
+    if (productionId.includes('/') || !(await canAccessProduction(profile, productionId))) throw apiError('FORBIDDEN', 403);
+    if (res.destroyed) return;
+    const days = req.query.days ?? '1';
+    if (days !== '1' && days !== '7' && days !== '28') throw apiError('INVALID_RECORD_RANGE', 400);
+    const status = await readProtocolSubmissionStatus(productionId, localDateStr(), Number(days));
+    res.set('Cache-Control', 'no-store').json(status);
+  } catch (error) { next(error); }
+});
 
 // GET /staff/actor/:id/today
 staffRouter.get('/staff/actor/:id/today', async (req: Request, res: Response, next: NextFunction) => {

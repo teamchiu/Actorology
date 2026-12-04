@@ -9,11 +9,12 @@ export type { MorningAnswers, MorningResponse } from '../../shared/protocol/cont
 export const morningQuestions = registry.questions.filter(q => q.questionnaireVersion === 'ASDC-Q-0.1');
 export const morningDefinitions = definitions;
 
-export async function getMorningServerDate(): Promise<string | null> {
+export async function getMorningServerDate(signal: AbortSignal): Promise<string | null> {
   try {
-    const window = await apiClient('/api/me/window');
+    const window = await apiClient('/api/me/window', { signal });
     return isProtocolRecord(window) && isOperationalDate(window.serverDate) ? window.serverDate : null;
   } catch {
+    signal?.throwIfAborted();
     return null;
   }
 }

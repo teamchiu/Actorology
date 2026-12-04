@@ -459,8 +459,11 @@ for (const ext of Object.keys(limits)) {
   - 구현 후 검증: 앱·Node·Functions `tsc --noEmit` 모두 통과. 전체 Vitest 587개 통과, 142개 건너뜀, 실패 0개. 테스트 파일 61개 통과, 16개 건너뜀.
 - [x] **2. 공용 TS 계약과 서버 경계 확정.** `prebuild`에서 공용 TS 3개를 `_shared/`로 복사·검증하고, CI는 복사 전 diff를 확인한다. `rootDir` 범위와 `main: lib/index.js`를 유지하며, 저장소 상위 폴더 없이 `functions/` 독립 빌드 및 진입점 로딩을 검증한다. 내보내는 계약, rate-limit, scoped/legacy 슬롯, 저장 필드와 ACK를 유지하며 필요한 서버 책임만 추출한다.
   - 검증 결과: 공용 파일 바이트 일치 및 불일치·누락·추가 파일 거절, Functions 독립 빌드와 진입점 로딩, 타입 검사 3개, 단위·회귀 테스트 207개, 로컬 에뮬레이터 통합 테스트 53개 통과(Morning 6, 레거시 rollout 5, rolling 6, scoped identity/contention 14, Pilot create-once 22).
-- [ ] **3. 체크인 화면을 평탄한 feature로 교체.** 동일 `/me/checkin`에서 규칙·게이트웨이·훅/UI를 연결한다. `flushNow()` 대기 중 연타, 실패 후 잠금 해제, 온라인 저장 실패 후 제출 1회, 오프라인 저장 실패 시 큐 적재 0회, scope 변경·언마운트 후 350ms 타이머 정리를 확인한다.
-- [ ] **4. 기록·운영 조회 교체.** `/me/today`의 HTTP 1회·Firestore 최대 3 reads와 `/me/trends` 전용 28일 조회를 검증한다. 같은 키를 쓰는 두 구독자 중 한쪽 해제, 마지막 구독자 해제에 따른 실제 AbortSignal 전달, 기간 왕복 시 완료 캐시 재사용, 권한 변경과 신규 ACK 시 캐시 폐기를 검증한다. 구버전 endpoint는 호환 검증 전까지 유지한다.
+- [x] **3. 체크인 화면을 평탄한 feature로 교체.** 동일 `/me/checkin`에서 규칙·게이트웨이·훅/UI를 연결한다. `flushNow()` 대기 중 연타, 실패 후 잠금 해제, 온라인 저장 실패 후 제출 1회, 오프라인 저장 실패 시 큐 적재 0회, scope 변경·언마운트 후 350ms 타이머 정리를 확인한다. 체크포인트 `79f7784`의 로컬 검증에서 타입 검사 3종 통과, 전체 Vitest 62개 파일 · 602개 테스트 통과, 142개 건너뜀, 실패 0건을 확인했다.
+- [x] **4. 기록·운영 조회 교체.** `/me/today`의 HTTP 1회·Firestore 최대 3 reads와 `/me/trends` 전용 28일 조회를 검증한다. 같은 키를 쓰는 두 구독자 중 한쪽 해제, 마지막 구독자 해제에 따른 실제 AbortSignal 전달, 기간 왕복 시 완료 캐시 재사용, 권한 변경과 신규 ACK 시 캐시 폐기를 검증한다. 구버전 endpoint는 호환 검증 전까지 유지한다.
+  - 로컬 PowerShell에서 타입 검사 3종(`app`, `node`, `functions`)과 공용 계약 바이트 일치 검사를 통과했다.
+  - 전체 Vitest는 64개 파일에서 615건 통과, 144건 건너뜀, 실패 0건이었다.
+  - `PROTOCOL_RECORDS_FIRESTORE=127.0.0.1:18128`로 실행한 로컬 Firestore 에뮬레이터 검증에서 `tests/protocol-records.integration.test.ts` 8건이 모두 통과했다. 규칙·쿼리 테스트 2건을 포함했으며, 건너뜀과 실패는 각각 0건이었다. 오늘 조회의 최대 3 reads는 Express 통합 테스트의 Firestore 대역으로 계측했다.
 - [ ] **5. Quiet Luxury 및 PWA 수용 검증.** CSS 5개 통합, 모바일 접근성·KR/EN, 성능 예산 전체, 버전 스큐 및 로그아웃/권한 철회·잠금의 저장 수명을 검증한다. `npm run build` 후 배우 홈·체크인 각각의 `dist/assets/` 초기 JS·CSS gzip 실측값과 180KB·25KB 상한의 통과 여부를 숫자로 남긴다. 앱 셸·현재 초안을 보존하는 업데이트 절차와 중복 제출 보호도 복수 탭에서 점검한다.
 - [ ] **6. 검증된 경로 전환과 레거시 정리.** 삭제 후보표의 호출자·기존 PWA 호환 기간·합성 회귀와 롤백을 점검한다. 저장 경로와 이전 데이터는 별도 승인 없이 폐기하지 않는다. `npx tsc --noEmit` 및 `-p tsconfig.app.json`, `-p tsconfig.node.json`, `-p functions/tsconfig.json`으로 실제 프로젝트를 각각 검사하고 전체 테스트, lint, PWA 빌드, Functions 진입점, 로컬 합성 Firestore Rules와 대표 브라우저 시나리오를 확인한다. 동일 타입 검사는 앞선 변경 단계마다 실행한다.
 

@@ -37,7 +37,7 @@ const mobilityGuides = [
 ] as const;
 
 export default function TodayDashboard({
-  today, history = [], loading = false, pending = false, failed = false, hasDraft = false,
+  today, history, loading = false, pending = false, failed = false, hasDraft = false,
   canStartWithoutStatus = false,
   onRefresh,
 }: TodayDashboardProps) {
@@ -50,7 +50,7 @@ export default function TodayDashboard({
   const guideTitle = useRef<HTMLHeadingElement>(null);
   const ko = lang === 'ko';
   const start = () => navigate(consentVersion === 'v1' ? '/me/checkin' : '/me/consent');
-  const dates = Array.from(new Set(history.map((item) => item.date).filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))));
+  const dates = Array.from(new Set((history ?? []).map((item) => item.date).filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))));
   const guide = mobilityGuides[guideIndex];
   const minutes = (amount: number) => ko ? `${amount}분` : `${amount} min`;
   const actionLabel = hasDraft ? (ko ? '이어하기' : 'Continue') : (ko ? '오늘 체크 시작' : 'Start today’s check');
@@ -111,7 +111,8 @@ export default function TodayDashboard({
             )}
           </div>
           <Link to="/me/trends" className="whoop-streak-banner">
-            <div><strong>{ko ? `최근 기록 ${dates.length}건` : `${dates.length} recent submissions`}</strong><br />
+            <div><strong>{history === undefined ? (ko ? '최근 제출 기록' : 'Recent submissions')
+              : ko ? `최근 기록 ${dates.length}건` : `${dates.length} recent submissions`}</strong><br />
               <small>{ko ? '변화 및 주간 기록 보기' : 'View trends and weekly records'}</small></div>
             <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
@@ -155,6 +156,10 @@ export default function TodayDashboard({
         </section>
 
         <footer className="actor-vitality-footer">
+          {history === undefined ? <Link className="actor-vitality-secondary-btn" to="/me/trends">
+            <CalendarDays size={16} aria-hidden="true" />
+            {ko ? '최근 기록 보기' : 'View recent records'}
+          </Link> : <>
           <button className="actor-vitality-secondary-btn" type="button" aria-expanded={showHistory}
             aria-controls="actor-recent-records" onClick={() => setShowHistory(!showHistory)}>
             <CalendarDays size={16} aria-hidden="true" />
@@ -168,7 +173,7 @@ export default function TodayDashboard({
                 <span className="actor-vitality-submitted-badge">{ko ? '제출됨' : 'Submitted'}</span>
               </li>
             ))}</ul> : <p className="actor-vitality-empty-p">{ko ? '아직 제출 기록이 없어요.' : 'No submitted records yet.'}</p>}
-          </div>
+          </div></>}
         </footer>
       </div>
     </main>

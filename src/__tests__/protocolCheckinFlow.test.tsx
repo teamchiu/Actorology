@@ -8,13 +8,14 @@ import { changeAnswer, serializeMorning } from '../features/checkin/checkinRules
 import { createDraftPersistence } from '../features/checkin/draftPersistence';
 import { useCheckin } from '../features/checkin/useCheckin';
 import { submitDailyCheck } from '../services/checkinSubmission';
-import { firebaseService } from '../services/firebaseService';
+import { readCheckinSlot } from '../features/records/recordsGateway';
 import { getMorningServerDate } from '../services/morningCheck';
 import { useAuthStore } from '../stores/useAuthStore';
 import { useMorningDraftStore } from '../stores/useMorningDraftStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
 import { clearMorningDraft, loadMorningDraft, saveMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 
+vi.mock('../features/records/recordsGateway', () => ({ readCheckinSlot: vi.fn() }));
 vi.mock('../utils/encryptedMorningDraft', () => ({
   saveMorningDraft: vi.fn(), loadMorningDraft: vi.fn(), clearMorningDraft: vi.fn(), clearMorningDraftsForActor: vi.fn(),
 }));
@@ -69,7 +70,7 @@ beforeEach(() => {
     success: true, existing: true, userId: payload.userId, productionId: payload.productionId, date: expectedDate,
     questionnaireVersion: payload.questionnaireVersion, metrics: { date: expectedDate } as Awaited<ReturnType<typeof submitDailyCheck>>['metrics'],
   }));
-  vi.mocked(firebaseService.getTodayCheckin).mockResolvedValue(null);
+  vi.mocked(readCheckinSlot).mockResolvedValue({ legacy: false });
 });
 
 afterEach(() => {

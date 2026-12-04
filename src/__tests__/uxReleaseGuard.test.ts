@@ -35,7 +35,9 @@ describe('UX stabilization guardrails', () => {
     expect(staff).toContain('data-legacy-ranking-disabled');
     expect(staff).not.toContain('item.metrics.');
     expect(staff).not.toContain('.sort(');
-    expect(detail).toContain('LEGACY QUESTIONNAIRE · v1');
+    expect(detail).toContain('useSubmissionStatus(productionId, 7)');
+    expect(detail).toContain('submittedDates');
+    expect(detail).not.toMatch(/\.(?:answers|metrics|support_request_note|body_region_events)\b/);
     expect(detail).not.toContain('record.metrics.');
   });
 

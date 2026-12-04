@@ -85,6 +85,8 @@ export async function loadRequesterProfile(uid: string, claimRole: unknown): Pro
     role,
     status: typeof data.status === 'string' ? data.status : null,
     productionIds: toStringList(data.productionIds),
+    ...(typeof data.activeProductionId === 'string' ? { activeProductionId: data.activeProductionId } : {}),
+    ...(typeof data.displayName === 'string' ? { displayName: data.displayName } : {}),
   };
 }
 

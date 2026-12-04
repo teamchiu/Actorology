@@ -1,5 +1,6 @@
 import { useAuthStore } from '../stores/useAuthStore';
-import { getAppCheckToken, getLimitedUseAppCheckToken } from '../firebase/config';
+import { auth, getAppCheckToken, getLimitedUseAppCheckToken } from '../firebase/config';
+import type { User } from 'firebase/auth';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -39,11 +40,26 @@ export function getApiErrorDetails(error: unknown): ApiErrorDetails | null {
   };
 }
 
-export const apiClient = async (endpoint: string, options: ApiClientOptions = {}) => {
-  const { user, isLocked } = useAuthStore.getState();
+export const apiClient = (endpoint: string, options: ApiClientOptions = {}) => request(endpoint, options);
+
+export function readActorBootstrapRequest(user: User, productionId: string | undefined, signal: AbortSignal) {
+  const query = new URLSearchParams(productionId === undefined ? {} : { productionId });
+  return request(`/me/protocol/bootstrap?${query}`, { signal }, user);
+}
+
+async function request(endpoint: string, options: ApiClientOptions, bootstrapUser?: User) {
+  const method = options.method?.toUpperCase() ?? 'GET';
+  const readSignal = method === 'GET' || method === 'HEAD' ? options.signal : undefined;
+  readSignal?.throwIfAborted();
+  const state = useAuthStore.getState();
+  const user = bootstrapUser ?? state.user;
+  const bootstrapAllowed = () => {
+    const current = useAuthStore.getState();
+    return bootstrapUser && auth.currentUser?.uid === bootstrapUser.uid && (!current.isLocked || current.loading);
+  };
 
   // Decision A-01.3: Multi-layer Network Gate
-  if (isLocked) {
+  if (bootstrapUser ? !bootstrapAllowed() : state.isLocked) {
     if (import.meta.env.DEV) {
       console.warn('[Kodari Audit] Network Locked: Request blocked. Awaiting secure unlock from sequence.');
     }
@@ -63,14 +79,18 @@ export const apiClient = async (endpoint: string, options: ApiClientOptions = {}
     // Phase 3 A-01: Attach real ID Token safely
     if (typeof user.getIdToken === 'function') {
       try {
-        const token = await user.getIdToken();
+        const token = bootstrapUser ? await user.getIdToken(true) : await user.getIdToken();
         if (token) headers['Authorization'] = `Bearer ${token}`;
       } catch (err) {
+        readSignal?.throwIfAborted();
+        if (bootstrapUser) throw err;
         console.warn('Failed to get ID token:', err);
       }
     }
   }
 
+  readSignal?.throwIfAborted();
+  if (bootstrapUser && !bootstrapAllowed()) throw new Error('BOOTSTRAP_SESSION_CHANGED');
   const localReplayTestEnabled = import.meta.env.MODE === 'test' &&
     import.meta.env.VITE_USE_EMULATOR === 'true' &&
     import.meta.env.VITE_ACTOROLOGY_PILOT_REPLAY_LOCAL_TEST_ENABLED === 'true';
@@ -78,6 +98,8 @@ export const apiClient = async (endpoint: string, options: ApiClientOptions = {}
   const appCheckToken = limitedUseCandidate
     ? await getLimitedUseAppCheckToken()
     : await getAppCheckToken();
+  readSignal?.throwIfAborted();
+  if (bootstrapUser && !bootstrapAllowed()) throw new Error('BOOTSTRAP_SESSION_CHANGED');
   if (limitedUseCandidate && !appCheckToken) {
     throw new ApiError(503, 'APP_CHECK_TOKEN_ACQUISITION_FAILED', 'APP_CHECK_TOKEN_ACQUISITION_FAILED');
   }
@@ -94,6 +116,7 @@ export const apiClient = async (endpoint: string, options: ApiClientOptions = {}
 
   const requestOptions = { ...options };
   delete requestOptions.appCheckTokenMode;
+  if (method !== 'GET' && method !== 'HEAD') delete requestOptions.signal;
   const response = await fetch(requestUrl, { ...requestOptions, headers });
 
   if (!response.ok) {
@@ -111,4 +134,4 @@ export const apiClient = async (endpoint: string, options: ApiClientOptions = {}
   }
 
   return response.json();
-};
+}

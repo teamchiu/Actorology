@@ -170,16 +170,20 @@ describe('production launch blocker regressions', () => {
 
   it('shows all active productions to admins and assigned productions to other TEAM CHIU roles', () => {
     const dashboard = read('src/routes/staff/dashboard.tsx');
-    const service = read('src/services/firebaseService.ts');
-    const functions = read('functions/src/index.ts');
+    const hooks = read('src/features/records/useScopedRecords.ts');
+    const gateway = read('src/features/records/recordsGateway.ts');
+    const staff = read('functions/src/routes/staff.ts');
+    const catalog = staff.slice(staff.indexOf("staffRouter.get('/staff/productions'"));
 
-    expect(dashboard).toContain('firebaseService.getStaffProductions()');
+    expect(dashboard).toContain('useStaffProductions()');
     expect(dashboard).toContain('htmlFor="production-select"');
     expect(dashboard).not.toContain('selectedSceneId');
-    expect(service).toContain("apiClient('/staff/productions')");
-    expect(functions).toContain("app.get('/staff/productions'");
-    expect(functions).toContain(".filter((production) => production.status !== 'archived')");
-    expect(functions).toContain('// GET /staff/productions - admins see all productions; other TEAM CHIU roles stay assignment-scoped.');
+    expect(hooks).toContain('readStaffProductions(signal)');
+    expect(gateway).toContain("deps.read('/staff/productions', { signal })");
+    expect(catalog).toContain("staffRouter.get('/staff/productions'");
+    expect(catalog).toContain("requesterProfile.role === 'admin'");
+    expect(catalog).toContain('new Set(requesterProfile.productionIds)');
+    expect(catalog).toContain(".filter((production) => production.status !== 'archived')");
   });
 
   it('shares the operational discomfort area while keeping detailed pain data consent-restricted', () => {

@@ -9,20 +9,26 @@ import { useAuthStore } from '../stores/useAuthStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { firebaseService } from '../services/firebaseService';
-import { getMorningServerDate } from '../services/morningCheck';
+import { readProtocolToday } from '../features/records/recordsGateway';
+import type { ProtocolToday } from '../../shared/protocol/contracts';
 import type { DayMetrics } from '../utils/scienceEngine';
 
 const metric = (date: string) => ({ date, readiness: 99, answers: { focusArea: 'SYNTHETIC_PRIVATE' } } as unknown as DayMetrics);
+vi.mock('../features/records/recordsGateway', async original => ({
+  ...await original<typeof import('../features/records/recordsGateway')>(), readProtocolToday: vi.fn(),
+}));
+const today = { operationalDate: '2026-09-30', state: 'not_submitted' } as const;
 const mount = (element: React.ReactNode) => render(<MemoryRouter>{element}</MemoryRouter>);
 beforeEach(() => {
   cleanup(); sessionStorage.clear();
+  useAuthStore.setState({ user: null });
   useI18nStore.setState({ lang: 'ko' });
   useSettingsStore.setState({ activeProductionId: 'synthetic-A' });
   useAuthStore.setState({ user: { uid: 'synthetic-actor' } as never,
     profile: { role: 'actor', status: 'approved', productionIds: ['synthetic-A'], activeProductionId: 'synthetic-A', consentVersion: 'v1' } as never,
     isLocked: false, loading: false });
-  vi.mocked(firebaseService.getTodayCheckin).mockResolvedValue(null);
-  vi.mocked(firebaseService.getRecentSubmissionDates).mockResolvedValue([]);
+  vi.clearAllMocks();
+  vi.mocked(readProtocolToday).mockReset().mockResolvedValue(today);
 });
 
 describe('actor status presentation', () => {
@@ -83,27 +89,27 @@ describe('actor status presentation', () => {
 describe('connected home state', () => {
   it('does not look up or report a submission when the server day is unavailable', async () => {
     vi.mocked(firebaseService.getTodayCheckin).mockClear();
-    vi.mocked(getMorningServerDate).mockResolvedValueOnce(null);
+    vi.mocked(readProtocolToday).mockRejectedValueOnce(new Error('INVALID_PROTOCOL_TODAY'));
     mount(<RitualFlow />);
     expect(await screen.findByRole('button', { name: '다시 확인' })).toBeInTheDocument();
     expect(firebaseService.getTodayCheckin).not.toHaveBeenCalled();
     expect(screen.queryByRole('heading', { name: '오늘 체크 완료' })).toBeNull();
   });
   it('failed service reads remain unknown', async () => {
-    vi.mocked(firebaseService.getTodayCheckin).mockRejectedValue(new Error('synthetic-unavailable'));
+    vi.mocked(readProtocolToday).mockRejectedValue(new Error('synthetic-unavailable'));
     mount(<RitualFlow />);
     expect(await screen.findByRole('button', { name: '다시 확인' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '오늘 체크 완료' })).toBeNull();
   });
   it('ignores a stale response after actor/project change', async () => {
-    let resolve!: (value: never) => void;
-    vi.mocked(firebaseService.getTodayCheckin).mockImplementationOnce(() => new Promise((done) => { resolve = done; }));
+    let resolve!: (value: ProtocolToday) => void;
+    vi.mocked(readProtocolToday).mockImplementationOnce(() => new Promise((done) => { resolve = done; }));
     mount(<RitualFlow />);
     await waitFor(() => expect(resolve).toBeDefined());
     act(() => useAuthStore.setState({ user: { uid: 'synthetic-other' } as never,
-      profile: { productionIds: ['synthetic-B'], activeProductionId: 'synthetic-B', role: 'actor', consentVersion: 'v1' } as never }));
-    await waitFor(() => expect(firebaseService.getTodayCheckin).toHaveBeenCalledWith('synthetic-other', expect.any(String), 'synthetic-B'));
-    await act(async () => resolve({ productionId: 'synthetic-A', metrics: metric('2026-09-30') } as never));
+      profile: { productionIds: ['synthetic-B'], activeProductionId: 'synthetic-B', role: 'actor', status: 'approved', consentVersion: 'v1' } as never }));
+    await waitFor(() => expect(readProtocolToday).toHaveBeenCalledWith('synthetic-B', expect.any(AbortSignal)));
+    await act(async () => resolve({ ...today, state: 'submitted' }));
     expect(await screen.findByRole('button', { name: '오늘 체크 시작' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '오늘 체크 완료' })).toBeNull();
   });

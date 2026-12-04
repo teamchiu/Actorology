@@ -132,6 +132,10 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
 
     const now = Date.now();
     flushing = true;
+    const reads = new AbortController();
+    const unsubscribe = useAuthStore.subscribe(state => {
+      if (state.isLocked || state.user?.uid !== authState.user?.uid) reads.abort();
+    });
     try {
     const eligible = (await loadQueue(authState.user.uid))
       .filter((item) => now - item.enqueuedAt <= MAX_QUEUE_AGE_MS);
@@ -141,10 +145,10 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
         if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
         let serverDate: string | undefined;
         if (item.payload.questionnaireVersion === 'ASDC_MORNING_V1') {
-          const verified = await verifyActorContext(authState.user, item.productionId);
+          const verified = await verifyActorContext(authState.user, item.productionId, reads.signal);
           if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
           useAuthStore.setState({ profile: verified.profile, offlineContext: verified.context, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
-          const verifiedDate = await getMorningServerDate();
+          const verifiedDate = await getMorningServerDate(reads.signal);
           if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
           if (verifiedDate === null) {
             set({ retryScope: JSON.stringify([item.userId, item.productionId]) });
@@ -193,7 +197,11 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     }
     const remaining = await loadQueue(authState.user.uid);
     set({ pendingCount: remaining.length, hydratedUserId: authState.user.uid });
-    } finally { flushing = false; }
+    } finally {
+      unsubscribe();
+      reads.abort();
+      flushing = false;
+    }
   },
   clearQueue: () => {
     const userId = useAuthStore.getState().user?.uid;

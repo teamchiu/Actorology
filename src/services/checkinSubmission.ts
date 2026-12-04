@@ -4,6 +4,7 @@ import { useAuthStore } from '../stores/useAuthStore';
 import { SCOPED_DAILY_CHECK_CAPABILITY, type DailyCheckAcknowledgement,
   type DailyCheckScope, type MorningCheckSubmission } from '../../shared/protocol/contracts';
 import { isOperationalDate } from '../../shared/protocol/validation';
+import { publishNewCheckinAck } from '../features/records/recordRules';
 
 // Capability, not authority: only the server chooses storage identity.
 export { SCOPED_DAILY_CHECK_CAPABILITY };
@@ -51,5 +52,6 @@ export async function submitDailyCheck(payload: DailyCheckSubmission, expectedSe
   if (payload.questionnaireVersion && response.questionnaireVersion !== payload.questionnaireVersion) {
     throw new ApiError(422, 'MORNING_EXISTING_LEGACY_RECORD', 'MORNING_EXISTING_LEGACY_RECORD');
   }
+  if (!response.existing) publishNewCheckinAck(response);
   return response;
 }

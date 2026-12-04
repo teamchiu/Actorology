@@ -1,19 +1,24 @@
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { validateActorBootstrap, loadActorBootstrap, saveActorBootstrap } from '../utils/encryptedActorBootstrap';
 import { verifyActorContext, bootstrapProfile } from '../services/actorBootstrap';
 import { auth } from '../firebase/config';
-import { getDocFromServer } from 'firebase/firestore';
+import { useAuthStore } from '../stores/useAuthStore';
 vi.unmock('../services/actorBootstrap');
 vi.mock('../utils/encryptedMorningDraft', () => ({ hasMorningCiphertextForActor: vi.fn().mockResolvedValue(false),
   clearMorningDraftsForActor: vi.fn(), saveMorningDraft: vi.fn(), loadMorningDraft: vi.fn(), clearMorningDraft: vi.fn() }));
 vi.mock('../utils/encryptedActorBootstrap', async original => ({ ...await original<object>(),
   saveActorBootstrap: vi.fn().mockResolvedValue(undefined), clearActorBootstrap: vi.fn().mockResolvedValue(undefined) }));
-vi.mock('firebase/firestore', () => ({ doc: vi.fn((...args: unknown[]) => args.slice(1).join('/')), getDocFromServer: vi.fn(), onSnapshot: vi.fn() }));
 const envelope = () => ({ schemaVersion: 'ACTOR_OFFLINE_BOOTSTRAP_V1' as const, actorUid: 'synthetic-A', productionId: 'synthetic-production',
   membershipVerified: true as const, consentVersion: 'v1' as const, lastVerifiedAt: Date.now() });
 const user = { uid: 'synthetic-A', getIdToken: vi.fn().mockResolvedValue('synthetic-token-never-stored') };
-const snap = (value: unknown) => ({ exists: () => value !== null, data: () => value });
-beforeEach(() => { vi.clearAllMocks(); Object.assign(auth, { currentUser: user }); });
+const fetchBootstrap = vi.fn();
+const signal = () => new AbortController().signal;
+beforeEach(() => {
+  vi.clearAllMocks(); fetchBootstrap.mockReset(); vi.stubGlobal('fetch', fetchBootstrap);
+  Object.assign(auth, { currentUser: user });
+  useAuthStore.setState({ loading: true, isLocked: true });
+});
+afterEach(() => vi.unstubAllGlobals());
 it('UNIT: minimum versioned context reconstructs exactly one actor/production, no tokens or health', () => {
   const context = validateActorBootstrap(envelope(), user.uid);
   expect(bootstrapProfile(context)).toMatchObject({ id: user.uid, productionIds: ['synthetic-production'], role: 'actor' });
@@ -29,23 +34,22 @@ it('UNIT: first-time storage absence cannot fabricate offline context', async ()
   await expect(loadActorBootstrap(user.uid)).rejects.toThrow('BOOTSTRAP_STORAGE_UNAVAILABLE');
 });
 it('UNIT: fresh verification forces token refresh and server-only profile, consent and production reads', async () => {
-  vi.mocked(getDocFromServer).mockResolvedValueOnce(snap({ role: 'actor', status: 'approved', activeProductionId: 'synthetic-production', productionIds: ['synthetic-production'] }) as never)
-    .mockResolvedValueOnce(snap({ consentVersion: 'v1', consentType: 'daily_check_privacy', accepted: true, acceptedAt: new Date().toISOString() }) as never)
-    .mockResolvedValueOnce(snap({ title: 'Synthetic', status: 'active' }) as never);
-  await verifyActorContext(user as never);
-  expect(user.getIdToken).toHaveBeenCalledWith(true); expect(getDocFromServer).toHaveBeenCalledTimes(3);
+  fetchBootstrap.mockResolvedValueOnce({ ok: true, json: async () => ({ uid: user.uid, productionId: 'synthetic-production',
+    operationalDate: '2026-12-04', consentVersion: 'v1', productionLabel: 'Synthetic' }) });
+  const requestSignal = signal();
+  await verifyActorContext(user as never, undefined, requestSignal);
+  expect(user.getIdToken).toHaveBeenCalledWith(true);
+  expect(fetchBootstrap).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('/me/protocol/bootstrap'), expect.objectContaining({ signal: requestSignal }));
   const stored = vi.mocked(saveActorBootstrap).mock.calls[0][0];
   expect(stored).not.toHaveProperty('idToken'); expect(stored).not.toHaveProperty('answers');
 });
 it('UNIT: revoked membership blocks before consent/production reads and no new bootstrap', async () => {
-  vi.mocked(getDocFromServer).mockResolvedValueOnce(snap({ role: 'actor', status: 'approved', productionIds: [] }) as never);
-  await expect(verifyActorContext(user as never, 'synthetic-production')).rejects.toMatchObject({ status: 403 });
-  expect(getDocFromServer).toHaveBeenCalledTimes(1); expect(saveActorBootstrap).not.toHaveBeenCalled();
+  fetchBootstrap.mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({ error_code: '403' }) });
+  await expect(verifyActorContext(user as never, 'synthetic-production', signal())).rejects.toMatchObject({ status: 403 });
+  expect(fetchBootstrap).toHaveBeenCalledTimes(1); expect(saveActorBootstrap).not.toHaveBeenCalled();
 });
 it('UNIT: revoked consent rejects fresh bootstrap even if prior profile looks approved', async () => {
-  vi.mocked(getDocFromServer).mockResolvedValueOnce(snap({ role: 'actor', status: 'approved', productionIds: ['synthetic-production'] }) as never)
-    .mockResolvedValueOnce(snap({ consentVersion: 'v1', consentType: 'daily_check_privacy', accepted: true, acceptedAt: new Date().toISOString(), revoked: true }) as never)
-    .mockResolvedValueOnce(snap({ status: 'active' }) as never);
-  await expect(verifyActorContext(user as never, 'synthetic-production')).rejects.toMatchObject({ status: 403 });
+  fetchBootstrap.mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({ error_code: 'CONSENT_INVALID' }) });
+  await expect(verifyActorContext(user as never, 'synthetic-production', signal())).rejects.toMatchObject({ status: 403, code: 'CONSENT_INVALID' });
   expect(saveActorBootstrap).not.toHaveBeenCalled();
 });

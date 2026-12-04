@@ -17,6 +17,18 @@ vi.mock('firebase/auth', () => ({
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from '../App';
 import { useAuthStore } from '../stores/useAuthStore';
+import { firebaseService } from '../services/firebaseService';
+import { publishNewCheckinAck } from '../features/records/recordRules';
+
+vi.mock('../features/records/recordsGateway', async original => ({
+  ...await original<typeof import('../features/records/recordsGateway')>(),
+  readCheckinSlot: async () => ({ legacy: false }),
+  async readProtocolToday(productionId: string) {
+    const operationalDate = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    const current = await firebaseService.getTodayCheckin('smoke_actor', operationalDate, productionId);
+    return { operationalDate, state: current ? 'submitted' : 'not_submitted' };
+  },
+}));
 
 const startCheckPattern = /오늘 체크 시작|Start today’s check/i;
 const proceedPattern = /\uD655\uC778 \uD6C4 \uB300\uC2DC\uBCF4\uB4DC\uB85C \uC774\uB3D9|\uC624\uB298 \uD654\uBA74\uC73C\uB85C \uC774\uB3D9|Proceed to Dashboard|Go to Today/i;
@@ -76,6 +88,8 @@ describe('E2E Ritual Smoke Test', () => {
     fireEvent.click(submitBtn);
 
     const proceedBtn = await screen.findByRole('button', { name: proceedPattern });
+    publishNewCheckinAck({ userId: 'smoke_actor', productionId: 'DEFAULT_PROD',
+      date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) });
     fireEvent.click(proceedBtn);
 
     expect(await screen.findByRole('heading', {

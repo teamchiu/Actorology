@@ -195,6 +195,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
 let unsubscribeProfile: (() => void) | null = null;
 let previousAuthUid: string | null = null;
+let authReads: AbortController | undefined;
 async function startupRead<T>(operation: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -205,6 +206,13 @@ async function startupRead<T>(operation: Promise<T>): Promise<T> {
 }
 
 onAuthStateChanged(auth, async (user) => {
+  authReads?.abort();
+  const reads = new AbortController();
+  authReads = reads;
+  const verify = (productionId?: string) => {
+    if (!user) throw new Error('BOOTSTRAP_SESSION_CHANGED');
+    return verifyActorContext(user, productionId, AbortSignal.any([reads.signal, AbortSignal.timeout(5000)]));
+  };
   // Clean up any existing profile subscription
   if (unsubscribeProfile) {
     unsubscribeProfile();
@@ -233,7 +241,7 @@ onAuthStateChanged(auth, async (user) => {
       const cached = await loadActorBootstrap(user.uid).catch(() => null);
       let verifiedContext: Awaited<ReturnType<typeof verifyActorContext>> | undefined;
       if (cached) {
-        try { verifiedContext = await startupRead(verifyActorContext(user, cached.productionId)); }
+        try { verifiedContext = await verify(cached.productionId); }
         catch (failure) {
           if (auth.currentUser?.uid !== user.uid) return;
           const code = (failure as { code?: string; status?: number }).code;
@@ -252,7 +260,7 @@ onAuthStateChanged(auth, async (user) => {
         contextSource: verifiedContext ? 'ONLINE_SERVER_VERIFIED_NOW' : 'UNKNOWN', offlineContext: verifiedContext?.context ?? null });
       if (!verifiedContext && profile.role === 'actor' && profile.status === 'approved') {
         try {
-          const verified = await startupRead(verifyActorContext(user));
+          const verified = await verify();
           if (auth.currentUser?.uid !== user.uid) return;
           useAuthStore.setState({ profile: verified.profile, offlineContext: verified.context, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
         } catch (failure) {
@@ -274,7 +282,7 @@ onAuthStateChanged(auth, async (user) => {
             const currentProfile = useAuthStore.getState().profile;
             if (currentProfile?.consentVersion !== 'v1' && updatedProfile.consentVersion === 'v1' &&
                 updatedProfile.role === 'actor' && updatedProfile.status === 'approved') {
-              void verifyActorContext(user).then(verified => {
+              void verify().then(verified => {
                 if (auth.currentUser?.uid === user.uid && !useAuthStore.getState().isLocked) {
                   useAuthStore.setState({ offlineContext: verified.context, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
                 }

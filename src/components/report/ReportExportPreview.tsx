@@ -1,21 +1,24 @@
 import { Copy, Printer, X } from 'lucide-react';
-import type { ProductionCheckinSummary } from '../../types';
+import type { ProtocolSubmissionStatus } from '../../../shared/protocol/contracts';
 import { GOVERNANCE_FLAGS } from '../../constants/governance';
-import { buildSafeReportExport } from '../../utils/safeReportExport';
 
 interface ReportExportPreviewProps {
   onClose: () => void;
-  productionId: string;
-  period: 'daily' | 'weekly';
-  checkins: ProductionCheckinSummary[];
+  status: ProtocolSubmissionStatus;
 }
 
-export function ReportExportPreview({ onClose, productionId, period, checkins }: ReportExportPreviewProps) {
-  const safeExport = buildSafeReportExport(productionId, period, checkins);
+export function ReportExportPreview({ onClose, status }: ReportExportPreviewProps) {
+  const safeExport = {
+    projectLabel: status.productionId,
+    operationalDate: status.operationalDate,
+    start: status.start,
+    end: status.end,
+    submissionCount: status.actors.reduce((count, actor) => count + actor.submittedDates.length, 0),
+  };
   const copy = () => void navigator.clipboard.writeText(JSON.stringify(safeExport, null, 2));
 
   return (
-    <div className="report-export-overlay" role="dialog" aria-modal="true" aria-label="안전한 제출 현황 내보내기" data-legacy-export-disabled={!GOVERNANCE_FLAGS.includeLegacyMetricsInExport}>
+    <div className="report-export-overlay" role="dialog" aria-modal="true" aria-label="제출 현황 내보내기" data-legacy-export-disabled={!GOVERNANCE_FLAGS.includeLegacyMetricsInExport}>
       <div className="report-export-actionbar report-no-print">
         <button type="button" onClick={onClose}><X size={16} /> 닫기</button>
         <button type="button" onClick={copy}><Copy size={16} /> 복사</button>
@@ -23,18 +26,15 @@ export function ReportExportPreview({ onClose, productionId, period, checkins }:
       </div>
       <div className="report-export-container">
         <div className="report-export-canvas">
-          <header className="report-export-header"><div><span>INTERNAL</span><h1>TEAM CHIU 제출 현황</h1><p>Legacy questionnaire v1</p></div></header>
+          <header className="report-export-header"><div><h1>TEAM CHIU 제출 현황</h1></div></header>
           <section className="report-export-section">
-            <h2>허용된 집계 필드</h2>
             <dl>
               <div><dt>작품</dt><dd>{safeExport.projectLabel}</dd></div>
-              <div><dt>보고 기간</dt><dd>{safeExport.reportingPeriod}</dd></div>
-              <div><dt>제출 수</dt><dd>{safeExport.submissionCount}</dd></div>
-              <div><dt>필수 응답 완료 수</dt><dd>{safeExport.responseCompletionCount}</dd></div>
-              <div><dt>생성 시각</dt><dd>{safeExport.generatedAt}</dd></div>
+              <div><dt>운영일</dt><dd>{safeExport.operationalDate} KST</dd></div>
+              <div><dt>보고 기간</dt><dd>{safeExport.start} ~ {safeExport.end}</dd></div>
+              <div><dt>제출 건수</dt><dd>{safeExport.submissionCount}</dd></div>
             </dl>
           </section>
-          <footer>개인 식별자, 직접 응답, 계산 점수, 등급은 포함하지 않습니다.</footer>
         </div>
       </div>
     </div>

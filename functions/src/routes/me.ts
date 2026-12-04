@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import { FieldValue } from 'firebase-admin/firestore';
-import { db, localDateStr, currentWeekStartKst, isNonActorRole } from '../helpers';
+import { apiError, db, localDateStr, currentWeekStartKst, isNonActorRole } from '../helpers';
 import { assertRateLimit, HEALTH_RECORD_RATE_LIMIT, GROWTH_RATE_LIMIT } from '../rateLimit';
 import {
   summarizeHealthRecord,
@@ -17,8 +17,73 @@ import { dailyCheckId } from '../dailyCheckIdentity';
 import { decideDailyCheckStorage } from '../dailyCheckStorageMode';
 
 import { submitDailyCheck } from '../protocol/dailyCheckService';
+import { openCheckinSlots, readDailyCheckConsent, readProtocolCheckinDates, readProtocolToday } from '../protocol/firestoreCheckins';
+import { isOperationalDate } from '../protocol/_shared/validation';
+import { REQUIRED_SERVICE_CONSENT_VERSION, validateRequiredServiceConsent } from '../serviceConsent';
 
 export const meRouter = Router();
+
+function actorProtocolScope(req: Request, res: Response) {
+  const profile: RequesterProfile | null = res.locals.requesterProfile;
+  const productionId = req.query.productionId;
+  if (profile?.role !== 'actor' || profile.status !== 'approved' || typeof productionId !== 'string' ||
+    !productionId || productionId.includes('/') || !profile.productionIds.includes(productionId)) {
+    throw apiError('FORBIDDEN', 403);
+  }
+  return { userId: profile.uid, productionId, date: localDateStr() };
+}
+
+meRouter.get('/me/protocol/today', async (req, res, next) => {
+  try {
+    const scope = actorProtocolScope(req, res);
+    const status = await readProtocolToday(scope);
+    res.set('Cache-Control', 'no-store').json(status);
+  } catch (error) { next(error); }
+});
+
+meRouter.get('/me/protocol/checkins', async (req, res, next) => {
+  try {
+    const scope = actorProtocolScope(req, res);
+    const { cursorDate, cursorId } = req.query;
+    if ((cursorDate !== undefined || cursorId !== undefined) &&
+      (!isOperationalDate(cursorDate) || typeof cursorId !== 'string' || !cursorId || cursorId.includes('/') ||
+        cursorId === '.' || cursorId === '..' || cursorId.length > 512)) throw apiError('INVALID_RECORD_CURSOR', 400);
+    const cursor = isOperationalDate(cursorDate) && typeof cursorId === 'string' ? { date: cursorDate, id: cursorId } : undefined;
+    const history = await readProtocolCheckinDates(scope, cursor);
+    res.set('Cache-Control', 'no-store').json(history);
+  } catch (error) { next(error); }
+});
+
+meRouter.get('/me/protocol/bootstrap', async (req, res, next) => {
+  try {
+    const profile: RequesterProfile | null = res.locals.requesterProfile;
+    const productionId = req.query.productionId ?? profile?.activeProductionId;
+    if (profile?.role !== 'actor' || profile.status !== 'approved' || typeof productionId !== 'string' ||
+      !productionId || productionId.includes('/') || !profile.productionIds.includes(productionId)) {
+      throw apiError('ACTOR_CONTEXT_REVOKED', 403);
+    }
+    const consent = await readDailyCheckConsent(profile.uid, REQUIRED_SERVICE_CONSENT_VERSION);
+    if (res.destroyed) return;
+    const consentError = validateRequiredServiceConsent(consent);
+    if (consentError) throw apiError(consentError, 403);
+    const production = await db().doc(`productions/${productionId}`).get();
+    const data = production.data();
+    if (data?.status !== 'active') throw apiError('ACTOR_CONTEXT_REVOKED', 403);
+    res.set('Cache-Control', 'no-store').json({ uid: profile.uid, productionId, consentVersion: REQUIRED_SERVICE_CONSENT_VERSION,
+      operationalDate: localDateStr(), displayName: profile.displayName,
+      productionLabel: typeof data.title === 'string' ? data.title.slice(0, 120) : undefined });
+  } catch (error) { next(error); }
+});
+
+meRouter.get('/me/protocol/checkin-slot', async (req, res, next) => {
+  try {
+    const scope = actorProtocolScope(req, res);
+    if (req.query.date !== scope.date) throw apiError('DAILY_CHECK_DATE_CHANGED', 409);
+    const decision = await openCheckinSlots(scope, 'ROLLING_COMPAT', true).readDecision();
+    if (decision.kind === 'reject') throw apiError(decision.code, 409);
+    res.set('Cache-Control', 'no-store').json({ legacy: decision.kind === 'existing' && !decision.record.questionnaireVersion });
+  } catch (error) { next(error); }
+});
 
 // GET /me/window
 meRouter.get('/me/window', (_req: Request, res: Response) => {

@@ -39,3 +39,21 @@ export interface DailyCheckAcknowledgement<Metrics> extends DailyCheckScope {
   metrics: Metrics;
   questionnaireVersion: string | null;
 }
+export interface ProtocolToday {
+  operationalDate: string;
+  state: 'submitted' | 'not_submitted';
+}
+
+export interface ProtocolCheckinDates {
+  operationalDate: string;
+  dates: string[];
+  nextCursor: { date: string; id: string } | null;
+}
+
+export interface ProtocolSubmissionStatus {
+  productionId: string;
+  operationalDate: string;
+  start: string;
+  end: string;
+  actors: Array<{ actorId: string; label: string; submittedDates: string[] }>;
+}

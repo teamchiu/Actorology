@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarDays, Shield, Sparkles, Activity, Flame, ChevronRight, CheckCircle2 } from 'lucide-react';
-import { firebaseService } from '../../services/firebaseService';
+import { trailingRange } from '../../features/records/recordRules';
+import { useActorHistory } from '../../features/records/useScopedRecords';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useI18nStore } from '../../i18n';
@@ -11,47 +12,31 @@ import '../../components/actor/actor-pilot.css';
 export default function TrendsPage() {
   const navigate = useNavigate();
   const lang = useI18nStore((state) => state.lang);
-  const uid = useAuthStore((state) => state.user?.uid);
   const role = useAuthStore((state) => state.profile?.role);
   const consentVersion = useAuthStore((state) => state.profile?.consentVersion);
   const productionIds = useAuthStore((state) => state.profile?.productionIds);
   const profileProductionId = useAuthStore((state) => state.profile?.activeProductionId);
   const activeProductionId = useSettingsStore((state) => state.activeProductionId);
-  const [history, setHistory] = useState<Array<{ date: string }>>([]);
   const productionId = [profileProductionId, activeProductionId]
     .find((id): id is string => typeof id === 'string' && Boolean(productionIds?.includes(id)))
     ?? productionIds?.[0];
-  const [loadFailed, setLoadFailed] = useState(false);
   const [period, setPeriod] = useState<7 | 14 | 28>(7);
-  const scope = JSON.stringify([uid, productionId]);
-  const [loadedScope, setLoadedScope] = useState('');
+  const result = useActorHistory(productionId, consentVersion === 'v1');
 
   useEffect(() => {
     if (role === 'actor' && consentVersion !== 'v1') navigate('/me/consent', { replace: true });
   }, [navigate, consentVersion, role]);
 
-  useEffect(() => {
-    let cancelled = false;
-    if (!uid || !productionId || role !== 'actor') return;
-    firebaseService.getRecentSubmissionDates(uid, productionId)
-      .then((data) => {
-        if (!cancelled) {
-          setHistory(data.map(item => ({ date: item.date })).filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.date)));
-          setLoadFailed(false);
-          setLoadedScope(scope);
-        }
-      })
-      .catch(() => { if (!cancelled) setLoadFailed(true); })
-      .finally(() => { if (!cancelled) setLoadedScope(scope); });
-    return () => { cancelled = true; };
-  }, [productionId, uid, role, scope]);
-
-  const authorized = Boolean(uid && productionId && role === 'actor');
-  const loading = authorized && loadedScope !== scope;
-  const visibleError = loadedScope === scope && loadFailed
+  const loading = result.state === 'loading';
+  const visibleError = result.state === 'error'
     ? (lang === 'ko' ? '기록을 불러오지 못했습니다.' : 'Could not load records.')
     : '';
-  const records = useMemo(() => authorized && loadedScope === scope ? history.slice(-period).reverse() : [], [history, period, loadedScope, scope, authorized]);
+  const history = result.state === 'success' ? result.data : undefined;
+  const records = useMemo(() => {
+    if (!history) return [];
+    const { start, end } = trailingRange(period, history.operationalDate);
+    return history.dates.filter(date => date >= start && date <= end).map(date => ({ date }));
+  }, [history, period]);
 
   // Generate 7-day visual rhythm data from submissions
   const rhythmBars = useMemo(() => {

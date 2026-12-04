@@ -7,11 +7,12 @@ import { useAuthStore } from '../stores/useAuthStore';
 import { useMorningDraftStore } from '../stores/useMorningDraftStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
 import { submitDailyCheck } from '../services/checkinSubmission';
-import { firebaseService } from '../services/firebaseService';
+import { readCheckinSlot } from '../features/records/recordsGateway';
 import { ApiError } from '../api/apiClient';
 import { getMorningServerDate } from '../services/morningCheck';
 import { clearMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 
+vi.mock('../features/records/recordsGateway', () => ({ readCheckinSlot: vi.fn() }));
 vi.mock('../utils/encryptedMorningDraft', () => ({ saveMorningDraft: vi.fn().mockResolvedValue(undefined),
   loadMorningDraft: vi.fn().mockResolvedValue(null), clearMorningDraft: vi.fn().mockResolvedValue(true),
   clearMorningDraftsForActor: vi.fn().mockResolvedValue(undefined) }));
@@ -28,7 +29,7 @@ beforeEach(() => {
     profile: { role: 'actor', status: 'approved', productionIds: ['synthetic-production'], activeProductionId: 'synthetic-production' } as never,
     isLocked: false, loading: false, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
   useMorningDraftStore.setState({ draft: draft(), loading: false, storageFailed: false, restored: false });
-  vi.mocked(firebaseService.getTodayCheckin).mockResolvedValue(null);
+  vi.mocked(readCheckinSlot).mockResolvedValue({ legacy: false });
 });
 async function start() {
   render(<MemoryRouter><MorningCheckPage /></MemoryRouter>);
@@ -95,7 +96,7 @@ it('retains the draft and skips today lookup and submission if the fresh server 
   vi.mocked(getMorningServerDate).mockResolvedValueOnce(null);
   fireEvent.click(button);
   expect(await screen.findByRole('alert')).toHaveTextContent('서버 촬영일을 확인하지 못했어요');
-  expect(firebaseService.getTodayCheckin).not.toHaveBeenCalled();
+  expect(readCheckinSlot).not.toHaveBeenCalled();
   expect(submitDailyCheck).not.toHaveBeenCalled();
   expect(clearMorningDraft).not.toHaveBeenCalled();
   expect(useMorningDraftStore.getState().draft).not.toBeNull();

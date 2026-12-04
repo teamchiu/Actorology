@@ -5,6 +5,8 @@ export interface RequesterProfile {
   role: TrustedRole | null;
   status: string | null;
   productionIds: string[];
+  activeProductionId?: string;
+  displayName?: string;
 }
 
 export interface ActorHealthSummary {

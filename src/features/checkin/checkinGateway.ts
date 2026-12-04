@@ -1,7 +1,7 @@
 import { getApiErrorDetails } from '../../api/apiClient';
 import { verifyActorContext } from '../../services/actorBootstrap';
 import { submitDailyCheck } from '../../services/checkinSubmission';
-import { firebaseService } from '../../services/firebaseService';
+import { readCheckinSlot } from '../records/recordsGateway';
 import { getMorningServerDate } from '../../services/morningCheck';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useMorningDraftStore } from '../../stores/useMorningDraftStore';
@@ -11,13 +11,11 @@ import type { MorningCheckSubmission } from '../../../shared/protocol/contracts'
 
 export const defaultCheckinGateway = {
   getServerDate: getMorningServerDate,
-  async verifyContext(user: Parameters<typeof verifyActorContext>[0], productionId: string, isCurrent: () => boolean) {
-    const verified = await verifyActorContext(user, productionId);
+  async verifyContext(user: Parameters<typeof verifyActorContext>[0], productionId: string, signal: AbortSignal, isCurrent: () => boolean) {
+    const verified = await verifyActorContext(user, productionId, signal);
     if (isCurrent()) useAuthStore.setState({ offlineContext: verified.context, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
   },
-  getTodayCheckin(...args: Parameters<typeof firebaseService.getTodayCheckin>) {
-    return firebaseService.getTodayCheckin(...args);
-  },
+  getCheckinSlot: readCheckinSlot,
   submit: submitDailyCheck,
   enqueue(payload: MorningCheckSubmission, draft: MorningDraft) {
     return useOfflineQueueStore.getState().enqueue({ ...payload, partialDraftRevision: draft.revision,
