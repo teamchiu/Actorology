@@ -139,10 +139,6 @@ vi.mock('./services/checkinSubmission', () => ({
 // Mock firebaseService to avoid Firestore connection failures in DOM tests
 vi.mock('./services/firebaseService', () => ({
   firebaseService: {
-    saveCheckin: vi.fn().mockImplementation((_userId, _date, _answers, metrics) => {
-      mockTodayCheckinData = { metrics };
-      return Promise.resolve();
-    }),
     getTodayCheckin: vi.fn().mockImplementation(() => Promise.resolve(mockTodayCheckinData)),
     getRecentCheckins: vi.fn().mockResolvedValue([]),
     getRecentSubmissionDates: vi.fn().mockResolvedValue([]),

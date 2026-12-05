@@ -590,7 +590,32 @@ for (const ext of Object.keys(limits)) {
 | 저장 수명 | `src/stores/useMorningDraftStore.ts`, `src/stores/useOfflineQueueStore.ts`, `src/utils/actorStorageLifetime.ts`, `src/utils/encryptedActorBootstrap.ts`, `src/utils/encryptedMorningDraft.ts`, `src/utils/encryptedQueueStorage.ts`, `src/utils/storage.ts` |
 | 검증 및 기록 | `scripts/measure-protocol-budgets.mjs`, `scripts/protocol-browser-acceptance.mjs`, `src/setupTests.ts`, `src/__tests__/actorPilotUx.test.tsx`, `src/__tests__/gateC0AppCheckProvider.test.ts`, `src/__tests__/growthLoopGuard.test.ts`, `src/__tests__/morningIntake.test.ts`, `src/__tests__/protocolPwaLifetime.test.tsx`, `src/__tests__/smoke.test.tsx`, `src/__tests__/uxReleaseGuard.test.ts`, `plan.md` |
 
-- [ ] **6. 검증된 경로 전환과 레거시 정리.** 삭제 후보표의 호출자·기존 PWA 호환 기간·합성 회귀와 롤백을 점검한다. 저장 경로와 이전 데이터는 별도 승인 없이 폐기하지 않는다. `npx tsc --noEmit` 및 `-p tsconfig.app.json`, `-p tsconfig.node.json`, `-p functions/tsconfig.json`으로 실제 프로젝트를 각각 검사하고 전체 테스트, lint, PWA 빌드, Functions 진입점, 로컬 합성 Firestore Rules와 대표 브라우저 시나리오를 확인한다. 동일 타입 검사는 앞선 변경 단계마다 실행한다.
+- [x] **6. 검증된 경로 전환과 레거시 정리.** 삭제 후보표의 호출자·기존 PWA 호환 기간·합성 회귀와 롤백을 점검한다. 저장 경로와 이전 데이터는 별도 승인 없이 폐기하지 않는다. `npx tsc --noEmit` 및 `-p tsconfig.app.json`, `-p tsconfig.node.json`, `-p functions/tsconfig.json`으로 실제 프로젝트를 각각 검사하고 전체 테스트, lint, PWA 빌드, Functions 진입점, 로컬 합성 Firestore Rules와 대표 브라우저 시나리오를 확인한다. 동일 타입 검사는 앞선 변경 단계마다 실행한다.
+
+| 3.3절 후보 | 호출자 점검과 처리 |
+| --- | --- |
+| `LegacyCheckinPage` | 실행 참조는 온라인 제출 회귀 테스트의 named import 한 곳이었다. 실제 `CheckinWizard`와 제출 서비스를 연결한 테스트로 이관하고 구형 화면과 전용 초기값·슬라이드 helper를 제거했다. 라우트 파일의 기본 export는 현행 위저드를 제공한다. 이전 쓰기 경로 감사는 당시 기준 커밋에서 구형 폼 증거를 조회하며 런타임 변경 검사는 유지한다. |
+| `useCheckinDraftStore` | 구형 화면, 홈 초안 표시, 인증 초기화, 테스트에 연결돼 있었다. 홈은 기존 UID·작품 범위의 암호화 Morning 초안만 표시한다. 구형 스토어는 메모리 전용으로 디스크 저장 포맷이 없었다. 암호화 초안·부트스트랩·동기화 큐와 로그아웃 시 정리 계약은 유지한다. |
+| `firebaseService.saveCheckin` | 런타임 호출 0건. 선언, 사용하지 않는 테스트 모의 구현을 제거하고 정적 가드에서 재도입을 차단한다. 제출은 기존 서버 API를 사용한다. |
+| 구형 `/me/today`, `/me/trends` API | 구형 PWA 호환을 유지한다. 각각 `backendAuthProbe.test.ts`의 인증 검증, `opsExpansion.test.ts`의 회귀 검증에서 호출한다. |
+| 구형 `/staff/actor/:id/today`, `/staff/actor/:id/checkins` API | `today`는 권한 프로브와 백엔드 계약 테스트에, `checkins`는 `release-audit.mjs`의 릴리스 감사에 필요하다. |
+| 구형 `/me/override` API | 저장소 안의 실행 호출자 0건. 기존 응답 계약은 구형 PWA 및 외부 호출 호환을 위해 유지한다. |
+| `scienceEngine.ts` 2개, `chiu-scene-ready/` | 과거 계산·서버/테스트/프로토타입 경로에 남겨둔다. 기존 제출, 기록, CSS 및 호환 저장소는 유지한다. |
+
+구형 API는 PWA 호환 기간과 외부 호출 현황을 확인하고 별도 승인을 받을 때까지 유지한다. 롤백 기준은 5단계 체크포인트 `3e620ab`와 검증 빌드 `ba99b4732dbaab4c`다. 배포 시 기존 탭이 요구하는 버전 자산의 호환 기간을 확인한다.
+
+- 앱·Node·Functions 타입 검사 통과. 제거한 5개 심볼의 AST 참조는 앱·Functions·테스트·스크립트에서 0건이다.
+- 로컬 Windows PowerShell에서 서비스 워커를 포함한 프로덕션 빌드 `174f304c34d108b7`의 최종 릴리스 게이트가 전항목 통과했다. 공용 계약 3파일 바이트 동기화 `sync-protocol-shared.cjs --check` 통과. 전체 Vitest 64개 파일·639건 통과, 실패 0건, `act(...)` 경고 0건.
+- 동일 빌드의 브라우저 수용 검증에서 레이아웃·명암·모션 감소·KR/EN·키보드 뷰포트, 대기 SW·버전 스큐·탭별 초안 저장·오프라인 셸, 복수 탭 제출·최신 초안 보존·권한 철회, 크로스 탭 로그아웃·지연 암호화 커밋 차단·타 UID 키 및 프리캐시 보존을 모두 확인했다.
+
+Chrome 4회 반복 p75와 초기 gzip 자산 예산은 모두 통과했다.
+
+| 배우 라우트 | 초기 JS gzip ≤ 180,000 B (런타임) | 초기 CSS gzip ≤ 25,000 B | 콜드 LCP p75 ≤ 1,800 ms | 웜 LCP p75 ≤ 1,800 ms | INP p75 ≤ 100 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `/me/today` | 139,384 B (137,185 B) | 17,809 B | 792 ms | 208 ms | 40 ms |
+| `/me/checkin` | 155,596 B (153,397 B) | 17,809 B | 852 ms | 696 ms | 56 ms |
+
+- INP 샘플(ms) `/me/today` `[40, 24, 64, 24, 64, 24, 32, 24]`, `/me/checkin` `[56, 48, 40, 32, 48, 24, 88, 56]`.
 
 ### 수용 예시
 

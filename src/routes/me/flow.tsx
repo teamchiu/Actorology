@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import TodayDashboard from '../../components/dashboard/TodayDashboard';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useOfflineQueueStore } from '../../stores/useOfflineQueueStore';
-import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
 import { saveActorBootstrap } from '../../utils/encryptedActorBootstrap';
 import { useCheckinScope } from '../../features/checkin/useCheckinScope';
 import { kstDate } from '../../features/records/recordRules';
@@ -20,7 +19,6 @@ export default function RitualFlow({ embedded = false }: { embedded?: boolean })
   const syncingScope = useOfflineQueueStore(state => state.syncingScope);
   const retryScope = useOfflineQueueStore(state => state.retryScope);
   const dateReviewScope = useOfflineQueueStore(state => state.dateReviewScope);
-  const hasLegacyDraft = useCheckinDraftStore(state => state.draft?.actorId === uid && state.draft?.productionId === productionId);
   const scope = JSON.stringify([uid, productionId]);
   const [morningDraftScope, setMorningDraftScope] = useState<string>();
   const [pending, setPending] = useState<{ scope: string; exists: boolean; failed: boolean }>();
@@ -96,6 +94,6 @@ export default function RitualFlow({ embedded = false }: { embedded?: boolean })
     pending={queueStatus?.exists} failed={offline || result.state === 'error' || result.state === 'idle' || queueStatus?.failed}
     canStartWithoutStatus={contextSource === 'OFFLINE_VERIFIED_CONTEXT'}
     syncing={syncingScope === scope} retryRequired={retryScope === scope}
-    dateReviewRequired={dateReviewScope === scope} hasDraft={hasLegacyDraft || morningDraftScope === scope}
+    dateReviewRequired={dateReviewScope === scope} hasDraft={morningDraftScope === scope}
     onRefresh={result.retry} />;
 }

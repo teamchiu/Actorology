@@ -80,6 +80,24 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it('starts a new check-in without selected answers or plaintext draft storage', async () => {
+  useMorningDraftStore.setState({ draft: null });
+  const current = await hook();
+  expect(current.current.answers).toEqual({});
+  expect(current.current.step).toBe(0);
+  expect(save).not.toHaveBeenCalled();
+
+  await act(async () => {
+    current.current.answer('sleep_duration_min', { responseState: 'ANSWERED', value: 480 });
+    await current.current.onNextStep(1);
+  });
+  expect(save).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+    actorId: uid, productionId, step: 1,
+    answers: { sleep_duration_min: { responseState: 'ANSWERED', value: 480 } },
+  }), expect.any(Function));
+  expect(localStorage.getItem('checkinDraft')).toBeNull();
+});
+
 it('keeps the check-in render stable when the window confirms the verified bootstrap day', async () => {
   useAuthStore.setState({ offlineContext: {
     schemaVersion: 'ACTOR_OFFLINE_BOOTSTRAP_V1', actorUid: uid, productionId,

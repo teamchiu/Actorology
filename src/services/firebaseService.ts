@@ -266,27 +266,6 @@ export function buildActorHealthSharedView(
 
 export const firebaseService = {
   /**
-   * @deprecated Non-authoritative legacy helper. No production caller uses it;
-   * Firestore Rules deny direct client writes to checkins. Daily Check must use
-   * the verified Functions submission path. Removal requires a separate gate.
-   */
-  /** @deprecated Legacy direct-write helper. Do not call: submit through submitDailyCheck / Functions instead. */
-  async saveCheckin(userId: string, date: string, answers: DailyAnswers, metrics: DayMetrics, productionId: string = 'DEFAULT_PROD') {
-    // Unique ID combining userId and date to prevent duplicate entries for the same day
-    const docId = `${userId}_${date}`;
-    const checkinRef = doc(db, 'checkins', docId);
-
-    await setDoc(checkinRef, {
-      userId,
-      date,
-      answers,
-      metrics,
-      productionId,
-      createdAt: serverTimestamp(),
-    });
-  },
-
-  /**
    * Fetch today's check-in from unified collection
    */
   async getTodayCheckin(userId: string, date: string, productionId: string): Promise<FirestoreCheckin | null> {

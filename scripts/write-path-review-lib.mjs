@@ -50,7 +50,6 @@ function runtimeDiff(review) {
 }
 
 const evidence = [
-  ['src/routes/me/checkin.tsx', 'const completeCheckin = async'],
   ['src/services/checkinSubmission.ts', 'export async function submitDailyCheck'],
   ['src/api/apiClient.ts', 'export const apiClient = async'],
   ['functions/src/index.ts', 'app.use(meRouter)'],
@@ -81,6 +80,14 @@ export async function validateReview({ review, frozen, manifest, manifestFiles }
   }
   for (const required of ['REVIEW ONLY','IMPLEMENTATION NOT AUTHORIZED','PRODUCTION WRITE NOT AUTHORIZED','DEPLOYMENT NOT AUTHORIZED','MIGRATION NOT AUTHORIZED']) if (!review.requiredNotices.includes(required)) errors.push(`NOTICE_MISSING:${required}`)
   if (review.existingWritePath.length !== 12 || review.existingWritePath.some((row, index) => row.order !== index + 1 || !row.filePath || !row.symbol || !row.responsibility || !row.inputType || !row.outputType || !row.authority || !row.sideEffect || !row.testCoverage)) errors.push('EXACT_WRITE_PATH_INVENTORY_INVALID')
+  // The retired form is evidence for this historical review. The runtime-drift check still applies.
+  const legacyForm = 'src/routes/me/checkin.tsx'
+  try {
+    const source = execFileSync('git', ['show', `${m.baselineCommit}:${legacyForm}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    if (!source.includes('const completeCheckin = async')) errors.push(`SOURCE_SYMBOL_NOT_FOUND:${legacyForm}#const completeCheckin = async`)
+  } catch {
+    errors.push(`BASELINE_SOURCE_NOT_FOUND:${legacyForm}`)
+  }
   for (const [relative, symbol] of evidence) if (!(await readFile(path.join(root, ...relative.split('/')), 'utf8')).includes(symbol)) errors.push(`SOURCE_SYMBOL_NOT_FOUND:${relative}#${symbol}`)
   if (review.exactEntryPoint.serviceLayer !== 'NOT_FOUND' || review.exactEntryPoint.firestoreDataInspectionPerformed !== false) errors.push('ENTRY_POINT_REVIEW_INVALID')
   const boundaryStatus = new Set(['IMPLEMENTED','PARTIAL','NOT_IMPLEMENTED','NOT_APPLICABLE'])

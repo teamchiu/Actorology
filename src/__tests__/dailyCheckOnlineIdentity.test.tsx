@@ -1,87 +1,83 @@
-import { beforeEach, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-vi.unmock('../services/checkinSubmission');
-import { LegacyCheckinPage as CheckinPage } from '../routes/me/checkin';
+import type { User } from 'firebase/auth';
+import CheckinPage from '../routes/me/checkin';
+import { readCheckinSlot } from '../features/records/recordsGateway';
+import { getMorningServerDate } from '../services/morningCheck';
+import { useAppUpdateState } from '../stores/useAppUpdateState';
 import { useAuthStore } from '../stores/useAuthStore';
-import { useSettingsStore } from '../stores/useSettingsStore';
-import { useCheckinDraftStore } from '../stores/useCheckinDraftStore';
+import { useMorningDraftStore } from '../stores/useMorningDraftStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
-import { firebaseService } from '../services/firebaseService';
+import { useSettingsStore } from '../stores/useSettingsStore';
+import { clearMorningDraft, saveMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
+
+vi.unmock('../services/checkinSubmission');
+vi.mock('../features/records/recordsGateway', () => ({ readCheckinSlot: vi.fn() }));
+vi.mock('../utils/encryptedMorningDraft', () => ({
+  loadMorningDraft: vi.fn().mockResolvedValue(null),
+  saveMorningDraft: vi.fn().mockResolvedValue(undefined),
+  clearMorningDraft: vi.fn(),
+}));
+
+const date = '2026-09-20';
+const user = { uid: 'actor', getIdToken: async () => 'synthetic' } as User;
+const draft: MorningDraft = {
+  format: 'ACTOR_DAILY_CHECK_PARTIAL_V1', questionnaireVersion: 'ASDC_MORNING_V1',
+  actorId: user.uid, productionId: 'B', instanceId: 'instance', revision: 'revision',
+  step: 3, answers: { sleep_duration_min: { responseState: 'ANSWERED', value: 480 } },
+  draftCreatedAt: 1, lastEditedAt: 2, localUxDate: date, serverSubmissionDay: date,
+};
 
 beforeEach(() => {
+  vi.clearAllMocks();
   sessionStorage.clear();
-  useCheckinDraftStore.getState().clearDraft();
-  vi.mocked(firebaseService.getTodayCheckin).mockResolvedValue(null);
-  useAuthStore.setState({ user: { uid: 'actor', getIdToken: async () => 'synthetic' } as never,
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+  useAppUpdateState.setState({ required: false, activating: false });
+  useAuthStore.setState({ user,
     profile: { role: 'actor', status: 'approved', productionIds: ['B'], activeProductionId: 'B', consentVersion: 'v1' } as never,
-    isLocked: false, loading: false });
-  useSettingsStore.setState({ activeProductionId: 'B' });
+    isLocked: false, loading: false, contextSource: 'ONLINE_SERVER_VERIFIED_NOW', offlineContext: {
+      schemaVersion: 'ACTOR_OFFLINE_BOOTSTRAP_V1', actorUid: user.uid, productionId: 'B',
+      membershipVerified: true, consentVersion: 'v1', lastVerifiedAt: Date.now(), serverSubmissionDay: date,
+    } });
+  useSettingsStore.setState({ activeProductionId: 'B', lang: 'en' });
+  useMorningDraftStore.setState({ draft, loading: false, storageFailed: false, restored: false });
+  vi.mocked(getMorningServerDate).mockResolvedValue(date);
+  vi.mocked(readCheckinSlot).mockResolvedValue({ legacy: false });
 });
 
-it('E: completeCheckin displays identity failure without caching, enqueueing or completing', async () => {
-  const enqueue = vi.spyOn(useOfflineQueueStore.getState(), 'enqueue');
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({
-    success: true, userId: 'actor', productionId: 'A', date: '2026-09-20', metrics: { date: '2026-09-20' },
-  }) }));
-  try {
-    render(<MemoryRouter><CheckinPage /></MemoryRouter>);
-    let previousQuestion = '';
-    for (let step = 1; step <= 4; step++) {
-      await screen.findByRole('progressbar', { name: `${step} / 6` });
-      await waitFor(() => {
-        const headings = screen.getAllByRole('heading', { level: 2 });
-        expect(headings).toHaveLength(1);
-        expect(headings[0].textContent).not.toBe(previousQuestion);
-      });
-      previousQuestion = screen.getByRole('heading', { level: 2 }).textContent ?? '';
-      fireEvent.click(await screen.findByRole('button', { name: /3\s*보통|3\s*Average/i }));
-    }
-    await screen.findByRole('progressbar', { name: '5 / 6' });
-    const input = await screen.findByRole('textbox', { name: /예시에 없는 부위|Not listed above/i });
-    fireEvent.change(input, { target: { value: 'Synthetic area' } });
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
-    await screen.findByRole('progressbar', { name: '6 / 6' });
-    fireEvent.click(await screen.findByRole('button', { name: /3\s*보통|3\s*Average/i }));
-    fireEvent.click(await screen.findByRole('button', { name: /체크 완료·저장|Complete & save/i }));
-    await waitFor(() => expect(screen.getByText(/서버 응답의 배우|The response actor/)).toBeInTheDocument());
-    expect(enqueue).not.toHaveBeenCalled();
-    expect(sessionStorage.length).toBe(0);
-    expect(screen.queryByRole('button', { name: /오늘 화면으로 이동|Go to Today/i })).toBeNull();
-  } finally { vi.unstubAllGlobals(); enqueue.mockRestore(); }
-}, 20000);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  useAppUpdateState.setState({ required: false, activating: false });
+});
 
 it.each([
-  { status: 429, code: 'RATE_LIMITED', message: /짧은 시간에 요청이 많았습니다|too many requests/i },
-  { status: 503, code: 'CLIENT_UPGRADE_REQUIRED', message: /앱 업데이트가 필요합니다|Update the app/i },
-])('$code keeps the online draft available without caching, enqueueing or completing', async ({ status, code, message }) => {
+  { status: 200, body: { success: true, userId: user.uid, productionId: 'A', date,
+    questionnaireVersion: 'ASDC_MORNING_V1', metrics: { date } }, message: /could not be confirmed/i },
+  { status: 429, body: { error_code: 'RATE_LIMITED' }, message: /try again in a moment/i },
+  { status: 503, body: { error_code: 'CLIENT_UPGRADE_REQUIRED' }, message: /update the app/i },
+])('keeps the exact draft and rejects completion after an unverified response ($status)', async ({ status, body, message }) => {
   const enqueue = vi.spyOn(useOfflineQueueStore.getState(), 'enqueue');
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status,
-    json: async () => ({ error_code: code, message: code }) }));
-  try {
-    render(<MemoryRouter><CheckinPage /></MemoryRouter>);
-    let previousQuestion = '';
-    for (let step = 1; step <= 4; step++) {
-      await screen.findByRole('progressbar', { name: `${step} / 6` });
-      await waitFor(() => {
-        const headings = screen.getAllByRole('heading', { level: 2 });
-        expect(headings).toHaveLength(1);
-        expect(headings[0].textContent).not.toBe(previousQuestion);
-      });
-      previousQuestion = screen.getByRole('heading', { level: 2 }).textContent ?? '';
-      fireEvent.click(await screen.findByRole('button', { name: /3\s*보통|3\s*Average/i }));
-    }
-    await screen.findByRole('progressbar', { name: '5 / 6' });
-    const input = await screen.findByRole('textbox', { name: /예시에 없는 부위|Not listed above/i });
-    fireEvent.change(input, { target: { value: 'Synthetic area' } });
-    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
-    await screen.findByRole('progressbar', { name: '6 / 6' });
-    fireEvent.click(await screen.findByRole('button', { name: /3\s*보통|3\s*Average/i }));
-    fireEvent.click(await screen.findByRole('button', { name: /체크 완료·저장|Complete & save/i }));
-    await waitFor(() => expect(screen.getByText(message)).toBeInTheDocument());
-    expect(enqueue).not.toHaveBeenCalled();
-    expect(sessionStorage.length).toBe(0);
-    expect(screen.queryByRole('button', { name: /오늘 화면으로 이동|Go to Today/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /다시 저장|Retry/i })).toBeInTheDocument();
-  } finally { vi.unstubAllGlobals(); enqueue.mockRestore(); }
-}, 20000);
+  const post = vi.fn().mockResolvedValue({ ok: status === 200, status, json: async () => body });
+  vi.stubGlobal('fetch', post);
+  render(<MemoryRouter><CheckinPage /></MemoryRouter>);
+  const submit = screen.getByRole('button', { name: /submit today/i });
+  fireEvent.click(submit);
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(message);
+  expect(post).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/\/me\/daily-check$/), expect.objectContaining({ method: 'POST' }));
+  expect(saveMorningDraft).toHaveBeenCalledWith(draft, expect.any(Function));
+  expect(useMorningDraftStore.getState().draft).toEqual(draft);
+  expect(clearMorningDraft).not.toHaveBeenCalled();
+  expect(enqueue).not.toHaveBeenCalled();
+  expect(sessionStorage.length).toBe(0);
+  expect(screen.queryByRole('button', { name: /go to today/i })).toBeNull();
+  if (status === 503) {
+    expect(submit).toBeDisabled();
+    expect(useAppUpdateState.getState().required).toBe(true);
+  } else {
+    expect(submit).toBeEnabled();
+  }
+});

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { checkinSlideTransform } from '../utils/checkinMotion';
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8');
 
@@ -17,17 +16,12 @@ describe('UX stabilization guardrails', () => {
     expect(flush).toBeLessThan(updatePrompt.indexOf("type: 'SKIP_WAITING'"));
   });
 
-  it('computes forward, backward, and reduced-motion slide transforms', () => {
-    expect(checkinSlideTransform(1, false)).toBe('translateX(12px)');
-    expect(checkinSlideTransform(-1, false)).toBe('translateX(-12px)');
-    expect(checkinSlideTransform(1, true)).toBe('none');
-  });
-
-  it('uses a tween for a three-keyframe selection animation', () => {
-    const checkin = read('src/routes/me/checkin.tsx');
-    expect(checkin).toContain('scale: [0.95, 1.02, 1]');
-    expect(checkin).toContain("transition={{ type: 'tween'");
-    expect(checkin).not.toContain("transition={{ type: 'spring', damping: 20");
+  it('keeps check-in heading focus and avoids animated selections', () => {
+    const checkin = read('src/features/checkin/CheckinWizard.tsx');
+    const styles = read('src/styles/protocol.css');
+    expect(checkin).toContain('focus({ preventScroll: true })');
+    expect(checkin).not.toContain('framer-motion');
+    expect(styles).toMatch(/html\[data-checkin-route\][^{}]*\.ios-segmented-num[^{}]*\{\s*animation: none !important;\s*transition: none !important;/);
   });
 
   it('keeps actor and staff surfaces on the neutral legacy-record presentation', () => {

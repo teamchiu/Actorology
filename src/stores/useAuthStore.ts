@@ -14,7 +14,6 @@ import {
 import { auth } from '../firebase/config';
 import type { UserProfileSummary } from '../types';
 import { useHealthDraftStore } from './useHealthDraftStore';
-import { useCheckinDraftStore } from './useCheckinDraftStore';
 import { useOfflineQueueStore } from './useOfflineQueueStore';
 import { resetMorningDraftSession } from './morningDraftSession';
 import { clearActorSessionCaches } from '../utils/storage';
@@ -319,7 +318,6 @@ function invalidateLocalActor() {
   useOfflineQueueStore.setState({ pendingCount: 0, hydratedUserId: null, syncingScope: null, retryScope: null, dateReviewScope: null });
   resetMorningDraftSession();
   useHealthDraftStore.getState().clearDraft();
-  useCheckinDraftStore.getState().clearDraft();
   return selectionCleared;
 }
 

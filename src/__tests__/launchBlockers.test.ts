@@ -10,7 +10,7 @@ describe('production launch blocker regressions', () => {
   it('persists queued check-ins encrypted in IndexedDB and distinguishes queued UI', () => {
     const storage = read('src/utils/encryptedQueueStorage.ts');
     const queue = read('src/stores/useOfflineQueueStore.ts');
-    const checkin = read('src/routes/me/checkin.tsx');
+    const checkin = read('src/features/checkin/CheckinWizard.tsx');
     const submissionState = read('src/components/actor/ActorSubmissionState.tsx');
 
     expect(storage).toContain("name: 'AES-GCM'");
@@ -21,7 +21,7 @@ describe('production launch blocker regressions', () => {
     expect(submissionState).toContain('pending ?');
     expect(submissionState).toContain('Saved securely on this device');
     expect(submissionState).toContain('Today’s check is complete');
-    expect(checkin).not.toContain('saveTodayMetricsCache(prodId, optimisticMetrics)');
+    expect(read('src/features/checkin/useCheckin.ts')).not.toContain('saveTodayMetricsCache');
   });
 
   it('requires an exact production boundary for actor trend access', () => {
@@ -106,21 +106,23 @@ describe('production launch blocker regressions', () => {
 
   it('omits absent optional answers before Firestore writes and offers an explicit retry', () => {
     const functions = read('functions/src/index.ts');
-    const checkin = read('src/routes/me/checkin.tsx');
+    const checkin = read('src/features/checkin/CheckinWizard.tsx');
+    const hook = read('src/features/checkin/useCheckin.ts');
 
     expect(functions).toContain('...(demandingScene ? { demandingScene } : {})');
     expect(functions).not.toContain("demandingScene: typeof raw.demandingScene");
-    expect(checkin).toContain('submissionErrorMessage');
-    expect(checkin).toContain("t(error ? 'daily_check.retry' : 'daily_check.submit')");
-    expect(checkin).toContain('onClick={() => completeCheckin(answers)}');
+    expect(hook).toContain('setError(deps.gateway.explainError(failure, lang))');
+    expect(checkin).toContain('onAdvance={step === 3 ? submit : advance}');
   });
 
-  it('selects the final answer before submitting and prevents stale alternate dev ports', () => {
-    const checkin = read('src/routes/me/checkin.tsx');
+  it('flushes the selected revision before submitting and prevents stale alternate dev ports', () => {
+    const hook = read('src/features/checkin/useCheckin.ts');
     const viteConfig = read('vite.config.ts');
 
-    expect(checkin).toContain('const nextAnswers = { ...answers, [currentStep.id]: value }');
-    expect(checkin).toContain('step === steps.length - 1 && currentValue !== undefined');
+    expect(hook).toContain('const payload = serializeMorning(submitted)');
+    const flush = hook.indexOf('await persistence.flushNow(submitted)');
+    expect(flush).toBeGreaterThanOrEqual(0);
+    expect(flush).toBeLessThan(hook.indexOf('await deps.gateway.submit(payload, currentDate)'));
     expect(viteConfig).toContain('strictPort: true');
     expect(viteConfig).not.toContain('clientPort: 5173');
   });
@@ -140,7 +142,7 @@ describe('production launch blocker regressions', () => {
   it('treats repeated daily-check submissions as an idempotent success', () => {
     const functions = read('functions/src/index.ts');
     const apiClient = read('src/api/apiClient.ts');
-    const checkin = read('src/routes/me/checkin.tsx');
+    const gateway = read('src/features/checkin/checkinGateway.ts');
 
     expect(functions).toContain('transactionResult.existing = existing.data()');
     expect(functions).toContain('existing: true');
@@ -149,7 +151,7 @@ describe('production launch blocker regressions', () => {
     expect(functions.indexOf('const existingBeforeRateLimit = await checkinRef.get()'))
       .toBeLessThan(functions.indexOf("await assertRateLimit('daily_check_actor'"));
     expect(apiClient).toContain('getApiErrorDetails');
-    expect(checkin).toContain('getApiErrorDetails(error)');
+    expect(gateway).toContain('getApiErrorDetails(failure)');
   });
 
   it('keeps staff roster reads inside the signed-in staff production boundary', () => {
