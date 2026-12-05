@@ -1,0 +1,9 @@
+{
+  "fixtureId": "canonical-fail-legacy-success",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "reverse partial failure is explicit",
+  "mutation": {}
+}

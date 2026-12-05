@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "synthetic-emulator-reconstruction",
+  "session": "sequence-01",
+  "startedAt": "2026-09-29T00:13:10.844Z",
+  "iterations": [
+    {
+      "iteration": 1,
+      "startedAt": "2026-09-29T00:13:13.174Z",
+      "durationMs": 55137,
+      "uid": "synthetic_recon_1790640790845_46336_0",
+      "distribution": {
+        "200": 0,
+        "429": 7,
+        "500": 4,
+        "timeout": 9,
+        "other": 0
+      },
+      "latencyMs": {
+        "min": 47301,
+        "median": 54548,
+        "p95": 55022,
+        "max": 55023
+      },
+      "postcondition": {
+        "authoritativeCount": 0,
+        "scopedCount": 0,
+        "legacyCount": 0,
+        "candidateCount": 0,
+        "authoritative": [],
+        "candidates": [],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790641724607,
+          "windowStart": 1790640826557
+        }
+      },
+      "requests": [
+        {
+          "ordinal": 1,
+          "start": "2026-09-29T00:13:13.174Z",
+          "end": "2026-09-29T00:14:00.475Z",
+          "elapsedMs": 47301,
+          "status": 500,
+          "code": "500",
+          "safeResponse": {
+            "error_code": "500",
+            "request_id": "59ad9a5a-ef37-411b-9523-094b60870c62"
+          }
+        },
+        {
+          "ordinal": 2,
+          "start": "2026-09-29T00:13:13.175Z",
+          "end": "2026-09-29T00:14:07.638Z",
+          "elapsedMs": 54463,
+          "status": 500,
+          "code": null,
+          "safeResponse": {
+            "error_code": null,
+            "request_id": null
+          }
+        },
+        {
+          "ordinal": 3,
+          "start": "2026-09-29T00:13:13.175Z",
+          "end": "2026-09-29T00:14:07.787Z",
+          "elapsedMs": 54612,
+          "status": 500,
+          "code": null,
+          "safeResponse": {
+            "error_code": null,
+            "request_id": null
+          }
+        },
+        {
+          "ordinal": 4,
+          "start": "2026-09-29T00:13:13.175Z",
+          "end": "2026-09-29T00:14:07.723Z",
+          "elapsedMs": 54548,
+          "status": 500,
+          "code": null,
+          "safeResponse": {
+            "error_code": null,
+            "request_id": null
+          }
+        },
+        {
+          "ordinal": 5,
+          "start": "2026-09-29T00:13:13.176Z",
+          "end": "2026-09-29T00:14:08.190Z",
+          "elapsedMs": 55014,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 6,
+          "start": "2026-09-29T00:13:13.176Z",
+          "end": "2026-09-29T00:14:08.191Z",
+          "elapsedMs": 55015,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 7,
+          "start": "2026-09-29T00:13:13.177Z",
+          "end": "2026-09-29T00:14:03.138Z",
+          "elapsedMs": 49961,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "2723346c-b1df-45a1-b456-ba1c2aa1505a"
+          }
+        },
+        {
+          "ordinal": 8,
+          "start": "2026-09-29T00:13:13.177Z",
+          "end": "2026-09-29T00:14:08.194Z",
+          "elapsedMs": 55017,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 9,
+          "start": "2026-09-29T00:13:13.178Z",
+          "end": "2026-09-29T00:14:03.890Z",
+          "elapsedMs": 50712,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "ba3d0d16-140e-4a34-bb38-123658173d9c"
+          }
+        },
+        {
+          "ordinal": 10,
+          "start": "2026-09-29T00:13:13.178Z",
+          "end": "2026-09-29T00:14:08.197Z",
+          "elapsedMs": 55019,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 11,
+          "start": "2026-09-29T00:13:13.178Z",
+          "end": "2026-09-29T00:14:03.201Z",
+          "elapsedMs": 50023,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "b01039dc-4e29-4109-896d-f253911d38c5"
+          }
+        },
+        {
+          "ordinal": 12,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:03.222Z",
+          "elapsedMs": 50043,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "e2930a34-1669-4c3a-b5bd-6788913d4d48"
+          }
+        },
+        {
+          "ordinal": 13,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:03.617Z",
+          "elapsedMs": 50438,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "c46855f6-04db-4911-bb70-97b22271a63e"
+          }
+        },
+        {
+          "ordinal": 14,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:03.830Z",
+          "elapsedMs": 50651,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "59ac0ea1-78f7-4cb4-8dcc-040fcba73a40"
+          }
+        },
+        {
+          "ordinal": 15,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:08.199Z",
+          "elapsedMs": 55020,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 16,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:08.200Z",
+          "elapsedMs": 55021,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 17,
+          "start": "2026-09-29T00:13:13.179Z",
+          "end": "2026-09-29T00:14:08.201Z",
+          "elapsedMs": 55022,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 18,
+          "start": "2026-09-29T00:13:13.180Z",
+          "end": "2026-09-29T00:14:08.202Z",
+          "elapsedMs": 55022,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 19,
+          "start": "2026-09-29T00:13:13.180Z",
+          "end": "2026-09-29T00:14:08.203Z",
+          "elapsedMs": 55023,
+          "status": null,
+          "timeout": true,
+          "errorClass": "TimeoutError"
+        },
+        {
+          "ordinal": 20,
+          "start": "2026-09-29T00:13:13.180Z",
+          "end": "2026-09-29T00:14:04.925Z",
+          "elapsedMs": 51745,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "b63756b4-17a8-478b-85d9-70268131fbc2"
+          }
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "failure": {
+    "iteration": 1,
+    "capturedAt": "2026-09-29T00:14:08.315Z",
+    "ports": {
+      "functions": true,
+      "firestore": true,
+      "auth": true
+    },
+    "postconditionAfterFailure": {
+      "authoritativeCount": 0,
+      "scopedCount": 0,
+      "legacyCount": 0,
+      "candidateCount": 0,
+      "authoritative": [],
+      "candidates": [],
+      "limiter": {
+        "count": 13,
+        "lockedUntil": 1790641724607,
+        "windowStart": 1790640826557
+      }
+    }
+  },
+  "finishedAt": "2026-09-29T00:14:08.361Z",
+  "status": "FAIL"
+}

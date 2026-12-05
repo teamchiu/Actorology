@@ -1,0 +1,15 @@
+{
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-create-once-20261002\\fresh-1790952899139",
+  "restoreCode": 0,
+  "markersRemaining": [],
+  "transactionInvocations": 0,
+  "alreadyExists": 33,
+  "createWins": 10,
+  "otherCreateErrors": 0,
+  "lockTimeoutWarningCount": 254,
+  "functionalSourceDrift": [],
+  "baselineFileDrift": [],
+  "staged": "",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+}

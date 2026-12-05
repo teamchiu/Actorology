@@ -1,0 +1,213 @@
+{
+  "reviewId": "GATE-C0-ENTERPRISE-PROVIDER-REVIEW-001",
+  "version": "GATE-C0-0.1-DRAFT",
+  "authority": "HUMAN-APPROVAL-039",
+  "reviewDate": "2026-09-04",
+  "mode": "REVIEW_ONLY",
+  "status": "PASS",
+  "branch": "review/gate-c0-app-check-enterprise-provider-v0.1",
+  "parentFrozenGate": {
+    "gate": "GATE B FINAL ACCEPTED AND FROZEN",
+    "commit": "f27817a14bb21ffde4dd726ee3e2fc482bceb52f",
+    "verified": true
+  },
+  "pilotIdentity": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "webAppId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8",
+    "source": "HUMAN-APPROVAL-039_AND_FROZEN_GATE_B"
+  },
+  "authorization": {
+    "runtimeImplementationAuthorization": false,
+    "appCheckExternalChangeAuthorization": false,
+    "recaptchaEnterpriseKeyCreationAuthorization": false,
+    "iamChangeAuthorization": false,
+    "hostedE2EAuthorization": false,
+    "functionsDeploymentAuthorization": false,
+    "hostingDeploymentAuthorization": false,
+    "productionWriteAuthorization": false,
+    "productionPilotAuthorization": false
+  },
+  "currentProviderInventory": [
+    { "surface": "provider import", "actual": "ReCaptchaV3Provider", "evidence": "src/firebase/config.ts:3-7" },
+    { "surface": "initialization", "actual": "initializeAppCheck only when browser + site key + non-emulator", "evidence": "src/firebase/config.ts:70-75" },
+    { "surface": "provider construction", "actual": "new ReCaptchaV3Provider(appCheckSiteKey)", "evidence": "src/firebase/config.ts:72" },
+    { "surface": "token refresh", "actual": "isTokenAutoRefreshEnabled: true", "evidence": "src/firebase/config.ts:73" },
+    { "surface": "standard token", "actual": "getToken(appCheck, false)", "evidence": "src/firebase/config.ts:77-85" },
+    { "surface": "limited-use token", "actual": "getLimitedUseToken(appCheck)", "evidence": "src/firebase/config.ts:88-96" },
+    { "surface": "debug token", "actual": "non-production only", "evidence": "src/firebase/config.ts:64-68" },
+    { "surface": "emulator", "actual": "provider initialization skipped", "evidence": "src/firebase/config.ts:37,70" },
+    { "surface": "API header", "actual": "caller header stripped then SDK token injected as X-Firebase-AppCheck", "evidence": "src/api/apiClient.ts:43-47,72-80" },
+    { "surface": "local replay candidate", "actual": "test MODE + emulator + explicit local flag only", "evidence": "src/api/apiClient.ts:68-75" }
+  ],
+  "sourcePins": {
+    "src/firebase/config.ts": "d66de2d1b18bb38c29c70896cdc82f085308cc49e62f3e8dd3f2870c6864580d",
+    "src/api/apiClient.ts": "a05d7dfec5209918725c3370a45af089cf3475970274299cf35eba9017fef160",
+    "functions/src/middleware.ts": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+    "functions/src/pilotReadiness/pilotGate.ts": "55b918d1e780a7cd0a75d98baeb08de1d136bddaf3d71dd81b1e5671331cff77",
+    "src/stores/useOfflineQueueStore.ts": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+    "src/services/checkinSubmission.ts": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+  },
+  "sdkCapability": {
+    "firebaseVersion": "12.11.0",
+    "exports": {
+      "ReCaptchaEnterpriseProvider": true,
+      "ReCaptchaV3Provider": true,
+      "getLimitedUseToken": true
+    }
+  },
+  "officialFirebaseGuidance": {
+    "checkedOn": "2026-09-04",
+    "sources": [
+      {
+        "title": "Get started using App Check with reCAPTCHA v3 in web apps",
+        "url": "https://firebase.google.com/docs/app-check/web/recaptcha-provider",
+        "lastUpdated": "2026-08-24 UTC",
+        "finding": "Enterprise is recommended for new integrations and v3 upgrades are strongly recommended when possible."
+      },
+      {
+        "title": "Get started using App Check with reCAPTCHA Enterprise in web apps",
+        "url": "https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider",
+        "lastUpdated": "2026-08-20 UTC",
+        "finding": "Enterprise provider is supported; App Check requires a score-based Web key; production keys must not include localhost."
+      },
+      {
+        "title": "Firebase JavaScript App Check API reference",
+        "url": "https://firebase.google.com/docs/reference/js/app-check",
+        "lastUpdated": "2026-08-28 UTC",
+        "finding": "Exports Enterprise and v3 providers; getLimitedUseToken is for non-Firebase backends protected by replay protection."
+      },
+      {
+        "title": "Verify App Check tokens from a custom backend",
+        "url": "https://firebase.google.com/docs/app-check/custom-resource-backend",
+        "lastUpdated": "2026-08-09 UTC",
+        "finding": "Backend replay protection uses verifyToken with consume true and requires rejection when alreadyConsumed is true."
+      }
+    ]
+  },
+  "targetDesign": {
+    "scope": "FUTURE_SINGLE_PROVIDER_SELECTION_CHANGE_IN_SRC_FIREBASE_CONFIG_TS",
+    "rules": [
+      { "condition": "MODE=pilot + site key + non-emulator", "provider": "ReCaptchaEnterpriseProvider", "result": "INITIALIZE_APP_CHECK" },
+      { "condition": "MODE!=pilot + site key + non-emulator", "provider": "ReCaptchaV3Provider", "result": "PRESERVE_CURRENT_BEHAVIOR" },
+      { "condition": "site key absent", "provider": "none", "result": "NO_INITIALIZATION" },
+      { "condition": "emulator active", "provider": "none", "result": "NO_PRODUCTION_PROVIDER_INITIALIZATION" }
+    ],
+    "modeSecurityBoundary": false,
+    "providerSelectionSecurityBoundary": false
+  },
+  "providerSelectionMatrix": [
+    { "case": "A", "mode": "pilot", "siteKey": "present", "emulator": false, "prod": true, "expected": "ReCaptchaEnterpriseProvider" },
+    { "case": "B", "mode": "non-pilot", "siteKey": "present", "emulator": false, "prod": "any", "expected": "ReCaptchaV3Provider" },
+    { "case": "C", "mode": "any", "siteKey": "absent", "emulator": "any", "prod": "any", "expected": "NO_APP_CHECK_INITIALIZATION" },
+    { "case": "D", "mode": "any", "siteKey": "any", "emulator": true, "prod": false, "expected": "NO_PRODUCTION_PROVIDER_INITIALIZATION" },
+    { "case": "E", "mode": "pilot", "siteKey": "present", "emulator": false, "prod": true, "expected": "DEBUG_TOKEN_DISABLED" }
+  ],
+  "environmentContract": {
+    "variable": "VITE_FIREBASE_APP_CHECK_SITE_KEY",
+    "newVariableRequired": false,
+    "currentPilotValue": "EMPTY_EXPECTED_UNTIL_GATE_C1",
+    "pilotFutureValue": "APPROVED_ENTERPRISE_SCORE_BASED_WEB_KEY",
+    "environmentFilesModified": false,
+    "secretValuePersisted": false,
+    "projectOrKeyGuessed": false
+  },
+  "securityBoundary": [
+    "MODE is not authentication or authorization.",
+    "Client provider selection is not a trusted security boundary.",
+    "Firebase App Check backend verification remains mandatory before protected work.",
+    "Replay protection remains backend-controlled and default OFF outside the local test envelope.",
+    "App Check enforcement remains OFF until separately approved.",
+    "Canonical write and direct canonical read authority remain unchanged.",
+    "Production Pilot authority remains false."
+  ],
+  "replayProtectionInvariants": [
+    { "invariant": "standard token helper", "actualEvidence": "getAppCheckToken -> getToken(appCheck,false)", "mustRemain": "UNCHANGED" },
+    { "invariant": "limited-use token helper", "actualEvidence": "getLimitedUseAppCheckToken -> getLimitedUseToken(appCheck)", "mustRemain": "UNCHANGED" },
+    { "invariant": "client gate", "actualEvidence": "test MODE + emulator + explicit local flag", "mustRemain": "UNCHANGED" },
+    { "invariant": "header", "actualEvidence": "X-Firebase-AppCheck injected from SDK result", "mustRemain": "UNCHANGED" },
+    { "invariant": "backend consumption", "actualEvidence": "verifyToken(appCheckToken,{consume:true})", "mustRemain": "UNCHANGED" },
+    { "invariant": "consumed rejection", "actualEvidence": "alreadyConsumed => 401 APP_CHECK_REPLAY_REJECT", "mustRemain": "UNCHANGED" },
+    { "invariant": "IAM failure", "actualEvidence": "503 APP_CHECK_CONSUMPTION_PERMISSION_DENIED", "mustRemain": "UNCHANGED" },
+    { "invariant": "service failure", "actualEvidence": "503 APP_CHECK_SERVICE_UNAVAILABLE", "mustRemain": "UNCHANGED" },
+    { "invariant": "offline token persistence", "actualEvidence": "OFFLINE_QUEUE_TOKEN_PERSISTENCE_BLOCKED", "mustRemain": "UNCHANGED" },
+    { "invariant": "hosted execution", "actualEvidence": "NOT_RUN_EXTERNAL_AUTHORIZATION_REQUIRED", "mustRemain": "UNCHANGED" }
+  ],
+  "testAcceptancePlan": {
+    "futureCases": [
+      { "id": "C0-IMPL-01", "scope": "pilot provider", "assertion": "pilot + key + non-emulator constructs Enterprise exactly once" },
+      { "id": "C0-IMPL-02", "scope": "non-pilot provider", "assertion": "non-pilot + key + non-emulator preserves v3" },
+      { "id": "C0-IMPL-03", "scope": "missing key", "assertion": "no provider and no initializeAppCheck" },
+      { "id": "C0-IMPL-04", "scope": "emulator", "assertion": "no production provider initialization" },
+      { "id": "C0-IMPL-05", "scope": "Pilot debug", "assertion": "production Pilot cannot set debug token" },
+      { "id": "C0-IMPL-06", "scope": "tokens", "assertion": "standard and limited-use helper semantics unchanged" },
+      { "id": "C0-IMPL-07", "scope": "API client", "assertion": "header stripping/injection and acquisition failure unchanged" },
+      { "id": "C0-IMPL-08", "scope": "replay backend", "assertion": "consume/reject/IAM/service classifications unchanged" },
+      { "id": "C0-IMPL-09", "scope": "offline queue", "assertion": "token persistence remains zero" },
+      { "id": "C0-IMPL-10", "scope": "frozen surfaces", "assertion": "no Rules/Functions/dependency/env/cloud change" }
+    ],
+    "validationCommands": [
+      { "command": "npm test", "result": "PASS" },
+      { "command": "npm run lint", "result": "PASS" },
+      { "command": "npm run build", "result": "PASS" },
+      { "command": "npm --prefix functions run build", "result": "PASS" },
+      { "command": "tsc -b", "result": "PASS" },
+      { "command": "vite build --mode pilot", "result": "PASS" },
+      { "command": "Pilot dist identity scan", "result": "PASS" },
+      { "command": "Gate C0 exact scope", "result": "PASS" },
+      { "command": "Gate C0 manifest integrity", "result": "PASS" },
+      { "command": "Unrelated dirty file hash preservation", "result": "PASS" }
+    ]
+  },
+  "c1ExternalChangePrerequisites": [
+    { "prerequisite": "reCAPTCHA Enterprise API enablement", "currentState": "NOT_EXECUTED", "requiredDisposition": "SEPARATE_GATE_C1_AUTHORIZATION" },
+    { "prerequisite": "score-based Web key creation", "currentState": "NOT_EXECUTED", "requiredDisposition": "APPROVED_HOSTED_DOMAINS_NO_LOCALHOST" },
+    { "prerequisite": "Firebase App Check Enterprise registration", "currentState": "NOT_EXECUTED", "requiredDisposition": "SAME_APPROVED_ENTERPRISE_KEY" },
+    { "prerequisite": "TTL and risk threshold", "currentState": "NOT_EXECUTED", "requiredDisposition": "PRODUCT_OWNER_APPROVAL" },
+    { "prerequisite": "key ownership and rollback", "currentState": "NOT_EXECUTED", "requiredDisposition": "DOCUMENTED_AND_APPROVED" },
+    { "prerequisite": "hosted synthetic E2E", "currentState": "NOT_EXECUTED", "requiredDisposition": "SEPARATE_EXTERNAL_AUTHORIZATION" }
+  ],
+  "iamBoundary": {
+    "inScope": false,
+    "principalSelectedOrGuessed": false,
+    "bindingChanged": false,
+    "futureReplayRole": "roles/firebaseappcheck.tokenVerifier",
+    "disposition": "SEPARATE_GATE_NOT_C0"
+  },
+  "frozenIsolation": {
+    "runtimeDiff": 0,
+    "functionsSourceDiff": 0,
+    "rulesDiff": 0,
+    "uiDiff": 0,
+    "firebaseConfigDiff": 0,
+    "dependencyDiff": 0,
+    "environmentDiff": 0,
+    "testDiff": 0,
+    "step2LFrozenDiff": 0,
+    "step2MFrozenDiff": 0,
+    "gateBFrozenDiff": 0,
+    "cloudMutationCount": 0,
+    "iamMutationCount": 0,
+    "deploymentCount": 0
+  },
+  "unrelatedDirtyPreservation": {
+    ".env.example": "UNCHANGED_AND_UNSTAGED",
+    "functions/lib/**": "UNCHANGED_EXISTING_FILES_AND_UNSTAGED",
+    ".agents/**": "PRESERVED_AND_UNSTAGED",
+    "agency-agents/**": "PRESERVED_AND_UNSTAGED"
+  },
+  "limitations": [
+    "No Enterprise provider code was implemented; current v3 provider remains installed behavior.",
+    "No App Check or reCAPTCHA API was enabled and no Enterprise key was created or registered.",
+    "The empty Pilot site-key value prevents App Check initialization and is expected until Gate C1.",
+    "No hosted network App Check test was run.",
+    "No IAM principal was resolved, guessed, inspected, or changed.",
+    "Passing local builds does not activate App Check enforcement, write, deployment, or Pilot authority.",
+    "Unrelated pre-existing dirty files remain outside C0 scope and unstaged."
+  ],
+  "finalDecision": {
+    "result": "GATE C0 APP CHECK ENTERPRISE PROVIDER CORRECTION REVIEW PASS",
+    "designFreeze": "TARGET DESIGN FROZEN",
+    "eligibility": "ELIGIBLE FOR GATE C0-IMPLEMENTATION AUTHORIZATION",
+    "blockers": []
+  }
+}

@@ -1,0 +1,3 @@
+# Direct limiter plus authority control
+
+Twenty concurrent operations called the exact production `assertRateLimit` helper, then the diagnostic transaction callback using the current `dailyCheckId` and `decideDailyCheckStorage` helpers. Result: 12 completed, 8 expected 429 rejection, 0 other errors; authoritative count 1, candidate 0, limiter count 13 and locked. Median total 10,622 ms; max 18,562 ms. This is a direct composition control, not an import of the unexported HTTP route handler and not a full HTTP/metrics/Canonical proof. The composed path did not reproduce a 500 or timeout without Functions transport.

@@ -1,0 +1,21 @@
+{
+  "fixtureId": "energy-blocked",
+  "syntheticOnly": true,
+  "description": "energyLevel mapping blocked",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 5,
+    "focusArea": "General",
+    "sceneDemand": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

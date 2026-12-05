@@ -1,0 +1,15 @@
+{
+  "fixtureId": "automatic-mental-tension",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "UNSAFE_FIELD_MAPPING",
+  "expectedRule": "mentalTension cannot auto-map",
+  "mutation": {
+    "mapping": {
+      "legacyField": "mentalTension",
+      "changes": {
+        "automaticMigrationAuthorized": true
+      }
+    }
+  }
+}

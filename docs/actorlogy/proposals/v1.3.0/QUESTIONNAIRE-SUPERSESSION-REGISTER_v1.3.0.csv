@@ -1,0 +1,13 @@
+candidate_item,authoritative_v1_2_rule,candidate_disposition,replacement_or_rule,migration_action
+daily state five domains,separate raw measures,COMPATIBLE_WITH_VALIDATION,retain v1.2 fields and validate copy,no migration
+global_condition_anchor,readiness_feel removed from required core,RESEARCH_ONLY,do not add to daily core,no migration
+personal_condition_index,composite score unused,REJECTED,separate raw measures and trends,do not calculate
+actor-facing PCI,no actor-facing automatic status,REJECTED,raw responses and submission status,do not display
+equal weight model,arbitrary composite unsupported,REJECTED,no replacement,do not calculate
+support request independent,event priority separate from numeric signals,CANDIDATE,independent operational event contract,synthetic only
+previous_day_perceived_exertion,previous_day_perceived_load,REQUIRES_SEMANTIC_AUDIT,do not rename retroactively,no backfill
+shooting context tags,context overlay allowed in report,RESEARCH_ONLY,versioned source-aware context,no production activation
+intervention outcome,staff support workflow allowed,CANDIDATE,versioned event and amendment model,synthetic only
+future prediction,prediction prohibited,REJECTED,descriptive longitudinal analysis only,no model or label generation
+injury probability,prohibited,PROHIBITED,no replacement,no implementation
+fit to shoot,prohibited,PROHIBITED,no replacement,no implementation

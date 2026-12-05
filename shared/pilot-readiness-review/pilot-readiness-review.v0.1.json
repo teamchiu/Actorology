@@ -1,0 +1,212 @@
+{
+  "reviewId": "APRR-001",
+  "reviewVersion": "APRR-0.1-DRAFT",
+  "status": "PILOT_READINESS_GAP_CLOSURE_REVIEW",
+  "reviewDate": "2026-08-19",
+  "baselines": {
+    "step2IImplementation": "defee8895f7f0d65589a1acec0e2587b3d57fa94",
+    "step2IAcceptance": "e9c190d60023148526ae4df501df2ed589193185"
+  },
+  "authorization": {
+    "productionWrite": false,
+    "productionPilot": false,
+    "migration": false,
+    "canonicalPrimary": false,
+    "deployment": false,
+    "firebaseProjectAccessOrCreation": false,
+    "dependencyMutation": false
+  },
+  "pilotEnvelope": {
+    "projectCount": 1,
+    "maximumAuthorizedUsers": 20,
+    "client": "WEB_PWA_ONLY",
+    "automaticExpansion": false,
+    "multiProjectMembershipInheritance": false
+  },
+  "gaps": [
+    {
+      "gapId": "PILOT-GAP-001",
+      "name": "Dedicated Firebase Pilot Project",
+      "status": "OPEN_PRODUCT_OWNER_CONFIGURATION_REQUIRED",
+      "decision": "DEDICATED_PILOT_FIREBASE_PROJECT_REQUIRED; DEVELOPMENT_OR_EMULATOR_PROJECT_REUSE_NOT_ACCEPTED",
+      "evidence": ["ACTUAL_PILOT_FIREBASE_PROJECT_ID_UNRESOLVED", "CONFIGURATION_CHECKLIST_DEFINED_WITHOUT_SECRETS"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": true,
+      "pilotBlocking": true
+    },
+    {
+      "gapId": "PILOT-GAP-002",
+      "name": "Hosted App Check Browser E2E",
+      "status": "OPEN_HOSTED_E2E_REQUIRED",
+      "decision": "A_VALID_B_MISSING_C_INVALID_REQUIRED; D_CONSUMED_REPLAY_E_FRESH_TOKEN_IDEMPOTENT_RETRY_RECOMMENDED",
+      "evidence": ["STEP_2I_HOSTED_APP_CHECK_CASES_REMAIN_BLOCKED", "SYNTHETIC_ONLY_HOSTED_PLAN_DEFINED"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": false,
+      "pilotBlocking": true
+    },
+    {
+      "gapId": "PILOT-GAP-003",
+      "name": "App Check Replay / Token Consumption",
+      "status": "OPEN_IMPLEMENTATION_AUTHORIZATION_REQUIRED",
+      "decision": "STANDARD_ENFORCED_TOKEN_FOR_GENERAL_ENDPOINTS; LIMITED_USE_TOKEN_AND_SERVER_CONSUMPTION_CANDIDATE_FOR_POST_DAILY_CHECK",
+      "evidence": ["FIREBASE_LIMITED_USE_TOKEN_AND_ADMIN_CONSUMPTION_DOCUMENTED", "REPLAY_AND_IDEMPOTENCY_ARE_DISTINCT_UNIQUENESS_DOMAINS"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": true,
+      "pilotBlocking": true
+    },
+    {
+      "gapId": "PILOT-GAP-004",
+      "name": "Retention Policy",
+      "status": "POLICY_DEFINED_IMPLEMENTATION_OPEN",
+      "decision": "ACTOR_LEVEL_DAILY_CHECK_RAW_EQUALS_PROJECT_ACTIVE_DURATION_PLUS_90_DAYS_THEN_DELETE_OR_DEIDENTIFY_REQUIRED",
+      "evidence": ["PRODUCT_OWNER_BASELINE_RECORDED", "SEPARATE_RECORD_CLASSIFICATIONS_AND_FUTURE_JOB_RUNBOOK_TEST_PLAN_DEFINED"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": true,
+      "pilotBlocking": true
+    },
+    {
+      "gapId": "PILOT-GAP-005",
+      "name": "Security Alert Thresholds",
+      "status": "POLICY_DEFINED_IMPLEMENTATION_OPEN",
+      "decision": "EIGHT_CRITICAL_EVENT_CLASSES_ESCALATE_ON_ONE_EVENT; GENERAL_REJECTION_RATE_AND_LATENCY_MONITOR_ONLY_UNTIL_BASELINE",
+      "evidence": ["CRITICAL_ONE_EVENT_POLICY_RECORDED", "NO_INVENTED_PERCENTAGE_OR_LATENCY_THRESHOLD"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": false,
+      "pilotBlocking": true
+    },
+    {
+      "gapId": "PILOT-GAP-006",
+      "name": "Exact Pilot Size",
+      "status": "CLOSED_BY_PRODUCT_OWNER_BASELINE",
+      "decision": "ONE_PROJECT_MAXIMUM_20_AUTHORIZED_USERS_WEB_PWA_ONLY",
+      "evidence": ["PRODUCT_OWNER_INITIAL_PILOT_ENVELOPE", "NO_AUTOMATIC_EXPANSION"],
+      "implementationNeeded": false,
+      "testNeeded": true,
+      "productOwnerInputNeeded": false,
+      "pilotBlocking": false
+    },
+    {
+      "gapId": "PILOT-GAP-007",
+      "name": "Dependency Advisories",
+      "status": "REVIEWED_SECURITY_ACCEPTANCE_OPEN",
+      "decision": "NO_CONFIRMED_REACHABLE_CRITICAL_OR_HIGH_RUNTIME_ADVISORY; NON_REACHABLE_HIGH_REQUIRES_SECURITY_ACCEPTANCE_AND_SCOPED_UPGRADE_REVIEW",
+      "evidence": ["ROOT_AND_FUNCTIONS_NPM_AUDIT_JSON_CAPTURED", "REACT_ROUTER_RSC_ACTION_PATH_ABSENT", "FUNCTIONS_STORAGE_XML_PATH_ABSENT"],
+      "implementationNeeded": true,
+      "testNeeded": true,
+      "productOwnerInputNeeded": true,
+      "pilotBlocking": true
+    }
+  ],
+  "firebasePilotProject": {
+    "actualProjectId": "PRODUCT_OWNER_DECISION_REQUIRED",
+    "dedicatedProjectRequired": true,
+    "developmentOrEmulatorReuseAllowed": false,
+    "secretsInDocumentationAllowed": false,
+    "configurationChecklist": [
+      "projectId",
+      "projectNumber",
+      "webAppId",
+      "hosting",
+      "functionsRegion",
+      "firestore",
+      "authentication",
+      "appCheckRegistration",
+      "appCheckTokenVerifierIam",
+      "allowedDomains",
+      "serviceAccounts",
+      "environmentMarkers"
+    ]
+  },
+  "appCheck": {
+    "generalEndpoints": "STANDARD_ENFORCED_APP_CHECK_TOKEN",
+    "dailyCheckEndpoint": "LIMITED_USE_APP_CHECK_TOKEN_PLUS_SERVER_CONSUMPTION_CANDIDATE",
+    "dailyCheckPath": "POST /api/me/daily-check",
+    "implementationNow": false,
+    "deliveryHeader": "X-Firebase-AppCheck",
+    "sameConsumedTokenResult": "APP_CHECK_REPLAY_REJECT",
+    "httpResultCandidate": 401,
+    "failureLogging": "PRIVACY_SAFE_CLOSED_METADATA_ONLY",
+    "latencyQuotaCost": "REQUIRED_BEFORE_IMPLEMENTATION_AUTHORIZATION",
+    "offlineQueue": "RETRY_MUST_ACQUIRE_FRESH_LIMITED_USE_TOKEN_WHEN_ONLINE",
+    "hostedE2E": {
+      "environment": "ACTUAL_HOSTED_WEB_PWA_DEDICATED_PILOT_CANDIDATE",
+      "data": "SYNTHETIC_ONLY",
+      "requiredCases": ["A_VALID_APP_CHECK", "B_MISSING_APP_CHECK", "C_INVALID_APP_CHECK"],
+      "recommendedCases": ["D_CONSUMED_TOKEN_REPLAY", "E_FRESH_TOKEN_IDEMPOTENT_RETRY"],
+      "passEvidenceRequiredBeforePilot": true
+    }
+  },
+  "replayIdempotency": {
+    "principle": "APP_CHECK_TOKEN_UNIQUENESS_IS_NOT_BUSINESS_IDEMPOTENCY_UNIQUENESS",
+    "sameConsumedToken": "APP_CHECK_REPLAY_REJECT",
+    "freshTokenSameKeySamePayload": "SAME_LOGICAL_SUBMISSION",
+    "freshTokenSameKeyMutatedPayload": "IDEMPOTENCY_CONFLICT"
+  },
+  "retention": {
+    "actorLevelOperationalDailyCheckRaw": {
+      "period": "PROJECT_ACTIVE_DURATION_PLUS_90_DAYS",
+      "expiryAction": "DELETE_OR_DEIDENTIFY_REQUIRED"
+    },
+    "separateClassifications": ["CONSENT", "SECURITY_AUDIT", "LEGAL_OR_CONTRACT", "DEIDENTIFIED_AGGREGATE_REPORT"],
+    "implementationNow": false,
+    "futureControls": ["SCHEDULED_DELETION_OR_DEIDENTIFICATION_JOB", "DRY_RUN", "APPROVAL_RUNBOOK", "FAILURE_ALERT", "VERIFICATION_TEST", "AUDIT_RECEIPT"]
+  },
+  "securityAlertPolicy": {
+    "immediateEscalationCount": 1,
+    "criticalEvents": [
+      "PRIVACY_BOUNDARY_VIOLATION",
+      "UNAUTHORIZED_READ_ACCEPTED",
+      "UNAUTHORIZED_WRITE_ACCEPTED",
+      "PRODUCTION_ENVIRONMENT_ESCAPE",
+      "PROJECT_ISOLATION_BYPASS",
+      "AUTHORITY_BYPASS",
+      "APP_CHECK_BYPASS",
+      "CANONICAL_LEGACY_UNEXPLAINED_DATA_LOSS"
+    ],
+    "defaultResponse": ["CANONICAL_GATE_OFF_CANDIDATE", "OPERATOR_INCIDENT_REVIEW", "PRODUCT_OWNER_ESCALATION"],
+    "appCheckRejectionRate": "MONITOR_ONLY_UNTIL_BASELINE",
+    "appCheckLatency": "MONITOR_ONLY_UNTIL_BASELINE",
+    "inventedQuantitativeThresholds": false
+  },
+  "recaptchaProviderDecision": {
+    "current": "RECAPTCHA_V3_FROZEN_BASELINE",
+    "futureCandidate": "RECAPTCHA_ENTERPRISE",
+    "decision": "KEEP_V3_FOR_INITIAL_PILOT_CANDIDATE",
+    "conditions": ["DEDICATED_PROJECT_CONFIGURATION", "HOSTED_E2E_PASS", "ENFORCEMENT_AND_MONITORING_EVIDENCE", "LIMITED_USE_REPLAY_DESIGN_AUTHORIZATION_BEFORE_IMPLEMENTATION"],
+    "enterpriseReevaluation": "REQUIRED_BEFORE_SCALE_EXPANSION_OR_IF_RISK_METRICS_WARRANT",
+    "migrationImplementationNow": false
+  },
+  "deniedAndDeferredSurfaces": {
+    "canonicalDirectRead": "OFF",
+    "productionRawRead": "DENY",
+    "bodyAnswered": "BLOCKED",
+    "support": "DEFERRED"
+  },
+  "rollbackOwnership": {
+    "detection": "SYSTEM_OPERATOR",
+    "technicalGateOff": "SYSTEM_OPERATOR",
+    "reconciliationReview": "TEAM_CHIU_LEAD",
+    "operationalReview": "TEAM_CHIU_LEAD",
+    "restartAndPilotDecision": "PRODUCT_OWNER",
+    "automaticDestructiveRollback": false
+  },
+  "pilotEntry": {
+    "authorized": false,
+    "allBlockingGapsMustClose": true,
+    "requiredEvidence": ["DEDICATED_PROJECT_CONFIG_REVIEW", "HOSTED_APP_CHECK_E2E_PASS", "REPLAY_IMPLEMENTATION_AUTHORIZATION_AND_TESTS", "RETENTION_CONTROL_AUTHORIZATION_AND_TESTS", "ALERTING_CONTROL_AUTHORIZATION_AND_TESTS", "DEPENDENCY_SECURITY_ACCEPTANCE"],
+    "nextStepEligibility": "ELIGIBLE_FOR_PILOT_READINESS_IMPLEMENTATION_AUTHORIZATION_REVIEW"
+  },
+  "officialReferences": [
+    "https://firebase.google.com/docs/app-check/web/recaptcha-provider",
+    "https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider",
+    "https://firebase.google.com/docs/app-check/web/custom-resource",
+    "https://firebase.google.com/docs/app-check/custom-resource-backend",
+    "https://firebase.google.com/docs/app-check/enable-enforcement",
+    "https://firebase.google.com/docs/reference/js/app-check"
+  ]
+}

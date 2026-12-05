@@ -1,0 +1,11 @@
+{
+  "fixtureId": "backfill-enabled",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "BACKFILL_AUTHORIZED",
+  "expectedRule": "backfillAuthorized must be false",
+  "mutation": {
+    "flag": "backfillAuthorized",
+    "value": true
+  }
+}

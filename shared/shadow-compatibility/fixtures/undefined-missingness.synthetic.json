@@ -1,0 +1,20 @@
+{
+  "fixtureId": "undefined-missingness",
+  "syntheticOnly": true,
+  "description": "undefined cannot infer missing code",
+  "specialValue": "fatigue=undefined represented by omission",
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3
+  },
+  "expected": {
+    "legacyAccepted": false,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

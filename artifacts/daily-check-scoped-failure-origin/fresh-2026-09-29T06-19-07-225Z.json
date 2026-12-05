@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "fresh",
+  "startedAt": "2026-09-29T06:19:37.647Z",
+  "stages": [
+    {
+      "name": "FRESH_HTTP_IMMEDIATE",
+      "actorId": "synthetic_origin_fresh_1790662777649_42724_0",
+      "requests": [
+        {
+          "diagnosticRequestId": "stress-001-01",
+          "start": "2026-09-29T06:19:39.946Z",
+          "end": "2026-09-29T06:20:01.194Z",
+          "elapsedMs": 21248,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-02",
+          "start": "2026-09-29T06:19:39.948Z",
+          "end": "2026-09-29T06:20:00.728Z",
+          "elapsedMs": 20780,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-03",
+          "start": "2026-09-29T06:19:39.949Z",
+          "end": "2026-09-29T06:20:01.203Z",
+          "elapsedMs": 21254,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-04",
+          "start": "2026-09-29T06:19:39.951Z",
+          "end": "2026-09-29T06:20:00.942Z",
+          "elapsedMs": 20991,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-05",
+          "start": "2026-09-29T06:19:39.953Z",
+          "end": "2026-09-29T06:20:01.962Z",
+          "elapsedMs": 22009,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-06",
+          "start": "2026-09-29T06:19:39.959Z",
+          "end": "2026-09-29T06:20:00.914Z",
+          "elapsedMs": 20955,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-07",
+          "start": "2026-09-29T06:19:39.961Z",
+          "end": "2026-09-29T06:20:02.110Z",
+          "elapsedMs": 22149,
+          "status": 429,
+          "code": "429",
+          "requestId": "bf7b85e1-dbf4-4768-830b-f722adfa6d01",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-08",
+          "start": "2026-09-29T06:19:39.962Z",
+          "end": "2026-09-29T06:20:00.109Z",
+          "elapsedMs": 20147,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-09",
+          "start": "2026-09-29T06:19:39.968Z",
+          "end": "2026-09-29T06:20:02.758Z",
+          "elapsedMs": 22790,
+          "status": 429,
+          "code": "429",
+          "requestId": "b4b7ceeb-7b35-487d-9ec6-3c2adfa65471",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-10",
+          "start": "2026-09-29T06:19:39.969Z",
+          "end": "2026-09-29T06:20:02.314Z",
+          "elapsedMs": 22345,
+          "status": 429,
+          "code": "429",
+          "requestId": "ada307cc-f5a7-4ff1-8c4c-5469affb1778",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-11",
+          "start": "2026-09-29T06:19:39.970Z",
+          "end": "2026-09-29T06:20:01.694Z",
+          "elapsedMs": 21724,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-12",
+          "start": "2026-09-29T06:19:39.970Z",
+          "end": "2026-09-29T06:20:01.155Z",
+          "elapsedMs": 21186,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-13",
+          "start": "2026-09-29T06:19:39.970Z",
+          "end": "2026-09-29T06:20:01.876Z",
+          "elapsedMs": 21906,
+          "status": 429,
+          "code": "429",
+          "requestId": "b859a534-67a1-46bd-b480-637cd84d376e",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-14",
+          "start": "2026-09-29T06:19:39.971Z",
+          "end": "2026-09-29T06:20:02.715Z",
+          "elapsedMs": 22744,
+          "status": 429,
+          "code": "429",
+          "requestId": "c8bed266-fce1-40b9-a68d-72e1c9ebdac1",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-15",
+          "start": "2026-09-29T06:19:39.972Z",
+          "end": "2026-09-29T06:20:02.048Z",
+          "elapsedMs": 22076,
+          "status": 429,
+          "code": "429",
+          "requestId": "ace2cd06-8693-421b-beb4-6bd453583df7",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-16",
+          "start": "2026-09-29T06:19:39.973Z",
+          "end": "2026-09-29T06:20:02.578Z",
+          "elapsedMs": 22605,
+          "status": 429,
+          "code": "429",
+          "requestId": "cebb5e62-a761-4353-84d6-929468bcff40",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-17",
+          "start": "2026-09-29T06:19:39.973Z",
+          "end": "2026-09-29T06:20:02.014Z",
+          "elapsedMs": 22041,
+          "status": 429,
+          "code": "429",
+          "requestId": "755bb914-95bd-437c-aa8d-82193eed809e",
+          "successIdentity": null
+        },
+        {
+          "diagnosticRequestId": "stress-001-18",
+          "start": "2026-09-29T06:19:39.974Z",
+          "end": "2026-09-29T06:20:00.609Z",
+          "elapsedMs": 20635,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-19",
+          "start": "2026-09-29T06:19:39.974Z",
+          "end": "2026-09-29T06:20:01.627Z",
+          "elapsedMs": 21653,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "stress-001-20",
+          "start": "2026-09-29T06:19:39.974Z",
+          "end": "2026-09-29T06:20:00.956Z",
+          "elapsedMs": 20982,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        }
+      ],
+      "distribution": {
+        "ok": 12,
+        "rateLimited": 8,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 1,
+        "recordIds": [
+          "dc2:synthetic_origin_fresh_1790662777649_42724_0:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T06:20:00.038Z"
+        ],
+        "candidateCreateTimes": [
+          "2026-09-29T06:20:00.092Z"
+        ],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790663695352,
+          "windowStart": 1790662793539
+        }
+      }
+    },
+    {
+      "name": "FRESH_HTTP_DELAYED",
+      "actorId": "synthetic_origin_fresh_1790662777649_42724_0",
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 1,
+        "recordIds": [
+          "dc2:synthetic_origin_fresh_1790662777649_42724_0:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T06:20:00.038Z"
+        ],
+        "candidateCreateTimes": [
+          "2026-09-29T06:20:00.092Z"
+        ],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790663695352,
+          "windowStart": 1790662793539
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "freshPassed": true,
+  "finishedAt": "2026-09-29T06:20:12.859Z"
+}

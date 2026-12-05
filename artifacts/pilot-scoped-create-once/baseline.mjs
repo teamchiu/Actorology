@@ -1,0 +1,8 @@
+import{readFileSync,statSync,existsSync}from'node:fs';import{mkdir,writeFile}from'node:fs/promises';import{execFileSync}from'node:child_process';import{createHash}from'node:crypto';import path from'node:path';
+const root='C:/Users/강민균/Desktop/Actorology',out=path.join(root,'artifacts/pilot-scoped-create-once');await mkdir(out,{recursive:true});
+const git=a=>execFileSync('git',['-c','core.quotepath=false',...a],{cwd:root,encoding:'utf8'}).trim();
+const hash=f=>createHash('sha256').update(readFileSync(path.resolve(root,f))).digest('hex');
+const baseline={branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),staged:git(['diff','--cached','--name-only']),status:git(['status','--short','--untracked-files=all']),diffNameStatus:git(['diff','--name-status']),diffStat:git(['diff','--stat']),files:git(['ls-files','--cached','--others','--exclude-standard']).split('\n').filter(f=>existsSync(path.resolve(root,f))&&statSync(path.resolve(root,f)).isFile()).map(f=>({path:f,sha256:hash(f)}))};
+if(baseline.branch!=='fix/daily-check-encryption-key-init-race-v0.1'||baseline.head!=='f39312e9487a78bc9e785c6dd564a31731c585d2'||baseline.staged)throw Error('BASELINE_MISMATCH');
+await writeFile(path.join(out,'baseline.json'),JSON.stringify(baseline,null,2));
+const manifest=JSON.parse(readFileSync(path.join(root,'docs/actorlogy/spec-manifest.json'),'utf8'));console.log(JSON.stringify({branch:baseline.branch,head:baseline.head,staged:baseline.staged,sourceHashCount:baseline.files.filter(f=>/^(src|functions\/src)\//.test(f.path)).length,manifestKeys:Object.keys(manifest),manifestHash:hash('docs/actorlogy/spec-manifest.json')}));

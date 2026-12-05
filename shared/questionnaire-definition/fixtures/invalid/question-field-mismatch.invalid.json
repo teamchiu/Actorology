@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "QUESTION_FIELD_MISMATCH",
+    "expectedRule": "MASTER_REGISTRY_PAIR",
+    "description": "Synthetic rejection for MASTER_REGISTRY_PAIR."
+  },
+  "mutation": {
+    "type": "QUESTION_FIELD_MISMATCH",
+    "questionId": "ASDC-FAT-01"
+  }
+}

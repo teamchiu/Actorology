@@ -1,0 +1,65 @@
+{
+  "step": "STEP_2L",
+  "status": "LOCAL_PILOT_READINESS_IMPLEMENTATION_PASS",
+  "baseline": "7b13c4a033eeb7732ba8ba724dba01a2b13daf67",
+  "branch": "feat/step2l-local-pilot-readiness-v0.1",
+  "scope": "APRIR_EXACT_CANDIDATE_LOCAL_ONLY",
+  "authority": {
+    "localPilotReadinessImplementation": true,
+    "firebaseExternalChange": false,
+    "firebasePilotProjectCreationOrAccess": false,
+    "iamChange": false,
+    "hostedAppCheckE2E": false,
+    "dependencyUpgrade": false,
+    "productionWrite": false,
+    "productionPilot": false,
+    "deployment": false
+  },
+  "externalFirebaseAccessCount": 0,
+  "iamChangeCount": 0,
+  "dependencyVersionChangeCount": 0,
+  "actualDeletionCount": 0,
+  "hostedAppCheckE2E": "NOT_RUN_EXTERNAL_AUTHORIZATION_REQUIRED",
+  "defaults": {
+    "pilotReplayProtectionEnabled": false,
+    "pilotProjectConfigured": false,
+    "pilotExternalEnvironmentReady": false,
+    "hostedAppCheckE2EPassed": false,
+    "productionPilotEligible": false,
+    "retentionExecutionEnabled": false
+  },
+  "localTestResults": {
+    "step2LReplayRetentionAlerts": "30_PASS",
+    "hostedHarnessContract": "1_PASS_NO_EXTERNAL_EXECUTION",
+    "step2IFunctions": "14_OF_14_PASS",
+    "step2IRules": "7_OF_7_PASS",
+    "step2FOfficial": "38_OF_38_PASS_ON_CONFIRMATORY_RERUN",
+    "step2FFirstRun": "36_PASS_2_EMULATOR_SOCKET_TIMEOUT_NOT_REPRODUCED",
+    "unit": "329_PASS_40_SKIP",
+    "lint": "PASS",
+    "frontendBuild": "PASS",
+    "functionsBuild": "PASS"
+  },
+  "historicalValidators": {
+    "registry": "PASS",
+    "runtimeContract": "PASS",
+    "questionnaire": "PASS",
+    "runtimeReadAdapter": "PASS",
+    "shadowCompatibility": "PASS",
+    "writeMigrationDesign": "PASS",
+    "writePathReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionHardening": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "pilotImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION"
+  },
+  "remainingP0P1": [
+    "P0_DEDICATED_PILOT_PROJECT_CONFIGURATION_AND_AUTHORIZATION",
+    "P0_REPLAY_IAM_BINDING_AND_HOSTED_SIX_CASE_E2E",
+    "P0_RETENTION_ENDED_AT_SOURCE_AND_RECORD_CLASS_DISPOSITION",
+    "P0_EXTERNAL_SECURITY_MONITORING_AND_OPERATOR_RUNBOOK",
+    "P1_LEGACY_BUSINESS_IDEMPOTENCY_DECISION_REQUIRED",
+    "P1_TWO_HIGH_ADVISORY_REMEDIATION_OR_ACCEPTANCE"
+  ],
+  "finalGate": "ELIGIBLE_FOR_LOCAL_PILOT_READINESS_ACCEPTANCE_AUDIT"
+}

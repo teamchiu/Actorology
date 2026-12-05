@@ -1,0 +1,9 @@
+{
+  "fixtureId": "membership-failure",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "membership failure is safely rejected",
+  "mutation": {}
+}

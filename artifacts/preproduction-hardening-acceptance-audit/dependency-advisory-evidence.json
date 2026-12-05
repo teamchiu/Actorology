@@ -1,0 +1,622 @@
+{
+  "evidenceId": "STEP-2I-HARDENING-ACCEPTANCE-DEPENDENCY-ADVISORY",
+  "version": "1.0.0",
+  "date": "2026-08-19",
+  "status": "REVERIFIED",
+  "root": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 1,
+        "moderate": 14,
+        "high": 9,
+        "critical": 0,
+        "total": 24
+      },
+      "dependencies": {
+        "prod": 481,
+        "dev": 846,
+        "optional": 141,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 1383
+      }
+    },
+    "findings": [
+      {
+        "dependency": "@google-cloud/pubsub",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-tools",
+          "version": "14.23.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "@google-cloud/storage",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "10.3.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "@hono/node-server",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "Node.js Adapter for Hono: Path traversal in `serve-static` on Windows via encoded backslash (`%5C`)",
+            "url": "https://github.com/advisories/GHSA-frvp-7c67-39w9",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "@opentelemetry/core",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+            "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": {
+          "name": "firebase-tools",
+          "version": "14.23.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "body-parser",
+        "severity": "low",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+            "url": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+            "severity": "low"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "brace-expansion",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+            "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+            "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+            "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+            "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+            "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+            "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+            "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+            "severity": "high"
+          },
+          {
+            "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+            "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "fast-uri",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "fast-uri vulnerable to host confusion via literal backslash authority delimiter",
+            "url": "https://github.com/advisories/GHSA-v2hh-gcrm-f6hx",
+            "severity": "high"
+          },
+          {
+            "title": "fast-uri vulnerable to host confusion via backslash authority introducer",
+            "url": "https://github.com/advisories/GHSA-7p8r-x3mc-p8w7",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "fast-xml-parser",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "fast-xml-parser: Repeated DOCTYPE declarations reset entity expansion limits",
+            "url": "https://github.com/advisories/GHSA-8r6m-32jq-jx6q",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "firebase-admin",
+        "severity": "moderate",
+        "direct": true,
+        "dependencyClass": "DEV_DIRECT",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "10.3.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "firebase-tools",
+        "severity": "moderate",
+        "direct": true,
+        "dependencyClass": "DEV_DIRECT",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-tools",
+          "version": "14.23.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "gaxios",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-tools",
+          "version": "14.23.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "hono",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "Hono: ReDoS in CORS middleware via Access-Control-Request-Headers",
+            "url": "https://github.com/advisories/GHSA-8j4g-w8fx-2239",
+            "severity": "moderate"
+          },
+          {
+            "title": "Hono: `memo()` retains SSR output across requests, leading to cross-user data disclosure",
+            "url": "https://github.com/advisories/GHSA-f23p-vx2j-j53r",
+            "severity": "moderate"
+          },
+          {
+            "title": "Hono: Proxy Helper does not remove response headers listed in the `Connection` header",
+            "url": "https://github.com/advisories/GHSA-79qm-7rj5-m7r9",
+            "severity": "low"
+          },
+          {
+            "title": "Hono: Algorithmic Complexity DoS in Language Middleware",
+            "url": "https://github.com/advisories/GHSA-54fx-42gc-7vw4",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "ip-address",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "ip-address: Address4 decodes leading-zero octets as decimal while resolvers decode them as octal, allowing SSRF and trust-boundary bypass",
+            "url": "https://github.com/advisories/GHSA-mwp4-54f8-5fhr",
+            "severity": "high"
+          },
+          {
+            "title": "ip-address: a CIDR suffix on the parsed address suppresses special-use classification and can bypass SSRF and trust-boundary checks",
+            "url": "https://github.com/advisories/GHSA-4xrf-jv44-h6hh",
+            "severity": "moderate"
+          },
+          {
+            "title": "ip-address: misclassification of IPv4-mapped/NAT64 IPv6 addresses can bypass SSRF and trust-boundary checks",
+            "url": "https://github.com/advisories/GHSA-22jq-vg5j-6vgg",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "js-yaml",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026-59870 fix not backported",
+            "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "nanoid",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "nanoid: custom generators can loop indefinitely when size is zero",
+            "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "postcss",
+        "severity": "moderate",
+        "direct": true,
+        "dependencyClass": "DEV_DIRECT",
+        "advisories": [
+          {
+            "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+            "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "re2",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "re2: Out-of-bounds heap read in `exec`/`test`/`match` via attacker-influenced `lastIndex` on a non-ASCII subject → uncatchable process crash (DoS)",
+            "url": "https://github.com/advisories/GHSA-ff84-5f28-78qj",
+            "severity": "moderate"
+          },
+          {
+            "title": "re2: Global `String.prototype.match` with an empty-matchable pattern never advances → infinite loop with unbounded native memory growth (DoS)",
+            "url": "https://github.com/advisories/GHSA-6hxr-mr5r-9836",
+            "severity": "moderate"
+          },
+          {
+            "title": "node-re2: Out-of-bounds heap read in `replace`/`split` via a `Buffer` ending in a truncated multi-byte UTF-8 character → adjacent heap memory disclosed to JavaScript",
+            "url": "https://github.com/advisories/GHSA-j4r3-hg7j-8chg",
+            "severity": "moderate"
+          },
+          {
+            "title": "node-re2: String.prototype.replace(re2, template) aborts the Node process (uncatchable ToLocalChecked on empty MaybeLocal) when the result exceeds V8's max string length",
+            "url": "https://github.com/advisories/GHSA-8hcv-x26h-mcgp",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "react-router",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "React Router: RSC Mode CSRF Bypass Allows Action Execution Before 400 Response",
+            "url": "https://github.com/advisories/GHSA-qwww-vcr4-c8h2",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "react-router-dom",
+        "severity": "high",
+        "direct": true,
+        "dependencyClass": "RUNTIME_DIRECT",
+        "advisories": [],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "retry-request",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "10.3.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "tar",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection",
+            "url": "https://github.com/advisories/GHSA-r292-9mhp-454m",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "teeny-request",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "10.3.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "undici",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+            "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to downstream response desynchronization via retry interceptor",
+            "url": "https://github.com/advisories/GHSA-8xcm-r25x-g524",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to cross-user information disclosure and parse-time crash via degenerate private cache directives",
+            "url": "https://github.com/advisories/GHSA-4cwx-7wf7-3272",
+            "severity": "high"
+          },
+          {
+            "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+            "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to CRLF Injection via blob-like body 'type' property",
+            "url": "https://github.com/advisories/GHSA-m8rv-5g2x-5cg5",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to cross-user information disclosure via whitespace around equals in Cache-Control directives",
+            "url": "https://github.com/advisories/GHSA-jr45-8vmc-qm54",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+            "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
+            "severity": "moderate"
+          },
+          {
+            "title": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields",
+            "url": "https://github.com/advisories/GHSA-v3r7-h72x-cjcm",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "uuid",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "TRANSITIVE",
+        "advisories": [
+          {
+            "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+            "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": {
+          "name": "firebase-tools",
+          "version": "14.23.0",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "functions": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 8,
+        "high": 1,
+        "critical": 0,
+        "total": 9
+      },
+      "dependencies": {
+        "prod": 159,
+        "dev": 1,
+        "optional": 90,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 249
+      }
+    },
+    "findings": [
+      {
+        "dependency": "@google-cloud/firestore",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "@google-cloud/storage",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "fast-xml-parser",
+        "severity": "high",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [
+          {
+            "title": "fast-xml-parser: Repeated DOCTYPE declarations reset entity expansion limits",
+            "url": "https://github.com/advisories/GHSA-8r6m-32jq-jx6q",
+            "severity": "high"
+          }
+        ],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "firebase-admin",
+        "severity": "moderate",
+        "direct": true,
+        "dependencyClass": "RUNTIME_DIRECT",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "gaxios",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": true
+      },
+      {
+        "dependency": "google-gax",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "retry-request",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "teeny-request",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "dependency": "uuid",
+        "severity": "moderate",
+        "direct": false,
+        "dependencyClass": "RUNTIME_TRANSITIVE",
+        "advisories": [
+          {
+            "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+            "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+            "severity": "moderate"
+          }
+        ],
+        "fixAvailable": {
+          "name": "firebase-admin",
+          "version": "14.2.0",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "highRuntimeReview": [
+    {
+      "dependency": "react-router-dom/react-router",
+      "scope": "WEB_RUNTIME_DIRECT",
+      "advisory": "GHSA-qwww-vcr4-c8h2",
+      "currentPilotPathEvidence": "BROWSER_ROUTER_ONLY_NO_RSC_ACTION_PATH_FOUND",
+      "confirmedDirectPilotImpact": false,
+      "recommendedDisposition": "REVIEW_AND_UPGRADE_IN_STEP_2J_BEFORE_PILOT"
+    },
+    {
+      "dependency": "fast-xml-parser",
+      "scope": "FUNCTIONS_RUNTIME_TRANSITIVE_VIA_FIREBASE_ADMIN_STORAGE",
+      "advisory": "GHSA-8r6m-32jq-jx6q",
+      "currentPilotPathEvidence": "NO_STORAGE_IMPORT_OR_BUCKET_USE_FOUND",
+      "confirmedDirectPilotImpact": false,
+      "recommendedDisposition": "REVIEW_AND_UPGRADE_IN_STEP_2J_BEFORE_PILOT"
+    }
+  ],
+  "criticalCount": 0,
+  "confirmedPilotBlockingHighRuntimeAdvisory": false,
+  "recommendedDisposition": "NO_AUTOMATIC_FIX; COMPLETE_SCOPED_DEPENDENCY_UPGRADE_REVIEW_BEFORE_PRODUCTION_PILOT"
+}

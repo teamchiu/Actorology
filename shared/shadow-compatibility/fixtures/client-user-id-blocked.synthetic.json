@@ -1,0 +1,22 @@
+{
+  "fixtureId": "client-user-id-blocked",
+  "syntheticOnly": true,
+  "description": "client identity copy blocked",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3,
+    "userId": "synthetic-actor"
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

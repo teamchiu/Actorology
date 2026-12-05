@@ -1,0 +1,142 @@
+{
+  "reviewId": "GATE-C1-EXTERNAL-APP-CHECK-CHANGE-REVIEW",
+  "version": "GATE-C1-REVIEW-0.1.0",
+  "reviewDate": "2026-09-04",
+  "status": "BLOCKED",
+  "finalizedOn": "2026-09-07",
+  "externalChangeEligible": false,
+  "finalLocalValidation": {
+    "date": "2026-09-07",
+    "lintExitCode": 0,
+    "scope": "PASS",
+    "manifestEntries": 553,
+    "independentPowerShellHashMismatches": 0,
+    "pilotBundleExactProjectAndAppPresent": true,
+    "hostedAttestationTestExecuted": false
+  },
+  "blockers": [
+    { "id": "C1-B01", "status": "OPEN", "reason": "API-disabled key, registration and enforcement state is unverified; enablement cannot be assumed harmless.", "resolution": "Obtain independently verifiable state or explicit narrowly staged enable-and-inspect authority and risk disposition before considering key/config execution." },
+    { "id": "C1-B02", "status": "OPEN", "reason": "Complete restoration of a previously absent App Check registration is not established; stop/forward repair is not full rollback.", "resolution": "Verify supported restoration or obtain explicit Product Owner/security acceptance of residual registration/API/key state and exact containment before mutation approval." },
+    { "id": "C1-B03", "status": "OPEN", "reason": "Project-level permission preflight does not verify servicemanagement.services.bind on the two service resources.", "resolution": "Verify service-level enablement permission/access and execution account/environment without granting IAM or enabling services in this review." }
+  ],
+  "regressions": {
+    "executedOn": "2026-09-04",
+    "provenance": "Same Gate C1 execution before interruption; not represented as rerun on finalization date.",
+    "unit": { "filesPassed": 38, "filesSkipped": 1, "testsPassed": 338, "testsSkipped": 40 },
+    "exitCodes": { "npm test": 0, "npm run lint": 0, "npm run build": 0, "npm --prefix functions run build": 0, "tsc -b": 0, "vite build --mode pilot": 0 },
+    "warnings": ["stale Browserslist data", "Vite plugin timing warning"]
+  },
+  "authority": "HUMAN-APPROVAL-042",
+  "parentFrozenCommit": "f8c871e384e5073652c2d350042667bb562c6828",
+  "branch": "review/gate-c1-external-app-check-change-v0.1",
+  "target": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265",
+    "environment": "PILOT",
+    "firebaseWebAppDisplayName": "Actorlogy Pilot Web",
+    "appId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8",
+    "platform": "WEB"
+  },
+  "currentExternalState": {
+    "observedAt": "2026-09-04T05:19:42.721Z",
+    "projectIdentity": "VERIFIED_ACTIVE",
+    "webAppIdentity": "VERIFIED_ACTIVE_EXACTLY_ONE",
+    "recaptchaEnterpriseApi": "DISABLED",
+    "firebaseAppCheckApi": "DISABLED",
+    "recaptchaKeys": "UNVERIFIED_API_DISABLED",
+    "appCheckEnterpriseConfig": "UNVERIFIED_API_DISABLED",
+    "appCheckServiceEnforcement": "UNVERIFIED_API_DISABLED",
+    "gateBConsistency": "CONSISTENT_WITH_INACTIVE_CONTROL_PLANE; RESOURCE_EXISTENCE_NOT_INFERRED_FROM_DISABLED_API",
+    "currentAccountProjectRoles": ["roles/owner"],
+    "requiredPermissionPreflight": "ALL_9_GRANTED"
+  },
+  "officialDocumentation": {
+    "checkedOn": "2026-09-04",
+    "newWebIntegrationsRecommendEnterprise": true,
+    "scoreBasedRequired": true,
+    "oneKeyPerRegisteredAppRecommended": true,
+    "separateEnvironmentKeysAndProjectsRecommended": true,
+    "productionLocalhostForbidden": true,
+    "domainVerificationEnabled": true,
+    "checkboxChallengeDisabled": true,
+    "ttlRange": "1800s..604800s",
+    "defaultTtl": "3600s",
+    "defaultRiskThreshold": 0.5,
+    "metricsBeforeEnforcement": true
+  },
+  "keySpecification": {
+    "displayName": "Actorlogy Pilot Web App Check",
+    "projectId": "actorlogy-pilot-kr-01",
+    "platform": "WEB",
+    "integrationType": "SCORE",
+    "challenge": "OFF",
+    "allowAllDomains": false,
+    "domainVerification": "ON",
+    "allowAmpTraffic": false,
+    "localhostPresent": false,
+    "dedicatedKeyCount": 1,
+    "allowedDomains": [
+      "actorlogy-pilot-kr-01.web.app",
+      "actorlogy-pilot-kr-01.firebaseapp.com"
+    ],
+    "siteKey": "FUTURE_CREATE_RESULT_NOT_GUESSED"
+  },
+  "appCheckRegistration": {
+    "resource": "projects/157749312265/apps/1:157749312265:web:4a1035e9f5fb5dda9c31d8/recaptchaEnterpriseConfig",
+    "provider": "RECAPTCHA_ENTERPRISE",
+    "siteKey": "FUTURE_VERIFIED_ENTERPRISE_KEY",
+    "tokenTtl": "3600s",
+    "minValidScore": 0.5,
+    "enforcement": "OFF"
+  },
+  "apiPlan": {
+    "orderedEnablement": [
+      "recaptchaenterprise.googleapis.com",
+      "firebaseappcheck.googleapis.com"
+    ],
+    "otherApis": 0,
+    "enablementExecutedInReview": false
+  },
+  "iam": {
+    "serviceEnablePermission": "serviceusage.services.enable",
+    "serviceEnableRoleReference": "roles/serviceusage.serviceUsageAdmin",
+    "keyRoleReference": "roles/recaptchaenterprise.admin",
+    "appCheckRoleReference": "roles/firebaseappcheck.admin",
+    "appCheckUpdatePermission": "firebaseappcheck.recaptchaEnterpriseConfig.update",
+    "bindingChanges": 0,
+    "tokenVerifierInScope": false,
+    "gen2PrincipalResolvedOrGuessed": false
+  },
+  "failClosedDiscovery": {
+    "afterRecaptchaApiEnableBeforeCreate": "LIST_KEYS_AND_STOP_ON_UNEXPECTED_STATE",
+    "afterAppCheckApiEnableBeforePatch": "GET_CONFIG_AND_SERVICES_AND_STOP_IF_ENFORCEMENT_NOT_OFF",
+    "wrongProjectOrApp": "STOP_NO_MUTATION",
+    "readBackAfterEveryMutation": true
+  },
+  "localIntegration": {
+    "file": ".env.pilot",
+    "variable": "VITE_FIREBASE_APP_CHECK_SITE_KEY",
+    "onlyAfterVerifiedExternalRegistration": true,
+    "gitIgnoredRequired": true,
+    "reviewMutation": false,
+    "otherEnvFilesChanged": false,
+    "localBuildOnly": true,
+    "deploy": false
+  },
+  "authorities": {
+    "appCheckExternalChangeAuthorization": false,
+    "recaptchaEnterpriseKeyCreationAuthorization": false,
+    "iamChangeAuthorization": false,
+    "appCheckEnforcementAuthorization": false,
+    "hostedE2EAuthorization": false,
+    "functionsDeploymentAuthorization": false,
+    "hostingDeploymentAuthorization": false,
+    "productionPilotAuthorization": false
+  },
+  "cloudMutationCount": 0,
+  "finalStatements": [
+    "GATE C1 EXTERNAL APP CHECK CHANGE REVIEW BLOCKED",
+    "EXTERNAL CHANGE PLAN NOT FROZEN",
+    "EXTERNAL CHANGE ELIGIBILITY BLOCKED"
+  ]
+}

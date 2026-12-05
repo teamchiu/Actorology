@@ -1,0 +1,5 @@
+# Atomic key initialization
+IndexedDB actorology-secure-queue v1 retains its schema: keys keyed by userId; queue keyed by id with userId index. One authoritative nonextractable AES-GCM-256 key per origin/database/userId, not a cross-account shared key.
+getOrCreateKey first reads key plus user ciphertext count in a readonly keys+queue transaction. Existing valid key wins. Ciphertext without key fails KEY_UNAVAILABLE.
+Candidate generation occurs outside a live transaction. A readwrite transaction over keys+queue rechecks both key and ciphertext. Overlapping IndexedDB readwrite scopes serialize across connections. An existing winner is returned after commit; the losing candidate is discarded. Otherwise add, not put, establishes the key, and completion is awaited before use. Invalid existing row or ciphertext-without-key is never replaced.
+No migration, schema bump, key rotation, server transmission, Web Locks dependency or module-only lock. Existing explicit delete/clear/TTL/overflow policies remain separate and unchanged.

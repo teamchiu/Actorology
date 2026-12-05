@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "BODY_REGION_CODE_INVENTED",
+    "expectedRule": "ABR_DICTIONARY_EMPTY",
+    "description": "Synthetic rejection for ABR_DICTIONARY_EMPTY."
+  },
+  "mutation": {
+    "type": "ADD_BODY_CODE",
+    "value": "INVENTED_REGION"
+  }
+}

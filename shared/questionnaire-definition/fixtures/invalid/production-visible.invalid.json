@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "PRODUCTION_VISIBILITY_FORBIDDEN",
+    "expectedRule": "NO_PRODUCTION_VISIBILITY",
+    "description": "Synthetic rejection for NO_PRODUCTION_VISIBILITY."
+  },
+  "mutation": {
+    "type": "PRODUCTION_VISIBLE",
+    "questionId": "ASDC-FAT-01"
+  }
+}

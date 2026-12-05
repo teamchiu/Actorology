@@ -1,0 +1,3 @@
+# Rate-limit state
+
+No deliberate limiter seeding or policy change was performed. The failed fresh synthetic actor produced 7 approved 429 responses, 4 HTTP 500 responses, 9 client timeouts, and no 200. Before teardown, its `_rate_limits/daily_check_actor_*` document existed with count 13 and `lockedUntil` populated. Scoped, legacy and Canonical record counts were all zero. This confirms the limiter advanced and then denied requests under this load, but does not establish that its transaction is the cause of the 500s/timeouts. The fresh/pre-existing/near-threshold comparison was NOT RUN under fail-stop.

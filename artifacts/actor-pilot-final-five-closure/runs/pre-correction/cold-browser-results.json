@@ -1,0 +1,261 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node-v22.14.0-win-x64\\node.exe",
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\playwright.config.ts",
+    "rootDir": "C:/Users/강민균/AppData/Local/Temp/actorology-pilot-limiter-regression-UTd6zi/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/강민균/AppData/Local/Temp/actorology-pilot-limiter-regression-UTd6zi/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/강민균/AppData/Local/Temp/actorology-pilot-limiter-regression-UTd6zi/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "actor-cold-offline.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\supplemental\\cold-browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "cwd": "C:/Users/강민균/Desktop/Actorology",
+      "command": "node scripts/actor-cold-offline-preview.mjs",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "actor-cold-offline.spec.ts",
+      "file": "actor-cold-offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-new: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "121"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1138"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "226"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33957,
+                  "error": {
+                    "message": "Error: History must not render raw health fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('dt')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m6\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - History must not render raw health fields with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('dt')\u001b[22m\n\u001b[2m    23 × locator resolved to 6 elements\u001b[22m\n\u001b[2m       - unexpected value \"6\"\u001b[22m\n",
+                    "stack": "Error: History must not render raw health fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('dt')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m6\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - History must not render raw health fields with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('dt')\u001b[22m\n\u001b[2m    23 × locator resolved to 6 elements\u001b[22m\n\u001b[2m       - unexpected value \"6\"\u001b[22m\n\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts:243:92",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 92,
+                      "line": 243
+                    },
+                    "snippet": "  241 |         await expect(page.getByText('synthetic-other-actor-history', { exact: true })).toHaveCount(0);\n  242 |         expect(await page.locator('.trend-stack article').count(), 'History must be bounded').toBeLessThanOrEqual(28);\n> 243 |         await expect.soft(page.locator('dt'), 'History must not render raw health fields').toHaveCount(0);\n      |                                                                                            ^\n  244 |       } else {\n  245 |         if (scenario === 'membership-revoked' || scenario === 'consent-revoked') {\n  246 |           await expect.poll(async () => (await rows(page, 'actorology-offline-bootstrap', 'bootstrap')).length).toBe(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 92,
+                        "line": 243
+                      },
+                      "message": "Error: History must not render raw health fields\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('dt')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m6\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - History must not render raw health fields with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('dt')\u001b[22m\n\u001b[2m    23 × locator resolved to 6 elements\u001b[22m\n\u001b[2m       - unexpected value \"6\"\u001b[22m\n\n\n  241 |         await expect(page.getByText('synthetic-other-actor-history', { exact: true })).toHaveCount(0);\n  242 |         expect(await page.locator('.trend-stack article').count(), 'History must be bounded').toBeLessThanOrEqual(28);\n> 243 |         await expect.soft(page.locator('dt'), 'History must not render raw health fields').toHaveCount(0);\n      |                                                                                            ^\n  244 |       } else {\n  245 |         if (scenario === 'membership-revoked' || scenario === 'consent-revoked') {\n  246 |           await expect.poll(async () => (await rows(page, 'actorology-offline-bootstrap', 'bootstrap')).length).toBe(0);\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts:243:92"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:46844) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:03:00.518Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "121"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1138"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "226"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\test-results\\actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 92,
+                    "line": 243
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-0ec76b216988a396fa3e",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 49,
+          "column": 7
+        },
+        {
+          "title": "STRICT EMPTY PROFILE offline before first navigation: no auth/bootstrap; online-first notice",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "strict-empty-offline-result",
+                  "description": "NATIVE_OFFLINE_NO_APP_SHELL"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10354,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('처음 사용하려면 인터넷 연결이 필요해요.')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('처음 사용하려면 인터넷 연결이 필요해요.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('처음 사용하려면 인터넷 연결이 필요해요.')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('처음 사용하려면 인터넷 연결이 필요해요.')\u001b[22m\n\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts:269:62",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 62,
+                      "line": 269
+                    },
+                    "snippet": "  267 |       expect(requests.filter(url => /identitytoolkit|securetoken|firestore|\\/api\\//.test(url))).toHaveLength(0);\n  268 |       test.info().annotations.push({ type: 'strict-empty-offline-result', description: failure.includes('ERR_INTERNET_DISCONNECTED') ? 'NATIVE_OFFLINE_NO_APP_SHELL' : 'APP_OR_OTHER' });\n> 269 |       await expect(page.getByText('처음 사용하려면 인터넷 연결이 필요해요.')).toBeVisible();\n      |                                                              ^\n  270 |     } finally { await context.close(); }\n  271 |   });\n  272 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 62,
+                        "line": 269
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('처음 사용하려면 인터넷 연결이 필요해요.')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('처음 사용하려면 인터넷 연결이 필요해요.')\u001b[22m\n\n\n  267 |       expect(requests.filter(url => /identitytoolkit|securetoken|firestore|\\/api\\//.test(url))).toHaveLength(0);\n  268 |       test.info().annotations.push({ type: 'strict-empty-offline-result', description: failure.includes('ERR_INTERNET_DISCONNECTED') ? 'NATIVE_OFFLINE_NO_APP_SHELL' : 'APP_OR_OTHER' });\n> 269 |       await expect(page.getByText('처음 사용하려면 인터넷 연결이 필요해요.')).toBeVisible();\n      |                                                              ^\n  270 |     } finally { await context.close(); }\n  271 |   });\n  272 |\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts:269:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:03:38.147Z",
+                  "annotations": [
+                    {
+                      "type": "strict-empty-offline-result",
+                      "description": "NATIVE_OFFLINE_NO_APP_SHELL"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\test-results\\actor-cold-offline-STRICT--b5641-otstrap-online-first-notice\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UTd6zi\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 62,
+                    "line": 269
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-649394c88d0814a3d571",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 261,
+          "column": 30
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-02T00:02:40.139Z",
+    "duration": 70339.294,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -6,9 +6,17 @@ const FORBIDDEN_KEYS = ['participants', 'headcount', 'project_avg', 'rank', 'sce
 
 const ajv = new Ajv({ strict: false });
 
+describe('legacy contract provenance', () => {
+  it('is explicitly deprecated and cannot be mistaken for the daily-check runtime contract', () => {
+    expect(apiContract.deprecated).toBe(true);
+    expect(apiContract['x-actorology-status']).toBe('LEGACY_NOT_RUNTIME_SOURCE_OF_TRUTH');
+    expect(apiContract.description).toContain('does not describe POST /me/daily-check');
+  });
+});
+
 // ─── Helper ─────────────────────────────────────────────────────────────────
 function validate(schemaName: keyof typeof apiContract.definitions, data: unknown) {
-  // @ts-ignore
+  // @ts-expect-error - intentional test mock
   const schema = apiContract.definitions[schemaName];
   const fn = ajv.compile(schema);
   return { valid: fn(data), errors: fn.errors };

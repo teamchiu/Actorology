@@ -34,5 +34,11 @@ jobs:
       - name: Build frontend (TypeScript + Vite)
         run: npm run build
 
+      - name: Lint
+        run: npm run lint
+
       - name: Run full regression suite
         run: npm run test -- --run
+
+      - name: Run Firestore security rules tests
+        run: npx firebase emulators:exec --project team-chiu-os --only auth,firestore "node scripts/test-rules.mjs"

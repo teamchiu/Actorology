@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Korean Morning empty ViewModel.",
+    "assertions": {
+      "questionCount": 10,
+      "completionState": "NOT_STARTED",
+      "locale": "ko"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  }
+}

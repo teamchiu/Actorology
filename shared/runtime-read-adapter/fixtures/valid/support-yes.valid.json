@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Independent support YES.",
+    "assertions": {
+      "supportValue": "YES"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "YES"
+      }
+    ]
+  }
+}

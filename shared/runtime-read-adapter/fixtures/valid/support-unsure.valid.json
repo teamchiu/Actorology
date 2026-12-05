@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Independent support UNSURE.",
+    "assertions": {
+      "supportValue": "UNSURE"
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "en",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "UNSURE"
+      }
+    ]
+  }
+}

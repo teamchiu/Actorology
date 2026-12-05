@@ -1,0 +1,17 @@
+{
+  "runId": "controls-2026-09-29T00-36-40-938Z",
+  "mode": "controls",
+  "exitCode": 0,
+  "status": "COMPLETE",
+  "freshPassed": null,
+  "workerError": null,
+  "resultPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\controls-2026-09-29T00-36-40-938Z.json",
+  "tracePath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\controls-2026-09-29T00-36-40-938Z.trace.jsonl",
+  "logPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\controls-2026-09-29T00-36-40-938Z.emulator.log",
+  "scratch": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-failure-origin-1L8xiz",
+  "timeoutUnchangedSeconds": 30,
+  "clientTimeoutUnchangedMs": 55000,
+  "diagnosticFlag": "ACTOROLOGY_LOCAL_STRESS_DIAGNOSTIC=1",
+  "implementationFileMutationCount": 0,
+  "cloudMutationCount": 0
+}

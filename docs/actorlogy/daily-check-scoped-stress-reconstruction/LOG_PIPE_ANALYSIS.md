@@ -1,0 +1,3 @@
+# Log and pipe analysis
+
+The unchanged original runner uses `spawnSync(..., stdio:'inherit')`; it does not hold an undrained child stdout/stderr pipe. The new controller continuously drains both streams and tees sanitized chunks to an evidence log. The clean trace session and failed session both used this controller. Pipe handling alone therefore does not separate their outcomes. The previous diagnostic also continuously drained pipes. No buffer-fill or blocked write was observed; `HARNESS BACKPRESSURE DEFECT = NOT CONFIRMED`. The controller had an initial result-serialization typo, corrected before the first valid result, and this is not attributed to the original runner.

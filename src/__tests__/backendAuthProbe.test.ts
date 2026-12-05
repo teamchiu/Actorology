@@ -5,7 +5,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 const API_BASE = 'http://127.0.0.1:5001/teamchiu-dev/asia-northeast3/api';
 
 describe('A-02 Backend Auth Gate Probe', () => {
-  let idToken: string;
+  // let idToken: string;
   const testUid = 'a02_probe_actor';
 
   beforeAll(async () => {
@@ -28,7 +28,7 @@ describe('A-02 Backend Auth Gate Probe', () => {
       // Actually, verifyIdToken() in the emulator accepts custom tokens if they are formatted correctly,
       // but the safest way is a real ID token.
       // We'll use a known "trick" for emulator ID tokens or just probe negative cases first.
-    } catch (e) {
+    } catch {
       console.warn('Auth Emulator not reachable? Skipping positive token test.');
     }
   });

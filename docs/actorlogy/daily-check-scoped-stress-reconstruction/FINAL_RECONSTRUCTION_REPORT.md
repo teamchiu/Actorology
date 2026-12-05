@@ -1,0 +1,7 @@
+# Final reconstruction report
+
+Historical A/H failure 2/2 remains unexplained. A new clean synthetic emulator diagnostic reproduced the operational pattern with 0×200, 7×429, 4×500 and 9×55-second timeout. Two pre-teardown reads found 0 authoritative, 0 legacy and 0 Canonical candidate records; all emulator service ports were open. A separately traced fresh run passed (12×200/8×429). The failed run's first 500 was a sterile application 500; the others have no application request code, and emulator logs show repeated ~30-second function timeout/socket hang-up. Exact internal exception and underlying contention mechanism remain unknown.
+
+Fail-stop prevented sessions B–H and the 30/10 soaks; this is a reported incomplete gate, not a pass. No production runtime, existing test, Rules, timeout, rate policy, storage mode or Manifest was edited. No staging, commit, cloud change, deploy or migration occurred. The 32 implementation-file snapshot matches `8f7781d9399418b66bd8a5bd545fd3a44b14de59d0e008187f196e0ad7505d53` with zero hash drift. The prior DC-AUDIT-001 resolution is unchanged.
+
+**SCOPED HISTORICAL FAILURE REPRODUCED WITH COMPLETE REQUEST/IMMEDIATE-POSTCONDITION EVIDENCE BUT ROOT CAUSE UNRESOLVED.** Historical 500 attribution remains unresolved. Corrected independent audit and final local acceptance remain BLOCKED; local implementation commit and deployment/activation remain ineligible.

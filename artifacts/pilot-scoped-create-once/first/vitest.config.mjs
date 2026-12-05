@@ -1,0 +1,1 @@
+import {defineConfig} from "file:///C:/Users/%EA%B0%95%EB%AF%BC%EA%B7%A0/Desktop/Actorology/node_modules/vitest/dist/config.js"; export default defineConfig({test:{environment:'node',globals:true,include:["C:/Users/강민균/AppData/Local/Temp/actorology-create-once-20261002/first-1790952550290/bounded.integration.test.ts"],testTimeout:60000,hookTimeout:60000}});

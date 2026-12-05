@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "AMR currently has zero required-for-submission questions; an allowed missing response does not block local readiness.",
+    "authorityConstraint": "NO_AMR_REQUIRED_QUESTIONS"
+  },
+  "scenario": {
+    "locale": "en",
+    "expectedCompletion": "READY_FOR_SUBMISSION",
+    "document": {
+      "kind": "CLIENT_SUBMISSION",
+      "contractId": "ACRDC-001",
+      "contractVersion": "ACRDC-0.1-DRAFT",
+      "registryVersion": "AMR-1.0-DRAFT",
+      "submissionId": "synthetic_questionnaire_required-missing",
+      "requestedProjectId": "synthetic_project_questionnaire",
+      "productionDayKey": "2026-08-04",
+      "questionnaireVersion": "ASDC-Q-0.1",
+      "idempotencyKey": "questionnaire-required-missing-0001",
+      "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+      "responses": [
+        {
+          "questionId": "ASDC-SLP-01",
+          "fieldName": "sleep_duration_min",
+          "responseState": "MISSING",
+          "missingCode": "RC_CANNOT_RECALL"
+        }
+      ]
+    }
+  }
+}

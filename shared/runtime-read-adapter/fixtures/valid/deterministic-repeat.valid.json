@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Repeated transformation is deep-equal.",
+    "assertions": {
+      "deterministicRepeats": 3
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "ANSWERED",
+        "value": 4
+      }
+    ]
+  }
+}

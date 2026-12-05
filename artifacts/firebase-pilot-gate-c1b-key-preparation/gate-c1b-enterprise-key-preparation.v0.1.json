@@ -1,0 +1,141 @@
+{
+  "gate": "C1B",
+  "authority": "HUMAN-APPROVAL-045",
+  "parent": "6665605e1c3f33f2ffd64009b786ba05373ec4c5",
+  "branch": "impl/gate-c1b-enterprise-key-preparation-v0.1",
+  "target": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "projectNumber": "157749312265",
+    "appId": "1:157749312265:web:4a1035e9f5fb5dda9c31d8"
+  },
+  "mode": "PREPARE_KEY",
+  "status": "BLOCKED_ROLLED_BACK",
+  "startedAt": "2026-09-07T11:22:32.938Z",
+  "accountHash": "c8cb7a7d205d6f3902d11cd678b15d69b8081263d1abfaccc1d87679a9c03c3d",
+  "requestLedger": [
+    {
+      "service": "su",
+      "method": "GET",
+      "resourceHash": "9b61b5d330c831a4278a47ee41d33da05f498a65282d19498322ef8be6c61a94",
+      "kind": "SERVICE_READ"
+    },
+    {
+      "service": "su",
+      "method": "GET",
+      "resourceHash": "70b9971110348257863923ff2abc5ff90584316013cd34d267acfa5e6c72f7ad",
+      "kind": "SERVICE_READ"
+    },
+    {
+      "service": "rm",
+      "method": "GET",
+      "resourceHash": "bde872e03ad5f4b2a7757aa1ac2ab188db9cc021b968eef57c3b08a5b3996bd5",
+      "kind": "IDENTITY"
+    },
+    {
+      "service": "fb",
+      "method": "GET",
+      "resourceHash": "287ad77ea6cca8a290f087efa738d0aeed6e47c4229767f067abf666ec22d4d6",
+      "kind": "IDENTITY"
+    },
+    {
+      "service": "rm",
+      "method": "POST",
+      "resourceHash": "2c0c740d98d97e63d696f23b98963045c4996826ac69cfb3513a681528a91e0a",
+      "kind": "IAM_POLICY"
+    },
+    {
+      "service": "ac",
+      "method": "GET",
+      "resourceHash": "819c51db07baef34ce2369d518773b87136033882ec8b26ab5ddc026e5f7dd13",
+      "kind": "APP_CHECK_CONFIG"
+    }
+  ],
+  "mutationLedger": [
+    {
+      "kind": "ENABLE_recaptchaenterprise.googleapis.com",
+      "argsHash": "8e41dd86bf97600723fe7a71aeaa81fc1df30201c3511e66e3161072275c4398",
+      "projectExplicit": true,
+      "startedAt": "2026-09-07T11:22:35.905Z",
+      "status": "COMMAND_FAILED"
+    },
+    {
+      "kind": "RESTORE_firebaseappcheck.googleapis.com",
+      "argsHash": "cf9f44018f7488cb9f105681cee62dddaaa346acc112243a3c8d88af32827b70",
+      "projectExplicit": true,
+      "startedAt": "2026-09-07T11:25:36.308Z"
+    }
+  ],
+  "failures": [
+    {
+      "status": null,
+      "code": null,
+      "reason": "GCLOUD_COMMAND_FAILED"
+    },
+    {
+      "status": 403,
+      "code": null,
+      "reason": "ERROR_DETAILS_REDACTED"
+    }
+  ],
+  "cloudMutations": {
+    "apiEnable": 0,
+    "keyCreate": 0,
+    "keyDeleteRollback": 0,
+    "appCheckPatch": 0,
+    "enforcement": 0,
+    "iam": 0,
+    "env": 0,
+    "deploy": 0,
+    "apiEnableAttempt": 1,
+    "apiEnableOutcome": "UNVERIFIED_TIMEOUT_THEN_RESTORED"
+  },
+  "preApiState": {
+    "recaptchaenterprise.googleapis.com": "DISABLED",
+    "firebaseappcheck.googleapis.com": "DISABLED"
+  },
+  "preIam": {
+    "policyHash": "bbf673e5e8f8604f05e436a5e6ee210e83c874ed193736c9e93047f28e25bf1d",
+    "boundGoogleManagedIdentitySetHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "boundGoogleManagedIdentityCount": 2,
+    "currentAccountOwner": true
+  },
+  "preEnvHashes": {
+    ".env": "4953db6423603c9db38776a8b6062b0edf4c827d4453a6abbbe97b3baf215b55",
+    ".env.pilot": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    ".env.development": "2a1ef5df5e8e17a17716989644a3254fd98125380c8ce0cbf6d74a51e9f57b59",
+    ".env.production": "9940d277026d91d09fb078c739a795eb7f9a10bbd03d1ffe27c46e71e3700384"
+  },
+  "preHiddenStateSource": {
+    "commit": "e0de19d139287717555255e7f7765750f667fc4a",
+    "keyCount": 0,
+    "siteKeyPresent": false,
+    "enforcementCount": 0
+  },
+  "finalGate": "NOT_ELIGIBLE_FOR_INDEPENDENT_GATE_C1B_AUDIT",
+  "failureDisposition": "NO_RETRY_WITHOUT_NEW_PRODUCT_OWNER_CORRECTION_AUTHORIZATION",
+  "recovery": {
+    "completedAt": "2026-09-07T11:28:29.450Z",
+    "method": "EXACT_SERVICE_USAGE_DISABLE_WITH_DEPENDENT_CASCADE_FALSE",
+    "apiState": {
+      "recaptchaenterprise.googleapis.com": "DISABLED",
+      "firebaseappcheck.googleapis.com": "DISABLED"
+    },
+    "keyCreationReached": false,
+    "keyCountBasis": "C1A_COUNT_ZERO_PLUS_NO_KEY_CREATE_COMMAND",
+    "appCheckPatchCount": 0,
+    "enforcementMutationCount": 0,
+    "iamMutationCount": 0,
+    "envMutationCount": 0,
+    "deployCount": 0,
+    "postIam": {
+      "policyHash": "bbf673e5e8f8604f05e436a5e6ee210e83c874ed193736c9e93047f28e25bf1d",
+      "boundGoogleManagedIdentitySetHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+      "boundGoogleManagedIdentityCount": 2
+    },
+    "iamUnchanged": true,
+    "boundGoogleManagedIdentitySetUnchanged": true,
+    "unboundServiceAccountSideEffect": "UNVERIFIED"
+  },
+  "finishedAt": "2026-09-07T11:28:29.450Z"
+}

@@ -1,0 +1,65 @@
+- main [ref=e70]:
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=e73] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=e74]: TEAM CHIU
+      - generic [ref=e75]: 나의 촬영일
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]: STEP 1 OF 4
+        - generic [ref=e81]:
+          - heading "수면" [active] [level=1] [ref=e403]
+          - generic [ref=e404]: 약 30초 소요
+        - progressbar "1 / 4" [ref=e408]
+      - paragraph [ref=e409]: 30초 정도면 끝나요. 필요하면 TEAM CHIU에 지원 요청을 남길 수 있어요.
+      - status [ref=e410]: 기기에 보관한 답변을 불러왔어요. 내용을 확인한 뒤 이어가세요.
+      - status [ref=e412]: 날짜가 바뀌어 입력 내용을 한 번 확인해주세요.
+      - group "가장 최근의 주 수면에서 실제로 잠든 시간은 총 몇 분이었나요?" [ref=e414]:
+        - generic [ref=e416]:
+          - generic [ref=e417]:
+            - generic [ref=e418]:
+              - generic [ref=e419]: 수면 시간
+              - generic [ref=e423]:
+                - generic [ref=e424]: "0"
+                - generic [ref=e425]: 시간
+                - generic [ref=e426]: "0"
+                - generic [ref=e427]: 분
+              - paragraph [ref=e428]: 슬라이더 또는 빠른 선택으로 설정
+            - generic [ref=e429]: 빠른 선택
+            - generic [ref=e430]:
+              - button "6시간" [ref=e431] [cursor=pointer]
+              - button "7시간" [ref=e432] [cursor=pointer]
+              - button "8시간" [ref=e433] [cursor=pointer]
+              - button "9시간" [ref=e434] [cursor=pointer]
+            - generic [ref=e435]:
+              - generic [ref=e436] [cursor=pointer]:
+                - generic [ref=e437]: 수면 시간 직접 조절 (분)
+                - slider "수면 시간 (분)" [ref=e438]: "0"
+              - generic [ref=e439]:
+                - generic [ref=e440]: 0시간
+                - generic [ref=e441]:
+                  - button "수면 1분 줄이기" [ref=e442] [cursor=pointer]: −1분
+                  - button "수면 1분 늘리기" [ref=e443] [cursor=pointer]: +1분
+                - generic [ref=e444]: 24시간
+          - group [ref=e445]:
+            - generic "지금 답하기 어렵다면" [ref=e446] [cursor=pointer]
+        - paragraph [ref=e450]: 시간과 분을 합산한 분 단위로 기록합니다.
+      - group "가장 최근의 주 수면의 질은 전반적으로 어떠했나요?" [ref=e451]:
+        - generic [ref=e453]:
+          - generic [ref=e454]:
+            - generic [ref=e455]:
+              - button "1" [ref=e456] [cursor=pointer]
+              - button "2" [ref=e457] [cursor=pointer]
+              - button "3" [ref=e458] [cursor=pointer]
+              - button "4" [ref=e459] [cursor=pointer]
+              - button "5" [ref=e460] [cursor=pointer]
+            - generic [ref=e461]:
+              - generic [ref=e462]: "1: 매우 좋지 않음"
+              - generic [ref=e463]: "5: 매우 좋음"
+          - group [ref=e464]:
+            - generic "지금 답하기 어렵다면" [ref=e465] [cursor=pointer]
+      - generic [ref=e116]:
+        - button "뒤로" [ref=e117] [cursor=pointer]
+        - button "다음" [ref=e185] [cursor=pointer]

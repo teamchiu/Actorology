@@ -1,0 +1,67 @@
+{
+  "evidenceId": "APRIR-001-DEPENDENCY-ADVISORY-EVIDENCE",
+  "reviewVersion": "APRIR-0.1-DRAFT",
+  "capturedAt": "2026-08-30T00:00:00+09:00",
+  "commands": [
+    "npm audit --json",
+    "npm --prefix functions audit --json",
+    "npm ls react-router react-router-dom firebase-admin fast-xml-parser --all --json"
+  ],
+  "mutation": "NONE_NO_FIX_NO_UPGRADE",
+  "reachableCriticalHighRuntime": 0,
+  "nonReachableHighRuntime": 2,
+  "advisories": [
+    {
+      "id": "GHSA-qwww-vcr4-c8h2",
+      "package": "react-router",
+      "severity": "HIGH",
+      "dependencyChain": "react-router-dom@7.18.1 -> react-router@7.18.1",
+      "affectedVersion": ">=7.12.0 <7.18.2",
+      "installedVersion": "7.18.1",
+      "fixedVersion": "7.18.2",
+      "actualImportReachability": "src/App.tsx imports BrowserRouter/Routes/Route from react-router-dom; repository has no unstable RSC API, RouterProvider data action, action route or react-server import",
+      "exploitPrecondition": "unstable React Router RSC action mode",
+      "productionBundlePresence": true,
+      "functionsRuntimePresence": false,
+      "upgradeCandidateFiles": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "compatibilityRisk": "LOW_TO_MEDIUM patch upgrade; routing, auth redirects, nested routes and PWA navigation require regression",
+      "requiredRegressionSuites": [
+        "npm test",
+        "npm run lint",
+        "npm run build",
+        "hosted and local browser navigation/auth flows"
+      ],
+      "recommendation": "REMEDIATE_BEFORE_PILOT_WITH_REACT_ROUTER_DOM_AT_LEAST_7.18.2",
+      "acceptanceAlternative": "NOT_RECOMMENDED because a patch is available even though current RSC exploit precondition is absent"
+    },
+    {
+      "id": "GHSA-8r6m-32jq-jx6q",
+      "package": "fast-xml-parser",
+      "severity": "HIGH",
+      "dependencyChain": "firebase-admin@13.10.0 -> @google-cloud/storage@7.21.0 -> fast-xml-parser@5.10.0",
+      "affectedVersion": ">=5.9.3 <5.10.1",
+      "installedVersion": "5.10.0",
+      "fixedVersion": "5.10.1",
+      "actualImportReachability": "functions/src imports firebase-admin Auth/Firestore/App Check only; no firebase-admin/storage, getStorage, bucket, @google-cloud/storage, XMLParser or XMLBuilder use",
+      "exploitPrecondition": "attacker-controlled XML reaches @google-cloud/storage XML parsing path",
+      "productionBundlePresence": true,
+      "functionsRuntimePresence": true,
+      "upgradeCandidateFiles": [
+        "functions/package.json",
+        "functions/package-lock.json"
+      ],
+      "compatibilityRisk": "MEDIUM transitive override; Firebase Admin storage compatibility and full emulator regression required even though storage path is unused",
+      "requiredRegressionSuites": [
+        "npm --prefix functions run build",
+        "Functions emulator hardening suite",
+        "Step 2F regression",
+        "npm audit read-only recheck"
+      ],
+      "recommendation": "REMEDIATE_BEFORE_PILOT_WITH_PINNED_FAST_XML_PARSER_5.10.1_OVERRIDE_IF_INSTALL_GRAPH_AND_EMULATOR_TESTS_PASS",
+      "acceptanceAlternative": "TEMPORARY_SECURITY_ACCEPTANCE_ONLY_IF_OVERRIDE_COMPATIBILITY_FAILS_AND_STORAGE_PATH_REMAINS_PROHIBITED"
+    }
+  ]
+}

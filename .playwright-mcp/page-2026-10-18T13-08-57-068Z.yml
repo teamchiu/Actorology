@@ -1,0 +1,32 @@
+- main [ref=f14e248]:
+  - generic [ref=f14e249]:
+    - generic [ref=f14e250]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=f14e251] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=f14e252]: TEAM CHIU
+      - generic [ref=f14e253]: 데모 프로덕션
+    - generic [ref=f14e254]:
+      - generic [ref=f14e255]:
+        - generic [ref=f14e256]: STEP 4 OF 4
+        - heading "마지막 확인" [active] [level=1] [ref=f14e622]
+        - progressbar "4 / 4" [ref=f14e623]
+      - generic [ref=f14e624]:
+        - heading "오늘 기록할 내용" [level=2] [ref=f14e629]
+        - generic [ref=f14e630]:
+          - generic [ref=f14e631]:
+            - generic [ref=f14e632]: 수면
+            - generic [ref=f14e636]: 420분 (7시간 0분)
+          - generic [ref=f14e637]:
+            - generic [ref=f14e638]: 오늘 컨디션
+            - generic [ref=f14e642]: 0개 응답 완료
+          - generic [ref=f14e643]:
+            - generic [ref=f14e644]: 지원 요청
+            - generic [ref=f14e648]: 요청하지 않음
+          - generic [ref=f14e649]:
+            - generic [ref=f14e650]: 자가 신체 상태
+            - generic [ref=f14e655]: 1개 부위 · 1개 증상 · 1개 동작
+        - button "수정" [ref=f14e657] [cursor=pointer]
+      - generic [ref=f14e322]:
+        - button "뒤로" [ref=f14e323] [cursor=pointer]
+        - button "오늘 체크 완료하기" [ref=f14e658] [cursor=pointer]

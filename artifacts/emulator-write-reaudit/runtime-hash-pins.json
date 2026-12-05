@@ -1,0 +1,18 @@
+{
+  "baselineCommit": "f0b53297881cbf001aa5d5008601047b0cc48d53",
+  "algorithm": "SHA-256",
+  "files": {
+    "functions/src/routes/me.ts": "a5735305d6dba10b69d6e320e9db0f4d73328a333632f91badc10e0d459466d7",
+    "functions/src/writePath/__tests__/canonicalWrite.emulator.test.ts": "e19a957daf2e161f912059144d024b89107501b6b891f5d4ce0dd61e1dae1456",
+    "functions/src/writePath/auditEvent.ts": "fe0af20bcee73f862a79f3bef17dfea78aabcd258106f78375d1b0bf8644fe86",
+    "functions/src/writePath/canonicalIdempotency.ts": "d307b0f73cda87ab752402f25ff334b53dbb93a7d7516317279f3ac23608637b",
+    "functions/src/writePath/canonicalValidator.ts": "dc152dd5aa934592c578766a58175559a066522f3c150e58d364d5eb26250f8b",
+    "functions/src/writePath/canonicalWriteCoordinator.ts": "f49e8b3457d0e7c7d23c93bb171b85ee3c430f4f071319a8e58d56ed3ae92373",
+    "functions/src/writePath/featureGates.ts": "63e7f10d2dee0914a08d7f68ec635b0dcc3bc727a1509819eb58e9212d49a479",
+    "functions/src/writePath/reconciliation.ts": "627d54d8339c537afba329f92224141a4cb6691beafd08842800a249fef7bfe3",
+    "functions/src/writePath/serverAuthorityGate.ts": "6fa93805a6c8c436421924b5555beff9aea4c8ce22c1399e9e91bdef5e970d0b",
+    "functions/src/writePath/types.ts": "c65c6baf3aaa728372958d95562d555a3c44f9d0b4c5b58b2367905e66dbd3cc"
+  },
+  "workingTreeRuntimeDrift": 0,
+  "pass": true
+}

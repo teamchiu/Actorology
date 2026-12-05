@@ -1,0 +1,22 @@
+{
+  "fixtureId": "utility-default-missingness",
+  "syntheticOnly": true,
+  "description": "defaulted legacy value lacks observed provenance",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "General",
+    "sceneDemand": 3,
+    "sleepDuration": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

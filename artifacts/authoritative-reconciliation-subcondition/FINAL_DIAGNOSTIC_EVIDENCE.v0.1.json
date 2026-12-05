@@ -1,0 +1,514 @@
+{
+  "verdict": "BLOCKED",
+  "rootSubcondition": "UNRESOLVED",
+  "reproduction": "NOT_REPRODUCED",
+  "diagnosticRuns": 10,
+  "diagnosticRequests": 200,
+  "captured500": 0,
+  "http500": 0,
+  "timeouts": 0,
+  "R": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "R10": 0
+  },
+  "H1": "NOT_PROVEN",
+  "functionalCorrectionSelected": false,
+  "postCorrectionReliabilityRequests": 0,
+  "requiredReliabilityRequests": 1100,
+  "sourcePins": [
+    {
+      "path": "functions/src/dailyCheckIdentity.ts",
+      "sha256": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+      "postSha256": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+      "unchanged": true
+    },
+    {
+      "path": "functions/src/dailyCheckRateLimitMode.ts",
+      "sha256": "a0c547c44ab6cf8204e45c66134c8727945933f918ac3caec54665a90ce2fbf6",
+      "postSha256": "a0c547c44ab6cf8204e45c66134c8727945933f918ac3caec54665a90ce2fbf6",
+      "unchanged": true
+    },
+    {
+      "path": "functions/src/dailyCheckStorageMode.ts",
+      "sha256": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+      "postSha256": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+      "unchanged": true
+    },
+    {
+      "path": "functions/src/morningIntake.ts",
+      "sha256": "7b4e34eff2881d2c485757874c6c7e6d0143a60785c87bd618fe61c0f4e07972",
+      "postSha256": "7b4e34eff2881d2c485757874c6c7e6d0143a60785c87bd618fe61c0f4e07972",
+      "unchanged": true
+    },
+    {
+      "path": "playwright.actor-cold-offline.config.ts",
+      "sha256": "c5050f66d2f8d369f733383ee618493f250aaa3eb0409aea76fe2d0d036b5121",
+      "postSha256": "c5050f66d2f8d369f733383ee618493f250aaa3eb0409aea76fe2d0d036b5121",
+      "unchanged": true
+    },
+    {
+      "path": "playwright.actor-pilot.config.ts",
+      "sha256": "271ce7ca942a7816778e1b5d7cad52163fa53c208d98e12201516c06013f44ff",
+      "postSha256": "271ce7ca942a7816778e1b5d7cad52163fa53c208d98e12201516c06013f44ff",
+      "unchanged": true
+    },
+    {
+      "path": "playwright.daily-check-key-race.config.mjs",
+      "sha256": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb",
+      "postSha256": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb",
+      "unchanged": true
+    },
+    {
+      "path": "playwright.daily-check.config.ts",
+      "sha256": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+      "postSha256": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+      "unchanged": true
+    },
+    {
+      "path": "playwright.morning-check.config.ts",
+      "sha256": "76aabe58025228bfc6909bfadac1d84d920cb35b9ba352d5db6ec2e937afe5c7",
+      "postSha256": "76aabe58025228bfc6909bfadac1d84d920cb35b9ba352d5db6ec2e937afe5c7",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/actor-cold-offline-preview.mjs",
+      "sha256": "10491f121cc6e87f14ae45db657fceec9bb6df8777d83462731394b7bae85d41",
+      "postSha256": "10491f121cc6e87f14ae45db657fceec9bb6df8777d83462731394b7bae85d41",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/daily-check-audit-identity.mjs",
+      "sha256": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+      "postSha256": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/daily-check-emulator-run.mjs",
+      "sha256": "a40ca195c40ef1187dfbc7b0c1ceb53720a8d0105732d82ad3780a36bd94dd67",
+      "postSha256": "a40ca195c40ef1187dfbc7b0c1ceb53720a8d0105732d82ad3780a36bd94dd67",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-audit.mjs",
+      "sha256": "a602563cf28711fd77266777e0e8245eccbf2a093d01f634119f8dbedb730d7c",
+      "postSha256": "a602563cf28711fd77266777e0e8245eccbf2a093d01f634119f8dbedb730d7c",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-regression.mjs",
+      "sha256": "2606ba4a2bd0ec02b019f9380af8493c211104f42dd2043ba9f3176e440925ef",
+      "postSha256": "2606ba4a2bd0ec02b019f9380af8493c211104f42dd2043ba9f3176e440925ef",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-run.mjs",
+      "sha256": "14250c232a97443b1912af4e268871e190ba4aceea259f07a16de811700f1329",
+      "postSha256": "14250c232a97443b1912af4e268871e190ba4aceea259f07a16de811700f1329",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/actorOfflineBootstrap.test.ts",
+      "sha256": "3cb4d854ec1c8f4366895ab6f5a1b56ad7ee76407f937ed865a70e002ef037c1",
+      "postSha256": "3cb4d854ec1c8f4366895ab6f5a1b56ad7ee76407f937ed865a70e002ef037c1",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/actorPilotUx.test.tsx",
+      "sha256": "921da1013174117f9436ed5e6676124f3ce598031bef983d7a02910a8bf33a6a",
+      "postSha256": "921da1013174117f9436ed5e6676124f3ce598031bef983d7a02910a8bf33a6a",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckAuditId.test.ts",
+      "sha256": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+      "postSha256": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+      "sha256": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+      "postSha256": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckIdentity.test.ts",
+      "sha256": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+      "postSha256": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckLookup.test.ts",
+      "sha256": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+      "postSha256": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+      "sha256": "3335916118a981696c12b74e7879a2cf28ee3b059a9e6ea5c256caa10234db84",
+      "postSha256": "3335916118a981696c12b74e7879a2cf28ee3b059a9e6ea5c256caa10234db84",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckPilotRoute.test.ts",
+      "sha256": "13a4f52851a241a47d3211fa2cc1939adea3a1da1037781cbf8ec2704330ea1e",
+      "postSha256": "13a4f52851a241a47d3211fa2cc1939adea3a1da1037781cbf8ec2704330ea1e",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckRateLimitMode.test.ts",
+      "sha256": "da71b2ad8e9a9582aab461832ce27437b5dfde15e5497dbb9e51f18a12da8449",
+      "postSha256": "da71b2ad8e9a9582aab461832ce27437b5dfde15e5497dbb9e51f18a12da8449",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+      "sha256": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+      "postSha256": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+      "sha256": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+      "postSha256": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/encryptedQueueKeySafety.test.ts",
+      "sha256": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8",
+      "postSha256": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/morningCheckClient.test.tsx",
+      "sha256": "943d29483f05c3b8ad6d897803cedd181a68dfe573701a968af06adfce3f1251",
+      "postSha256": "943d29483f05c3b8ad6d897803cedd181a68dfe573701a968af06adfce3f1251",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/morningDraftState.test.ts",
+      "sha256": "8ca7ae566575d73db470141acbb67eddda8f87b1e2896b1d2f9332599c690a2c",
+      "postSha256": "8ca7ae566575d73db470141acbb67eddda8f87b1e2896b1d2f9332599c690a2c",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/morningIntake.test.ts",
+      "sha256": "61d16642baadba82bdcfc0b13c14f14aa9adae6a63558d4e1b6ceeb34661a2ba",
+      "postSha256": "61d16642baadba82bdcfc0b13c14f14aa9adae6a63558d4e1b6ceeb34661a2ba",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/actor/ActorPrimitives.tsx",
+      "sha256": "2136d0de6ea40ffd75ed4f15576126b1b99f9a7e56383ec43558788aa58b0dd7",
+      "postSha256": "2136d0de6ea40ffd75ed4f15576126b1b99f9a7e56383ec43558788aa58b0dd7",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/actor/ActorSubmissionState.tsx",
+      "sha256": "0caf41ae38df27cfedf1f9223c4d7b9c34aad86c42b989c98de40045541b5bc0",
+      "postSha256": "0caf41ae38df27cfedf1f9223c4d7b9c34aad86c42b989c98de40045541b5bc0",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/actor/MorningCheckPage.tsx",
+      "sha256": "da4fdf2ef57bdeff746d25d599e79f8a3532e32eb2d233ce2c7794bccabe028d",
+      "postSha256": "da4fdf2ef57bdeff746d25d599e79f8a3532e32eb2d233ce2c7794bccabe028d",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/actor/actor-pilot.css",
+      "sha256": "becb655cad9b9e55d2909a7087d4d4eb90976134c6ceb66ace10963420b79fbb",
+      "postSha256": "becb655cad9b9e55d2909a7087d4d4eb90976134c6ceb66ace10963420b79fbb",
+      "unchanged": true
+    },
+    {
+      "path": "src/services/actorBootstrap.ts",
+      "sha256": "b5875b474931bf9e525202f32ee140be5d7d3169fd2986536bcd7efadebe1e5c",
+      "postSha256": "b5875b474931bf9e525202f32ee140be5d7d3169fd2986536bcd7efadebe1e5c",
+      "unchanged": true
+    },
+    {
+      "path": "src/services/morningCheck.ts",
+      "sha256": "11a23fdb52106c637b7710ce74735fde638dc06e69facb03f08870e30058fc5c",
+      "postSha256": "11a23fdb52106c637b7710ce74735fde638dc06e69facb03f08870e30058fc5c",
+      "unchanged": true
+    },
+    {
+      "path": "src/stores/useMorningDraftStore.ts",
+      "sha256": "0959ec2396d1164b7b119b328d30cef1d3a030e844acaba30beec45dbc5ab198",
+      "postSha256": "0959ec2396d1164b7b119b328d30cef1d3a030e844acaba30beec45dbc5ab198",
+      "unchanged": true
+    },
+    {
+      "path": "src/utils/encryptedActorBootstrap.ts",
+      "sha256": "b588e4d3e4680dabba5213e76e711f61ecad16f022757ab6e9acc5961f5ee01f",
+      "postSha256": "b588e4d3e4680dabba5213e76e711f61ecad16f022757ab6e9acc5961f5ee01f",
+      "unchanged": true
+    },
+    {
+      "path": "src/utils/encryptedMorningDraft.ts",
+      "sha256": "f812f4906d74376555dbd226bfaccafd10e427fbe8fed1ed0113bf6faa732cc1",
+      "postSha256": "f812f4906d74376555dbd226bfaccafd10e427fbe8fed1ed0113bf6faa732cc1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/daily-check-identity.integration.test.ts",
+      "sha256": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+      "postSha256": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+      "unchanged": true
+    },
+    {
+      "path": "tests/daily-check-rolling.integration.test.ts",
+      "sha256": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+      "postSha256": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/daily-check-rollout.integration.test.ts",
+      "sha256": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+      "postSha256": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+      "unchanged": true
+    },
+    {
+      "path": "tests/daily-check.vitest.config.ts",
+      "sha256": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+      "postSha256": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/actor-cold-offline.spec.ts",
+      "sha256": "564a988900553573732b9201d77b9a021094ba5e0e22dc64e89f91f330ab4e10",
+      "postSha256": "564a988900553573732b9201d77b9a021094ba5e0e22dc64e89f91f330ab4e10",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/actor-pilot-ux.spec.ts",
+      "sha256": "666e4e86c24638cf434218a7a2207b95396cf6eb89bd00d99955a2a87d86d4d6",
+      "postSha256": "666e4e86c24638cf434218a7a2207b95396cf6eb89bd00d99955a2a87d86d4d6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/daily-check-key-race.spec.mjs",
+      "sha256": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5",
+      "postSha256": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/daily-check-offline.spec.ts",
+      "sha256": "6563913da71e1b20e4c18477bc9302f25607eee7d50454a94d7bcdff33f2a21b",
+      "postSha256": "6563913da71e1b20e4c18477bc9302f25607eee7d50454a94d7bcdff33f2a21b",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/morning-check-isolated.spec.ts",
+      "sha256": "84edd517e159e47a2a93301f7d8a612af2428eaaeefa99f5e802236f7966582c",
+      "postSha256": "84edd517e159e47a2a93301f7d8a612af2428eaaeefa99f5e802236f7966582c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/e2e/morning-check.spec.ts",
+      "sha256": "47af5c71cf47c13a266f7fb55f8853a6fa9e81c2ca42d1b009148799fa0f3a0f",
+      "postSha256": "47af5c71cf47c13a266f7fb55f8853a6fa9e81c2ca42d1b009148799fa0f3a0f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/morning-check.integration.test.ts",
+      "sha256": "1df11571a414ac5aa62f60ba9273514a199982a1d0ada72c5fbc8e71711c9bab",
+      "postSha256": "1df11571a414ac5aa62f60ba9273514a199982a1d0ada72c5fbc8e71711c9bab",
+      "unchanged": true
+    },
+    {
+      "path": "tests/morning-check.vitest.config.ts",
+      "sha256": "a711f39765e61cd56a0816d6f635265a5a8c70d6a721f315497a3099f7903ec6",
+      "postSha256": "a711f39765e61cd56a0816d6f635265a5a8c70d6a721f315497a3099f7903ec6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.integration.test.ts",
+      "sha256": "8ddfe16002ef7698fc5cf74b3f7c478b6b79ce138aed27671c9cf83228eccc21",
+      "postSha256": "8ddfe16002ef7698fc5cf74b3f7c478b6b79ce138aed27671c9cf83228eccc21",
+      "unchanged": true
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.vitest.config.ts",
+      "sha256": "d36677745eed0c6aec3e8df621123164de1ce633fb25bc235193e5808ef16916",
+      "postSha256": "d36677745eed0c6aec3e8df621123164de1ce633fb25bc235193e5808ef16916",
+      "unchanged": true
+    },
+    {
+      "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+      "sha256": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+      "postSha256": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+      "unchanged": true
+    },
+    {
+      "path": "functions/src/middleware.ts",
+      "sha256": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "postSha256": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "unchanged": true
+    },
+    {
+      "path": "functions/src/routes/me.ts",
+      "sha256": "fb15f6ece7c944477fa55701a39ecbafc9a18b21e394dfef13f822ec4a974137",
+      "postSha256": "fb15f6ece7c944477fa55701a39ecbafc9a18b21e394dfef13f822ec4a974137",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/release-audit.mjs",
+      "sha256": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+      "postSha256": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+      "unchanged": true
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "565a077ad85d28556abc8406378db3a15f9701477f21f6bf0fca0a631655c475",
+      "postSha256": "565a077ad85d28556abc8406378db3a15f9701477f21f6bf0fca0a631655c475",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/launchBlockers.test.ts",
+      "sha256": "b3bc7864b55c6e1c261c9577f2399eaf8cbd8abfb08ae8bd9b018edd068a961e",
+      "postSha256": "b3bc7864b55c6e1c261c9577f2399eaf8cbd8abfb08ae8bd9b018edd068a961e",
+      "unchanged": true
+    },
+    {
+      "path": "src/__tests__/smoke.test.tsx",
+      "sha256": "807809cb2852aeb4c89f70c181b31bdf64a52059d6e9f63aaa90c58883eed956",
+      "postSha256": "807809cb2852aeb4c89f70c181b31bdf64a52059d6e9f63aaa90c58883eed956",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/dashboard/TodayDashboard.tsx",
+      "sha256": "678c3f848c5a7fb0ea1e191a75990d3a0453c1e26f0ad2010891627516e179fe",
+      "postSha256": "678c3f848c5a7fb0ea1e191a75990d3a0453c1e26f0ad2010891627516e179fe",
+      "unchanged": true
+    },
+    {
+      "path": "src/components/ui/AppUpdatePrompt.tsx",
+      "sha256": "d89b2aab57c376bb471e9d0170261498e96bdbbe54de774d5e7a56a4902d9aac",
+      "postSha256": "d89b2aab57c376bb471e9d0170261498e96bdbbe54de774d5e7a56a4902d9aac",
+      "unchanged": true
+    },
+    {
+      "path": "src/firebase/config.ts",
+      "sha256": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "postSha256": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "unchanged": true
+    },
+    {
+      "path": "src/hooks/useOfflineSync.ts",
+      "sha256": "60d4085450982f7baddc687e9f5c12e9dd4730b776eb2fafa970cf500c0dfbfc",
+      "postSha256": "60d4085450982f7baddc687e9f5c12e9dd4730b776eb2fafa970cf500c0dfbfc",
+      "unchanged": true
+    },
+    {
+      "path": "src/routes/me/checkin.tsx",
+      "sha256": "efcfb464df1100181b95e1c673f619bf814480645adfc8cd79f38e42b11c4ffa",
+      "postSha256": "efcfb464df1100181b95e1c673f619bf814480645adfc8cd79f38e42b11c4ffa",
+      "unchanged": true
+    },
+    {
+      "path": "src/routes/me/flow.tsx",
+      "sha256": "17ded310023f61ca8864c58e7ee1147218bfe66e67050f2ec870c08b916d4431",
+      "postSha256": "17ded310023f61ca8864c58e7ee1147218bfe66e67050f2ec870c08b916d4431",
+      "unchanged": true
+    },
+    {
+      "path": "src/services/checkinSubmission.ts",
+      "sha256": "66a9fc9c17391408933b700ac6a8b02674cb581cf7b3c059c981fd34b45b2cd0",
+      "postSha256": "66a9fc9c17391408933b700ac6a8b02674cb581cf7b3c059c981fd34b45b2cd0",
+      "unchanged": true
+    },
+    {
+      "path": "src/services/firebaseService.ts",
+      "sha256": "a3aa9e1c715c4dcd3ab45a4cf3d2ce4e72cdf9dc19ecdb0928bf9e6ec7d7fd52",
+      "postSha256": "a3aa9e1c715c4dcd3ab45a4cf3d2ce4e72cdf9dc19ecdb0928bf9e6ec7d7fd52",
+      "unchanged": true
+    },
+    {
+      "path": "src/services/growthService.ts",
+      "sha256": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+      "postSha256": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+      "unchanged": true
+    },
+    {
+      "path": "src/setupTests.ts",
+      "sha256": "c838b0947b237c7ed02b0a4ebde9f89b0b5840da2fe941e795151f7916d25ffe",
+      "postSha256": "c838b0947b237c7ed02b0a4ebde9f89b0b5840da2fe941e795151f7916d25ffe",
+      "unchanged": true
+    },
+    {
+      "path": "src/stores/useAuthStore.ts",
+      "sha256": "1d7eaaa9c1c99f9359cb13f0719622237578929f31b442c0acb650c0ec87e051",
+      "postSha256": "1d7eaaa9c1c99f9359cb13f0719622237578929f31b442c0acb650c0ec87e051",
+      "unchanged": true
+    },
+    {
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "sha256": "527ebf41a2e46587e072c59480bc784538d83dfd0560ac31c173d5ede6a2ed01",
+      "postSha256": "527ebf41a2e46587e072c59480bc784538d83dfd0560ac31c173d5ede6a2ed01",
+      "unchanged": true
+    },
+    {
+      "path": "src/utils/encryptedQueueStorage.ts",
+      "sha256": "d78b9d2b524162047ea4cb4d3973b6f3fc8911ac67e579e40ed8b754c3bc282f",
+      "postSha256": "d78b9d2b524162047ea4cb4d3973b6f3fc8911ac67e579e40ed8b754c3bc282f",
+      "unchanged": true
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "b52c37c2649ca1c359f224d7615c601a8cbc34fd7dcdacf2b1319a7cf24b93a9",
+      "postSha256": "b52c37c2649ca1c359f224d7615c601a8cbc34fd7dcdacf2b1319a7cf24b93a9",
+      "unchanged": true
+    }
+  ],
+  "baselineFileDrift": [],
+  "validations": [
+    {
+      "name": "unit",
+      "command": "npm.cmd test -- --maxWorkers=2",
+      "code": 0,
+      "log": "artifacts/authoritative-reconciliation-subcondition/unit.log"
+    },
+    {
+      "name": "lint",
+      "command": "npm.cmd run lint",
+      "code": 0,
+      "log": "artifacts/authoritative-reconciliation-subcondition/lint.log"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "code": 0,
+      "log": "artifacts/authoritative-reconciliation-subcondition/build.log"
+    },
+    {
+      "name": "functions-typecheck",
+      "command": "node node_modules/typescript/bin/tsc --project functions/tsconfig.json --noEmit",
+      "code": 0,
+      "log": "artifacts/authoritative-reconciliation-subcondition/functions-typecheck.log"
+    },
+    {
+      "name": "diff-check",
+      "command": "git diff --check",
+      "code": 0,
+      "log": "artifacts/authoritative-reconciliation-subcondition/diff-check.log"
+    }
+  ],
+  "unitSummary": [
+    " Test Files  58 passed | 16 skipped (74)",
+    "      Tests  523 passed | 142 skipped (665)"
+  ],
+  "diagnosticMarkersRemaining": [],
+  "manifestUnchanged": true,
+  "staged": "",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "captureDistribution": []
+}

@@ -1,0 +1,10 @@
+{
+  "fixtureId": "client-received-at-authority",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "CLIENT_AUTHORITY_FORBIDDEN",
+  "expectedRule": "client receivedAt is not authority",
+  "mutation": {
+    "clientAuthorityAdd": "receivedAt"
+  }
+}

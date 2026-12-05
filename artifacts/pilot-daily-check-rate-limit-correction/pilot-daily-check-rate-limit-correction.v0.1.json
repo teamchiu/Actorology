@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "0.1",
+  "status": "PASS",
+  "evidenceClass": "LOCAL_SYNTHETIC_IMPLEMENTATION_ACCEPTANCE_NOT_INDEPENDENT_AUDIT",
+  "authority": "Current Product Owner ACTOR PILOT RELEASE BLOCKER 01 attachment",
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "serverMode": {
+    "variable": "ACTOROLOGY_DAILY_CHECK_RATE_LIMIT_MODE",
+    "default": "LEGACY_TRANSACTIONAL",
+    "explicitPilotValue": "PILOT_IDEMPOTENT_ONLY",
+    "clientControl": false,
+    "repoEnvironmentMutation": false,
+    "cloudActivation": false
+  },
+  "stress": [
+    {
+      "label": "20-way-1",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-2",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-3",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-4",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-5",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-6",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-7",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-8",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-9",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-10",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    }
+  ],
+  "robustness": {
+    "requests": 100,
+    "distribution": {
+      "200": 100
+    },
+    "server500": 0,
+    "timeouts": 0,
+    "transportFailures": 0,
+    "authoritative": 1,
+    "canonical": 1,
+    "candidateOnly": false
+  },
+  "browser": {
+    "startTime": "2026-09-30T14:38:54.865Z",
+    "duration": 167657.088,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "sessions": [
+    {
+      "kind": "cold",
+      "code": 0,
+      "mode": "PILOT_IDEMPOTENT_ONLY",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--cold-browser"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-MOYCc6"
+    },
+    {
+      "kind": "compat",
+      "code": 0,
+      "mode": "PILOT_IDEMPOTENT_ONLY",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--compat"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-AREub6"
+    },
+    {
+      "kind": "rolling",
+      "code": 0,
+      "mode": "PILOT_IDEMPOTENT_ONLY",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--rolling"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-W6ibZV"
+    },
+    {
+      "kind": "scoped",
+      "code": 0,
+      "mode": "LEGACY_TRANSACTIONAL",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--nonstress"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-4STYcY"
+    },
+    {
+      "kind": "rules",
+      "code": 0,
+      "mode": "PILOT_IDEMPOTENT_ONLY",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--rules"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-3iu3FR"
+    },
+    {
+      "kind": "morning",
+      "code": 0,
+      "mode": "PILOT_IDEMPOTENT_ONLY",
+      "emulatorOnly": true,
+      "historicalSourcesUnmodified": true,
+      "args": [
+        "--morning"
+      ],
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-FQsQ3g"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "functions/src/routes/me.ts",
+      "sha256": "94907C5D1EE7EB162DAAE0DDDAB78D8F2E549F77EFFD1D486FC810512B63AA26"
+    },
+    {
+      "path": "functions/src/dailyCheckRateLimitMode.ts",
+      "sha256": "A0C547C44AB6CF8204E45C66134C8727945933F918AC3CAEC54665A90CE2FBF6"
+    },
+    {
+      "path": "src/__tests__/dailyCheckRateLimitMode.test.ts",
+      "sha256": "DA71B2AD8E9A9582AAB461832CE27437B5DFDE15E5497DBB9E51F18A12DA8449"
+    },
+    {
+      "path": "src/__tests__/dailyCheckPilotRoute.test.ts",
+      "sha256": "13A4F52851A241A47D3211FA2CC1939ADEA3A1DA1037781CBF8EC2704330EA1E"
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.integration.test.ts",
+      "sha256": "8DDFE16002EF7698FC5CF74B3F7C478B6B79CE138AED27671C9CF83228ECCC21"
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.vitest.config.ts",
+      "sha256": "D36677745EED0C6AEC3E8DF621123164DE1CE633FB25BC235193E5808EF16916"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-run.mjs",
+      "sha256": "14250C232A97443B1912AF4E268871E190BA4ACEEA259F07A16DE811700F1329"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-regression.mjs",
+      "sha256": "2606BA4A2BD0EC02B019F9380AF8493C211104F42DD2043BA9F3176E440925EF"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-audit.mjs",
+      "sha256": "A602563CF28711FD77266777E0E8245ECCBF2A093D01F634119F8DBEDB730D7C"
+    }
+  ],
+  "protectedAuditStatus": "PASS",
+  "protectedChecked": 440,
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "staged": "",
+  "tests": {
+    "focused": {
+      "passed": 154,
+      "skipped": 0
+    },
+    "newModeAndRouteUnit": {
+      "passed": 21
+    },
+    "fullUnit": {
+      "passed": 484,
+      "skipped": 89
+    },
+    "newActualEmulator": {
+      "SCOPED_DC2": {
+        "passed": 22,
+        "skipped": 0
+      },
+      "ROLLING_COMPAT": {
+        "passed": 12,
+        "skipped": 1
+      },
+      "LEGACY_COMPAT": {
+        "passed": 12,
+        "skipped": 1
+      }
+    },
+    "existingActualEmulator": {
+      "compat": {
+        "passed": 5
+      },
+      "rolling": {
+        "passed": 6
+      },
+      "scopedLegacyNonstress": {
+        "passed": 12,
+        "excludedConcurrentHTTP": 2
+      },
+      "morning": {
+        "passed": 6
+      },
+      "canonicalDenyRules": {
+        "passed": 7
+      }
+    }
+  },
+  "lint": "PASS",
+  "build": "PASS",
+  "functionsNoEmit": "PASS",
+  "diffCheck": "PASS",
+  "deadlines": {
+    "functionsSeconds": 30,
+    "functionsConcurrency": 20,
+    "maxInstances": 20,
+    "stressClientMs": 55000,
+    "integrationTestMs": 60000,
+    "browserTestMs": 90000,
+    "drift": 0
+  },
+  "historical55sClientTimeout": "UNRESOLVED_HISTORICAL_CAUSE",
+  "historicalLegacyLimiterContention": "UNCHANGED_REPRODUCED_HISTORICAL_FAILURE",
+  "initialFailures": [
+    {
+      "kind": "LOCAL_SANDBOX_EPERM",
+      "disposition": "STARTUP_PERMISSION_FAILURE_BEFORE_TESTS"
+    },
+    {
+      "kind": "NEW_TEST_WRONG_EXPECTED_STATUS",
+      "expectedInitially": 409,
+      "existingContract": 422,
+      "initialEvidence": "legacy_compat-initial-wrong-expectation.*",
+      "correction": "ONLY_NEW_TEST_EXPECTATION"
+    },
+    {
+      "kind": "NEW_EVIDENCE_PROJECTION_UNUSED_VARIABLE_LINT",
+      "correction": "ONLY_NEW_TEST_EVIDENCE_PROJECTION"
+    }
+  ],
+  "permissions": {
+    "independentLocalFinalAcceptanceEligible": true,
+    "independentFinalAcceptanceRun": false,
+    "stage": false,
+    "commit": false,
+    "push": false,
+    "pullRequest": false,
+    "merge": false,
+    "deploy": false,
+    "cloudMutation": false,
+    "migration": false,
+    "realActorData": false
+  },
+  "remainingReleaseBlockers": [
+    "Support delivery",
+    "Independent final acceptance",
+    "Hosted App Check/security release gate",
+    "Future deployed server configuration verification",
+    "Separate Pilot/production/deployment authority"
+  ],
+  "references": {
+    "report": "docs/actorlogy/pilot-daily-check-rate-limit-correction/FINAL_RATE_LIMIT_CORRECTION_REPORT.md",
+    "protectedPins": "protected-hash-audit.json",
+    "scopedHttp": "scoped_dc2-emulator.json",
+    "rollingHttp": "rolling_compat-emulator.json",
+    "legacyHttp": "legacy_compat-emulator.json",
+    "browser": "cold-browser-results.json",
+    "fullUnit": "full-unit.log"
+  }
+}

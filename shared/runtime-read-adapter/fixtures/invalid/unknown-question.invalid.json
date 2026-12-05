@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "UNKNOWN_QUESTION",
+    "expectedRule": "AMR_QUESTION_ID",
+    "description": "Synthetic rejection for AMR_QUESTION_ID."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "UNKNOWN-Q-01",
+        "fieldName": "unknown_field",
+        "responseState": "ANSWERED",
+        "value": 1
+      }
+    ]
+  }
+}

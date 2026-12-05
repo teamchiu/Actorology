@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "adapterId": "ARRA-001",
+    "adapterVersion": "ARRA-0.1-DRAFT",
+    "registryId": "AMR-001",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "runtimeContractId": "ACRDC-001",
+    "runtimeContractVersion": "ACRDC-0.1-DRAFT",
+    "questionnaireDefinitionId": "AQD-001",
+    "questionnaireDefinitionVersion": "AQD-0.1-DRAFT",
+    "morningQuestionnaireVersion": "ASDC-Q-0.1",
+    "exposureQuestionnaireVersion": "APEX-Q-0.1",
+    "status": "DEVELOPMENT_READ_ADAPTER_DRAFT",
+    "runtimeImportAuthorized": false,
+    "runtimeRenderAuthorized": false,
+    "firebaseReadAuthorized": false,
+    "firebaseWriteAuthorized": false,
+    "submissionAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "realUserDataAuthorized": false,
+    "compositeAuthorized": false,
+    "riskAuthorized": false,
+    "predictionAuthorized": false
+  },
+  "contractKinds": [
+    "QuestionnaireReadAdapter",
+    "QuestionnaireViewModel",
+    "SectionViewModel",
+    "QuestionViewModel",
+    "ControlViewModel",
+    "MissingOptionViewModel",
+    "AccessibilityViewModel",
+    "CompletionViewModel",
+    "BlockedStateViewModel",
+    "LocalizationResolution"
+  ],
+  "inputContract": {
+    "allowedFields": ["questionnaireVersion", "locale", "localResponses"],
+    "requiredFields": ["questionnaireVersion", "locale"],
+    "supportedLocales": ["ko", "en"],
+    "supportedQuestionnaires": ["ASDC-Q-0.1", "APEX-Q-0.1"],
+    "forbiddenFields": ["actorId", "email", "authenticationToken", "firebaseDocument", "productionUserData", "staffProcessingState", "serverVerificationState", "serverState", "risk", "readiness", "prediction"],
+    "definitionSourceInjectedSeparately": true,
+    "additionalProperties": false
+  },
+  "pureTransformationBoundary": {
+    "deterministic": true,
+    "allowedDependencies": ["frozen AMR source", "frozen ACRDC source", "frozen AQD source", "ARRA contract", "explicit input"],
+    "prohibitedDependencies": ["Date.now", "Math.random", "network", "localStorage", "sessionStorage", "indexedDB", "Firebase", "process.env", "React", "React Hook", "DOM API"],
+    "runtimeConsumerImportsAuthorized": false
+  },
+  "viewModelContract": {
+    "questionnaireFields": ["adapterId", "adapterVersion", "questionnaireVersion", "locale", "status", "runtimeRenderable", "sections", "questions", "validationMessages", "notices", "completion"],
+    "sectionFields": ["sectionId", "displayOrder", "title", "questions"],
+    "questionFields": ["questionId", "fieldName", "constructId", "sectionId", "displayOrder", "focusOrder", "submissionRequirement", "presentationStatus", "control", "wording", "helperText", "missingOptions", "accessibility", "visibility", "productionVisible", "scoreInput", "predictionFeature", "blockedReason", "localState", "localResponse"],
+    "controlFields": ["controlType", "valueType", "minimum", "maximum", "step", "allowedValues", "maxLength", "enabled", "keyboardSupported", "touchTargetMinimum"],
+    "missingOptionFields": ["missingCode", "label", "countsAsValidResponse"],
+    "accessibilityFields": ["screenReaderLabel", "screenReaderHelp", "focusOrder", "keyboardSupported", "touchTargetMinimum", "errorAnnouncementMode", "requiredStateAnnouncement", "missingStateAnnouncement", "colorOnlyStateAllowed"],
+    "prohibitedOutputFields": ["actorId", "email", "score", "readiness", "recovery", "risk", "prediction", "ranking", "shootingClearance", "staffProcessingState", "serverState"]
+  },
+  "completionContract": {
+    "allowedStates": ["NOT_STARTED", "IN_PROGRESS", "READY_FOR_SUBMISSION", "BLOCKED_BY_REQUIRED_RESPONSE", "COMPLETED_LOCALLY_NOT_SUBMITTED"],
+    "forbiddenStates": ["SUBMITTED", "SAVED", "SERVER_ACCEPTED", "UPLOADED"],
+    "requiredCountSource": "AMR.requiredForSubmission",
+    "currentRequiredCount": 0,
+    "scoreOrReadinessMeaning": false
+  },
+  "bodyRegionPolicy": {
+    "questionId": "ASDC-PHY-02",
+    "presentationStatus": "BLOCKED_PENDING_DICTIONARY",
+    "answeredResponseAuthorized": false,
+    "runtimeControlEnabled": false,
+    "controlEnabled": false,
+    "blocked": true,
+    "blockedReason": "BODY_REGION_DICTIONARY_UNAVAILABLE",
+    "regionCodes": []
+  },
+  "supportPolicy": {
+    "questionId": "ASDC-SUP-01",
+    "allowedValues": ["YES", "NO", "UNSURE"],
+    "visibility": "ALWAYS",
+    "independentFromScoresAndThresholds": true,
+    "preferredTimingQuestionId": "ASDC-SUP-02",
+    "noteQuestionId": "ASDC-SUP-03",
+    "noteMaxLength": 500,
+    "staffProcessingStateExposed": false
+  },
+  "errorContract": [
+    {"errorCode": "UNSUPPORTED_LOCALE", "rule": "EXPLICIT_KO_EN_ONLY", "safeMessage": "The requested locale is not supported."},
+    {"errorCode": "QUESTIONNAIRE_NOT_FOUND", "rule": "FROZEN_QUESTIONNAIRE_VERSION", "safeMessage": "The requested questionnaire is not available."},
+    {"errorCode": "QUESTION_FIELD_MISMATCH", "rule": "AMR_QUESTION_FIELD_PAIR", "safeMessage": "The question and field pair is invalid."},
+    {"errorCode": "UNKNOWN_QUESTION", "rule": "AMR_QUESTION_ID", "safeMessage": "The question is not registered."},
+    {"errorCode": "UNKNOWN_FIELD", "rule": "AMR_FIELD_NAME", "safeMessage": "The field is not registered."},
+    {"errorCode": "INVALID_LOCAL_RESPONSE", "rule": "ACRDC_LOCAL_RESPONSE_UNION", "safeMessage": "The local response is invalid."},
+    {"errorCode": "LOCALIZATION_MISSING", "rule": "EXACT_LOCALE_COPY_REQUIRED", "safeMessage": "Required localized copy is unavailable."},
+    {"errorCode": "SYSTEM_MISSING_EXPOSED", "rule": "ACTOR_SELECTABLE_MISSING_ONLY", "safeMessage": "The missing option is not actor-selectable."},
+    {"errorCode": "BODY_REGION_DICTIONARY_UNAVAILABLE", "rule": "BODY_REGION_ANSWERED_BLOCKED", "safeMessage": "Body-region answered input is unavailable."},
+    {"errorCode": "BODY_REGION_CONTROL_ENABLED", "rule": "BODY_REGION_CONTROL_DISABLED", "safeMessage": "Body-region control must remain disabled."},
+    {"errorCode": "PRODUCTION_VISIBILITY_VIOLATION", "rule": "PRODUCTION_VISIBILITY_FALSE", "safeMessage": "Production visibility is prohibited."},
+    {"errorCode": "SCORE_HOOK_DETECTED", "rule": "NO_SCORE_READINESS_RISK_HOOK", "safeMessage": "Score, readiness, recovery, and risk hooks are prohibited."},
+    {"errorCode": "PREDICTION_HOOK_DETECTED", "rule": "NO_PREDICTION_HOOK", "safeMessage": "Prediction hooks are prohibited."},
+    {"errorCode": "FOCUS_ORDER_INVALID", "rule": "FOCUS_ORDER_UNIQUE_ALIGNED", "safeMessage": "Focus order is invalid."},
+    {"errorCode": "CONTROL_CONTRACT_MISMATCH", "rule": "AQD_AMR_CONTROL_PARITY", "safeMessage": "The control contract does not match its frozen source."},
+    {"errorCode": "FROZEN_SOURCE_VERSION_MISMATCH", "rule": "AMR_ACRDC_AQD_VERSION_PIN", "safeMessage": "A frozen source version does not match the adapter pin."}
+  ]
+}

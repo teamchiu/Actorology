@@ -1,0 +1,11 @@
+{
+  "kind": "scoped",
+  "code": 0,
+  "mode": "LEGACY_TRANSACTIONAL",
+  "emulatorOnly": true,
+  "historicalSourcesUnmodified": true,
+  "args": [
+    "--nonstress"
+  ],
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-4STYcY"
+}

@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "NO remains an independent synthetic support response."
+  },
+  "scenario": {
+    "locale": "ko",
+    "document": {
+      "kind": "SUPPORT_RESPONSE_DRAFT",
+      "contractId": "ACRDC-001",
+      "contractVersion": "ACRDC-0.1-DRAFT",
+      "registryVersion": "AMR-1.0-DRAFT",
+      "eventId": "synthetic_support_no",
+      "requestedProjectId": "synthetic_project_questionnaire",
+      "productionDayKey": "2026-08-04",
+      "questionnaireVersion": "ASDC-Q-0.1",
+      "idempotencyKey": "questionnaire-support-no-0001",
+      "sourceSubmissionId": null,
+      "clientSubmittedAt": "2026-08-04T00:05:00.000Z",
+      "responses": [
+        {
+          "questionId": "ASDC-SUP-01",
+          "fieldName": "support_request_status",
+          "responseState": "ANSWERED",
+          "value": "NO"
+        }
+      ]
+    }
+  }
+}

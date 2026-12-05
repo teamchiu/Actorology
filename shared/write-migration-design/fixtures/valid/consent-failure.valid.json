@@ -1,0 +1,9 @@
+{
+  "fixtureId": "consent-failure",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "consent failure is safely rejected",
+  "mutation": {}
+}

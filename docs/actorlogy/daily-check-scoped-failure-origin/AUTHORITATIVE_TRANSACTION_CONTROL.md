@@ -1,0 +1,3 @@
+# Authority-only direct control
+
+Twenty concurrent same actor/production/KST-date transactions completed 20/20, with one scoped authoritative record, no legacy record, no candidate, and callback attempts at most 2 per operation. Direct-control latency: min 3,018 ms, median 3,520 ms, max 3,801 ms. It used the current `dailyCheckId` and `decideDailyCheckStorage` helpers and a minimal synthetic transaction callback mirroring the read-both/redecide/create-one identity operation. It did not run HTTP, history/metrics calculation, limiter or Canonical candidate; it is not proof that the complete route is healthy.

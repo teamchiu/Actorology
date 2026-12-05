@@ -1,0 +1,17 @@
+{
+  "runId": "fresh-2026-09-29T06-15-57-038Z",
+  "mode": "fresh",
+  "exitCode": 0,
+  "status": "COMPLETE",
+  "freshPassed": true,
+  "workerError": null,
+  "resultPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\fresh-2026-09-29T06-15-57-038Z.json",
+  "tracePath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\fresh-2026-09-29T06-15-57-038Z.trace.jsonl",
+  "logPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-failure-origin\\fresh-2026-09-29T06-15-57-038Z.emulator.log",
+  "scratch": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-failure-origin-39DvtF",
+  "timeoutUnchangedSeconds": 30,
+  "clientTimeoutUnchangedMs": 55000,
+  "diagnosticFlag": "ACTOROLOGY_LOCAL_STRESS_DIAGNOSTIC=1",
+  "implementationFileMutationCount": 0,
+  "cloudMutationCount": 0
+}

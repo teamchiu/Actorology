@@ -1,5 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "DEPRECATED LEGACY REFERENCE: this file is not the runtime source of truth. Active routes and validators are implemented in functions/src/routes and functions/src/scienceEngine.ts. Replace during Actorlogy Step 1-2 contract work.",
+  "title": "Actorlogy Legacy API Contract Reference",
+  "description": "Historical schemas retained for compatibility tests only; does not describe POST /me/daily-check.",
+  "deprecated": true,
+  "x-actorology-status": "LEGACY_NOT_RUNTIME_SOURCE_OF_TRUTH",
+  "x-actorology-replacement-phase": "STEP_1_2",
   "type": "object",
   "definitions": {
     "StandardError": {

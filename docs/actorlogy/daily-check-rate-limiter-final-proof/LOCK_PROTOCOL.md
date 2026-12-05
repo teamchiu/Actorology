@@ -1,0 +1,5 @@
+# Immutable lock proposal
+
+After confirmed full occupancy in an active generation, elect one immutable lock event `(generation, cycle)` containing lockStart=winning attemptTime and lockExpiresAt=lockStart+900,000. First successful create wins. Concurrent ALREADY_EXISTS losers read winner. Requests in `[lockStart,lockExpiresAt)` reject read-only without extension. A request before an already elected future lockStart can still reject from independently proved full quota; it cannot call that lock active or rewrite its start.
+
+A lock cycle ID derived from the previous immutable cycle makes one successor candidate possible, but a precise predecessor election and maximum/current-cycle lookup are still required. Simply appending independently created locks is not a complete Firestore protocol. A common lifecycle decision that can become either LOCK or ROLLOVER would be needed to prevent conflicting rare transitions, together with safe handling of losing older captured times. Concrete protocol is NOT frozen.

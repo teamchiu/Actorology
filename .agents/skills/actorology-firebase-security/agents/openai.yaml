@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Firebase Security"
+  short_description: "Audit Firebase security within Actorology gates"
+  default_prompt: "Use $actorology-firebase-security to review this Firebase design without making live changes."

@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "INVALID_LOCAL_RESPONSE",
+    "expectedRule": "ACRDC_LOCAL_RESPONSE_UNION",
+    "description": "Synthetic rejection for ACRDC_LOCAL_RESPONSE_UNION."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-FAT-01",
+        "fieldName": "fatigue_current",
+        "responseState": "ANSWERED",
+        "value": 11
+      }
+    ]
+  }
+}

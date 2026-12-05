@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1",
+  "prefix": "sequence",
+  "sessions": 1,
+  "rounds": 1,
+  "startedAt": "2026-09-29T00:12:19.628Z",
+  "results": [
+    {
+      "session": "sequence-01",
+      "childPid": 27100,
+      "exitCode": 1,
+      "status": "FAIL",
+      "iterations": 1,
+      "failure": {
+        "iteration": 1,
+        "capturedAt": "2026-09-29T00:14:08.315Z",
+        "ports": {
+          "functions": true,
+          "firestore": true,
+          "auth": true
+        },
+        "postconditionAfterFailure": {
+          "authoritativeCount": 0,
+          "scopedCount": 0,
+          "legacyCount": 0,
+          "candidateCount": 0,
+          "authoritative": [],
+          "candidates": [],
+          "limiter": {
+            "count": 13,
+            "lockedUntil": 1790641724607,
+            "windowStart": 1790640826557
+          }
+        }
+      },
+      "logPath": "C:\\Users\\강민균\\Desktop\\Actorology\\artifacts\\daily-check-scoped-stress-reconstruction\\sequence-01.emulator.log"
+    }
+  ],
+  "stoppedOnFailure": true,
+  "finishedAt": "2026-09-29T00:14:10.772Z"
+}

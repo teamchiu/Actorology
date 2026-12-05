@@ -1,0 +1,11 @@
+legacy_item,v1.2_status,replacement_or_rule,migration_action
+readiness_feel required,DEPRECATED_REQUIRED,not in v1.2 required core,preserve historical data and stop new required input
+yesterday_rpe,REINTERPRET_AFTER_AUDIT,previous_day_perceived_load,do not retroactively rename values
+soreness actor copy,SUPERSEDED_COPY,physical_discomfort,audit scale compatibility
+stress actor copy,SUPERSEDED_COPY,burden_tension,internal field may remain
+automatic actor-facing status,PROHIBITED,submission and support request status,staff shadow only
+composite recovery score,DEPRECATED,separate raw measures and trends,no v1.2 calculation
+RPE multiplied by total set time,PROHIBITED,no composite filming load,keep fields separate
+OSTRC-H2 in MVP daily core,DEFERRED_PHASE_2,weekly module after validation,do not implement in MVP
+production personal status view,PROHIBITED,non-personal aggregate only,remove personal access
+Supabase architecture,NOT_AUTHORIZED,keep Firebase Authentication,do not migrate to Supabase

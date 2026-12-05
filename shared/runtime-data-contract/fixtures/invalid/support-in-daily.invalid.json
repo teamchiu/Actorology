@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SUPPORT_QUESTION_IN_DAILY",
+    "expectedRule": "SUPPORT_CONTRACT_SEPARATION",
+    "description": "Operational support question is separated from daily submission."
+  },
+  "document": {
+    "kind": "CLIENT_SUBMISSION",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "submissionId": "synthetic_submission_001",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-morning-0001",
+    "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "YES"
+      }
+    ]
+  }
+}

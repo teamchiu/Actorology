@@ -1,0 +1,11 @@
+{
+  "kind": "warm",
+  "code": 1,
+  "mode": "PILOT_IDEMPOTENT_ONLY",
+  "emulatorOnly": true,
+  "historicalSourcesUnmodified": true,
+  "args": [
+    "--browser"
+  ],
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-UWNuKc"
+}

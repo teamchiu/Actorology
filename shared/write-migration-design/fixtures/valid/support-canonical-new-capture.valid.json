@@ -1,0 +1,9 @@
+{
+  "fixtureId": "support-canonical-new-capture",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "support is canonical new capture",
+  "mutation": {}
+}

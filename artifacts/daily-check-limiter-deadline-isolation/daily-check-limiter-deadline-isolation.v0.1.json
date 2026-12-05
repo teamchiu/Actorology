@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "daily-check-limiter-deadline-isolation.v0.1",
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "correctedSnapshotSha256": "8f7781d9399418b66bd8a5bd545fd3a44b14de59d0e008187f196e0ad7505d53",
+  "implementationHashMatches": 32,
+  "implementationHashDrift": 0,
+  "functionConfig": {"timeoutSeconds": 30, "concurrency": 20, "maxInstances": 20},
+  "primary": {"rounds": 1, "ok": 1, "rateLimited": 0, "internal500": 19, "clientTimeout": 0, "first500RequestId": "cf4d1dea-21aa-4d6b-abb1-ff226f2ed7fd", "first500ErrorCode": "10", "first500ErrorMessage": "10 ABORTED: Transaction lock timeout.", "postconditionAt0_5_15_30s": {"authoritative": 1, "legacy": 0, "canonicalCandidate": 1, "limiterCount": 1}},
+  "modes": {
+    "A": {"rounds": 5, "failedRounds": 1, "http500": 19, "authorityWrites": 0, "canonicalWrites": 0},
+    "B": {"rounds": 5, "failedRounds": 0, "http200": 100, "authorityPerRound": 1, "candidatePerRound": 1},
+    "C": {"rounds": 5, "failedRounds": 1, "http500": 20, "candidateWrites": 0},
+    "D": {"rounds": 5, "failedRounds": 0, "authorityPerRound": 1, "candidatePerRound": 1}
+  },
+  "thresholdProbe": {"rounds": 3, "thirteenthReturned429": 3, "finalCount": 13, "laterLockedReturned429": 3},
+  "deadlineProbe": {"configuredTimeoutSeconds": 30, "deliberateWaitSeconds": 35, "emulatorTimeoutLog": true, "socketHangup": true, "clientStatus": 500, "jsonErrorCode": null, "elapsedMs": 35860},
+  "rootCause": "RATE_LIMITER_CONTENTION",
+  "confidence": "HIGH_FOR_REPRODUCED_JSON_500_ONLY",
+  "historicalClientTimeoutCause": "UNKNOWN",
+  "recommendedScope": "RATE_LIMITER_ARCHITECTURE_REVIEW_REQUIRED",
+  "temporaryInstrumentationRestored": true,
+  "manifestUpdateCount": 0,
+  "stageCount": 0,
+  "commitCount": 0,
+  "cloudMutationCount": 0,
+  "migrationCount": 0,
+  "independentAudit": "BLOCKED",
+  "finalLocalAcceptance": "BLOCKED",
+  "deploymentActivationEligibility": false
+}

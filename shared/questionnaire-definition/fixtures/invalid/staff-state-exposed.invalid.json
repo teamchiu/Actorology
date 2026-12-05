@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "STAFF_STATE_EXPOSED",
+    "expectedRule": "STAFF_STATE_SERVER_OWNED",
+    "description": "Synthetic rejection for STAFF_STATE_SERVER_OWNED."
+  },
+  "mutation": {
+    "type": "EXPOSE_STAFF_STATE"
+  }
+}

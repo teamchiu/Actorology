@@ -1,0 +1,14 @@
+{
+  "probe": "VALID_CANONICAL_WITH_INVALID_LEGACY",
+  "projectId": "demo-actorology-step2f",
+  "emulatorHostsConfigured": true,
+  "canonicalGateExplicitlyEnabledForProbe": true,
+  "httpStatus": 400,
+  "errorCode": "INVALID_DAILY_CHECK_perceivedRecovery",
+  "canonicalRecordsBefore": 0,
+  "canonicalRecordsAfter": 1,
+  "legacyRecordsAfter": 0,
+  "endpointOrderingPreserved": false,
+  "dataClass": "SYNTHETIC_ONLY",
+  "executedAt": "2026-08-12 KST"
+}

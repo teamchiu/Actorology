@@ -1,0 +1,18 @@
+{
+  "mode": "A",
+  "entries": [
+    {
+      "relative": "middleware.js",
+      "originalSha256": "44a1072eb841c703c2de49828acb83a208c4bfeb7da54637bdc32e3b405b62e0",
+      "temporarySha256": "9a12853ab113ac821db42d11690745b17549fbfae067f74e75ba26b975083a17",
+      "restoredSha256": "44a1072eb841c703c2de49828acb83a208c4bfeb7da54637bdc32e3b405b62e0"
+    },
+    {
+      "relative": "routes/me.js",
+      "originalSha256": "38262a9d94b9fa17c94634274f71024edd61c0a46628999a077b49ffe43af507",
+      "temporarySha256": "73b22dc97bdc90356add5e35a69516dca0d546501920f5fd51ab1ff1d6ecc9bf",
+      "restoredSha256": "38262a9d94b9fa17c94634274f71024edd61c0a46628999a077b49ffe43af507"
+    }
+  ],
+  "restored": true
+}

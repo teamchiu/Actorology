@@ -1,0 +1,9 @@
+{
+  "fixtureId": "different-actor-same-key",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "same key across actors is independent",
+  "mutation": {}
+}

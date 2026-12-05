@@ -40,7 +40,7 @@ if (!getApps().length) {
       credential: cert(serviceAccount),
       projectId: 'team-chiu-os',
     });
-    console.log(`✅ 서비스 계정 키 사용: ${keyPath}`);
+    console.log('✅ 서비스 계정 자격 증명 사용');
   } else {
     // Application Default Credentials 사용 (firebase login 또는 gcloud auth)
     const { applicationDefault } = await import('firebase-admin/app');
@@ -56,7 +56,7 @@ const adminAuth = getAuth();
 const db = getFirestore();
 
 async function run() {
-  console.log(`\n🔧 Admin 계정 설정 시작: ${ADMIN_EMAIL}\n`);
+  console.log('\n🔧 Admin 계정 설정 시작\n');
 
   let uid;
 
@@ -64,7 +64,7 @@ async function run() {
   try {
     const existing = await adminAuth.getUserByEmail(ADMIN_EMAIL);
     uid = existing.uid;
-    console.log(`ℹ️  기존 Auth 계정 발견 (UID: ${uid})`);
+    console.log('ℹ️  기존 Auth 계정 발견');
 
     // 비밀번호 업데이트
     await adminAuth.updateUser(uid, {
@@ -83,7 +83,7 @@ async function run() {
         emailVerified: true,
       });
       uid = newUser.uid;
-      console.log(`✅ Firebase Auth 계정 생성 완료 (UID: ${uid})`);
+      console.log('✅ Firebase Auth 계정 생성 완료');
     } else {
       throw err;
     }

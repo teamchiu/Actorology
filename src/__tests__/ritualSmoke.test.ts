@@ -25,7 +25,7 @@ import apiContract from '../schema/apiContract.json';
 const ajv = new Ajv({ strict: false });
 
 function compile(name: keyof typeof apiContract.definitions) {
-  // @ts-ignore
+  // @ts-expect-error - intentional test mock
   return ajv.compile(apiContract.definitions[name]);
 }
 
@@ -71,7 +71,7 @@ const server = setupServer(
 
   // POST /api/me/checkin — idempotency enforced by window_id
   http.post('/api/me/checkin', async ({ request }) => {
-    const body = await request.json() as any;
+    const body = await request.json() as unknown;
     const window_id = body?.window_id;
     if (submitted.has(window_id)) {
       return HttpResponse.json(

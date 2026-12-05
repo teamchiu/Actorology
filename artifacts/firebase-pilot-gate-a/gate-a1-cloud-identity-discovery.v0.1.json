@@ -1,0 +1,171 @@
+{
+  "discoveryId": "GATE-A1-001",
+  "version": "GATE-A1-0.1-DRAFT",
+  "authority": "HUMAN-APPROVAL-029",
+  "status": "GATE_A1_CLOUD_IDENTITY_DISCOVERY_BLOCKED",
+  "discoveryDate": "2026-09-03",
+  "branch": "review/gate-a1-cloud-identity-discovery-v0.1",
+  "baseline": "0701180792dd3df2d1733ccb0611d50eead52018",
+  "mode": "EXTERNAL_READ_ONLY",
+  "productOwnerDecision": {
+    "projectDisplayName": "Actorlogy Pilot KR 01",
+    "projectId": "actorlogy-pilot-kr-01",
+    "environment": "PILOT",
+    "client": "WEB_PWA_ONLY",
+    "functionsRegion": "asia-northeast3",
+    "maximumAuthorizedUsers": 20,
+    "automaticAlternateIdSelectionAllowed": false,
+    "idConflictAction": "STOP_PRODUCT_OWNER_NEW_ID_DECISION_REQUIRED"
+  },
+  "authorization": {
+    "externalCloudIdentityDiscoveryAuthorized": true,
+    "readOnlyGoogleCloudAccountDiscoveryAuthorized": true,
+    "readOnlyFirebaseAccountDiscoveryAuthorized": true,
+    "firebaseProjectCreationAuthorized": false,
+    "firebaseResourceMutationAuthorized": false,
+    "billingLinkAuthorized": false,
+    "iamChangeAuthorized": false,
+    "appCheckExternalChangeAuthorized": false,
+    "hostedAppCheckE2EAuthorized": false,
+    "deploymentAuthorized": false,
+    "productionWriteAuthorized": false,
+    "productionPilotAuthorized": false
+  },
+  "tools": {
+    "gcloud": {
+      "availability": "MISSING_TOOL",
+      "version": "MISSING_TOOL",
+      "installedByThisTask": false
+    },
+    "firebase": {
+      "availability": "AVAILABLE_REPOSITORY_LOCAL",
+      "version": "15.24.0",
+      "pathWrapperStatus": "BROKEN_MODULE_TARGET",
+      "repositoryLocalCliStatus": "AVAILABLE",
+      "installedByThisTask": false
+    }
+  },
+  "accounts": {
+    "activeGoogleAccount": {
+      "email": "ACCESS_UNRESOLVED",
+      "status": "ACCESS_UNRESOLVED",
+      "source": "gcloud auth list",
+      "reason": "MISSING_TOOL"
+    },
+    "configuredGoogleAccount": {
+      "email": "ACCESS_UNRESOLVED",
+      "status": "ACCESS_UNRESOLVED",
+      "source": "gcloud config list account",
+      "reason": "MISSING_TOOL"
+    },
+    "firebaseLoginAccount": {
+      "email": "dr.golf79@gmail.com",
+      "status": "AUTHENTICATED",
+      "source": "repository-local Firebase CLI login:list"
+    }
+  },
+  "organizationDiscovery": {
+    "command": "gcloud organizations list",
+    "execution": "NOT_RUN_MISSING_TOOL",
+    "organizations": [],
+    "classification": "ACCESS_UNRESOLVED"
+  },
+  "billingDiscovery": {
+    "command": "gcloud billing accounts list",
+    "execution": "NOT_RUN_MISSING_TOOL",
+    "accounts": [],
+    "classification": "BILLING_ACCESS_UNRESOLVED",
+    "billingLinkCount": 0
+  },
+  "accessibleProjects": {
+    "gcloudExecution": "NOT_RUN_MISSING_TOOL",
+    "firebaseExecution": "PASS",
+    "firebaseProjects": [
+      {
+        "displayName": "cinesync-os",
+        "projectId": "cinesync-os",
+        "projectNumber": "1041477441189",
+        "resourceLocationId": "NOT_SPECIFIED"
+      },
+      {
+        "displayName": "product os",
+        "projectId": "product-os-c635a",
+        "projectNumber": "459629584066",
+        "resourceLocationId": "NOT_SPECIFIED"
+      },
+      {
+        "displayName": "TEAM CHIU OS",
+        "projectId": "team-chiu-os",
+        "projectNumber": "422132682713",
+        "resourceLocationId": "NOT_SPECIFIED",
+        "localCurrentAlias": true,
+        "pilotAuthority": "NONE"
+      }
+    ]
+  },
+  "candidateProject": {
+    "projectId": "actorlogy-pilot-kr-01",
+    "displayName": "Actorlogy Pilot KR 01",
+    "firebaseVisibleListStatus": "NOT_VISIBLE_IN_FIREBASE_PROJECT_LIST",
+    "gcloudDescribeStatus": "NOT_RUN_MISSING_TOOL",
+    "visibility": "NOT_VISIBLE_OR_NOT_FOUND_FROM_AVAILABLE_FIREBASE_EVIDENCE",
+    "globalAvailability": "UNVERIFIED",
+    "authoritativeAvailabilityCheck": "GATE_A2_CREATE_OPERATION_ONLY",
+    "created": false
+  },
+  "creationPrincipalCandidate": {
+    "email": "dr.golf79@gmail.com",
+    "status": "CREATION_PRINCIPAL_CANDIDATE",
+    "cliSource": "FIREBASE_CLI",
+    "activeGoogleAccountIndependentlyConfirmed": false,
+    "projectCreatorPermission": "UNVERIFIED",
+    "permissionInferenceAllowed": false
+  },
+  "credentialSafety": {
+    "credentialValuesPersistedInRepository": false,
+    "credentialValuesCopiedToDocuments": false,
+    "unexpectedCliStdoutExposureOccurred": true,
+    "incident": "firebase login:list --json unexpectedly emitted a credential object to tool stdout",
+    "literalCredentialValuesIncludedHere": false,
+    "requiredRemediation": "Revoke or rotate the exposed Firebase CLI credential outside this task, then repeat account discovery with sanitized output",
+    "remediationPerformed": false
+  },
+  "zeroMutationProof": {
+    "projectsCreated": 0,
+    "projectsDeleted": 0,
+    "billingLinks": 0,
+    "iamChanges": 0,
+    "firebaseResourceChanges": 0,
+    "appCheckChanges": 0,
+    "hostingDeploys": 0,
+    "functionsDeploys": 0,
+    "firestoreCreations": 0,
+    "productionDataAccesses": 0
+  },
+  "isolation": {
+    "runtimeDiff": 0,
+    "rulesDiff": 0,
+    "uiDiff": 0,
+    "firebaseConfigDiff": 0,
+    "productionImplementationAllowlistDiff": 0
+  },
+  "validation": {
+    "manifestIntegrity": "PASS",
+    "scope": "PASS",
+    "credentialLiteralScan": "PASS_REPOSITORY_ARTIFACTS_ONLY",
+    "zeroMutation": "PASS",
+    "externalDiscoveryCompleteness": "BLOCKED_GCLOUD_MISSING"
+  },
+  "finalGate": {
+    "gateA1": "BLOCKED",
+    "result": "GATE A1 CLOUD IDENTITY DISCOVERY BLOCKED",
+    "gateA2Eligibility": "NOT ELIGIBLE FOR GATE-A2 PROJECT-CREATION AUTHORIZATION",
+    "blockers": [
+      "gcloud MISSING_TOOL",
+      "active Google account ACCESS_UNRESOLVED",
+      "organization ACCESS_UNRESOLVED",
+      "billing access BILLING_ACCESS_UNRESOLVED",
+      "unexpected Firebase CLI credential stdout exposure requires revocation or rotation"
+    ]
+  }
+}

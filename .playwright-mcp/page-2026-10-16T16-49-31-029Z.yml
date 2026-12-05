@@ -1,0 +1,51 @@
+- generic [ref=f9e15]:
+  - main [ref=f9e143]:
+    - generic [ref=f9e144]:
+      - generic [ref=f9e145]:
+        - link "Actorlogy TEAM CHIU" [ref=f9e146] [cursor=pointer]:
+          - /url: /me/today
+          - text: Actorlogy
+          - generic [ref=f9e147]: TEAM CHIU
+        - generic [ref=f9e148]: 나의 촬영일
+      - generic [ref=f9e149]:
+        - paragraph [ref=f9e150]: Morning Check · 1/4
+        - heading "수면" [active] [level=1] [ref=f9e151]
+        - progressbar "1 / 4" [ref=f9e152]
+        - paragraph [ref=f9e153]: 30초 정도면 끝나요. 필요하면 TEAM CHIU에 지원 요청을 남길 수 있어요.
+        - group "가장 최근의 주 수면에서 실제로 잠든 시간은 총 몇 분이었나요?" [ref=f9e154]:
+          - paragraph [ref=f9e156]: 시간과 분을 합산한 분 단위로 기록합니다.
+          - generic [ref=f9e157]:
+            - generic [ref=f9e158]:
+              - text: 수면 시간 (분)
+              - slider "수면 시간 (분)" [ref=f9e159] [cursor=pointer]: "0"
+            - paragraph [ref=f9e160]: 아직 선택하지 않았어요
+            - generic [ref=f9e161]:
+              - button "6시간" [ref=f9e162] [cursor=pointer]
+              - button "7시간" [ref=f9e163] [cursor=pointer]
+              - button "8시간" [ref=f9e164] [cursor=pointer]
+              - button "9시간" [ref=f9e165] [cursor=pointer]
+            - generic [ref=f9e166]:
+              - button "수면 1분 줄이기" [ref=f9e167] [cursor=pointer]: −1분
+              - button "수면 1분 늘리기" [ref=f9e168] [cursor=pointer]: +1분
+          - group [ref=f9e169]:
+            - generic "지금 답하기 어렵다면" [ref=f9e170] [cursor=pointer]
+        - group "가장 최근의 주 수면의 질은 전반적으로 어떠했나요?" [ref=f9e171]:
+          - generic [ref=f9e173]:
+            - button "1" [ref=f9e174] [cursor=pointer]
+            - button "2" [ref=f9e175] [cursor=pointer]
+            - button "3" [ref=f9e176] [cursor=pointer]
+            - button "4" [ref=f9e177] [cursor=pointer]
+            - button "5" [ref=f9e178] [cursor=pointer]
+          - paragraph [ref=f9e179]: "1: 매우 좋지 않음 · 5: 매우 좋음"
+          - group [ref=f9e180]:
+            - generic "지금 답하기 어렵다면" [ref=f9e181] [cursor=pointer]
+        - generic [ref=f9e182]:
+          - button "뒤로" [ref=f9e183] [cursor=pointer]
+          - button "다음" [ref=f9e184] [cursor=pointer]
+  - navigation "배우 하단 메뉴" [ref=f9e185]:
+    - generic [ref=f9e186]:
+      - button "오늘" [ref=f9e187] [cursor=pointer]
+      - button "체크" [ref=f9e195] [cursor=pointer]
+      - button "변화" [ref=f9e202] [cursor=pointer]
+      - button "건강" [ref=f9e208] [cursor=pointer]
+      - button "설정" [ref=f9e214] [cursor=pointer]

@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "controls",
+  "startedAt": "2026-09-29T00:42:08.096Z",
+  "stages": [
+    {
+      "name": "RL_A_SAME_ACTOR",
+      "actorId": "synthetic_origin_rlsame_1790642528100_39800_0",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "REJECTED",
+          "elapsedMs": 18288,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 2,
+          "status": "REJECTED",
+          "elapsedMs": 18019,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 3,
+          "status": "ACCEPTED",
+          "elapsedMs": 12925
+        },
+        {
+          "ordinal": 4,
+          "status": "REJECTED",
+          "elapsedMs": 18953,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 5,
+          "status": "ACCEPTED",
+          "elapsedMs": 16891
+        },
+        {
+          "ordinal": 6,
+          "status": "REJECTED",
+          "elapsedMs": 18526,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 7,
+          "status": "ACCEPTED",
+          "elapsedMs": 16231
+        },
+        {
+          "ordinal": 8,
+          "status": "REJECTED",
+          "elapsedMs": 17689,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 9,
+          "status": "ACCEPTED",
+          "elapsedMs": 12293
+        },
+        {
+          "ordinal": 10,
+          "status": "ACCEPTED",
+          "elapsedMs": 16402
+        },
+        {
+          "ordinal": 11,
+          "status": "ACCEPTED",
+          "elapsedMs": 16815
+        },
+        {
+          "ordinal": 12,
+          "status": "ACCEPTED",
+          "elapsedMs": 12600
+        },
+        {
+          "ordinal": 13,
+          "status": "ACCEPTED",
+          "elapsedMs": 17525
+        },
+        {
+          "ordinal": 14,
+          "status": "ACCEPTED",
+          "elapsedMs": 17575
+        },
+        {
+          "ordinal": 15,
+          "status": "ACCEPTED",
+          "elapsedMs": 16689
+        },
+        {
+          "ordinal": 16,
+          "status": "ACCEPTED",
+          "elapsedMs": 17415
+        },
+        {
+          "ordinal": 17,
+          "status": "ACCEPTED",
+          "elapsedMs": 17626
+        },
+        {
+          "ordinal": 18,
+          "status": "REJECTED",
+          "elapsedMs": 18872,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 19,
+          "status": "REJECTED",
+          "elapsedMs": 18312,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 20,
+          "status": "REJECTED",
+          "elapsedMs": 18244,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [],
+        "authorityCreateTimes": [],
+        "candidateCreateTimes": [],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790643428133,
+          "windowStart": 1790642528136
+        }
+      },
+      "summary": {
+        "accepted": 12,
+        "rejected": 8,
+        "errors": 0
+      }
+    },
+    {
+      "name": "RL_B_DIFFERENT_ACTORS",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ACCEPTED",
+          "elapsedMs": 538
+        },
+        {
+          "ordinal": 2,
+          "status": "ACCEPTED",
+          "elapsedMs": 506
+        },
+        {
+          "ordinal": 3,
+          "status": "ACCEPTED",
+          "elapsedMs": 487
+        },
+        {
+          "ordinal": 4,
+          "status": "ACCEPTED",
+          "elapsedMs": 421
+        },
+        {
+          "ordinal": 5,
+          "status": "ACCEPTED",
+          "elapsedMs": 483
+        },
+        {
+          "ordinal": 6,
+          "status": "ACCEPTED",
+          "elapsedMs": 498
+        },
+        {
+          "ordinal": 7,
+          "status": "ACCEPTED",
+          "elapsedMs": 501
+        },
+        {
+          "ordinal": 8,
+          "status": "ACCEPTED",
+          "elapsedMs": 492
+        },
+        {
+          "ordinal": 9,
+          "status": "ACCEPTED",
+          "elapsedMs": 399
+        },
+        {
+          "ordinal": 10,
+          "status": "ACCEPTED",
+          "elapsedMs": 433
+        },
+        {
+          "ordinal": 11,
+          "status": "ACCEPTED",
+          "elapsedMs": 489
+        },
+        {
+          "ordinal": 12,
+          "status": "ACCEPTED",
+          "elapsedMs": 406
+        },
+        {
+          "ordinal": 13,
+          "status": "ACCEPTED",
+          "elapsedMs": 449
+        },
+        {
+          "ordinal": 14,
+          "status": "ACCEPTED",
+          "elapsedMs": 448
+        },
+        {
+          "ordinal": 15,
+          "status": "ACCEPTED",
+          "elapsedMs": 417
+        },
+        {
+          "ordinal": 16,
+          "status": "ACCEPTED",
+          "elapsedMs": 447
+        },
+        {
+          "ordinal": 17,
+          "status": "ACCEPTED",
+          "elapsedMs": 401
+        },
+        {
+          "ordinal": 18,
+          "status": "ACCEPTED",
+          "elapsedMs": 365
+        },
+        {
+          "ordinal": 19,
+          "status": "ACCEPTED",
+          "elapsedMs": 354
+        },
+        {
+          "ordinal": 20,
+          "status": "ACCEPTED",
+          "elapsedMs": 447
+        }
+      ],
+      "summary": {
+        "accepted": 20,
+        "rejected": 0,
+        "errors": 0
+      }
+    },
+    {
+      "name": "AUTHORITATIVE_TX_ONLY",
+      "actorId": "synthetic_origin_txonly_1790642547953_39800_21",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "ACCEPTED",
+          "elapsedMs": 3205,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 2,
+          "status": "ACCEPTED",
+          "elapsedMs": 3351,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 3,
+          "status": "ACCEPTED",
+          "elapsedMs": 3424,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 4,
+          "status": "ACCEPTED",
+          "elapsedMs": 3636,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 5,
+          "status": "ACCEPTED",
+          "elapsedMs": 3761,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 6,
+          "status": "ACCEPTED",
+          "elapsedMs": 3077,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 7,
+          "status": "ACCEPTED",
+          "elapsedMs": 3520,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 8,
+          "status": "ACCEPTED",
+          "elapsedMs": 3407,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 9,
+          "status": "ACCEPTED",
+          "elapsedMs": 3187,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 10,
+          "status": "ACCEPTED",
+          "elapsedMs": 3199,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 11,
+          "status": "ACCEPTED",
+          "elapsedMs": 3731,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 12,
+          "status": "ACCEPTED",
+          "elapsedMs": 3618,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 13,
+          "status": "ACCEPTED",
+          "elapsedMs": 3654,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 14,
+          "status": "ACCEPTED",
+          "elapsedMs": 3662,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 15,
+          "status": "ACCEPTED",
+          "elapsedMs": 3699,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 16,
+          "status": "ACCEPTED",
+          "elapsedMs": 3459,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 17,
+          "status": "ACCEPTED",
+          "elapsedMs": 3799,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 18,
+          "status": "ACCEPTED",
+          "elapsedMs": 3018,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 19,
+          "status": "ACCEPTED",
+          "elapsedMs": 3801,
+          "transactionAttempts": 2
+        },
+        {
+          "ordinal": 20,
+          "status": "ACCEPTED",
+          "elapsedMs": 3658,
+          "transactionAttempts": 2
+        }
+      ],
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [
+          "dc2:synthetic_origin_txonly_1790642547953_39800_21:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:42:31.011Z"
+        ],
+        "candidateCreateTimes": [],
+        "limiter": null
+      },
+      "summary": {
+        "completed": 20,
+        "errors": 0
+      }
+    },
+    {
+      "name": "COMPOSED_DIRECT",
+      "actorId": "synthetic_origin_composed_1790642551841_39800_22",
+      "results": [
+        {
+          "ordinal": 1,
+          "status": "REJECTED",
+          "elapsedMs": 16487,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 2,
+          "status": "REJECTED",
+          "elapsedMs": 16424,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 3,
+          "status": "ACCEPTED",
+          "elapsedMs": 6064
+        },
+        {
+          "ordinal": 4,
+          "status": "ACCEPTED",
+          "elapsedMs": 9919
+        },
+        {
+          "ordinal": 5,
+          "status": "ACCEPTED",
+          "elapsedMs": 6239
+        },
+        {
+          "ordinal": 6,
+          "status": "ACCEPTED",
+          "elapsedMs": 10387
+        },
+        {
+          "ordinal": 7,
+          "status": "REJECTED",
+          "elapsedMs": 18562,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 8,
+          "status": "ACCEPTED",
+          "elapsedMs": 10622
+        },
+        {
+          "ordinal": 9,
+          "status": "ACCEPTED",
+          "elapsedMs": 10484
+        },
+        {
+          "ordinal": 10,
+          "status": "ACCEPTED",
+          "elapsedMs": 14120
+        },
+        {
+          "ordinal": 11,
+          "status": "REJECTED",
+          "elapsedMs": 15929,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 12,
+          "status": "ACCEPTED",
+          "elapsedMs": 9486
+        },
+        {
+          "ordinal": 13,
+          "status": "REJECTED",
+          "elapsedMs": 15885,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 14,
+          "status": "ACCEPTED",
+          "elapsedMs": 9723
+        },
+        {
+          "ordinal": 15,
+          "status": "REJECTED",
+          "elapsedMs": 16367,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 16,
+          "status": "REJECTED",
+          "elapsedMs": 17144,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        },
+        {
+          "ordinal": 17,
+          "status": "ACCEPTED",
+          "elapsedMs": 6141
+        },
+        {
+          "ordinal": 18,
+          "status": "ACCEPTED",
+          "elapsedMs": 5671
+        },
+        {
+          "ordinal": 19,
+          "status": "ACCEPTED",
+          "elapsedMs": 15847
+        },
+        {
+          "ordinal": 20,
+          "status": "REJECTED",
+          "elapsedMs": 15996,
+          "errorName": "Error",
+          "code": null,
+          "message": "TOO_MANY_REQUESTS"
+        }
+      ],
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [
+          "dc2:synthetic_origin_composed_1790642551841_39800_22:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:42:37.562Z"
+        ],
+        "candidateCreateTimes": [],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790643451886,
+          "windowStart": 1790642551902
+        }
+      },
+      "summary": {
+        "accepted": 12,
+        "rejected": 8,
+        "errors": 0
+      }
+    },
+    {
+      "name": "EXISTING_HTTP_NO_CANONICAL",
+      "actorId": "synthetic_origin_existingplain_1790642570465_39800_23",
+      "requests": [
+        {
+          "diagnosticRequestId": "existing-plain-001-01",
+          "start": "2026-09-29T00:42:50.812Z",
+          "end": "2026-09-29T00:43:24.899Z",
+          "elapsedMs": 34087,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-02",
+          "start": "2026-09-29T00:42:50.815Z",
+          "end": "2026-09-29T00:43:24.499Z",
+          "elapsedMs": 33684,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-03",
+          "start": "2026-09-29T00:42:50.816Z",
+          "end": "2026-09-29T00:43:24.480Z",
+          "elapsedMs": 33664,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-04",
+          "start": "2026-09-29T00:42:50.817Z",
+          "end": "2026-09-29T00:43:24.577Z",
+          "elapsedMs": 33760,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-05",
+          "start": "2026-09-29T00:42:50.819Z",
+          "end": "2026-09-29T00:43:24.615Z",
+          "elapsedMs": 33796,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-06",
+          "start": "2026-09-29T00:42:50.821Z",
+          "end": "2026-09-29T00:43:27.866Z",
+          "elapsedMs": 37045,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-07",
+          "start": "2026-09-29T00:42:50.822Z",
+          "end": "2026-09-29T00:43:25.857Z",
+          "elapsedMs": 35035,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-08",
+          "start": "2026-09-29T00:42:50.823Z",
+          "end": "2026-09-29T00:43:28.451Z",
+          "elapsedMs": 37628,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-09",
+          "start": "2026-09-29T00:42:50.825Z",
+          "end": "2026-09-29T00:43:25.869Z",
+          "elapsedMs": 35044,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-10",
+          "start": "2026-09-29T00:42:50.826Z",
+          "end": "2026-09-29T00:43:28.212Z",
+          "elapsedMs": 37386,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-11",
+          "start": "2026-09-29T00:42:50.827Z",
+          "end": "2026-09-29T00:43:26.950Z",
+          "elapsedMs": 36123,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-12",
+          "start": "2026-09-29T00:42:50.827Z",
+          "end": "2026-09-29T00:43:28.602Z",
+          "elapsedMs": 37775,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-13",
+          "start": "2026-09-29T00:42:50.828Z",
+          "end": "2026-09-29T00:43:27.114Z",
+          "elapsedMs": 36286,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-14",
+          "start": "2026-09-29T00:42:50.828Z",
+          "end": "2026-09-29T00:43:27.995Z",
+          "elapsedMs": 37167,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-15",
+          "start": "2026-09-29T00:42:50.828Z",
+          "end": "2026-09-29T00:43:28.138Z",
+          "elapsedMs": 37310,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-16",
+          "start": "2026-09-29T00:42:50.829Z",
+          "end": "2026-09-29T00:43:27.949Z",
+          "elapsedMs": 37120,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-17",
+          "start": "2026-09-29T00:42:50.829Z",
+          "end": "2026-09-29T00:43:28.839Z",
+          "elapsedMs": 38010,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-18",
+          "start": "2026-09-29T00:42:50.830Z",
+          "end": "2026-09-29T00:43:28.572Z",
+          "elapsedMs": 37742,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-19",
+          "start": "2026-09-29T00:42:50.830Z",
+          "end": "2026-09-29T00:43:28.929Z",
+          "elapsedMs": 38099,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-plain-001-20",
+          "start": "2026-09-29T00:42:50.830Z",
+          "end": "2026-09-29T00:43:28.939Z",
+          "elapsedMs": 38109,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        }
+      ],
+      "distribution": {
+        "ok": 20,
+        "rateLimited": 0,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 0,
+        "recordIds": [
+          "dc2:synthetic_origin_existingplain_1790642570465_39800_23:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:42:50.807Z"
+        ],
+        "candidateCreateTimes": [],
+        "limiter": null
+      }
+    },
+    {
+      "name": "EXISTING_HTTP",
+      "actorId": "synthetic_origin_existing_1790642608991_39800_24",
+      "requests": [
+        {
+          "diagnosticRequestId": "existing-001-01",
+          "start": "2026-09-29T00:43:29.071Z",
+          "end": "2026-09-29T00:43:32.912Z",
+          "elapsedMs": 3841,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-02",
+          "start": "2026-09-29T00:43:29.072Z",
+          "end": "2026-09-29T00:43:33.189Z",
+          "elapsedMs": 4117,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-03",
+          "start": "2026-09-29T00:43:29.072Z",
+          "end": "2026-09-29T00:43:33.618Z",
+          "elapsedMs": 4546,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-04",
+          "start": "2026-09-29T00:43:29.072Z",
+          "end": "2026-09-29T00:43:32.740Z",
+          "elapsedMs": 3668,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-05",
+          "start": "2026-09-29T00:43:29.073Z",
+          "end": "2026-09-29T00:43:32.901Z",
+          "elapsedMs": 3828,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-06",
+          "start": "2026-09-29T00:43:29.073Z",
+          "end": "2026-09-29T00:43:33.499Z",
+          "elapsedMs": 4426,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-07",
+          "start": "2026-09-29T00:43:29.074Z",
+          "end": "2026-09-29T00:43:33.420Z",
+          "elapsedMs": 4346,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-08",
+          "start": "2026-09-29T00:43:29.074Z",
+          "end": "2026-09-29T00:43:33.251Z",
+          "elapsedMs": 4177,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-09",
+          "start": "2026-09-29T00:43:29.074Z",
+          "end": "2026-09-29T00:43:32.229Z",
+          "elapsedMs": 3155,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-10",
+          "start": "2026-09-29T00:43:29.076Z",
+          "end": "2026-09-29T00:43:33.610Z",
+          "elapsedMs": 4534,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-11",
+          "start": "2026-09-29T00:43:29.077Z",
+          "end": "2026-09-29T00:43:33.579Z",
+          "elapsedMs": 4502,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-12",
+          "start": "2026-09-29T00:43:29.078Z",
+          "end": "2026-09-29T00:43:32.708Z",
+          "elapsedMs": 3630,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-13",
+          "start": "2026-09-29T00:43:29.078Z",
+          "end": "2026-09-29T00:43:33.516Z",
+          "elapsedMs": 4438,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-14",
+          "start": "2026-09-29T00:43:29.079Z",
+          "end": "2026-09-29T00:43:33.447Z",
+          "elapsedMs": 4368,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-15",
+          "start": "2026-09-29T00:43:29.079Z",
+          "end": "2026-09-29T00:43:33.032Z",
+          "elapsedMs": 3953,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-16",
+          "start": "2026-09-29T00:43:29.080Z",
+          "end": "2026-09-29T00:43:32.899Z",
+          "elapsedMs": 3819,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-17",
+          "start": "2026-09-29T00:43:29.080Z",
+          "end": "2026-09-29T00:43:32.999Z",
+          "elapsedMs": 3919,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-18",
+          "start": "2026-09-29T00:43:29.081Z",
+          "end": "2026-09-29T00:43:33.197Z",
+          "elapsedMs": 4116,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-19",
+          "start": "2026-09-29T00:43:29.081Z",
+          "end": "2026-09-29T00:43:33.286Z",
+          "elapsedMs": 4205,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        },
+        {
+          "diagnosticRequestId": "existing-001-20",
+          "start": "2026-09-29T00:43:29.081Z",
+          "end": "2026-09-29T00:43:33.090Z",
+          "elapsedMs": 4009,
+          "status": 200,
+          "code": null,
+          "requestId": null,
+          "successIdentity": true
+        }
+      ],
+      "distribution": {
+        "ok": 20,
+        "rateLimited": 0,
+        "internal": 0,
+        "timeouts": 0,
+        "other": 0
+      },
+      "postcondition": {
+        "authoritative": 1,
+        "scoped": 1,
+        "legacy": 0,
+        "candidate": 1,
+        "recordIds": [
+          "dc2:synthetic_origin_existing_1790642608991_39800_24:demo_project_alpha:2026-09-29"
+        ],
+        "authorityCreateTimes": [
+          "2026-09-29T00:43:29.067Z"
+        ],
+        "candidateCreateTimes": [
+          "2026-09-29T00:43:32.205Z"
+        ],
+        "limiter": null
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T00:43:33.676Z"
+}

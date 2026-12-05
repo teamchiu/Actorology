@@ -1,0 +1,19 @@
+{
+  "probe": "EWAA-005_CLIENT_GATE_MANIPULATION_WITH_SERVER_FEATURE_OFF",
+  "phase": "POST_FIX_REGRESSION",
+  "projectId": "demo-actorology-step2f",
+  "dataClass": "SYNTHETIC_ONLY",
+  "canonicalGateServerState": false,
+  "attemptedChannels": [
+    "request body",
+    "query",
+    "HTTP header",
+    "cookie"
+  ],
+  "httpStatus": 200,
+  "canonicalRecordsBefore": 0,
+  "canonicalRecordsAfter": 0,
+  "legacyRecordsAfter": 1,
+  "clientGateManipulationSucceeded": false,
+  "executedAt": "2026-08-19 KST"
+}

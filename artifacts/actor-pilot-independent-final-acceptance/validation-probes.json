@@ -1,0 +1,100 @@
+{
+  "class": "REAL_EMULATOR_HTTP",
+  "records": [
+    {
+      "label": "wrong-type",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "noninteger",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "out-of-range",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "invalid-enum",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "invalid-missing-code",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "invalid-support-combination",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "note-wrong-shape",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "note-too-long",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "unexpected-canonical-field",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "unexpected-answer-field",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "unapproved-body-region",
+      "status": 422,
+      "code": "INVALID_DAILY_CHECK_MORNING_INPUT",
+      "authoritative": 0,
+      "canonical": 0,
+      "pass": true
+    },
+    {
+      "label": "missing-required",
+      "status": 200,
+      "authoritative": 1,
+      "canonical": 0,
+      "pass": false
+    }
+  ]
+}

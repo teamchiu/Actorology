@@ -1,0 +1,11 @@
+{
+  "kind": "morning",
+  "code": 0,
+  "mode": "PILOT_IDEMPOTENT_ONLY",
+  "emulatorOnly": true,
+  "historicalSourcesUnmodified": true,
+  "args": [
+    "--morning"
+  ],
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-pilot-limiter-regression-FQsQ3g"
+}

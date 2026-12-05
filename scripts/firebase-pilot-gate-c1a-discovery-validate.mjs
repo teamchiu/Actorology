@@ -1,0 +1,35 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { allowed, approval, artifact, assert, branch, fileSha, git, parent, paths, readJson, root } from './firebase-pilot-gate-c1a-discovery-lib.mjs'
+const a = await readJson(artifact); const checks=[]; const check=(v,c)=>{assert(v,c);checks.push(c)}
+check(await git(['branch','--show-current'])===branch,'BRANCH')
+check(a.parent===parent && a.authority==='HUMAN-APPROVAL-043','AUTHORITY')
+check(a.target.projectId==='actorlogy-pilot-kr-01'&&a.target.projectNumber==='157749312265'&&a.target.appId==='1:157749312265:web:4a1035e9f5fb5dda9c31d8','TARGET')
+for(const s of [a.preApiState,a.postApiState]) check(Object.values(s).every(v=>v==='DISABLED'),'API_DISABLED')
+check(a.status==='PASS'&&a.finalGate==='ELIGIBLE_FOR_GATE_C1_REVIEW_CORRECTION','FINAL_STATUS')
+check(a.firstDiscovery.keys.count===0&&a.finalEnabledDiscovery.keys.count===0,'KEY_ZERO')
+const c=a.finalEnabledDiscovery.config; check(c.classification==='UNCONFIGURED/EMPTY'&&!c.siteKeyPresent&&c.tokenTtl==='3600s'&&c.minValidScore===0.5,'CONFIG_EXACT')
+check(a.finalEnabledDiscovery.enforcement.services.length===0&&a.finalEnabledDiscovery.enforcement.resourcePolicies.length===0,'ENFORCEMENT_EMPTY')
+check(a.discoveredStateUnchanged===true,'DISCOVERY_STABLE')
+check(a.preIam.bindingsHash===a.postIam.bindingsHash&&a.preIam.boundGoogleManagedIdentityHashesHash===a.postIam.boundGoogleManagedIdentityHashesHash,'IAM_STABLE')
+check(a.preIam.currentAccountUnconditionalOwner===true,'OWNER')
+const required=Object.keys(a.ownerRoleEvidence.requestedPermissions); check(required.length===11&&required.every(p=>a.permissionTest.permissions.includes(p)),'PERMISSIONS_11')
+check(a.mutationAttempts.length===4&&a.mutationAttempts.every(x=>x.status==='VERIFIED'),'ONLY_FOUR_API_TRANSITIONS')
+check(a.requestLedger.every(x=>['GET','POST'].includes(x.method)),'NO_PATCH_DELETE_PUT')
+check(a.requestLedger.filter(x=>x.method==='POST'&&x.service==='su').every(x=>/firebaseappcheck|recaptchaenterprise/.test(x.resource)&&/:enable|:disable/.test(x.resource)),'ONLY_TWO_API_MUTATIONS')
+check(a.forbiddenMutationCount===0&&a.cloudMutationSummary.key===0&&a.cloudMutationSummary.appCheckConfig===0&&a.cloudMutationSummary.enforcement===0&&a.cloudMutationSummary.iam===0&&a.cloudMutationSummary.deploy===0,'FORBIDDEN_MUTATION_ZERO')
+check((await readFile(path.join(root,approval),'utf8')).includes('Status: ACTIVE'),'APPROVAL_ACTIVE')
+const protectedPaths=['src','functions/src','tests','firestore.rules','storage.rules','firebase.json','.firebaserc','package.json','package-lock.json','functions/package.json','functions/package-lock.json','.env','.env.pilot','.env.example','.env.development','.env.production']
+for(const p of protectedPaths) check(!(await git(['diff','--name-only',`${parent}..HEAD`,'--',p])),'PROTECTED_COMMITTED_DIFF_ZERO:'+p)
+for(const [p,h] of Object.entries(a.localEnvHashes)) check(await fileSha(p)===h,'ENV_PRESERVED:'+p)
+const changed=(await git(['diff','--name-only',`${parent}..HEAD`])).split('\n').filter(Boolean); check(changed.every(allowed),'COMMITTED_SCOPE')
+const staged=(await git(['diff','--cached','--name-only'])).split('\n').filter(Boolean); check(staged.every(allowed),'STAGED_SCOPE')
+const manifest=await readJson('docs/actorlogy/spec-manifest.json'); const ids=manifest.document_registry.map(x=>x.document_id), ps=manifest.document_registry.map(x=>x.path)
+check(new Set(ids).size===ids.length&&new Set(ps).size===ps.length,'MANIFEST_UNIQUE')
+for(const e of manifest.document_registry) check(await fileSha(e.path)===e.sha256,'HASH:'+e.document_id)
+const entries=manifest.document_registry.filter(x=>x.document_id==='HUMAN-APPROVAL-043'||x.document_id.startsWith('GATE-C1A-'))
+check(entries.length===paths.length&&entries.every(x=>x.implementation_authority===false&&x.real_data_authorized===false&&x.external_change_authority===false),'MANIFEST_AUTHORITY_FALSE')
+const old=JSON.parse(await git(['show',`${parent}:docs/actorlogy/spec-manifest.json`])); check(JSON.stringify(old.implementation_allowlist)===JSON.stringify(manifest.implementation_allowlist),'ALLOWLIST_UNCHANGED')
+for(const e of old.document_registry){const now=manifest.document_registry.find(x=>x.document_id===e.document_id);const expected={...e};if(['AGENTS.override.md','docs/actorlogy/CODEX_HANDOFF.md'].includes(e.path))expected.sha256=now?.sha256;check(JSON.stringify(now)===JSON.stringify(expected),'EXISTING_ENTRY:'+e.document_id)}
+console.log(`Gate C1A validation PASS (${checks.length} checks including ${manifest.document_registry.length} hashes)`)
+console.log('GATE C1A EXTERNAL STATE DISCOVERY PASS')

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "0.1",
+  "mode": "THRESHOLD",
+  "startedAt": "2026-09-29T12:36:58.875Z",
+  "runs": [
+    {
+      "round": 1,
+      "attempts": [
+        {
+          "n": 11,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 32
+        },
+        {
+          "n": 12,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 44
+        },
+        {
+          "n": 13,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 48
+        },
+        {
+          "n": 14,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 41
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790686320870
+        }
+      }
+    },
+    {
+      "round": 2,
+      "attempts": [
+        {
+          "n": 11,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 39
+        },
+        {
+          "n": 12,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 43
+        },
+        {
+          "n": 13,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 45
+        },
+        {
+          "n": 14,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 41
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790686321575
+        }
+      }
+    },
+    {
+      "round": 3,
+      "attempts": [
+        {
+          "n": 11,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 46
+        },
+        {
+          "n": 12,
+          "outcome": "ALLOWED",
+          "errorCode": null,
+          "elapsedMs": 40
+        },
+        {
+          "n": 13,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 47
+        },
+        {
+          "n": 14,
+          "outcome": "REJECTED",
+          "errorCode": null,
+          "elapsedMs": 45
+        }
+      ],
+      "postcondition": {
+        "authoritative": 0,
+        "scoped": 0,
+        "legacy": 0,
+        "candidate": 0,
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790686322167
+        }
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "finishedAt": "2026-09-29T12:37:02.298Z"
+}

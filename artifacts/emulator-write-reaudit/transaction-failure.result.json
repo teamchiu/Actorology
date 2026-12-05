@@ -1,0 +1,15 @@
+{
+  "suite": "STEP_2F_INDEPENDENT_REAUDIT_TRANSACTION_FAILURE",
+  "executionBoundary": "ROUTE_ISOLATION_FAULT_INJECTION_UNDER_EMULATOR_ENV",
+  "dataClass": "SYNTHETIC_ONLY",
+  "legacyValidationPassed": true,
+  "transactionEntered": 1,
+  "stagedLegacyCreates": 1,
+  "injectedFailure": "SYNTHETIC_LEGACY_TRANSACTION_COMMIT_REJECTED",
+  "legacySuccessfulCommits": 0,
+  "canonicalInvocations": 0,
+  "canonicalDatastoreAccesses": 0,
+  "responseSent": false,
+  "executedAt": "2026-08-19T13:21:00+09:00",
+  "pass": true
+}

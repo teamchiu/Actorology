@@ -1,0 +1,12 @@
+# Local commands
+- Run from repository root in Windows PowerShell; use npm.cmd to select the npm command shim explicitly.
+- Local browser dev: npm.cmd run dev. Emulator-mode browser dev: npm.cmd run dev:emulator. Preview a built app: npm.cmd run preview.
+- Local baseline: npm.cmd run lint; npm.cmd run test; npm.cmd run build. Functions compilation: npm.cmd --prefix functions run build.
+- Focused Vitest selection: npm.cmd run test -- <test-file>. Watch: npm.cmd run test:watch.
+- Registry: npm.cmd run registry:validate and npm.cmd run registry:check-drift.
+- Runtime contract: npm.cmd run contract:validate, npm.cmd run contract:test-fixtures, npm.cmd run contract:check-drift.
+- Questionnaire: npm.cmd run questionnaire:validate, npm.cmd run questionnaire:test-fixtures, npm.cmd run questionnaire:check-drift.
+- Read adapter: npm.cmd run read-adapter:validate, npm.cmd run read-adapter:test-fixtures, npm.cmd run read-adapter:check-drift.
+- These are command references, not authorization. Export/report/manifest commands can write files; cloud, seed, pilot, production, and emulator workflows require the applicable scope and target checks.
+- package.json contains phase-specific validation scripts; inspect their implementation before execution when side effects or external targets are unclear.
+- Serena reference validation: serena memories check from the project root.

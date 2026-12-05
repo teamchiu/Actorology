@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "RUNTIME_AUTHORIZATION_FORBIDDEN",
+    "expectedRule": "AUTHORIZATION_FLAGS_FALSE",
+    "description": "Synthetic rejection for AUTHORIZATION_FLAGS_FALSE."
+  },
+  "mutation": {
+    "type": "RUNTIME_FLAG",
+    "flag": "runtimeRenderAuthorized"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Release Audit"
+  short_description: "Audit Actorology releases and governance packages"
+  default_prompt: "Use $actorology-release-audit to produce an evidence-backed release or document audit."

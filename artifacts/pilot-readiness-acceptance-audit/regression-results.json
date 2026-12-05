@@ -1,0 +1,86 @@
+{
+  "evidenceId": "STEP-2L-LOCAL-PILOT-READINESS-ACCEPTANCE-REGRESSIONS",
+  "version": "1.0.0",
+  "date": "2026-09-01",
+  "status": "PASS",
+  "step2IFunctionsEmulator": {
+    "passed": 14,
+    "failed": 0,
+    "status": "PASS",
+    "infrastructureNote": "A local metadata lookup warning was emitted; all functional assertions passed."
+  },
+  "step2IRulesEmulator": {
+    "passed": 7,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "step2FOfficialEmulator": {
+    "passed": 38,
+    "failed": 0,
+    "status": "PASS",
+    "firstRunPassed": true,
+    "socketOrTimeoutFailure": false,
+    "infrastructureNote": "Firestore Emulator SIGKILL appeared only during normal emulator shutdown after exit code 0."
+  },
+  "step2FIndependentReaudit": {
+    "status": "PASS",
+    "ewaa001": {
+      "httpStatus": 400,
+      "legacyWrites": 0,
+      "canonicalWrites": 0,
+      "status": "PASS"
+    },
+    "idempotencyRegressions": "PASS",
+    "candidateOnlyObserved": 0,
+    "functionalProbeCount": 6,
+    "initialInfrastructureFailure": "Sandbox EPERM reading local Firebase CLI configstore; unchanged demo-emulator command passed after approved local escalation."
+  },
+  "step2LLocalTests": {
+    "filesPassed": 3,
+    "testsPassed": 30,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "independentNegativeProbes": {
+    "passed": 21,
+    "failed": 0,
+    "status": "PASS",
+    "initialAuditScriptRun": "20/21 plus static 87/88 due one non-PII fixture and one substring false-positive; audit-only scripts corrected, runtime unchanged."
+  },
+  "unit": {
+    "filesPassed": 36,
+    "filesSkipped": 1,
+    "testsPassed": 329,
+    "testsSkipped": 40,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "lint": "PASS",
+  "frontendBuild": "PASS",
+  "functionsBuild": "PASS",
+  "historicalValidators": {
+    "registry": "PASS",
+    "runtimeContract": "PASS",
+    "questionnaire": "PASS",
+    "runtimeReadAdapter": "PASS",
+    "shadowCompatibility": "PASS",
+    "writeMigrationDesign": "PASS",
+    "writePathReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "step2FImplementationScope": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "preproductionHardeningImplementation": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+    "pilotReadinessImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION"
+  },
+  "step2LExactScopeValidator": {
+    "status": "PASS",
+    "scopedPaths": 39,
+    "securityEventClasses": 8,
+    "hostedCases": 6,
+    "lineEndingReproductionHistory": [
+      "First isolated Windows worktree run: 377 SHA mismatches caused by CRLF checkout.",
+      "Second LF checkout run: two AGENTS/handoff SHA mismatches because the original validation bytes used mixed line endings.",
+      "Final exact pre-audit byte representation run: PASS; validator and repository sources were not modified."
+    ]
+  }
+}

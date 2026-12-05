@@ -1,0 +1,331 @@
+{
+  "evidenceClass": "REAL_EMULATOR_HTTP",
+  "storageMode": "SCOPED_DC2",
+  "rateLimitMode": "PILOT_IDEMPOTENT_ONLY",
+  "clientTimeoutMs": 55000,
+  "testTimeoutMs": 60000,
+  "records": [
+    {
+      "label": "single-reuse-sentinel",
+      "requests": 2,
+      "distribution": {
+        "200": 2
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 2505,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 0,
+          "elapsedMs": 116,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": true
+    },
+    {
+      "label": "20-way-1",
+      "requests": 20,
+      "distribution": {
+        "200": 20
+      },
+      "server500": 0,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 424,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 6217,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 5032,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 7133,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 5287,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 6344,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 5489,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 6450,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 6622,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 7144,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 5774,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 7184,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 6907,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 6824,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 6118,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 6647,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 5931,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 6839,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 6894,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 7413,
+          "status": 200,
+          "timeout": false
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    },
+    {
+      "label": "20-way-2",
+      "requests": 20,
+      "distribution": {
+        "200": 2,
+        "500": 18
+      },
+      "server500": 18,
+      "timeouts": 0,
+      "transportFailures": 0,
+      "authoritative": 1,
+      "canonical": 1,
+      "candidateOnly": false,
+      "requestsTiming": [
+        {
+          "ordinal": 0,
+          "elapsedMs": 19750,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 1,
+          "elapsedMs": 17437,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 2,
+          "elapsedMs": 16066,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 3,
+          "elapsedMs": 16607,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 4,
+          "elapsedMs": 18068,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 5,
+          "elapsedMs": 24558,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 6,
+          "elapsedMs": 19396,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 7,
+          "elapsedMs": 20567,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 8,
+          "elapsedMs": 19321,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 9,
+          "elapsedMs": 19866,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 10,
+          "elapsedMs": 20157,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 11,
+          "elapsedMs": 19609,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 12,
+          "elapsedMs": 25057,
+          "status": 200,
+          "timeout": false
+        },
+        {
+          "ordinal": 13,
+          "elapsedMs": 20477,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 14,
+          "elapsedMs": 20248,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 15,
+          "elapsedMs": 21011,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 16,
+          "elapsedMs": 20947,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 17,
+          "elapsedMs": 19807,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 18,
+          "elapsedMs": 19197,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        },
+        {
+          "ordinal": 19,
+          "elapsedMs": 19685,
+          "status": 500,
+          "timeout": false,
+          "code": "500"
+        }
+      ],
+      "authorityBeforeCandidate": true,
+      "limiterDocumentExists": false
+    }
+  ]
+}

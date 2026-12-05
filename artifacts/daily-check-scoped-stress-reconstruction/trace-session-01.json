@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "synthetic-emulator-reconstruction",
+  "session": "trace-session-01",
+  "startedAt": "2026-09-29T00:18:06.141Z",
+  "iterations": [
+    {
+      "iteration": 1,
+      "startedAt": "2026-09-29T00:18:10.711Z",
+      "durationMs": 46427,
+      "uid": "synthetic_recon_1790641086141_34088_0",
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "timeout": 0,
+        "other": 0
+      },
+      "latencyMs": {
+        "min": 38584,
+        "median": 40505,
+        "p95": 46139,
+        "max": 46315
+      },
+      "postcondition": {
+        "authoritativeCount": 1,
+        "scopedCount": 1,
+        "legacyCount": 0,
+        "candidateCount": 1,
+        "authoritative": [
+          {
+            "id": "dc2:synthetic_recon_1790641086141_34088_0:demo_project_alpha:2026-09-29",
+            "productionId": "demo_project_alpha",
+            "date": "2026-09-29",
+            "createTime": "2026-09-29T00:18:49.178Z"
+          }
+        ],
+        "candidates": [
+          {
+            "id": "ifLVBZSyB2LKbrVl7Zd9",
+            "createTime": "2026-09-29T00:18:49.281Z"
+          }
+        ],
+        "limiter": {
+          "count": 13,
+          "lockedUntil": 1790642024574,
+          "windowStart": 1790641124604
+        }
+      },
+      "requests": [
+        {
+          "ordinal": 1,
+          "start": "2026-09-29T00:18:10.711Z",
+          "end": "2026-09-29T00:18:56.353Z",
+          "elapsedMs": 45642,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "9a797e2d-7ca8-48d0-9018-944b7baa13e6"
+          }
+        },
+        {
+          "ordinal": 2,
+          "start": "2026-09-29T00:18:10.715Z",
+          "end": "2026-09-29T00:18:50.627Z",
+          "elapsedMs": 39912,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 3,
+          "start": "2026-09-29T00:18:10.717Z",
+          "end": "2026-09-29T00:18:49.301Z",
+          "elapsedMs": 38584,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": false,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 4,
+          "start": "2026-09-29T00:18:10.718Z",
+          "end": "2026-09-29T00:18:55.767Z",
+          "elapsedMs": 45049,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "2174b0cb-b2b6-48c8-8cc1-02242d878b03"
+          }
+        },
+        {
+          "ordinal": 5,
+          "start": "2026-09-29T00:18:10.719Z",
+          "end": "2026-09-29T00:18:56.494Z",
+          "elapsedMs": 45775,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "8c8f95a9-1881-4af8-9b6d-fab45c613310"
+          }
+        },
+        {
+          "ordinal": 6,
+          "start": "2026-09-29T00:18:10.720Z",
+          "end": "2026-09-29T00:18:54.809Z",
+          "elapsedMs": 44089,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 7,
+          "start": "2026-09-29T00:18:10.722Z",
+          "end": "2026-09-29T00:18:51.118Z",
+          "elapsedMs": 40396,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 8,
+          "start": "2026-09-29T00:18:10.724Z",
+          "end": "2026-09-29T00:18:51.229Z",
+          "elapsedMs": 40505,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 9,
+          "start": "2026-09-29T00:18:10.726Z",
+          "end": "2026-09-29T00:18:50.954Z",
+          "elapsedMs": 40228,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 10,
+          "start": "2026-09-29T00:18:10.728Z",
+          "end": "2026-09-29T00:18:55.562Z",
+          "elapsedMs": 44834,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "fa08a63a-5c1b-4b6c-9297-51ba1c57e56c"
+          }
+        },
+        {
+          "ordinal": 11,
+          "start": "2026-09-29T00:18:10.729Z",
+          "end": "2026-09-29T00:18:49.883Z",
+          "elapsedMs": 39154,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 12,
+          "start": "2026-09-29T00:18:10.730Z",
+          "end": "2026-09-29T00:18:51.190Z",
+          "elapsedMs": 40460,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 13,
+          "start": "2026-09-29T00:18:10.730Z",
+          "end": "2026-09-29T00:18:54.185Z",
+          "elapsedMs": 43455,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 14,
+          "start": "2026-09-29T00:18:10.731Z",
+          "end": "2026-09-29T00:18:55.268Z",
+          "elapsedMs": 44537,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "836df37f-db6a-44dc-90dc-2e5e2ad8b73b"
+          }
+        },
+        {
+          "ordinal": 15,
+          "start": "2026-09-29T00:18:10.731Z",
+          "end": "2026-09-29T00:18:50.306Z",
+          "elapsedMs": 39575,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 16,
+          "start": "2026-09-29T00:18:10.732Z",
+          "end": "2026-09-29T00:18:54.938Z",
+          "elapsedMs": 44206,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "0106e028-8122-40c3-998b-2cebaa8d47e9"
+          }
+        },
+        {
+          "ordinal": 17,
+          "start": "2026-09-29T00:18:10.732Z",
+          "end": "2026-09-29T00:18:50.475Z",
+          "elapsedMs": 39743,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 18,
+          "start": "2026-09-29T00:18:10.732Z",
+          "end": "2026-09-29T00:18:50.907Z",
+          "elapsedMs": 40175,
+          "status": 200,
+          "code": null,
+          "safeResponse": {
+            "success": true,
+            "existing": true,
+            "identityMatches": true
+          }
+        },
+        {
+          "ordinal": 19,
+          "start": "2026-09-29T00:18:10.733Z",
+          "end": "2026-09-29T00:18:56.872Z",
+          "elapsedMs": 46139,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "d03b6a9c-7f27-42aa-9ab2-29ae774e2bbd"
+          }
+        },
+        {
+          "ordinal": 20,
+          "start": "2026-09-29T00:18:10.733Z",
+          "end": "2026-09-29T00:18:57.048Z",
+          "elapsedMs": 46315,
+          "status": 429,
+          "code": "429",
+          "safeResponse": {
+            "error_code": "429",
+            "request_id": "fec34b66-b048-42b6-b2a4-f4045c2bdcf8"
+          }
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "failure": null,
+  "finishedAt": "2026-09-29T00:18:57.143Z",
+  "status": "PASS"
+}

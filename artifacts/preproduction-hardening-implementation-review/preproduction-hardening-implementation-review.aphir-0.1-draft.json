@@ -1,0 +1,21 @@
+{
+  "reviewId": "APHIR-001",
+  "reviewVersion": "APHIR-0.1-DRAFT",
+  "source": "shared/preproduction-hardening-implementation-review/preproduction-hardening-implementation-review.v0.1.json",
+  "frozenPinCount": 21,
+  "appCheckSurfaceCount": 8,
+  "fileMatrixCount": 25,
+  "threatMappingCount": 34,
+  "rulesTestCount": 7,
+  "functionsTestCount": 12,
+  "browserScenarioCount": 10,
+  "finalGate": {
+    "result": "STEP 2H PRE-PRODUCTION HARDENING IMPLEMENTATION AUTHORIZATION REVIEW PASS",
+    "eligibility": "ELIGIBLE FOR PRE-PRODUCTION HARDENING IMPLEMENTATION AUTHORIZATION",
+    "preproductionHardeningImplementationAuthorization": "NOT ACTIVE",
+    "productionWriteAuthorization": "NOT ACTIVE",
+    "productionPilotAuthorization": "NOT ACTIVE",
+    "migrationAuthorization": "NOT ACTIVE",
+    "canonicalPrimaryAuthorization": "NOT ACTIVE"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "segmentationValidated": true,
+  "method": "sequential HTTP batches; exact begin/finish count and one CREATE_WON per batch crosscheck",
+  "groups": [
+    {
+      "label": "20-way-1",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 0,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-2",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 3,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-3",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 9,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-4",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 2,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-5",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 4,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-6",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 5,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-7",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 0,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-8",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 6,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-9",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 0,
+      "begun": 20,
+      "finished": 20
+    },
+    {
+      "label": "20-way-10",
+      "requests": 20,
+      "createsWon": 1,
+      "alreadyExists": 4,
+      "begun": 20,
+      "finished": 20
+    }
+  ],
+  "totalAlreadyExists": 33,
+  "twentyWayAlreadyExists": 33,
+  "hundredWayAlreadyExists": 0
+}

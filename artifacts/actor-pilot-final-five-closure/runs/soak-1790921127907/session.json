@@ -1,0 +1,14 @@
+{
+  "code": 1,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790921127907",
+  "restoreCode": 0,
+  "markersRemaining": [],
+  "lockTimeoutWarningCount": 101,
+  "functionalSourceDrift": [],
+  "baselineFileDrift": [
+    "artifacts/actor-pilot-final-five-closure/inventory.v0.1.json",
+    "docs/actorlogy/actor-pilot-final-five-closure/FINAL_CLOSURE_REPORT.md"
+  ],
+  "staged": "",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+}

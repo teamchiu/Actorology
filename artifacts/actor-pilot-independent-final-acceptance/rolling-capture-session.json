@@ -1,0 +1,12 @@
+{
+  "kind": "rolling",
+  "args": [
+    "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-oqEnsw\\runner.mjs",
+    "rolling"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-oqEnsw",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

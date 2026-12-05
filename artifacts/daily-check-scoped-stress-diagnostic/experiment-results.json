@@ -1,0 +1,4624 @@
+{
+  "runs": [
+    {
+      "kind": "fresh",
+      "round": 1,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "fresh-1-20-1",
+          "start": "2026-09-28T07:23:27.149Z",
+          "end": "2026-09-28T07:23:43.626Z",
+          "elapsedMs": 16477,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-2",
+          "start": "2026-09-28T07:23:27.150Z",
+          "end": "2026-09-28T07:23:43.606Z",
+          "elapsedMs": 16456,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-3",
+          "start": "2026-09-28T07:23:27.151Z",
+          "end": "2026-09-28T07:23:43.288Z",
+          "elapsedMs": 16137,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-4",
+          "start": "2026-09-28T07:23:27.151Z",
+          "end": "2026-09-28T07:23:41.855Z",
+          "elapsedMs": 14704,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-5",
+          "start": "2026-09-28T07:23:27.152Z",
+          "end": "2026-09-28T07:23:42.176Z",
+          "elapsedMs": 15024,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-6",
+          "start": "2026-09-28T07:23:27.153Z",
+          "end": "2026-09-28T07:23:42.053Z",
+          "elapsedMs": 14900,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-7",
+          "start": "2026-09-28T07:23:27.153Z",
+          "end": "2026-09-28T07:23:42.016Z",
+          "elapsedMs": 14863,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-8",
+          "start": "2026-09-28T07:23:27.154Z",
+          "end": "2026-09-28T07:23:43.799Z",
+          "elapsedMs": 16645,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-9",
+          "start": "2026-09-28T07:23:27.155Z",
+          "end": "2026-09-28T07:23:42.540Z",
+          "elapsedMs": 15385,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-10",
+          "start": "2026-09-28T07:23:27.155Z",
+          "end": "2026-09-28T07:23:42.367Z",
+          "elapsedMs": 15212,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-11",
+          "start": "2026-09-28T07:23:27.155Z",
+          "end": "2026-09-28T07:23:41.999Z",
+          "elapsedMs": 14844,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-12",
+          "start": "2026-09-28T07:23:27.155Z",
+          "end": "2026-09-28T07:23:42.992Z",
+          "elapsedMs": 15837,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-13",
+          "start": "2026-09-28T07:23:27.155Z",
+          "end": "2026-09-28T07:23:42.248Z",
+          "elapsedMs": 15093,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-14",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.821Z",
+          "elapsedMs": 15665,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-15",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.618Z",
+          "elapsedMs": 15462,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-16",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.771Z",
+          "elapsedMs": 15615,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-17",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.376Z",
+          "elapsedMs": 15220,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-18",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.663Z",
+          "elapsedMs": 15507,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-19",
+          "start": "2026-09-28T07:23:27.156Z",
+          "end": "2026-09-28T07:23:42.745Z",
+          "elapsedMs": 15589,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-1-20-20",
+          "start": "2026-09-28T07:23:27.157Z",
+          "end": "2026-09-28T07:23:42.998Z",
+          "elapsedMs": 15841,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 20,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 16683,
+      "maxLatencyMs": 16645,
+      "status": "PASS"
+    },
+    {
+      "kind": "fresh",
+      "round": 2,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "fresh-2-20-1",
+          "start": "2026-09-28T07:23:43.865Z",
+          "end": "2026-09-28T07:24:00.583Z",
+          "elapsedMs": 16718,
+          "status": 429,
+          "requestId": "b19daeaa-430b-44d4-981f-3650dea849ce",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "b19daeaa-430b-44d4-981f-3650dea849ce"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-2",
+          "start": "2026-09-28T07:23:43.866Z",
+          "end": "2026-09-28T07:24:00.153Z",
+          "elapsedMs": 16287,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-3",
+          "start": "2026-09-28T07:23:43.866Z",
+          "end": "2026-09-28T07:24:00.041Z",
+          "elapsedMs": 16175,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-4",
+          "start": "2026-09-28T07:23:43.866Z",
+          "end": "2026-09-28T07:23:58.918Z",
+          "elapsedMs": 15052,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-5",
+          "start": "2026-09-28T07:23:43.866Z",
+          "end": "2026-09-28T07:24:00.782Z",
+          "elapsedMs": 16916,
+          "status": 429,
+          "requestId": "178234c7-5b4f-416e-93f4-8c272fb965a8",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "178234c7-5b4f-416e-93f4-8c272fb965a8"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-6",
+          "start": "2026-09-28T07:23:43.866Z",
+          "end": "2026-09-28T07:23:59.721Z",
+          "elapsedMs": 15855,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-7",
+          "start": "2026-09-28T07:23:43.867Z",
+          "end": "2026-09-28T07:24:01.174Z",
+          "elapsedMs": 17307,
+          "status": 429,
+          "requestId": "b3f10dd3-4697-417c-ae47-d468225360b9",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "b3f10dd3-4697-417c-ae47-d468225360b9"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-8",
+          "start": "2026-09-28T07:23:43.868Z",
+          "end": "2026-09-28T07:24:01.961Z",
+          "elapsedMs": 18093,
+          "status": 429,
+          "requestId": "af196e59-fd4e-4e35-aa9e-4bd246689995",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "af196e59-fd4e-4e35-aa9e-4bd246689995"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-9",
+          "start": "2026-09-28T07:23:43.868Z",
+          "end": "2026-09-28T07:24:00.535Z",
+          "elapsedMs": 16667,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-10",
+          "start": "2026-09-28T07:23:43.868Z",
+          "end": "2026-09-28T07:24:00.119Z",
+          "elapsedMs": 16251,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-11",
+          "start": "2026-09-28T07:23:43.868Z",
+          "end": "2026-09-28T07:24:01.468Z",
+          "elapsedMs": 17600,
+          "status": 429,
+          "requestId": "5ef4e1ca-279e-41d5-a639-0134342100f8",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "5ef4e1ca-279e-41d5-a639-0134342100f8"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-12",
+          "start": "2026-09-28T07:23:43.868Z",
+          "end": "2026-09-28T07:24:00.565Z",
+          "elapsedMs": 16697,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-13",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:01.091Z",
+          "elapsedMs": 17222,
+          "status": 429,
+          "requestId": "c48314de-65e1-4363-812d-a5a56046663c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "c48314de-65e1-4363-812d-a5a56046663c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-14",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:00.512Z",
+          "elapsedMs": 16643,
+          "status": 429,
+          "requestId": "20991ee0-a764-4013-954e-ab06b8356e90",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "20991ee0-a764-4013-954e-ab06b8356e90"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-15",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:00.579Z",
+          "elapsedMs": 16710,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-16",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:23:58.489Z",
+          "elapsedMs": 14620,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-17",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:23:59.064Z",
+          "elapsedMs": 15195,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-18",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:00.010Z",
+          "elapsedMs": 16141,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-19",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:00.291Z",
+          "elapsedMs": 16422,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-2-20-20",
+          "start": "2026-09-28T07:23:43.869Z",
+          "end": "2026-09-28T07:24:02.196Z",
+          "elapsedMs": 18327,
+          "status": 429,
+          "requestId": "52f5105f-99d8-4cea-ae99-4e866adbe9f3",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "52f5105f-99d8-4cea-ae99-4e866adbe9f3"
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 18357,
+      "maxLatencyMs": 18327,
+      "status": "PASS"
+    },
+    {
+      "kind": "fresh",
+      "round": 3,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "fresh-3-20-1",
+          "start": "2026-09-28T07:24:02.248Z",
+          "end": "2026-09-28T07:24:05.392Z",
+          "elapsedMs": 3144,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-2",
+          "start": "2026-09-28T07:24:02.248Z",
+          "end": "2026-09-28T07:24:05.576Z",
+          "elapsedMs": 3328,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-3",
+          "start": "2026-09-28T07:24:02.248Z",
+          "end": "2026-09-28T07:24:02.484Z",
+          "elapsedMs": 236,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-4",
+          "start": "2026-09-28T07:24:02.248Z",
+          "end": "2026-09-28T07:24:05.474Z",
+          "elapsedMs": 3226,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-5",
+          "start": "2026-09-28T07:24:02.249Z",
+          "end": "2026-09-28T07:24:05.551Z",
+          "elapsedMs": 3302,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-6",
+          "start": "2026-09-28T07:24:02.249Z",
+          "end": "2026-09-28T07:24:05.562Z",
+          "elapsedMs": 3313,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-7",
+          "start": "2026-09-28T07:24:02.250Z",
+          "end": "2026-09-28T07:24:05.049Z",
+          "elapsedMs": 2799,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-8",
+          "start": "2026-09-28T07:24:02.250Z",
+          "end": "2026-09-28T07:24:05.556Z",
+          "elapsedMs": 3306,
+          "status": 429,
+          "requestId": "0a9bf4df-645f-4944-beed-e77316cce450",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "0a9bf4df-645f-4944-beed-e77316cce450"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-9",
+          "start": "2026-09-28T07:24:02.250Z",
+          "end": "2026-09-28T07:24:05.619Z",
+          "elapsedMs": 3369,
+          "status": 429,
+          "requestId": "97301d4c-d4b4-44a1-8094-60540918a08c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "97301d4c-d4b4-44a1-8094-60540918a08c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-10",
+          "start": "2026-09-28T07:24:02.250Z",
+          "end": "2026-09-28T07:24:05.654Z",
+          "elapsedMs": 3404,
+          "status": 429,
+          "requestId": "7564588c-5cf3-461d-b0e0-75af3d3ff11c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "7564588c-5cf3-461d-b0e0-75af3d3ff11c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-11",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.124Z",
+          "elapsedMs": 2873,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-12",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.367Z",
+          "elapsedMs": 3116,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-13",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.851Z",
+          "elapsedMs": 3600,
+          "status": 429,
+          "requestId": "fe49dcd2-3f39-472a-a51d-0be30f568a71",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "fe49dcd2-3f39-472a-a51d-0be30f568a71"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-14",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.111Z",
+          "elapsedMs": 2860,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-15",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.605Z",
+          "elapsedMs": 3354,
+          "status": 429,
+          "requestId": "37d8a28b-40bd-475e-9e5c-8b11baf19cb5",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "37d8a28b-40bd-475e-9e5c-8b11baf19cb5"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-16",
+          "start": "2026-09-28T07:24:02.251Z",
+          "end": "2026-09-28T07:24:05.522Z",
+          "elapsedMs": 3271,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-17",
+          "start": "2026-09-28T07:24:02.252Z",
+          "end": "2026-09-28T07:24:02.494Z",
+          "elapsedMs": 242,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-18",
+          "start": "2026-09-28T07:24:02.252Z",
+          "end": "2026-09-28T07:24:05.420Z",
+          "elapsedMs": 3168,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-19",
+          "start": "2026-09-28T07:24:02.252Z",
+          "end": "2026-09-28T07:24:05.961Z",
+          "elapsedMs": 3709,
+          "status": 429,
+          "requestId": "e2e717c6-2918-463e-afff-16c14859ed07",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "e2e717c6-2918-463e-afff-16c14859ed07"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-3-20-20",
+          "start": "2026-09-28T07:24:02.252Z",
+          "end": "2026-09-28T07:24:05.876Z",
+          "elapsedMs": 3624,
+          "status": 429,
+          "requestId": "88281c7f-d5bf-49e9-bd4d-6d6871933250",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "88281c7f-d5bf-49e9-bd4d-6d6871933250"
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 13,
+        "429": 7,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3728,
+      "maxLatencyMs": 3709,
+      "status": "PASS"
+    },
+    {
+      "kind": "fresh",
+      "round": 4,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "fresh-4-20-1",
+          "start": "2026-09-28T07:24:06.000Z",
+          "end": "2026-09-28T07:24:12.280Z",
+          "elapsedMs": 6280,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-2",
+          "start": "2026-09-28T07:24:06.001Z",
+          "end": "2026-09-28T07:24:08.855Z",
+          "elapsedMs": 2854,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-3",
+          "start": "2026-09-28T07:24:06.001Z",
+          "end": "2026-09-28T07:24:12.797Z",
+          "elapsedMs": 6796,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-4",
+          "start": "2026-09-28T07:24:06.001Z",
+          "end": "2026-09-28T07:24:09.102Z",
+          "elapsedMs": 3101,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-5",
+          "start": "2026-09-28T07:24:06.001Z",
+          "end": "2026-09-28T07:24:13.475Z",
+          "elapsedMs": 7474,
+          "status": 429,
+          "requestId": "d570ce0e-a048-46f8-a7e2-45643fe9bfb3",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "d570ce0e-a048-46f8-a7e2-45643fe9bfb3"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-6",
+          "start": "2026-09-28T07:24:06.001Z",
+          "end": "2026-09-28T07:24:12.212Z",
+          "elapsedMs": 6211,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-7",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:11.716Z",
+          "elapsedMs": 5714,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-8",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:13.136Z",
+          "elapsedMs": 7134,
+          "status": 429,
+          "requestId": "2fd6df81-76c7-4b89-b3e4-e0596698a86e",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "2fd6df81-76c7-4b89-b3e4-e0596698a86e"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-9",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:13.373Z",
+          "elapsedMs": 7371,
+          "status": 429,
+          "requestId": "38f21115-e6d6-4cc6-98ba-a2f04cf717b7",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "38f21115-e6d6-4cc6-98ba-a2f04cf717b7"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-10",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:08.843Z",
+          "elapsedMs": 2841,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-11",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:12.425Z",
+          "elapsedMs": 6423,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-12",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:12.973Z",
+          "elapsedMs": 6971,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-13",
+          "start": "2026-09-28T07:24:06.002Z",
+          "end": "2026-09-28T07:24:13.219Z",
+          "elapsedMs": 7217,
+          "status": 429,
+          "requestId": "efd3f4c5-a4bf-43c0-9e26-ed74e0adf1b7",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "efd3f4c5-a4bf-43c0-9e26-ed74e0adf1b7"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-14",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:13.159Z",
+          "elapsedMs": 7156,
+          "status": 429,
+          "requestId": "47682e17-f53a-44e4-b35f-608de4cf4122",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "47682e17-f53a-44e4-b35f-608de4cf4122"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-15",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:13.341Z",
+          "elapsedMs": 7338,
+          "status": 429,
+          "requestId": "3b0bf5cb-85c5-4387-8a98-e65ab7afe8c4",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "3b0bf5cb-85c5-4387-8a98-e65ab7afe8c4"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-16",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:08.883Z",
+          "elapsedMs": 2880,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-17",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:08.360Z",
+          "elapsedMs": 2357,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-18",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:13.370Z",
+          "elapsedMs": 7367,
+          "status": 429,
+          "requestId": "e34fab87-de0a-4e76-b380-f3df7b3af60e",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "e34fab87-de0a-4e76-b380-f3df7b3af60e"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-19",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:12.759Z",
+          "elapsedMs": 6756,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-4-20-20",
+          "start": "2026-09-28T07:24:06.003Z",
+          "end": "2026-09-28T07:24:13.587Z",
+          "elapsedMs": 7584,
+          "status": 429,
+          "requestId": "f3ad6427-0ad0-428e-996a-47fc2510e494",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "f3ad6427-0ad0-428e-996a-47fc2510e494"
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 7614,
+      "maxLatencyMs": 7584,
+      "status": "PASS"
+    },
+    {
+      "kind": "fresh",
+      "round": 5,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "fresh-5-20-1",
+          "start": "2026-09-28T07:24:13.638Z",
+          "end": "2026-09-28T07:24:20.373Z",
+          "elapsedMs": 6735,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-2",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.929Z",
+          "elapsedMs": 7290,
+          "status": 429,
+          "requestId": "d1032001-62b2-4750-b0c4-437488cfee49",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "d1032001-62b2-4750-b0c4-437488cfee49"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-3",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.643Z",
+          "elapsedMs": 7004,
+          "status": 429,
+          "requestId": "ecbdcd07-d94f-4223-bc47-c3075f05ae63",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "ecbdcd07-d94f-4223-bc47-c3075f05ae63"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-4",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.485Z",
+          "elapsedMs": 6846,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-5",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.258Z",
+          "elapsedMs": 6619,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-6",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.042Z",
+          "elapsedMs": 6403,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-7",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:19.515Z",
+          "elapsedMs": 5876,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-8",
+          "start": "2026-09-28T07:24:13.639Z",
+          "end": "2026-09-28T07:24:20.342Z",
+          "elapsedMs": 6703,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-9",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.499Z",
+          "elapsedMs": 6859,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-10",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.595Z",
+          "elapsedMs": 6955,
+          "status": 429,
+          "requestId": "28186cc4-69bb-4f51-a6ec-e052c580bc04",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "28186cc4-69bb-4f51-a6ec-e052c580bc04"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-11",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.942Z",
+          "elapsedMs": 7302,
+          "status": 429,
+          "requestId": "5b11cc71-5d52-4486-b410-d636fe576ea4",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "5b11cc71-5d52-4486-b410-d636fe576ea4"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-12",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.054Z",
+          "elapsedMs": 6414,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-13",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:19.361Z",
+          "elapsedMs": 5721,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-14",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:16.536Z",
+          "elapsedMs": 2896,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-15",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.886Z",
+          "elapsedMs": 7246,
+          "status": 429,
+          "requestId": "6ae4dcf1-3880-41f0-8983-878961a5656d",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "6ae4dcf1-3880-41f0-8983-878961a5656d"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-16",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:20.214Z",
+          "elapsedMs": 6574,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-17",
+          "start": "2026-09-28T07:24:13.640Z",
+          "end": "2026-09-28T07:24:15.973Z",
+          "elapsedMs": 2333,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-18",
+          "start": "2026-09-28T07:24:13.641Z",
+          "end": "2026-09-28T07:24:20.669Z",
+          "elapsedMs": 7028,
+          "status": 429,
+          "requestId": "5eff4fe9-4fff-4af6-8e2c-2fb0ab762c8b",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "5eff4fe9-4fff-4af6-8e2c-2fb0ab762c8b"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-19",
+          "start": "2026-09-28T07:24:13.642Z",
+          "end": "2026-09-28T07:24:20.473Z",
+          "elapsedMs": 6831,
+          "status": 429,
+          "requestId": "837bbeff-863b-4aec-9beb-32b6678f4222",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "837bbeff-863b-4aec-9beb-32b6678f4222"
+          },
+          "timeout": false
+        },
+        {
+          "request": "fresh-5-20-20",
+          "start": "2026-09-28T07:24:13.642Z",
+          "end": "2026-09-28T07:24:20.805Z",
+          "elapsedMs": 7163,
+          "status": 429,
+          "requestId": "4ea18804-23ac-4725-9e46-e050ca668c3f",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "4ea18804-23ac-4725-9e46-e050ca668c3f"
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 7335,
+      "maxLatencyMs": 7302,
+      "status": "PASS"
+    },
+    {
+      "kind": "existing",
+      "round": 1,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "existing-1-20-1",
+          "start": "2026-09-28T07:24:21.172Z",
+          "end": "2026-09-28T07:24:21.379Z",
+          "elapsedMs": 207,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-2",
+          "start": "2026-09-28T07:24:21.173Z",
+          "end": "2026-09-28T07:24:21.343Z",
+          "elapsedMs": 170,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-3",
+          "start": "2026-09-28T07:24:21.173Z",
+          "end": "2026-09-28T07:24:21.392Z",
+          "elapsedMs": 219,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-4",
+          "start": "2026-09-28T07:24:21.173Z",
+          "end": "2026-09-28T07:24:21.316Z",
+          "elapsedMs": 143,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-5",
+          "start": "2026-09-28T07:24:21.173Z",
+          "end": "2026-09-28T07:24:21.385Z",
+          "elapsedMs": 212,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-6",
+          "start": "2026-09-28T07:24:21.174Z",
+          "end": "2026-09-28T07:24:21.370Z",
+          "elapsedMs": 196,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-7",
+          "start": "2026-09-28T07:24:21.174Z",
+          "end": "2026-09-28T07:24:21.333Z",
+          "elapsedMs": 159,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-8",
+          "start": "2026-09-28T07:24:21.174Z",
+          "end": "2026-09-28T07:24:21.364Z",
+          "elapsedMs": 190,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-9",
+          "start": "2026-09-28T07:24:21.174Z",
+          "end": "2026-09-28T07:24:21.378Z",
+          "elapsedMs": 204,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-10",
+          "start": "2026-09-28T07:24:21.174Z",
+          "end": "2026-09-28T07:24:21.376Z",
+          "elapsedMs": 202,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-11",
+          "start": "2026-09-28T07:24:21.175Z",
+          "end": "2026-09-28T07:24:21.397Z",
+          "elapsedMs": 222,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-12",
+          "start": "2026-09-28T07:24:21.176Z",
+          "end": "2026-09-28T07:24:21.386Z",
+          "elapsedMs": 210,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-13",
+          "start": "2026-09-28T07:24:21.176Z",
+          "end": "2026-09-28T07:24:21.374Z",
+          "elapsedMs": 198,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-14",
+          "start": "2026-09-28T07:24:21.176Z",
+          "end": "2026-09-28T07:24:21.372Z",
+          "elapsedMs": 196,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-15",
+          "start": "2026-09-28T07:24:21.176Z",
+          "end": "2026-09-28T07:24:21.359Z",
+          "elapsedMs": 183,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-16",
+          "start": "2026-09-28T07:24:21.177Z",
+          "end": "2026-09-28T07:24:21.381Z",
+          "elapsedMs": 204,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-17",
+          "start": "2026-09-28T07:24:21.177Z",
+          "end": "2026-09-28T07:24:21.337Z",
+          "elapsedMs": 160,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-18",
+          "start": "2026-09-28T07:24:21.177Z",
+          "end": "2026-09-28T07:24:21.389Z",
+          "elapsedMs": 212,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-19",
+          "start": "2026-09-28T07:24:21.177Z",
+          "end": "2026-09-28T07:24:21.393Z",
+          "elapsedMs": 216,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-1-20-20",
+          "start": "2026-09-28T07:24:21.177Z",
+          "end": "2026-09-28T07:24:21.383Z",
+          "elapsedMs": 206,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 20,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 244,
+      "maxLatencyMs": 222,
+      "status": "PASS"
+    },
+    {
+      "kind": "existing",
+      "round": 2,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "existing-2-20-1",
+          "start": "2026-09-28T07:24:21.622Z",
+          "end": "2026-09-28T07:24:21.823Z",
+          "elapsedMs": 201,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-2",
+          "start": "2026-09-28T07:24:21.623Z",
+          "end": "2026-09-28T07:24:21.804Z",
+          "elapsedMs": 181,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-3",
+          "start": "2026-09-28T07:24:21.623Z",
+          "end": "2026-09-28T07:24:21.800Z",
+          "elapsedMs": 177,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-4",
+          "start": "2026-09-28T07:24:21.624Z",
+          "end": "2026-09-28T07:24:21.839Z",
+          "elapsedMs": 215,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-5",
+          "start": "2026-09-28T07:24:21.624Z",
+          "end": "2026-09-28T07:24:21.842Z",
+          "elapsedMs": 218,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-6",
+          "start": "2026-09-28T07:24:21.624Z",
+          "end": "2026-09-28T07:24:21.832Z",
+          "elapsedMs": 208,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-7",
+          "start": "2026-09-28T07:24:21.625Z",
+          "end": "2026-09-28T07:24:21.797Z",
+          "elapsedMs": 172,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-8",
+          "start": "2026-09-28T07:24:21.626Z",
+          "end": "2026-09-28T07:24:21.808Z",
+          "elapsedMs": 182,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-9",
+          "start": "2026-09-28T07:24:21.626Z",
+          "end": "2026-09-28T07:24:21.837Z",
+          "elapsedMs": 211,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-10",
+          "start": "2026-09-28T07:24:21.626Z",
+          "end": "2026-09-28T07:24:21.835Z",
+          "elapsedMs": 209,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-11",
+          "start": "2026-09-28T07:24:21.626Z",
+          "end": "2026-09-28T07:24:21.812Z",
+          "elapsedMs": 186,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-12",
+          "start": "2026-09-28T07:24:21.626Z",
+          "end": "2026-09-28T07:24:21.847Z",
+          "elapsedMs": 221,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-13",
+          "start": "2026-09-28T07:24:21.627Z",
+          "end": "2026-09-28T07:24:21.859Z",
+          "elapsedMs": 232,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-14",
+          "start": "2026-09-28T07:24:21.627Z",
+          "end": "2026-09-28T07:24:21.844Z",
+          "elapsedMs": 217,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-15",
+          "start": "2026-09-28T07:24:21.627Z",
+          "end": "2026-09-28T07:24:21.870Z",
+          "elapsedMs": 243,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-16",
+          "start": "2026-09-28T07:24:21.627Z",
+          "end": "2026-09-28T07:24:21.851Z",
+          "elapsedMs": 224,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-17",
+          "start": "2026-09-28T07:24:21.628Z",
+          "end": "2026-09-28T07:24:21.873Z",
+          "elapsedMs": 245,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-18",
+          "start": "2026-09-28T07:24:21.628Z",
+          "end": "2026-09-28T07:24:21.878Z",
+          "elapsedMs": 250,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-19",
+          "start": "2026-09-28T07:24:21.628Z",
+          "end": "2026-09-28T07:24:21.862Z",
+          "elapsedMs": 234,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "existing-2-20-20",
+          "start": "2026-09-28T07:24:21.629Z",
+          "end": "2026-09-28T07:24:21.876Z",
+          "elapsedMs": 247,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 20,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 270,
+      "maxLatencyMs": 250,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 1,
+      "requests": [
+        {
+          "request": "ramp-1-1-1",
+          "start": "2026-09-28T07:24:21.913Z",
+          "end": "2026-09-28T07:24:22.088Z",
+          "elapsedMs": 175,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 1,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 201,
+      "maxLatencyMs": 175,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 2,
+      "requests": [
+        {
+          "request": "ramp-1-2-1",
+          "start": "2026-09-28T07:24:22.138Z",
+          "end": "2026-09-28T07:24:25.563Z",
+          "elapsedMs": 3425,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-2-2",
+          "start": "2026-09-28T07:24:22.139Z",
+          "end": "2026-09-28T07:24:24.882Z",
+          "elapsedMs": 2743,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 2,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3450,
+      "maxLatencyMs": 3425,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 4,
+      "requests": [
+        {
+          "request": "ramp-1-4-1",
+          "start": "2026-09-28T07:24:25.611Z",
+          "end": "2026-09-28T07:24:28.812Z",
+          "elapsedMs": 3201,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-4-2",
+          "start": "2026-09-28T07:24:25.611Z",
+          "end": "2026-09-28T07:24:28.362Z",
+          "elapsedMs": 2751,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-4-3",
+          "start": "2026-09-28T07:24:25.612Z",
+          "end": "2026-09-28T07:24:28.909Z",
+          "elapsedMs": 3297,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-4-4",
+          "start": "2026-09-28T07:24:25.612Z",
+          "end": "2026-09-28T07:24:25.750Z",
+          "elapsedMs": 138,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 4,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3324,
+      "maxLatencyMs": 3297,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 8,
+      "requests": [
+        {
+          "request": "ramp-1-8-1",
+          "start": "2026-09-28T07:24:28.958Z",
+          "end": "2026-09-28T07:24:32.652Z",
+          "elapsedMs": 3694,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-2",
+          "start": "2026-09-28T07:24:28.958Z",
+          "end": "2026-09-28T07:24:32.382Z",
+          "elapsedMs": 3424,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-3",
+          "start": "2026-09-28T07:24:28.958Z",
+          "end": "2026-09-28T07:24:31.164Z",
+          "elapsedMs": 2206,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-4",
+          "start": "2026-09-28T07:24:28.959Z",
+          "end": "2026-09-28T07:24:32.302Z",
+          "elapsedMs": 3343,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-5",
+          "start": "2026-09-28T07:24:28.959Z",
+          "end": "2026-09-28T07:24:32.483Z",
+          "elapsedMs": 3524,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-6",
+          "start": "2026-09-28T07:24:28.959Z",
+          "end": "2026-09-28T07:24:32.224Z",
+          "elapsedMs": 3265,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-7",
+          "start": "2026-09-28T07:24:28.959Z",
+          "end": "2026-09-28T07:24:32.397Z",
+          "elapsedMs": 3438,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-8-8",
+          "start": "2026-09-28T07:24:28.959Z",
+          "end": "2026-09-28T07:24:32.640Z",
+          "elapsedMs": 3681,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 8,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3721,
+      "maxLatencyMs": 3694,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 12,
+      "requests": [
+        {
+          "request": "ramp-1-12-1",
+          "start": "2026-09-28T07:24:32.700Z",
+          "end": "2026-09-28T07:24:35.836Z",
+          "elapsedMs": 3136,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-2",
+          "start": "2026-09-28T07:24:32.700Z",
+          "end": "2026-09-28T07:24:35.913Z",
+          "elapsedMs": 3213,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-3",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:35.656Z",
+          "elapsedMs": 2955,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-4",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:32.851Z",
+          "elapsedMs": 150,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-5",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:35.440Z",
+          "elapsedMs": 2739,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-6",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:36.034Z",
+          "elapsedMs": 3333,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-7",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:35.654Z",
+          "elapsedMs": 2953,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-8",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:36.106Z",
+          "elapsedMs": 3405,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-9",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:35.584Z",
+          "elapsedMs": 2883,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-10",
+          "start": "2026-09-28T07:24:32.701Z",
+          "end": "2026-09-28T07:24:34.891Z",
+          "elapsedMs": 2190,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-11",
+          "start": "2026-09-28T07:24:32.702Z",
+          "end": "2026-09-28T07:24:36.425Z",
+          "elapsedMs": 3723,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-12-12",
+          "start": "2026-09-28T07:24:32.703Z",
+          "end": "2026-09-28T07:24:36.467Z",
+          "elapsedMs": 3764,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3782,
+      "maxLatencyMs": 3764,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 16,
+      "requests": [
+        {
+          "request": "ramp-1-16-1",
+          "start": "2026-09-28T07:24:36.509Z",
+          "end": "2026-09-28T07:24:39.855Z",
+          "elapsedMs": 3346,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-2",
+          "start": "2026-09-28T07:24:36.510Z",
+          "end": "2026-09-28T07:24:39.892Z",
+          "elapsedMs": 3382,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-3",
+          "start": "2026-09-28T07:24:36.510Z",
+          "end": "2026-09-28T07:24:39.434Z",
+          "elapsedMs": 2924,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-4",
+          "start": "2026-09-28T07:24:36.510Z",
+          "end": "2026-09-28T07:24:39.357Z",
+          "elapsedMs": 2847,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-5",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:39.616Z",
+          "elapsedMs": 3105,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-6",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:39.814Z",
+          "elapsedMs": 3303,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-7",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:39.830Z",
+          "elapsedMs": 3319,
+          "status": 429,
+          "requestId": "7bea0748-8a79-4e79-84f7-22cda314374b",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "7bea0748-8a79-4e79-84f7-22cda314374b"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-8",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:40.120Z",
+          "elapsedMs": 3609,
+          "status": 429,
+          "requestId": "abf2ec5e-59f1-4790-a3ff-def05f60bb2b",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "abf2ec5e-59f1-4790-a3ff-def05f60bb2b"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-9",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:39.900Z",
+          "elapsedMs": 3389,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-10",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:40.014Z",
+          "elapsedMs": 3503,
+          "status": 429,
+          "requestId": "5c3adef3-bc54-485b-8b9c-36619b276e56",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "5c3adef3-bc54-485b-8b9c-36619b276e56"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-11",
+          "start": "2026-09-28T07:24:36.511Z",
+          "end": "2026-09-28T07:24:39.456Z",
+          "elapsedMs": 2945,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-12",
+          "start": "2026-09-28T07:24:36.512Z",
+          "end": "2026-09-28T07:24:39.537Z",
+          "elapsedMs": 3025,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-13",
+          "start": "2026-09-28T07:24:36.512Z",
+          "end": "2026-09-28T07:24:39.421Z",
+          "elapsedMs": 2909,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-14",
+          "start": "2026-09-28T07:24:36.513Z",
+          "end": "2026-09-28T07:24:39.850Z",
+          "elapsedMs": 3337,
+          "status": 429,
+          "requestId": "fafa8a77-c1a8-4916-9114-92d145234e15",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "fafa8a77-c1a8-4916-9114-92d145234e15"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-15",
+          "start": "2026-09-28T07:24:36.513Z",
+          "end": "2026-09-28T07:24:39.399Z",
+          "elapsedMs": 2886,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-16-16",
+          "start": "2026-09-28T07:24:36.513Z",
+          "end": "2026-09-28T07:24:38.789Z",
+          "elapsedMs": 2276,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 4,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3625,
+      "maxLatencyMs": 3609,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 1,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "ramp-1-20-1",
+          "start": "2026-09-28T07:24:40.159Z",
+          "end": "2026-09-28T07:24:43.282Z",
+          "elapsedMs": 3123,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-2",
+          "start": "2026-09-28T07:24:40.160Z",
+          "end": "2026-09-28T07:24:43.130Z",
+          "elapsedMs": 2970,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-3",
+          "start": "2026-09-28T07:24:40.160Z",
+          "end": "2026-09-28T07:24:46.789Z",
+          "elapsedMs": 6629,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-4",
+          "start": "2026-09-28T07:24:40.160Z",
+          "end": "2026-09-28T07:24:43.269Z",
+          "elapsedMs": 3109,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-5",
+          "start": "2026-09-28T07:24:40.160Z",
+          "end": "2026-09-28T07:24:43.024Z",
+          "elapsedMs": 2864,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-6",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:43.177Z",
+          "elapsedMs": 3016,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-7",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:47.671Z",
+          "elapsedMs": 7510,
+          "status": 429,
+          "requestId": "b8b7bff7-8f32-4a79-aae4-81a07b92986d",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "b8b7bff7-8f32-4a79-aae4-81a07b92986d"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-8",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:43.391Z",
+          "elapsedMs": 3230,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-9",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:43.302Z",
+          "elapsedMs": 3141,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-10",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:47.366Z",
+          "elapsedMs": 7205,
+          "status": 429,
+          "requestId": "77ebbbe6-8caa-44e0-9acd-4878d738b899",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "77ebbbe6-8caa-44e0-9acd-4878d738b899"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-11",
+          "start": "2026-09-28T07:24:40.161Z",
+          "end": "2026-09-28T07:24:46.998Z",
+          "elapsedMs": 6837,
+          "status": 429,
+          "requestId": "cbfa670b-437b-45e5-bd90-5172c177cb2b",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "cbfa670b-437b-45e5-bd90-5172c177cb2b"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-12",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:47.151Z",
+          "elapsedMs": 6989,
+          "status": 429,
+          "requestId": "13feb2ce-6aa8-4a8d-80c9-cdcb818812b3",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "13feb2ce-6aa8-4a8d-80c9-cdcb818812b3"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-13",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:46.242Z",
+          "elapsedMs": 6080,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-14",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:45.945Z",
+          "elapsedMs": 5783,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-15",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:47.716Z",
+          "elapsedMs": 7554,
+          "status": 429,
+          "requestId": "4e657a28-b17a-471b-8643-37352901881e",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "4e657a28-b17a-471b-8643-37352901881e"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-16",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:47.531Z",
+          "elapsedMs": 7369,
+          "status": 429,
+          "requestId": "8ec27a73-d998-461b-9483-6d80b4fc6668",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "8ec27a73-d998-461b-9483-6d80b4fc6668"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-17",
+          "start": "2026-09-28T07:24:40.162Z",
+          "end": "2026-09-28T07:24:47.882Z",
+          "elapsedMs": 7720,
+          "status": 429,
+          "requestId": "3b8f90d2-cb34-44f3-b1af-63fcffac1ef5",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "3b8f90d2-cb34-44f3-b1af-63fcffac1ef5"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-18",
+          "start": "2026-09-28T07:24:40.163Z",
+          "end": "2026-09-28T07:24:46.415Z",
+          "elapsedMs": 6252,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-19",
+          "start": "2026-09-28T07:24:40.163Z",
+          "end": "2026-09-28T07:24:46.988Z",
+          "elapsedMs": 6825,
+          "status": 429,
+          "requestId": "b8237e8e-cc37-40fb-85e7-22843841cc02",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "b8237e8e-cc37-40fb-85e7-22843841cc02"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-1-20-20",
+          "start": "2026-09-28T07:24:40.163Z",
+          "end": "2026-09-28T07:24:43.208Z",
+          "elapsedMs": 3045,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 7750,
+      "maxLatencyMs": 7720,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 1,
+      "requests": [
+        {
+          "request": "ramp-2-1-1",
+          "start": "2026-09-28T07:24:47.934Z",
+          "end": "2026-09-28T07:24:48.089Z",
+          "elapsedMs": 155,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 1,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 187,
+      "maxLatencyMs": 155,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 2,
+      "requests": [
+        {
+          "request": "ramp-2-2-1",
+          "start": "2026-09-28T07:24:48.152Z",
+          "end": "2026-09-28T07:24:51.015Z",
+          "elapsedMs": 2863,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-2-2",
+          "start": "2026-09-28T07:24:48.153Z",
+          "end": "2026-09-28T07:24:50.354Z",
+          "elapsedMs": 2201,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 2,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 2878,
+      "maxLatencyMs": 2863,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 4,
+      "requests": [
+        {
+          "request": "ramp-2-4-1",
+          "start": "2026-09-28T07:24:51.052Z",
+          "end": "2026-09-28T07:24:54.551Z",
+          "elapsedMs": 3499,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-4-2",
+          "start": "2026-09-28T07:24:51.052Z",
+          "end": "2026-09-28T07:24:54.347Z",
+          "elapsedMs": 3295,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-4-3",
+          "start": "2026-09-28T07:24:51.052Z",
+          "end": "2026-09-28T07:24:53.266Z",
+          "elapsedMs": 2214,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-4-4",
+          "start": "2026-09-28T07:24:51.053Z",
+          "end": "2026-09-28T07:24:54.035Z",
+          "elapsedMs": 2982,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 4,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3524,
+      "maxLatencyMs": 3499,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 8,
+      "requests": [
+        {
+          "request": "ramp-2-8-1",
+          "start": "2026-09-28T07:24:54.600Z",
+          "end": "2026-09-28T07:24:57.816Z",
+          "elapsedMs": 3216,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-2",
+          "start": "2026-09-28T07:24:54.600Z",
+          "end": "2026-09-28T07:24:57.913Z",
+          "elapsedMs": 3313,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-3",
+          "start": "2026-09-28T07:24:54.600Z",
+          "end": "2026-09-28T07:24:57.845Z",
+          "elapsedMs": 3245,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-4",
+          "start": "2026-09-28T07:24:54.601Z",
+          "end": "2026-09-28T07:24:58.035Z",
+          "elapsedMs": 3434,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-5",
+          "start": "2026-09-28T07:24:54.601Z",
+          "end": "2026-09-28T07:24:57.599Z",
+          "elapsedMs": 2998,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-6",
+          "start": "2026-09-28T07:24:54.601Z",
+          "end": "2026-09-28T07:24:56.751Z",
+          "elapsedMs": 2150,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-7",
+          "start": "2026-09-28T07:24:54.602Z",
+          "end": "2026-09-28T07:24:57.911Z",
+          "elapsedMs": 3309,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-8-8",
+          "start": "2026-09-28T07:24:54.603Z",
+          "end": "2026-09-28T07:24:56.813Z",
+          "elapsedMs": 2210,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 8,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3453,
+      "maxLatencyMs": 3434,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 12,
+      "requests": [
+        {
+          "request": "ramp-2-12-1",
+          "start": "2026-09-28T07:24:58.076Z",
+          "end": "2026-09-28T07:25:01.567Z",
+          "elapsedMs": 3491,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-2",
+          "start": "2026-09-28T07:24:58.076Z",
+          "end": "2026-09-28T07:25:01.448Z",
+          "elapsedMs": 3372,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-3",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:24:58.237Z",
+          "elapsedMs": 160,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-4",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:25:00.952Z",
+          "elapsedMs": 2875,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-5",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:25:01.031Z",
+          "elapsedMs": 2954,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-6",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:25:00.929Z",
+          "elapsedMs": 2852,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-7",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:25:01.297Z",
+          "elapsedMs": 3220,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-8",
+          "start": "2026-09-28T07:24:58.077Z",
+          "end": "2026-09-28T07:25:01.058Z",
+          "elapsedMs": 2981,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-9",
+          "start": "2026-09-28T07:24:58.078Z",
+          "end": "2026-09-28T07:25:00.307Z",
+          "elapsedMs": 2229,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-10",
+          "start": "2026-09-28T07:24:58.078Z",
+          "end": "2026-09-28T07:25:01.745Z",
+          "elapsedMs": 3667,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-11",
+          "start": "2026-09-28T07:24:58.078Z",
+          "end": "2026-09-28T07:25:01.127Z",
+          "elapsedMs": 3049,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-12-12",
+          "start": "2026-09-28T07:24:58.078Z",
+          "end": "2026-09-28T07:25:01.062Z",
+          "elapsedMs": 2984,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 0,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3692,
+      "maxLatencyMs": 3667,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 16,
+      "requests": [
+        {
+          "request": "ramp-2-16-1",
+          "start": "2026-09-28T07:25:01.801Z",
+          "end": "2026-09-28T07:25:05.047Z",
+          "elapsedMs": 3246,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-2",
+          "start": "2026-09-28T07:25:01.801Z",
+          "end": "2026-09-28T07:25:04.684Z",
+          "elapsedMs": 2883,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-3",
+          "start": "2026-09-28T07:25:01.802Z",
+          "end": "2026-09-28T07:25:05.234Z",
+          "elapsedMs": 3432,
+          "status": 429,
+          "requestId": "400c05b3-5b07-407d-a4ce-32e008231f71",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "400c05b3-5b07-407d-a4ce-32e008231f71"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-4",
+          "start": "2026-09-28T07:25:01.802Z",
+          "end": "2026-09-28T07:25:05.361Z",
+          "elapsedMs": 3559,
+          "status": 429,
+          "requestId": "89bd0da5-f74f-4f6c-8d94-dc364820498c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "89bd0da5-f74f-4f6c-8d94-dc364820498c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-5",
+          "start": "2026-09-28T07:25:01.802Z",
+          "end": "2026-09-28T07:25:04.793Z",
+          "elapsedMs": 2991,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-6",
+          "start": "2026-09-28T07:25:01.803Z",
+          "end": "2026-09-28T07:25:04.840Z",
+          "elapsedMs": 3037,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-7",
+          "start": "2026-09-28T07:25:01.803Z",
+          "end": "2026-09-28T07:25:05.178Z",
+          "elapsedMs": 3375,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-8",
+          "start": "2026-09-28T07:25:01.804Z",
+          "end": "2026-09-28T07:25:05.118Z",
+          "elapsedMs": 3314,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-9",
+          "start": "2026-09-28T07:25:01.804Z",
+          "end": "2026-09-28T07:25:05.086Z",
+          "elapsedMs": 3282,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-10",
+          "start": "2026-09-28T07:25:01.804Z",
+          "end": "2026-09-28T07:25:05.330Z",
+          "elapsedMs": 3526,
+          "status": 429,
+          "requestId": "0fddf3b2-e191-4cec-8f32-49045de85f4c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "0fddf3b2-e191-4cec-8f32-49045de85f4c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-11",
+          "start": "2026-09-28T07:25:01.805Z",
+          "end": "2026-09-28T07:25:05.120Z",
+          "elapsedMs": 3315,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-12",
+          "start": "2026-09-28T07:25:01.805Z",
+          "end": "2026-09-28T07:25:04.764Z",
+          "elapsedMs": 2959,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-13",
+          "start": "2026-09-28T07:25:01.805Z",
+          "end": "2026-09-28T07:25:05.208Z",
+          "elapsedMs": 3403,
+          "status": 429,
+          "requestId": "b7d48268-61c1-42e6-ace5-743d422267a5",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "b7d48268-61c1-42e6-ace5-743d422267a5"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-14",
+          "start": "2026-09-28T07:25:01.805Z",
+          "end": "2026-09-28T07:25:04.927Z",
+          "elapsedMs": 3122,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-15",
+          "start": "2026-09-28T07:25:01.808Z",
+          "end": "2026-09-28T07:25:04.112Z",
+          "elapsedMs": 2304,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-16-16",
+          "start": "2026-09-28T07:25:01.808Z",
+          "end": "2026-09-28T07:25:04.952Z",
+          "elapsedMs": 3144,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 4,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 3586,
+      "maxLatencyMs": 3559,
+      "status": "PASS"
+    },
+    {
+      "kind": "ramp",
+      "round": 2,
+      "concurrency": 20,
+      "requests": [
+        {
+          "request": "ramp-2-20-1",
+          "start": "2026-09-28T07:25:05.413Z",
+          "end": "2026-09-28T07:25:11.713Z",
+          "elapsedMs": 6300,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-2",
+          "start": "2026-09-28T07:25:05.414Z",
+          "end": "2026-09-28T07:25:11.441Z",
+          "elapsedMs": 6027,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-3",
+          "start": "2026-09-28T07:25:05.414Z",
+          "end": "2026-09-28T07:25:16.591Z",
+          "elapsedMs": 11177,
+          "status": 429,
+          "requestId": "68033745-8746-45ef-b0ea-7dabf0c96445",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "68033745-8746-45ef-b0ea-7dabf0c96445"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-4",
+          "start": "2026-09-28T07:25:05.415Z",
+          "end": "2026-09-28T07:25:18.262Z",
+          "elapsedMs": 12847,
+          "status": 429,
+          "requestId": "1ce8a459-d3ca-4167-b0d3-4c329d3ac003",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "1ce8a459-d3ca-4167-b0d3-4c329d3ac003"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-5",
+          "start": "2026-09-28T07:25:05.415Z",
+          "end": "2026-09-28T07:25:16.916Z",
+          "elapsedMs": 11501,
+          "status": 429,
+          "requestId": "8ba154ea-b5c6-4c9c-a8e6-bf7beaed7d38",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "8ba154ea-b5c6-4c9c-a8e6-bf7beaed7d38"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-6",
+          "start": "2026-09-28T07:25:05.415Z",
+          "end": "2026-09-28T07:25:11.487Z",
+          "elapsedMs": 6072,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-7",
+          "start": "2026-09-28T07:25:05.416Z",
+          "end": "2026-09-28T07:25:17.837Z",
+          "elapsedMs": 12421,
+          "status": 429,
+          "requestId": "ed8cb993-2bd1-4f09-b5bc-eac11ff3dab1",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "ed8cb993-2bd1-4f09-b5bc-eac11ff3dab1"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-8",
+          "start": "2026-09-28T07:25:05.416Z",
+          "end": "2026-09-28T07:25:11.217Z",
+          "elapsedMs": 5801,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-9",
+          "start": "2026-09-28T07:25:05.416Z",
+          "end": "2026-09-28T07:25:15.002Z",
+          "elapsedMs": 9586,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-10",
+          "start": "2026-09-28T07:25:05.416Z",
+          "end": "2026-09-28T07:25:17.345Z",
+          "elapsedMs": 11929,
+          "status": 429,
+          "requestId": "86b2944c-d2a1-4d16-9e29-061226da6990",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "86b2944c-d2a1-4d16-9e29-061226da6990"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-11",
+          "start": "2026-09-28T07:25:05.417Z",
+          "end": "2026-09-28T07:25:11.924Z",
+          "elapsedMs": 6507,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-12",
+          "start": "2026-09-28T07:25:05.417Z",
+          "end": "2026-09-28T07:25:11.835Z",
+          "elapsedMs": 6418,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-13",
+          "start": "2026-09-28T07:25:05.417Z",
+          "end": "2026-09-28T07:25:15.615Z",
+          "elapsedMs": 10198,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-14",
+          "start": "2026-09-28T07:25:05.418Z",
+          "end": "2026-09-28T07:25:17.539Z",
+          "elapsedMs": 12121,
+          "status": 429,
+          "requestId": "70e3295f-ed95-4536-a0b9-7f7439e8284a",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "70e3295f-ed95-4536-a0b9-7f7439e8284a"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-15",
+          "start": "2026-09-28T07:25:05.418Z",
+          "end": "2026-09-28T07:25:11.355Z",
+          "elapsedMs": 5937,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-16",
+          "start": "2026-09-28T07:25:05.418Z",
+          "end": "2026-09-28T07:25:11.822Z",
+          "elapsedMs": 6404,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-17",
+          "start": "2026-09-28T07:25:05.418Z",
+          "end": "2026-09-28T07:25:12.060Z",
+          "elapsedMs": 6642,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": true,
+            "identityValid": true
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-18",
+          "start": "2026-09-28T07:25:05.418Z",
+          "end": "2026-09-28T07:25:16.013Z",
+          "elapsedMs": 10595,
+          "status": 429,
+          "requestId": "288982c2-3136-492a-9e24-fe0353ae5760",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "288982c2-3136-492a-9e24-fe0353ae5760"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-19",
+          "start": "2026-09-28T07:25:05.419Z",
+          "end": "2026-09-28T07:25:16.382Z",
+          "elapsedMs": 10963,
+          "status": 429,
+          "requestId": "f92b3ad1-d736-4786-9cac-cb311c1c081c",
+          "code": "429",
+          "safeBody": {
+            "error_code": "429",
+            "message": "TOO_MANY_REQUESTS",
+            "request_id": "f92b3ad1-d736-4786-9cac-cb311c1c081c"
+          },
+          "timeout": false
+        },
+        {
+          "request": "ramp-2-20-20",
+          "start": "2026-09-28T07:25:05.419Z",
+          "end": "2026-09-28T07:25:07.743Z",
+          "elapsedMs": 2324,
+          "status": 200,
+          "requestId": null,
+          "code": null,
+          "safeBody": {
+            "success": true,
+            "existing": false,
+            "identityValid": true
+          },
+          "timeout": false
+        }
+      ],
+      "distribution": {
+        "200": 12,
+        "429": 8,
+        "500": 0,
+        "other4xx": 0,
+        "other": 0,
+        "timeout": 0
+      },
+      "initial": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "final": {
+        "authoritative": 1,
+        "legacy": 0,
+        "scoped": 1,
+        "candidates": 1
+      },
+      "wallMs": 12864,
+      "maxLatencyMs": 12847,
+      "status": "PASS"
+    }
+  ]
+}

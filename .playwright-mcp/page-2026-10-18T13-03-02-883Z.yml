@@ -1,0 +1,100 @@
+- main [ref=f14e248]:
+  - generic [ref=f14e249]:
+    - generic [ref=f14e250]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=f14e251] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=f14e252]: TEAM CHIU
+      - generic [ref=f14e253]: 데모 프로덕션
+    - generic [ref=f14e254]:
+      - generic [ref=f14e255]:
+        - generic [ref=f14e256]: STEP 2 OF 4
+        - heading "오늘 컨디션" [active] [level=1] [ref=f14e329]
+        - progressbar "2 / 4" [ref=f14e330]
+      - group "지금 느끼는 전반적인 피로는 어느 정도인가요?" [ref=f14e331]:
+        - generic [ref=f14e333]:
+          - generic [ref=f14e334]:
+            - generic [ref=f14e335]:
+              - button "0" [ref=f14e336] [cursor=pointer]
+              - button "1" [ref=f14e337] [cursor=pointer]
+              - button "2" [ref=f14e338] [cursor=pointer]
+              - button "3" [ref=f14e339] [cursor=pointer]
+              - button "4" [ref=f14e340] [cursor=pointer]
+              - button "5" [ref=f14e341] [cursor=pointer]
+              - button "6" [ref=f14e342] [cursor=pointer]
+              - button "7" [ref=f14e343] [cursor=pointer]
+              - button "8" [ref=f14e344] [cursor=pointer]
+              - button "9" [ref=f14e345] [cursor=pointer]
+              - button "10" [ref=f14e346] [cursor=pointer]
+            - generic [ref=f14e347]:
+              - generic [ref=f14e348]: "0: 피로 없음"
+              - generic [ref=f14e349]: "10: 매우 심한 피로"
+          - group [ref=f14e350]:
+            - generic "지금 답하기 어렵다면" [ref=f14e351] [cursor=pointer]
+      - group "지금 몸의 불편감은 어느 정도인가요?" [ref=f14e355]:
+        - generic [ref=f14e357]:
+          - generic [ref=f14e358]:
+            - generic [ref=f14e359]:
+              - button "0" [ref=f14e360] [cursor=pointer]
+              - button "1" [ref=f14e361] [cursor=pointer]
+              - button "2" [ref=f14e362] [cursor=pointer]
+              - button "3" [ref=f14e363] [cursor=pointer]
+              - button "4" [ref=f14e364] [cursor=pointer]
+              - button "5" [ref=f14e365] [cursor=pointer]
+              - button "6" [ref=f14e366] [cursor=pointer]
+              - button "7" [ref=f14e367] [cursor=pointer]
+              - button "8" [ref=f14e368] [cursor=pointer]
+              - button "9" [ref=f14e369] [cursor=pointer]
+              - button "10" [ref=f14e370] [cursor=pointer]
+            - generic [ref=f14e371]:
+              - generic [ref=f14e372]: "0: 불편감 없음"
+              - generic [ref=f14e373]: "10: 매우 큰 불편감"
+            - button "어디가 어떻게 불편한지 구체적으로 짚어보기" [ref=f14e376] [cursor=pointer]
+          - group [ref=f14e381]:
+            - generic "지금 답하기 어렵다면" [ref=f14e382] [cursor=pointer]
+        - paragraph [ref=f14e386]: 진단이나 부상 여부가 아니라 현재 느끼는 불편감을 묻습니다.
+      - group "지금 오늘의 촬영을 생각했을 때, 느끼는 부담은 어느 정도인가요?" [ref=f14e387]:
+        - generic [ref=f14e389]:
+          - generic [ref=f14e390]:
+            - generic [ref=f14e391]:
+              - button "0" [ref=f14e392] [cursor=pointer]
+              - button "1" [ref=f14e393] [cursor=pointer]
+              - button "2" [ref=f14e394] [cursor=pointer]
+              - button "3" [ref=f14e395] [cursor=pointer]
+              - button "4" [ref=f14e396] [cursor=pointer]
+              - button "5" [ref=f14e397] [cursor=pointer]
+              - button "6" [ref=f14e398] [cursor=pointer]
+              - button "7" [ref=f14e399] [cursor=pointer]
+              - button "8" [ref=f14e400] [cursor=pointer]
+              - button "9" [ref=f14e401] [cursor=pointer]
+              - button "10" [ref=f14e402] [cursor=pointer]
+            - generic [ref=f14e403]:
+              - generic [ref=f14e404]: "0: 부담 없음"
+              - generic [ref=f14e405]: "10: 매우 큰 부담"
+          - group [ref=f14e406]:
+            - generic "지금 답하기 어렵다면" [ref=f14e407] [cursor=pointer]
+        - paragraph [ref=f14e411]: 정신건강 선별이나 진단을 위한 질문이 아닙니다.
+      - group "지금 전반적인 컨디션은 어느 정도인가요?" [ref=f14e412]:
+        - generic [ref=f14e414]:
+          - generic [ref=f14e415]:
+            - generic [ref=f14e416]:
+              - button "0" [ref=f14e417] [cursor=pointer]
+              - button "1" [ref=f14e418] [cursor=pointer]
+              - button "2" [ref=f14e419] [cursor=pointer]
+              - button "3" [ref=f14e420] [cursor=pointer]
+              - button "4" [ref=f14e421] [cursor=pointer]
+              - button "5" [ref=f14e422] [cursor=pointer]
+              - button "6" [ref=f14e423] [cursor=pointer]
+              - button "7" [ref=f14e424] [cursor=pointer]
+              - button "8" [ref=f14e425] [cursor=pointer]
+              - button "9" [ref=f14e426] [cursor=pointer]
+              - button "10" [ref=f14e427] [cursor=pointer]
+            - generic [ref=f14e428]:
+              - generic [ref=f14e429]: "0: 매우 좋지 않음"
+              - generic [ref=f14e430]: "10: 매우 좋음"
+          - group [ref=f14e431]:
+            - generic "지금 답하기 어렵다면" [ref=f14e432] [cursor=pointer]
+        - paragraph [ref=f14e436]: 촬영 가능 여부나 준비도를 묻는 질문이 아닙니다.
+      - generic [ref=f14e322]:
+        - button "뒤로" [ref=f14e323] [cursor=pointer]
+        - button "다음" [ref=f14e324] [cursor=pointer]

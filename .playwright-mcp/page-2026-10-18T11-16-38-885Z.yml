@@ -1,0 +1,99 @@
+- main [ref=e70]:
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=e73] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=e74]: TEAM CHIU
+      - generic [ref=e75]: 나의 촬영일
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]: STEP 2 OF 4
+        - heading "오늘 컨디션" [active] [level=1] [ref=e302]
+        - progressbar "2 / 4" [ref=e303]
+      - group "지금 느끼는 전반적인 피로는 어느 정도인가요?" [ref=e304]:
+        - generic [ref=e306]:
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - button "0" [ref=e309] [cursor=pointer]
+              - button "1" [ref=e310] [cursor=pointer]
+              - button "2" [ref=e311] [cursor=pointer]
+              - button "3" [ref=e312] [cursor=pointer]
+              - button "4" [ref=e313] [cursor=pointer]
+              - button "5" [ref=e314] [cursor=pointer]
+              - button "6" [ref=e315] [cursor=pointer]
+              - button "7" [ref=e316] [cursor=pointer]
+              - button "8" [ref=e317] [cursor=pointer]
+              - button "9" [ref=e318] [cursor=pointer]
+              - button "10" [ref=e319] [cursor=pointer]
+            - generic [ref=e320]:
+              - generic [ref=e321]: "0: 피로 없음"
+              - generic [ref=e322]: "10: 매우 심한 피로"
+          - group [ref=e323]:
+            - generic "지금 답하기 어렵다면" [ref=e324] [cursor=pointer]
+      - group "지금 몸의 불편감은 어느 정도인가요?" [ref=e328]:
+        - generic [ref=e330]:
+          - generic [ref=e331]:
+            - generic [ref=e332]:
+              - button "0" [ref=e333] [cursor=pointer]
+              - button "1" [ref=e334] [cursor=pointer]
+              - button "2" [ref=e335] [cursor=pointer]
+              - button "3" [ref=e336] [cursor=pointer]
+              - button "4" [ref=e337] [cursor=pointer]
+              - button "5" [ref=e338] [cursor=pointer]
+              - button "6" [ref=e339] [cursor=pointer]
+              - button "7" [ref=e340] [cursor=pointer]
+              - button "8" [ref=e341] [cursor=pointer]
+              - button "9" [ref=e342] [cursor=pointer]
+              - button "10" [ref=e343] [cursor=pointer]
+            - generic [ref=e344]:
+              - generic [ref=e345]: "0: 불편감 없음"
+              - generic [ref=e346]: "10: 매우 큰 불편감"
+          - group [ref=e347]:
+            - generic "지금 답하기 어렵다면" [ref=e348] [cursor=pointer]
+        - paragraph [ref=e352]: 진단이나 부상 여부가 아니라 현재 느끼는 불편감을 묻습니다.
+      - group "지금 오늘의 촬영을 생각했을 때, 느끼는 부담은 어느 정도인가요?" [ref=e353]:
+        - generic [ref=e355]:
+          - generic [ref=e356]:
+            - generic [ref=e357]:
+              - button "0" [ref=e358] [cursor=pointer]
+              - button "1" [ref=e359] [cursor=pointer]
+              - button "2" [ref=e360] [cursor=pointer]
+              - button "3" [ref=e361] [cursor=pointer]
+              - button "4" [ref=e362] [cursor=pointer]
+              - button "5" [ref=e363] [cursor=pointer]
+              - button "6" [ref=e364] [cursor=pointer]
+              - button "7" [ref=e365] [cursor=pointer]
+              - button "8" [ref=e366] [cursor=pointer]
+              - button "9" [ref=e367] [cursor=pointer]
+              - button "10" [ref=e368] [cursor=pointer]
+            - generic [ref=e369]:
+              - generic [ref=e370]: "0: 부담 없음"
+              - generic [ref=e371]: "10: 매우 큰 부담"
+          - group [ref=e372]:
+            - generic "지금 답하기 어렵다면" [ref=e373] [cursor=pointer]
+        - paragraph [ref=e377]: 정신건강 선별이나 진단을 위한 질문이 아닙니다.
+      - group "지금 전반적인 컨디션은 어느 정도인가요?" [ref=e378]:
+        - generic [ref=e380]:
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - button "0" [ref=e383] [cursor=pointer]
+              - button "1" [ref=e384] [cursor=pointer]
+              - button "2" [ref=e385] [cursor=pointer]
+              - button "3" [ref=e386] [cursor=pointer]
+              - button "4" [ref=e387] [cursor=pointer]
+              - button "5" [ref=e388] [cursor=pointer]
+              - button "6" [ref=e389] [cursor=pointer]
+              - button "7" [ref=e390] [cursor=pointer]
+              - button "8" [ref=e391] [cursor=pointer]
+              - button "9" [ref=e392] [cursor=pointer]
+              - button "10" [ref=e393] [cursor=pointer]
+            - generic [ref=e394]:
+              - generic [ref=e395]: "0: 매우 좋지 않음"
+              - generic [ref=e396]: "10: 매우 좋음"
+          - group [ref=e397]:
+            - generic "지금 답하기 어렵다면" [ref=e398] [cursor=pointer]
+        - paragraph [ref=e402]: 촬영 가능 여부나 준비도를 묻는 질문이 아닙니다.
+      - generic [ref=e116]:
+        - button "뒤로" [ref=e117] [cursor=pointer]
+        - button "다음" [ref=e185] [cursor=pointer]

@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "UNSURE is a valid support response."
+  },
+  "document": {
+    "kind": "SUPPORT_RESPONSE_DRAFT",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "eventId": "synthetic_support_unsure",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-support-unsure-0001",
+    "sourceSubmissionId": "synthetic_submission_001",
+    "clientSubmittedAt": "2026-08-04T00:05:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SUP-01",
+        "fieldName": "support_request_status",
+        "responseState": "ANSWERED",
+        "value": "UNSURE"
+      }
+    ]
+  }
+}

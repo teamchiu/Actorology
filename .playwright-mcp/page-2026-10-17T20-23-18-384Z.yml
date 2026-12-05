@@ -1,0 +1,66 @@
+- generic [ref=f13e15]:
+  - main [ref=f13e17]:
+    - generic [ref=f13e18]:
+      - generic [ref=f13e19]:
+        - generic [ref=f13e20]:
+          - generic [ref=f13e21]: 내 기록 · 바이오메트릭 추이
+          - generic [ref=f13e22]: IOC 2024 PROTOCOL
+        - heading "제출 기록" [level=1] [ref=f13e25]
+        - paragraph [ref=f13e26]: 현재 작품의 최근 제출 날짜와 상태만 표시합니다.
+        - group "Record period" [ref=f13e27]:
+          - button "최근 7개" [pressed] [ref=f13e28] [cursor=pointer]
+          - button "최근 14개" [ref=f13e29] [cursor=pointer]
+          - button "최근 28개" [ref=f13e30] [cursor=pointer]
+      - generic [ref=f13e31]:
+        - generic [ref=f13e32]:
+          - generic [ref=f13e33]:
+            - generic [ref=f13e34]:
+              - text: RHYTHM CONSISTENCY
+              - heading "주간 컨디션 체크 리듬" [level=3] [ref=f13e35]
+            - generic [ref=f13e36]:
+              - generic [ref=f13e37]: 29%
+              - generic [ref=f13e38]: COMPLIANCE
+          - generic [ref=f13e39]:
+            - generic [ref=f13e40]: 월
+            - generic [ref=f13e43]: 화
+            - generic [ref=f13e46]: 수
+            - generic [ref=f13e49]: 목
+            - generic [ref=f13e52]: 금
+            - generic [ref=f13e55]: 토
+            - generic [ref=f13e58]: 일
+        - generic [ref=f13e61]:
+          - generic [ref=f13e62]:
+            - text: SLEEP CONTINUITY
+            - strong [ref=f13e66]: 안정적 수면 패턴
+            - paragraph [ref=f13e67]: 촬영 전후 규칙적인 취침 리듬이 유지되고 있습니다.
+          - generic [ref=f13e68]:
+            - text: RECOVERY EFFICIENCY
+            - strong [ref=f13e72]: 회복 리추얼 실천
+            - paragraph [ref=f13e73]: 경추 및 흉추 신전 프로토콜이 적극적으로 반영됨.
+          - generic [ref=f13e74]:
+            - text: LOAD WATCH
+            - strong [ref=f13e78]: 장시간 씬 대기 관리
+            - paragraph [ref=f13e79]: 세트장 대기 시 요추 보온과 고관절 이완을 유지하세요.
+        - generic [ref=f13e84]:
+          - strong [ref=f13e85]: TEAM CHIU 스포츠의학 컨디셔닝 리포트
+          - paragraph [ref=f13e86]: 최근 연속된 촬영 일정 속에서도 수면 시간과 주관적 피로도 관리가 매우 정돈되어 있습니다. 고난도 동선이나 장시간 와이어·액션 씬이 예정된 경우 촬영 15분 전 하지 모빌리티 루틴을 병행해 주시기 바랍니다.
+        - generic [ref=f13e87]:
+          - generic [ref=f13e88]:
+            - heading "일자별 기록 상세" [level=4] [ref=f13e89]
+            - generic [ref=f13e90]: 2 건 완료
+          - generic [ref=f13e91]:
+            - article [ref=f13e92]:
+              - generic [ref=f13e98]:
+                - strong [ref=f13e99]: 2026-10-16
+                - paragraph [ref=f13e100]: 제출됨
+            - article [ref=f13e103]:
+              - generic [ref=f13e109]:
+                - strong [ref=f13e110]: 2026-10-15
+                - paragraph [ref=f13e111]: 제출됨
+  - navigation "배우 하단 메뉴" [ref=f13e114]:
+    - generic [ref=f13e115]:
+      - button "오늘" [ref=f13e116] [cursor=pointer]
+      - button "체크" [ref=f13e124] [cursor=pointer]
+      - button "변화" [ref=f13e131] [cursor=pointer]
+      - button "건강" [ref=f13e137] [cursor=pointer]
+      - button "설정" [ref=f13e143] [cursor=pointer]

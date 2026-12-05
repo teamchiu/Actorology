@@ -1,0 +1,321 @@
+{
+  "authority": "HUMAN-APPROVAL-049",
+  "baseline": "e09f1ff196d241cdf42b871b0a342afb242ea542",
+  "head": "e09f1ff196d241cdf42b871b0a342afb242ea542",
+  "branch": "audit/gate-c1b-independent-external-state-v0.1",
+  "startedAt": "2026-09-11T12:21:40.845Z",
+  "target": {
+    "project": "actorlogy-pilot-kr-01",
+    "number": "157749312265",
+    "app": "1:157749312265:web:4a1035e9f5fb5dda9c31d8"
+  },
+  "initialDirty": "M .env.example\n M functions/lib/admin/setClaims.js\n M functions/lib/admin/setClaims.js.map\n M functions/lib/index.js\n M functions/lib/index.js.map\n?? .agents/\n?? agency-agents/\n?? artifacts/firebase-pilot-gate-c1b-independent-audit/\n?? docs/actorlogy/HUMAN-APPROVAL-049_v1.0.0_Gate-C1B-Independent-External-State-Audit.md\n?? functions/lib/contracts/\n?? functions/lib/healthRecord.js\n?? functions/lib/healthRecord.js.map\n?? functions/lib/helpers.js\n?? functions/lib/helpers.js.map\n?? functions/lib/measurement/\n?? functions/lib/middleware.js\n?? functions/lib/middleware.js.map\n?? functions/lib/pilotReadiness/\n?? functions/lib/questionnaires/\n?? functions/lib/rateLimit.js\n?? functions/lib/rateLimit.js.map\n?? functions/lib/routes/\n?? functions/lib/scienceEngine.js\n?? functions/lib/scienceEngine.js.map\n?? functions/lib/serviceConsent.js\n?? functions/lib/serviceConsent.js.map\n?? functions/lib/types.js\n?? functions/lib/types.js.map\n?? functions/lib/writePath/\n?? scripts/firebase-pilot-gate-c1b-independent-audit.mjs\n?? scripts/firebase-pilot-gate-c1b-independent-package.mjs",
+  "dirtyHashes": {
+    ".agents/mcp_config.json": "13962e5e9ecf12bb0a8bbea9b6b68e226e04637645cbf9d9b19adf86d47c123f",
+    ".agents/skills/actorology-firebase-security/SKILL.md": "34beeb0ce00bc603ce88b573faca6f4d0899a3635f84a1ad50d77280b86af35a",
+    ".agents/skills/actorology-firebase-security/agents/openai.yaml": "af57ad7e524efb2a3417b6daa25a26b60b31067751e1258c50edfe7db62a8e8d",
+    ".agents/skills/actorology-governance-guard/SKILL.md": "bf5d0a2e27fc88b9d15a0774f83390d5bcd7b8784e5b6c007d2023e6e2963ffa",
+    ".agents/skills/actorology-governance-guard/agents/openai.yaml": "ff32c17094c25af17756a46c5f99da6a49629ad44d50e77fabb95984f5608ee0",
+    ".agents/skills/actorology-measurement-science/SKILL.md": "2906bae234471328861fe42775c0dc3ffa19ba1be54bdc1e61e3b931f658ff2e",
+    ".agents/skills/actorology-measurement-science/agents/openai.yaml": "47c0013f03c079434e215cc3f3f5375df135d8f293003444665a5174bff2d51f",
+    ".agents/skills/actorology-questionnaire-contract/SKILL.md": "9894b45ebb4b929428acf7a9925705c8438e6993fee2c38ed8ffc4f551525002",
+    ".agents/skills/actorology-questionnaire-contract/agents/openai.yaml": "8de5a6ffeac44cc67a9fc677c1b5e36ed06dbc1bba0b63f1ecbcfcfcdd3b6011",
+    ".agents/skills/actorology-release-audit/SKILL.md": "c2d600045fdfbc5d82c6e6e978e2c15cc4a31e0908fa99e486029e5df6cf2d62",
+    ".agents/skills/actorology-release-audit/agents/openai.yaml": "65fa25bebb1e85573e19ecf743d6410d15ffe6f89be029563787d1f1c1ac64db",
+    ".agents/skills/actorology-synthetic-e2e/SKILL.md": "6f6c3965ad4afc5ee770f7c67c4bbaab58c50b2d7a4be90b811bb8356eaab0e4",
+    ".agents/skills/actorology-synthetic-e2e/agents/openai.yaml": "48ee76f68a7d49cf89adbccfef98e92e0545adfa6664cdbb329bcb1f3801a4ed",
+    "agency-agents/": "23c317da1dd494411339af53644a5b9445982a2001b49e1e369d1a28bc5d895e",
+    "functions/lib/contracts/runtimeDataContract.generated.js": "c27bafb923c1ddc192ce5411c55cd068d9a1ce4fc3dd7e60a26b45b1a6f85e1f",
+    "functions/lib/contracts/runtimeDataContract.generated.js.map": "cefb3083f05b32fc4f2d5a5b4fff14633edf6cbddf1098711251c637a6b2fac6",
+    "functions/lib/healthRecord.js": "cbc04a69e4a2c38a8251db2ccc5a2194f7de5e55884d5d09b49f2036a384c5c3",
+    "functions/lib/healthRecord.js.map": "13308e6c196a871c745b2117055a1f6a8087e0bda32b6c2c462469228ab24ad2",
+    "functions/lib/helpers.js": "d3967a6edade027faa676fc40bfc0f7a416d51965ac2d8ae35a4edd3b8033770",
+    "functions/lib/helpers.js.map": "995f119f41d5b66bd955c85cb9190bdf32d6b4cbea0599b5b9f2a27ad9b78d32",
+    "functions/lib/measurement/masterRegistry.generated.js": "84fd4e5534e5d11003f7cfaf06669a9c3d39e7c6d3edde09e748022540f89f86",
+    "functions/lib/measurement/masterRegistry.generated.js.map": "3d7977f9704babf0f489df17f32dd7f9dfee87e2c47b859f9941f4d6884f1c08",
+    "functions/lib/measurement/types.generated.js": "9e9a08c0f2c5ebfd3cd2b8d762e93fac1389dd08c1082b420f7606b5f83872d9",
+    "functions/lib/measurement/types.generated.js.map": "6015d5e6b52ea09af704218531a2c531d6b1ece608e95b195723292160d66d73",
+    "functions/lib/middleware.js": "7af0a08b31d42f08631d59f462184d0d38e209b9934e4103e383b5687ebfd9bf",
+    "functions/lib/middleware.js.map": "318dce902f29c0e6f4ca40f7099ef07e3463c3c20311621db2e7b27c43502f46",
+    "functions/lib/pilotReadiness/__tests__/appCheckReplay.emulator.test.js": "636f363d20fd25b9d65788e7a176b7da12348ff08f43f36d954bc07be4a0bced",
+    "functions/lib/pilotReadiness/__tests__/appCheckReplay.emulator.test.js.map": "84e28a42da2595136031a894a6890ccca24569e0df959b1ec2ccc0148d721ffc",
+    "functions/lib/pilotReadiness/__tests__/retention.emulator.test.js": "ac483f925404b4e479008e48a1c8c141c2586a2283b93b8e8952434aef6d5e73",
+    "functions/lib/pilotReadiness/__tests__/retention.emulator.test.js.map": "cef2468dabe47f722865da4752cfc72c6a96c5b27bdcddaf2ca69299b04e3bdd",
+    "functions/lib/pilotReadiness/__tests__/securityAlerts.emulator.test.js": "e2acbf3cd06c267c2876fa7a9f8e52414f7c5265f17de027d92c7f8efaa96478",
+    "functions/lib/pilotReadiness/__tests__/securityAlerts.emulator.test.js.map": "ec3e8ed0d83a1dad5262af4a66a804eff775895d599098770060e6dab556c424",
+    "functions/lib/pilotReadiness/pilotGate.js": "b18ea55eac70bb74c5d56dd8f4f5b66e76bf49e88d24259405eb94649943e4ab",
+    "functions/lib/pilotReadiness/pilotGate.js.map": "92e12f4df624958b8556c2980562b6fd7c0024bf043b6413be684abfd7b51b66",
+    "functions/lib/pilotReadiness/retentionJob.js": "5724b5b751eee510a14c9f028a101f5c252704741573f634fc5f9a7c1dcd5537",
+    "functions/lib/pilotReadiness/retentionJob.js.map": "f6223ef1f3ff4adecb2f5b62c4d9a031f11651d2a31525ea653c76bdc8407e27",
+    "functions/lib/pilotReadiness/retentionPolicy.js": "5987842a2ca39f34d4153c82d5ea9a6170282404839546a4bf2587ab221efffd",
+    "functions/lib/pilotReadiness/retentionPolicy.js.map": "705a456feeaad0d65e0d185174cd37cfba0408617e1cb97af0459550c24d256b",
+    "functions/lib/pilotReadiness/securityEvent.js": "883192ead8bfa95b69a0fe0be5674ac636b6c4c19611785f84b371f080da218b",
+    "functions/lib/pilotReadiness/securityEvent.js.map": "6eebac7fd1384a66445cc547955187f51c105a99715136d592491bbeef4d6d32",
+    "functions/lib/questionnaires/generated/questionnaireDefinition.generated.js": "0c3bb92f6002bd7af473444fb9bc343d2acf16ec7b439c14c1fea3ccdef927b0",
+    "functions/lib/questionnaires/generated/questionnaireDefinition.generated.js.map": "39f01073c4db474ee663d52f97ba4a8eb1e5c4c57126cf280ee98350be8115fd",
+    "functions/lib/rateLimit.js": "25501919806b0abd810d43d983707daf79e7696a7c8ee95bc9f8594879f2c284",
+    "functions/lib/rateLimit.js.map": "82d914698218972cf1c2832bc440b475c9bad43a95ca1f736249547e1e192082",
+    "functions/lib/routes/admin.js": "304c1a93d3e091ab6e0630f95d66fc2888883cc3a1d49e9cb8e0034d145e5580",
+    "functions/lib/routes/admin.js.map": "48c3fdf79d5a15e17c4c7da19e5a80e9fcdb56572ea1648646720cea9f4df411",
+    "functions/lib/routes/auth.js": "4bb51e61ea570a093c9b22575c5a41b347efefe2161c1227071dabfe5d8a1d99",
+    "functions/lib/routes/auth.js.map": "544549ec6a98b1af179d736fac75c8546db27ee45735ce69d1a4b264edb0036a",
+    "functions/lib/routes/me.js": "492c796e2d0223d9267c14f311b9e5ef0ffa4b84ab8664a460dfc10782886f6f",
+    "functions/lib/routes/me.js.map": "a78cc47be0206395b71b4633d76d3bfc5e57a5aaa0a6f62a6f6e5f1ee9910bfd",
+    "functions/lib/routes/staff.js": "e47afb42b403453711e39d0cfe8c4a4e95ed81a0764460b862b27319c8f7f3c7",
+    "functions/lib/routes/staff.js.map": "e181cfaa2864acd42dd4ad7e37b7f2921f889531a60dce2393907fec84399659",
+    "functions/lib/scienceEngine.js": "d42bcba3e679756fe623693f8dcaf857917b1501ba376e5b6f4d806fc0c1770d",
+    "functions/lib/scienceEngine.js.map": "0de27e2a5c22f3ac3224b29cb748886bd46c2da101a5987479da6d725c71b649",
+    "functions/lib/serviceConsent.js": "e30e3dcd64c59a9c0f7b0afc98022407939b8939c97cc003c3c98c49c6662293",
+    "functions/lib/serviceConsent.js.map": "37f180f40ea571a66d8bb18253aef83386c04634cb22a7cc488085a84efe784a",
+    "functions/lib/types.js": "b0d2bc4142d0c62d43f996aaeb64f22c4889ac853f8a3765758b505d972d0149",
+    "functions/lib/types.js.map": "a7de897b48fe57bf54d6f84169135ff2e89e2fc95ea0a0a815761cc29a41efee",
+    "functions/lib/writePath/__tests__/canonicalWrite.emulator.test.js": "cfd6f448b07cdea3ff4255ac19742ab30d34aeea9a5542512c946b67e0586ec9",
+    "functions/lib/writePath/__tests__/canonicalWrite.emulator.test.js.map": "61dd20d256db7631ad20e3a36da68e11c46296f003b971d7bcdc179aa7e1950a",
+    "functions/lib/writePath/__tests__/preproductionHardening.emulator.test.js": "d7f608c9b8d10fd7bec7f524859f0a188e8755acd19fed3cf0678c97e2a03d65",
+    "functions/lib/writePath/__tests__/preproductionHardening.emulator.test.js.map": "9716b00a829e57c4847e1010877e8ee4fa5228605c2f1330b9188d679265f3f6",
+    "functions/lib/writePath/auditEvent.js": "75e9a481676d5116045ddec6219a03fed6983611667242c8cdeae6eccf932382",
+    "functions/lib/writePath/auditEvent.js.map": "10531b067004f110b9a6012e4c17536645a9b2470af00071cfcbfb863b880d05",
+    "functions/lib/writePath/canonicalIdempotency.js": "81316378b6b77cdc16a863030e3ac9da9f7d46fdecdf29c321b12735b9acc252",
+    "functions/lib/writePath/canonicalIdempotency.js.map": "ed7908a4f706dfdb3a5f3119be2fba9e0e9e3c0e09cb7ff0cf6cd8595ff695e2",
+    "functions/lib/writePath/canonicalValidator.js": "6a7258e3bd9b653932c8b20dd83b1e505a933fe891b7f6ab65a3ce7b6feb0ea6",
+    "functions/lib/writePath/canonicalValidator.js.map": "9a28d60d5b9d35d40c47b0192965863d859aec68a5061fb7100bbb8e50a7b73d",
+    "functions/lib/writePath/canonicalWriteCoordinator.js": "4e349674791345a5b79c5488cf4b6984399e03b4fe06f7e56f2256dbe3e28ed3",
+    "functions/lib/writePath/canonicalWriteCoordinator.js.map": "5f94328d979ea9c7f8486f6c42775c01e6014e99006dd6c1c2e3df7a73654c24",
+    "functions/lib/writePath/featureGates.js": "89bb7692f6f946e6d46c991181454076c532540899ec70e58929c6d8b6d82d19",
+    "functions/lib/writePath/featureGates.js.map": "0137f90babdb43759c2cdfd2b6cd78401c2cda7a3dc41ac43b5a0a15c66cea8a",
+    "functions/lib/writePath/preproductionHardeningGate.js": "5012b35fe2268c6d2dbdf56bb7c0c022dca6e7e7c3d7278770201e8d668f9d70",
+    "functions/lib/writePath/preproductionHardeningGate.js.map": "099bbc5e1c903f2f5213a648bd4ba673be85a4f8b9b30c5626b9454e0c92d8b9",
+    "functions/lib/writePath/reconciliation.js": "cd175d8ffbd41c8d230b289b7b715ed641b6d721dc7083f18ca1c130ae1e0b2c",
+    "functions/lib/writePath/reconciliation.js.map": "1fca4cda3f5e3aa776ff7c4b438511f1440fb693697ec81da93fd4f29e87f1a2",
+    "functions/lib/writePath/serverAuthorityGate.js": "e60bcc9f4393d1ed012398c34f9891954ecc64433640c7e0f63bc7e78fb3b507",
+    "functions/lib/writePath/serverAuthorityGate.js.map": "6ca20870adb74b60a0e9072e2399460337e449adc1c551db0135a4987f3a67cb",
+    "functions/lib/writePath/types.js": "2a8b85183ef6fc7f044358fc0f041ca37eed39eb1215f8fa62ae9ef124cffb2d",
+    "functions/lib/writePath/types.js.map": "f6700a0082aefb48632870fb6f62c97bc31c66345dc959d8c6ef18d11ba55042",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    "functions/lib/admin/setClaims.js": "fb7a7d65a1fc4ef5849b191096584e1836f9ed23b17fc97be38bef8afa5fa1bc",
+    "functions/lib/admin/setClaims.js.map": "bf3447661a0c508a66bd5fc14b847f1040440fa085e47d958e06552239c5cfb9",
+    "functions/lib/index.js": "6e4f5b95f89634692291cc6e9305d11a28fce5f8cb7d19d970042540d6c87207",
+    "functions/lib/index.js.map": "71ef44ec967bf03a10a63d8178f36def8500271d3c0056015eff341b088ef933"
+  },
+  "requests": [
+    {
+      "service": "rm",
+      "method": "GET",
+      "pathHash": "bde872e03ad5f4b2a7757aa1ac2ab188db9cc021b968eef57c3b08a5b3996bd5",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:42.426Z",
+      "status": 200
+    },
+    {
+      "service": "fb",
+      "method": "GET",
+      "pathHash": "287ad77ea6cca8a290f087efa738d0aeed6e47c4229767f067abf666ec22d4d6",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:42.776Z",
+      "status": 200
+    },
+    {
+      "service": "su",
+      "method": "GET",
+      "pathHash": "4560668f4ee6acafda1c1779006cd0357a7c559b39273542ecedcc1ec935d29b",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:43.545Z",
+      "status": 200
+    },
+    {
+      "service": "su",
+      "method": "GET",
+      "pathHash": "73f9f3cc37a8f731a16e8e4775e3f192b83ca72774129cf8ca2b1b0d743fdf47",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:44.710Z",
+      "status": 200
+    },
+    {
+      "service": "rc",
+      "method": "GET",
+      "pathHash": "ed34c87259a1ea08dbaa1853580555a2461134d303228c9ba9052d15b59dfb5f",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:45.802Z",
+      "status": 200
+    },
+    {
+      "service": "rc",
+      "method": "GET",
+      "pathHash": "47a75acf8d09969d1da8662328363616f1a45045abd733ffbfaab3aa2f2ef60f",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:46.180Z",
+      "status": 200
+    },
+    {
+      "service": "ac",
+      "method": "GET",
+      "pathHash": "819c51db07baef34ce2369d518773b87136033882ec8b26ab5ddc026e5f7dd13",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:47.479Z",
+      "status": 200
+    },
+    {
+      "service": "ac",
+      "method": "GET",
+      "pathHash": "37a94216a3597cfa5ce974de910bdd18c782467125693ab3f9702f03b68ad8b1",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:48.995Z",
+      "status": 200
+    },
+    {
+      "service": "rm",
+      "method": "POST",
+      "pathHash": "2c0c740d98d97e63d696f23b98963045c4996826ac69cfb3513a681528a91e0a",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:49.948Z",
+      "status": 200
+    },
+    {
+      "service": "log",
+      "method": "POST",
+      "pathHash": "77cf9b087b572294269747c5835332f546aa0f21351c8d04de45593c6b9617e9",
+      "targetProject": "actorlogy-pilot-kr-01",
+      "at": "2026-09-11T12:21:50.313Z",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "identity": true,
+    "apisEnabled": true,
+    "oneKey": true,
+    "keyIdentity": true,
+    "keySpec": true,
+    "domains": true,
+    "provenance": true,
+    "config": true,
+    "enforcement": true,
+    "iam": true,
+    "activity": true,
+    "functional": true,
+    "envUnchanged": true,
+    "dirtyPreserved": true
+  },
+  "cloudMutation": false,
+  "limitations": [
+    "UNBOUND_SERVICE_ACCOUNT_SIDE_EFFECT = UNVERIFIED; no separate service-account inventory requested. Bound identities and policy verified; historical auditConfigs/etag comparison unavailable.",
+    "CreateKey Admin Activity resourceName identifies the exact parent project, not the key. Successful event timing matches HAP-048; key-level identity is independently established by current LIST/GET and frozen response. Initial strict key-hash comparison flagged this representation difference; no Cloud correction performed."
+  ],
+  "apiStates": {
+    "recaptchaenterprise.googleapis.com": "ENABLED",
+    "firebaseappcheck.googleapis.com": "ENABLED"
+  },
+  "keyCount": 1,
+  "key": {
+    "resourceHash": "d2d037afb0453d7ee23d9ffa94cad5742365a69cf821bb2c8940e649659e1f28",
+    "suffix": "f4ycFF",
+    "displayName": "Actorlogy Pilot Web App Check",
+    "webSettings": {
+      "allowAllDomains": false,
+      "allowedDomains": [
+        "actorlogy-pilot-kr-01.web.app",
+        "actorlogy-pilot-kr-01.firebaseapp.com"
+      ],
+      "allowAmpTraffic": false,
+      "integrationType": "SCORE",
+      "challengeSecurityPreference": "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"
+    },
+    "testingOptionsPresent": false,
+    "wafSettingsPresent": false,
+    "androidSettingsPresent": false,
+    "iosSettingsPresent": false,
+    "rawHash": "93293938bc12bfcab25b1d56291d3bce0a4852c720336d98a54aa262317328a7"
+  },
+  "provenance": {
+    "historicalLivePreCreateCount": 0,
+    "historicalCreatePostCount": 1,
+    "historicalPostCount": 1,
+    "currentCount": 1,
+    "historicalArtifactHash": "e4110a0b7600f922463e5bedbdae92cec6ebe6aa24361cfe3292daeb0394eb2d"
+  },
+  "config": {
+    "siteKeyPresent": false,
+    "tokenTtl": "3600s",
+    "minValidScore": 0.5,
+    "rawHash": "4600020d4a5a6a9d75c337ef3cdc0ca7a73f37bad0e9fc28c87630e843fd07ce"
+  },
+  "enforcement": {
+    "count": 0,
+    "records": []
+  },
+  "iam": {
+    "bindings": [
+      {
+        "role": "roles/firebase.managementServiceAgent",
+        "conditionHash": null,
+        "members": [
+          "2b4cdad61790257dde1d3c8516deeb6185caf7de070845dac82cb4d7b94c4b35"
+        ]
+      },
+      {
+        "role": "roles/firebase.sdkAdminServiceAgent",
+        "conditionHash": null,
+        "members": [
+          "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c"
+        ]
+      },
+      {
+        "role": "roles/iam.serviceAccountTokenCreator",
+        "conditionHash": null,
+        "members": [
+          "5340926e659ddd81356f476fde773c8e1b88be92b7d159aab6b57a351d965e2c"
+        ]
+      },
+      {
+        "role": "roles/firebaserules.system",
+        "conditionHash": null,
+        "members": [
+          "753ad2b21f186c58afa160a91aeb093f26e90caecb40c26fde233bb25f267c6a"
+        ]
+      },
+      {
+        "role": "roles/firestore.serviceAgent",
+        "conditionHash": null,
+        "members": [
+          "83d0fc6c8c4448388a1a68501c064cde9e53cde127af6f38f0812209582f686c"
+        ]
+      },
+      {
+        "role": "roles/owner",
+        "conditionHash": null,
+        "members": [
+          "913ee2694a5c0ed1dd24482fe878df97d151f78fa37b77cbd85973310c787ab9"
+        ]
+      }
+    ],
+    "policyHash": "bbf673e5e8f8604f05e436a5e6ee210e83c874ed193736c9e93047f28e25bf1d",
+    "fullPolicyHash": "45ec2731e3d1ecba7224538659b72eea0f57d77268b0c91e292fd10bba8cfdcf",
+    "boundGoogleManagedIdentitySetHash": "a8fb742f3e518fea2fa04578ba7ecd575e52085ecff7109f603085e619bc0f5b",
+    "boundCount": 2,
+    "owner": true,
+    "unboundServiceAccounts": "UNVERIFIED"
+  },
+  "activity": {
+    "since": "2026-09-11T02:08:30.890Z",
+    "events": [
+      {
+        "timestamp": "2026-09-11T02:09:31.875804613Z",
+        "method": "CreateKey",
+        "status": 0,
+        "resourceHash": "db283988d9aa551167a4c123cf0658e29c49094431aa32b6f4c6a2ec415fa2de",
+        "resourceConsistency": "EXACT_PARENT_PROJECT_ONLY"
+      }
+    ],
+    "classification": "SUCCESS_EVENT_OBSERVED"
+  },
+  "committedFunctionalDiff": "",
+  "worktreeFunctionalDiff": ".env.example",
+  "envHashes": {
+    ".env": "4953db6423603c9db38776a8b6062b0edf4c827d4453a6abbbe97b3baf215b55",
+    ".env.pilot": "fdf929935bff309f6f12dc412065d2b3612aa1e9ec303555a4a1d0b76b2ff104",
+    ".env.example": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+    ".env.development": "2a1ef5df5e8e17a17716989644a3254fd98125380c8ce0cbf6d74a51e9f57b59",
+    ".env.production": "9940d277026d91d09fb078c739a795eb7f9a10bbd03d1ffe27c46e71e3700384"
+  },
+  "finishedAt": "2026-09-11T12:21:52.843Z",
+  "status": "PASS"
+}

@@ -1,0 +1,11 @@
+{
+  "fixtureId": "canonical-write-enabled",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "CANONICAL_WRITE_AUTHORIZED",
+  "expectedRule": "canonicalWriteAuthorized must be false",
+  "mutation": {
+    "flag": "canonicalWriteAuthorized",
+    "value": true
+  }
+}

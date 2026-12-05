@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Optional global anchor is explicitly missing."
+  },
+  "document": {
+    "kind": "CLIENT_SUBMISSION",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "submissionId": "synthetic_submission_optional",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-optional-0001",
+    "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-GLB-01",
+        "fieldName": "global_condition_anchor",
+        "responseState": "MISSING",
+        "missingCode": "DK_DONT_KNOW"
+      }
+    ]
+  }
+}

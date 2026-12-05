@@ -1,0 +1,12 @@
+{
+  "kind": "cold",
+  "args": [
+    "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-8UADao\\runner.mjs",
+    "cold"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-8UADao",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

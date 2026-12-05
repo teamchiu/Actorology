@@ -1,0 +1,148 @@
+{
+  "implementationId": "GATE-C0-ENTERPRISE-PROVIDER-IMPLEMENTATION-001",
+  "version": "GATE-C0-IMPL-0.1.0",
+  "authority": "HUMAN-APPROVAL-040",
+  "implementationDate": "2026-09-04",
+  "status": "PASS",
+  "branch": "impl/gate-c0-enterprise-provider-v0.1",
+  "parentFrozenReview": {
+    "commit": "f7ff05090d3c0cc4763c61cb373234fc5d2b1b5c",
+    "result": "GATE C0 APP CHECK ENTERPRISE PROVIDER CORRECTION REVIEW PASS",
+    "design": "TARGET DESIGN FROZEN"
+  },
+  "authorization": {
+    "appCheckExternalChangeAuthorization": false,
+    "recaptchaEnterpriseKeyCreationAuthorization": false,
+    "iamChangeAuthorization": false,
+    "hostedAppCheckE2EAuthorization": false,
+    "functionsDeploymentAuthorization": false,
+    "hostingDeploymentAuthorization": false,
+    "productionWriteAuthorization": false,
+    "productionPilotAuthorization": false
+  },
+  "runtimeChange": {
+    "path": "src/firebase/config.ts",
+    "helperAdded": false,
+    "parentSha256": "d66de2d1b18bb38c29c70896cdc82f085308cc49e62f3e8dd3f2870c6864580d",
+    "implementedSha256": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+    "details": [
+      { "change": "import", "evidence": "ReCaptchaEnterpriseProvider added beside existing ReCaptchaV3Provider" },
+      { "change": "Pilot selection", "evidence": "MODE === pilot selects Enterprise" },
+      { "change": "non-Pilot selection", "evidence": "all other modes retain v3" },
+      { "change": "existing guard", "evidence": "browser + site key + !useEmulator unchanged" },
+      { "change": "auto refresh", "evidence": "isTokenAutoRefreshEnabled remains true" }
+    ]
+  },
+  "providerMatrix": [
+    { "case": "A", "condition": "Pilot + key + non-emulator", "expected": "ReCaptchaEnterpriseProvider", "result": "PASS", "test": "C0-IMP-01" },
+    { "case": "B", "condition": "non-Pilot + key + non-emulator", "expected": "ReCaptchaV3Provider", "result": "PASS", "test": "C0-IMP-02" },
+    { "case": "C", "condition": "site key absent", "expected": "no initializeAppCheck", "result": "PASS", "test": "C0-IMP-03" },
+    { "case": "D", "condition": "emulator", "expected": "no production provider", "result": "PASS", "test": "C0-IMP-04" },
+    { "case": "E", "condition": "Pilot production", "expected": "debug token disabled", "result": "PASS", "test": "C0-IMP-05" }
+  ],
+  "environmentContract": {
+    "variable": "VITE_FIREBASE_APP_CHECK_SITE_KEY",
+    "newVariableAdded": false,
+    "environmentFilesModifiedByGateC0": false,
+    "pilotSiteKeyEmpty": true,
+    "hardcodedSiteKey": false,
+    "hardcodedToken": false
+  },
+  "debugTokenInvariant": {
+    "runtimeCondition": "appCheckDebugToken && !import.meta.env.PROD",
+    "pilotProductionResult": "DISABLED",
+    "test": "C0-IMP-05 PASS",
+    "productionBypassAdded": false
+  },
+  "replayInvariants": [
+    { "invariant": "standard token", "evidence": "getToken(appCheck,false)", "result": "UNCHANGED_PASS" },
+    { "invariant": "limited-use token", "evidence": "getLimitedUseToken(appCheck)", "result": "UNCHANGED_PASS" },
+    { "invariant": "API header", "evidence": "caller header removed then SDK token injected", "result": "C0-IMP-08_PASS" },
+    { "invariant": "local replay candidate", "evidence": "test MODE + emulator + explicit flag", "result": "C0-IMP-09_PASS" },
+    { "invariant": "backend consumption", "evidence": "verifyToken(token,{consume:true})", "result": "UNCHANGED_PASS" },
+    { "invariant": "consumed rejection", "evidence": "alreadyConsumed -> 401", "result": "UNCHANGED_PASS" },
+    { "invariant": "IAM/service classification", "evidence": "503 permission/service outcomes", "result": "UNCHANGED_PASS" },
+    { "invariant": "offline persistence", "evidence": "OFFLINE_QUEUE_TOKEN_PERSISTENCE_BLOCKED", "result": "UNCHANGED_PASS" }
+  ],
+  "securityAssertions": [
+    { "assertion": "Enterprise provider occurs in Runtime", "result": "PASS", "evidence": "src/firebase/config.ts" },
+    { "assertion": "v3 remains for non-Pilot", "result": "PASS", "evidence": "C0-IMP-02" },
+    { "assertion": "MODE is not authentication or authorization", "result": "PASS", "evidence": "single provider-selection occurrence" },
+    { "assertion": "no hardcoded site key/token/credential", "result": "PASS", "evidence": "static scan" },
+    { "assertion": "no token persistence", "result": "PASS", "evidence": "offline queue guard unchanged" },
+    { "assertion": "App Check enforcement not activated", "result": "PASS", "evidence": "pilotGate default false unchanged" },
+    { "assertion": "canonical authority unchanged", "result": "PASS", "evidence": "Functions and shared diff 0" }
+  ],
+  "tests": {
+    "focused": { "passed": 9, "total": 9, "filesPassed": 2 },
+    "appCheckReplaySecurity": { "passed": 21, "total": 21, "filesPassed": 3 },
+    "full": { "passed": 338, "skipped": 40, "filesPassed": 38, "filesSkipped": 1 }
+  },
+  "validationCommands": [
+    { "command": "focused Gate C0 tests", "result": "PASS", "evidence": "9/9" },
+    { "command": "App Check/replay/security regressions", "result": "PASS", "evidence": "21/21" },
+    { "command": "npm test", "result": "PASS", "evidence": "338 passed; 40 skipped" },
+    { "command": "npm run lint", "result": "PASS", "evidence": "exit 0" },
+    { "command": "npm run build", "result": "PASS", "evidence": "tsc + Vite production" },
+    { "command": "npm --prefix functions run build", "result": "PASS", "evidence": "Functions tsc" },
+    { "command": "tsc -b", "result": "PASS", "evidence": "exit 0" },
+    { "command": "vite build --mode pilot", "result": "PASS", "evidence": "Pilot build" },
+    { "command": "Pilot dist identity", "result": "PASS", "evidence": "Pilot project/app present; legacy absent; key absent" },
+    { "command": "Gate C0 exact scope", "result": "PASS", "evidence": "approved files only" },
+    { "command": "Manifest integrity", "result": "PASS", "evidence": "no duplicate/missing/hash mismatch" }
+  ],
+  "pilotBuildIdentity": {
+    "pilotProjectIdPresent": true,
+    "approvedPilotAppIdPresent": true,
+    "teamChiuOsPresent": false,
+    "pilotSiteKeyInputEmpty": true,
+    "siteKeyEnvironmentNamePresentInDist": false,
+    "syntheticTestKeyPresentInDist": false
+  },
+  "sourcePins": {
+    "src/firebase/config.ts": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+    "src/__tests__/gateC0AppCheckProvider.test.ts": "e8cc4e502510b1e204979fda1d5f046914a63c2cb5c2978a357fc8016e0a5b23",
+    "src/__tests__/gateC0ApiClient.test.ts": "4340f697ef228a6d7b35db0e7e3f61733b91e18cae4f20dccb9cb8b4fc7d9f98",
+    "src/api/apiClient.ts": "a05d7dfec5209918725c3370a45af089cf3475970274299cf35eba9017fef160",
+    "functions/src/middleware.ts": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+    "functions/src/pilotReadiness/pilotGate.ts": "55b918d1e780a7cd0a75d98baeb08de1d136bddaf3d71dd81b1e5671331cff77",
+    "src/stores/useOfflineQueueStore.ts": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+    "src/services/checkinSubmission.ts": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+  },
+  "protectedDiff": {
+    "functionsSourceDiff": 0,
+    "firestoreRulesDiff": 0,
+    "storageRulesDiff": 0,
+    "firebaseJsonDiff": 0,
+    "firebasercDiff": 0,
+    "dependencyDiff": 0,
+    "environmentCommittedDiff": 0,
+    "sharedCanonicalDiff": 0,
+    "step2LBackendBehaviorDiff": 0,
+    "step2MGovernanceDiff": 0,
+    "gateBCloudEvidenceDiff": 0,
+    "cloudMutationCount": 0,
+    "iamMutationCount": 0,
+    "deploymentCount": 0
+  },
+  "unrelatedDirtyPreservation": {
+    ".env.example": "PREEXISTING_UNCHANGED_UNSTAGED",
+    "functions/lib/**": "PREEXISTING_UNCHANGED_UNSTAGED",
+    ".agents/**": "PREEXISTING_PRESERVED_UNSTAGED",
+    "agency-agents/**": "PREEXISTING_PRESERVED_UNSTAGED"
+  },
+  "limitations": [
+    "The Pilot site key remains empty, so local Pilot output cannot obtain real Enterprise attestations.",
+    "No Cloud App Check or reCAPTCHA Enterprise configuration was changed.",
+    "No Enterprise key was created or registered.",
+    "No Hosted App Check E2E network execution occurred.",
+    "No IAM principal or binding was selected, guessed or changed.",
+    "Local PASS does not authorize deployment, Production Write or Production Pilot."
+  ],
+  "finalGate": {
+    "result": "GATE C0 APP CHECK ENTERPRISE PROVIDER IMPLEMENTATION PASS",
+    "acceptance": "ENTERPRISE PROVIDER LOCAL IMPLEMENTATION ACCEPTED",
+    "eligibility": "ELIGIBLE FOR INDEPENDENT GATE C0 IMPLEMENTATION AUDIT",
+    "blockers": []
+  }
+}

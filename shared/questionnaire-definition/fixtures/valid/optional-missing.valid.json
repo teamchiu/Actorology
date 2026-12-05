@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Synthetic optional response represented with an approved missing code."
+  },
+  "scenario": {
+    "locale": "en",
+    "document": {
+      "kind": "CLIENT_SUBMISSION",
+      "contractId": "ACRDC-001",
+      "contractVersion": "ACRDC-0.1-DRAFT",
+      "registryVersion": "AMR-1.0-DRAFT",
+      "submissionId": "synthetic_questionnaire_optional-missing",
+      "requestedProjectId": "synthetic_project_questionnaire",
+      "productionDayKey": "2026-08-04",
+      "questionnaireVersion": "ASDC-Q-0.1",
+      "idempotencyKey": "questionnaire-optional-missing-0001",
+      "clientSubmittedAt": "2026-08-04T00:00:00.000Z",
+      "responses": [
+        {
+          "questionId": "ASDC-FAT-01",
+          "fieldName": "fatigue_current",
+          "responseState": "MISSING",
+          "missingCode": "DK_DONT_KNOW"
+        }
+      ]
+    }
+  }
+}

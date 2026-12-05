@@ -1,0 +1,19 @@
+{
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-create-once-20261002\\first-1790952550290",
+  "restoreCode": 0,
+  "markersRemaining": [],
+  "transactionInvocations": 0,
+  "alreadyExists": 113,
+  "createWins": 33,
+  "otherCreateErrors": 0,
+  "lockTimeoutWarningCount": 464,
+  "functionalSourceDrift": [
+    "src/__tests__/dailyCheckPilotRoute.test.ts"
+  ],
+  "baselineFileDrift": [
+    "src/__tests__/dailyCheckPilotRoute.test.ts"
+  ],
+  "staged": "",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+}

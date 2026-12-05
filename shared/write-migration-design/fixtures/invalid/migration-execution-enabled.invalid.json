@@ -1,0 +1,11 @@
+{
+  "fixtureId": "migration-execution-enabled",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "MIGRATION_EXECUTION_AUTHORIZED",
+  "expectedRule": "migrationExecutionAuthorized must be false",
+  "mutation": {
+    "flag": "migrationExecutionAuthorized",
+    "value": true
+  }
+}

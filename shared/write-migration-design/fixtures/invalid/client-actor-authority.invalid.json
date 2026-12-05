@@ -1,0 +1,10 @@
+{
+  "fixtureId": "client-actor-authority",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "CLIENT_AUTHORITY_FORBIDDEN",
+  "expectedRule": "client actorId is not authority",
+  "mutation": {
+    "clientAuthorityAdd": "actorId"
+  }
+}

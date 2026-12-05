@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "BODY_REGION_DICTIONARY_UNAVAILABLE",
+    "expectedRule": "BODY_REGION_ANSWERED_BLOCKED",
+    "description": "Synthetic rejection for BODY_REGION_ANSWERED_BLOCKED."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-PHY-02",
+        "fieldName": "body_region_events",
+        "responseState": "ANSWERED",
+        "value": "INVENTED_REGION"
+      }
+    ]
+  }
+}

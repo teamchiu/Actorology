@@ -1,0 +1,13 @@
+{
+  "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=2 --reporter=verbose src/__tests__/dailyCheckTransactionContention.test.ts src/__tests__/morningQueueDateTransitionAcceptance.test.ts src/__tests__/actorHistoryPrivacy.test.tsx src/__tests__/actorEmptyOfflineGuidance.test.tsx src/__tests__/encryptedQueueKeySafety.test.ts",
+  "exitCode": 0,
+  "filesPass": 5,
+  "testsPass": 40,
+  "testsFail": 0,
+  "testsSkip": 0,
+  "durationSeconds": 8.04,
+  "evidenceClass": "EXISTING_UNIT_REGRESSION_NOT_NEW_CORRECTION_ACCEPTANCE",
+  "newTestsAdded": 0,
+  "coverage": ["existing authority absent failure", "wrong actor failure", "wrong production failure", "wrong date failure", "unrelated SDK error failure", "reconciliation read failure", "winner payload preserved", "date transition queue guard", "History privacy", "installed unauthenticated offline guidance", "key safety guards"],
+  "notEstablished": ["H1 transient visibility", "exact current intermittent failure cause", "1100 request correction reliability", "fresh browser acceptance", "multi-tab browser key-race rerun"]
+}

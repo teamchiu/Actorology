@@ -1,0 +1,129 @@
+{
+  "evidenceId": "STEP-2L-LOCAL-PILOT-READINESS-FINAL-ACCEPTANCE",
+  "version": "1.0.0",
+  "date": "2026-09-01",
+  "authorizationGate": "STEP 2L LOCAL PILOT READINESS ACCEPTANCE AUDIT ACTIVE",
+  "finalGate": "STEP 2L LOCAL PILOT READINESS ACCEPTANCE AUDIT PASS",
+  "frozenState": "STEP 2L FINAL ACCEPTED AND FROZEN",
+  "eligibility": "ELIGIBLE FOR STEP 2M FIREBASE PILOT ENVIRONMENT EXTERNAL CHANGE AUTHORIZATION REVIEW",
+  "branch": "audit/step2l-local-pilot-readiness-v0.1",
+  "step2K": "7b13c4a033eeb7732ba8ba724dba01a2b13daf67",
+  "step2L": "74cf9aead241a9315bd72df1c91df334491b1c06",
+  "results": {
+    "staticScopeHash": "PASS",
+    "independentProbes": "PASS",
+    "step2IFunctions": {
+      "passed": 14,
+      "failed": 0,
+      "status": "PASS",
+      "infrastructureNote": "A local metadata lookup warning was emitted; all functional assertions passed."
+    },
+    "step2IRules": {
+      "passed": 7,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "step2FOfficial": {
+      "passed": 38,
+      "failed": 0,
+      "status": "PASS",
+      "firstRunPassed": true,
+      "socketOrTimeoutFailure": false,
+      "infrastructureNote": "Firestore Emulator SIGKILL appeared only during normal emulator shutdown after exit code 0."
+    },
+    "step2FIndependent": {
+      "status": "PASS",
+      "ewaa001": {
+        "httpStatus": 400,
+        "legacyWrites": 0,
+        "canonicalWrites": 0,
+        "status": "PASS"
+      },
+      "idempotencyRegressions": "PASS",
+      "candidateOnlyObserved": 0,
+      "functionalProbeCount": 6,
+      "initialInfrastructureFailure": "Sandbox EPERM reading local Firebase CLI configstore; unchanged demo-emulator command passed after approved local escalation."
+    },
+    "step2LLocal": {
+      "filesPassed": 3,
+      "testsPassed": 30,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "unit": {
+      "filesPassed": 36,
+      "filesSkipped": 1,
+      "testsPassed": 329,
+      "testsSkipped": 40,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "lint": "PASS",
+    "frontendBuild": "PASS",
+    "functionsBuild": "PASS",
+    "historicalValidators": {
+      "registry": "PASS",
+      "runtimeContract": "PASS",
+      "questionnaire": "PASS",
+      "runtimeReadAdapter": "PASS",
+      "shadowCompatibility": "PASS",
+      "writeMigrationDesign": "PASS",
+      "writePathReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+      "step2FImplementationScope": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+      "preproductionReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+      "preproductionImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+      "preproductionHardeningImplementation": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION",
+      "pilotReadinessImplementationReview": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2L_IMPLEMENTATION"
+    },
+    "step2LExactScopeValidator": {
+      "status": "PASS",
+      "scopedPaths": 39,
+      "securityEventClasses": 8,
+      "hostedCases": 6,
+      "lineEndingReproductionHistory": [
+        "First isolated Windows worktree run: 377 SHA mismatches caused by CRLF checkout.",
+        "Second LF checkout run: two AGENTS/handoff SHA mismatches because the original validation bytes used mixed line endings.",
+        "Final exact pre-audit byte representation run: PASS; validator and repository sources were not modified."
+      ]
+    },
+    "dependencyIsolation": "PASS_WITH_UNRESOLVED_SECURITY_ACCEPTANCE",
+    "manifest": "PASS",
+    "frozenIsolation": "PASS",
+    "externalChangeAudit": "PASS"
+  },
+  "invariantCounts": {
+    "downstreamWriteAfterConsumedToken": 0,
+    "downstreamWriteAfterIamFailure": 0,
+    "downstreamWriteAfterServiceFailure": 0,
+    "offlineTokenPersistence": 0,
+    "candidateOnly": 0,
+    "actualDeletion": 0,
+    "securityEventClasses": 8,
+    "externalAlertDelivery": 0,
+    "hostedNetworkExecution": 0,
+    "dependencyVersionChanges": 0,
+    "rulesChanges": 0,
+    "directReadImplementations": 0,
+    "firebaseExternalChanges": 0,
+    "iamChanges": 0,
+    "deployments": 0,
+    "pushes": 0
+  },
+  "authorization": {
+    "firebaseExternalChange": "NOT ACTIVE",
+    "hostedAppCheckE2E": "NOT ACTIVE",
+    "iamChange": "NOT ACTIVE",
+    "productionWrite": "NOT ACTIVE",
+    "productionPilot": "NOT ACTIVE",
+    "deployment": "NOT ACTIVE"
+  },
+  "remainingP0P1": [
+    "P0 Dedicated Pilot Firebase project exact identity",
+    "P0 Exact IAM principal and binding",
+    "P0 Hosted six-case App Check E2E",
+    "P0 Authoritative endedAt and disposition integration",
+    "P0 External monitoring and runbook validation",
+    "P1 Legacy business idempotency decision",
+    "P1 Current dependency advisory remediation/reachability review or explicit security acceptance"
+  ]
+}

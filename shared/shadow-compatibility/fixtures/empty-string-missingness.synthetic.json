@@ -1,0 +1,21 @@
+{
+  "fixtureId": "empty-string-missingness",
+  "syntheticOnly": true,
+  "description": "empty string cannot infer missing code",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "",
+    "sceneDemand": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

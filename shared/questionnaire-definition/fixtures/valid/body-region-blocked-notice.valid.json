@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Body Region answered control is blocked while the ABR approved code list is empty."
+  },
+  "scenario": {
+    "locale": "ko",
+    "mode": "PRESENTATION_ONLY",
+    "expectedNoticeKey": "notice.bodyRegionBlocked"
+  }
+}

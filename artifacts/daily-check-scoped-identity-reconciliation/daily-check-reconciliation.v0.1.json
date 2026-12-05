@@ -1,0 +1,720 @@
+{
+  "schemaVersion": "0.1",
+  "status": "UNCOMMITTED_NON_AUTHORITATIVE_AUDIT_EVIDENCE",
+  "authorization": "Latest user reconciliation request; no source edit, manifest rehash, stage or commit",
+  "baseline": {
+    "branch": "fix/daily-check-scoped-identity-rollout-v0.1",
+    "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+    "files": [
+      {
+        "path": ".env.example",
+        "status": "MODIFIED",
+        "currentHash": "aaccea7dfe2290f4caa54f9e0b77ef5d13e780fe039532350188e5b42f8c60f0",
+        "headHash": "ce5f14b7328c8b1b34952d432b9df484bf40d95653348762d15e0596205ff592"
+      },
+      {
+        "path": ".firebaserc",
+        "status": "UNCHANGED",
+        "currentHash": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e",
+        "headHash": "90e68bd9bf5bfb36edfe15ac97bda9dcd8d5ebdf337a15249fcbd8aaac5fcb1e"
+      },
+      {
+        "path": ".repomixignore",
+        "status": "UNTRACKED",
+        "currentHash": "01a4bd51028ab7ad3c20b40949756069f1f4fe7ebc3e2d8b8502b11a6ef053f3",
+        "headHash": null
+      },
+      {
+        "path": "docs/actorlogy/HUMAN-APPROVAL-051_v1.0.0_Gate-C1C-App-Check-Registration-Authorization.md",
+        "status": "UNTRACKED",
+        "currentHash": "b51b75bc3e277947ca08666143773ff14eaa5e8acb5245b10a41a3f15bb0bd3e",
+        "headHash": null
+      },
+      {
+        "path": "docs/actorlogy/spec-manifest.json",
+        "status": "UNCHANGED",
+        "currentHash": "65af7f4387013c8af4198fc040065dee83a08fb9ff5456291510554089098823",
+        "headHash": "65af7f4387013c8af4198fc040065dee83a08fb9ff5456291510554089098823"
+      },
+      {
+        "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+        "status": "MODIFIED",
+        "currentHash": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+        "headHash": "b2478a23860d73df48ad42af20d9b0531dddeb866da14cfd508469c91155b21b"
+      },
+      {
+        "path": "firebase.json",
+        "status": "UNCHANGED",
+        "currentHash": "f7fbe8a45707205ac10b9d1c42c908c8dac79ada57c2f36715a3ff9edac32db6",
+        "headHash": "f7fbe8a45707205ac10b9d1c42c908c8dac79ada57c2f36715a3ff9edac32db6"
+      },
+      {
+        "path": "firestore.rules",
+        "status": "UNCHANGED",
+        "currentHash": "5e25e32fc7e630b5dee9cd3fa341eb6e11b8391dce43e20b05256c31eb900f79",
+        "headHash": "5e25e32fc7e630b5dee9cd3fa341eb6e11b8391dce43e20b05256c31eb900f79"
+      },
+      {
+        "path": "functions/package-lock.json",
+        "status": "UNCHANGED",
+        "currentHash": "96d5b3d20ab69c9e39e9746d0569a518b5ec9d9cb87914f1defd90b92e7162ab",
+        "headHash": "96d5b3d20ab69c9e39e9746d0569a518b5ec9d9cb87914f1defd90b92e7162ab"
+      },
+      {
+        "path": "functions/package.json",
+        "status": "UNCHANGED",
+        "currentHash": "1e08fe27fc000a8bd0879c2b32810cd5707bb1762e0fda4aefcfa99526441c4c",
+        "headHash": "1e08fe27fc000a8bd0879c2b32810cd5707bb1762e0fda4aefcfa99526441c4c"
+      },
+      {
+        "path": "functions/src/dailyCheckIdentity.ts",
+        "status": "UNTRACKED",
+        "currentHash": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+        "headHash": null
+      },
+      {
+        "path": "functions/src/dailyCheckStorageMode.ts",
+        "status": "UNTRACKED",
+        "currentHash": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+        "headHash": null
+      },
+      {
+        "path": "functions/src/middleware.ts",
+        "status": "MODIFIED",
+        "currentHash": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+        "headHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9"
+      },
+      {
+        "path": "functions/src/routes/me.ts",
+        "status": "MODIFIED",
+        "currentHash": "c7e57631703de40de8b0ceb6b2e66475fe8decd9a39658711d28ae920b9d62a5",
+        "headHash": "b3d30367083f0d89ca88d42a36e3bf67cebc7f4fd6ecde1b3fd427c7ada52861"
+      },
+      {
+        "path": "package-lock.json",
+        "status": "UNCHANGED",
+        "currentHash": "41b825a91a03785774b5bfa8d9ac6b4a15c7407f7607de2c4b03c9817ee36350",
+        "headHash": "41b825a91a03785774b5bfa8d9ac6b4a15c7407f7607de2c4b03c9817ee36350"
+      },
+      {
+        "path": "package.json",
+        "status": "UNCHANGED",
+        "currentHash": "6acbe62df16aa2d6c08f65ee967e3fa1d506f2cad67078b38cc7c028eb323286",
+        "headHash": "6acbe62df16aa2d6c08f65ee967e3fa1d506f2cad67078b38cc7c028eb323286"
+      },
+      {
+        "path": "playwright.daily-check.config.ts",
+        "status": "UNTRACKED",
+        "currentHash": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+        "headHash": null
+      },
+      {
+        "path": "repomix-output.xml",
+        "status": "UNTRACKED",
+        "currentHash": "d9a5872b95bc827e4b96f0bff2da49d0bd66e1d8133da551290376216cb2f344",
+        "headHash": null
+      },
+      {
+        "path": "scripts/daily-check-audit-identity.mjs",
+        "status": "UNTRACKED",
+        "currentHash": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+        "headHash": null
+      },
+      {
+        "path": "scripts/daily-check-emulator-run.mjs",
+        "status": "UNTRACKED",
+        "currentHash": "e4463520d528bbbf4d85213b680ff0a8c802054eb6ab4a1bdd3213989bc492d7",
+        "headHash": null
+      },
+      {
+        "path": "scripts/release-audit.mjs",
+        "status": "MODIFIED",
+        "currentHash": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+        "headHash": "298dbffca98c69a593903f6bd62da2875f4cf8a3de478e82a1a022d4e68b858f"
+      },
+      {
+        "path": "skills-lock.json",
+        "status": "UNTRACKED",
+        "currentHash": "0d7c9eb4c7ba7aeb9134bfeadcc07d8a7588735c996913bbc2957670620e3874",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckAuditId.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckIdentity.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckLookup.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+        "status": "UNTRACKED",
+        "currentHash": "2c03b6158ad4188bc8358751420cf85b7de075422fdf344bf571e43a26437379",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+        "headHash": null
+      },
+      {
+        "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+        "headHash": null
+      },
+      {
+        "path": "src/firebase/config.ts",
+        "status": "MODIFIED",
+        "currentHash": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+        "headHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5"
+      },
+      {
+        "path": "src/routes/me/checkin.tsx",
+        "status": "MODIFIED",
+        "currentHash": "7fef40fb9610733492f36e12a697cd373a75a4b3b9d2975880af8c9048b9cf5f",
+        "headHash": "dc814a5e295bef4a6f48cfbbb4fcf8c737edf15bbea119c3283173fcd32951d5"
+      },
+      {
+        "path": "src/routes/me/flow.tsx",
+        "status": "MODIFIED",
+        "currentHash": "45e20f93427328c87a8aad2e1d19ac5c70672945adcec8e3129f7b3f8647f40c",
+        "headHash": "757d090225b64ef8f7303c7c916426e15f20521ad06a286fb39dc115c51dc21c"
+      },
+      {
+        "path": "src/services/checkinSubmission.ts",
+        "status": "MODIFIED",
+        "currentHash": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2",
+        "headHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+      },
+      {
+        "path": "src/services/firebaseService.ts",
+        "status": "MODIFIED",
+        "currentHash": "e2a209b0a9cbdf21a7eb9e9071dd79463d871b37468f6de30745756141ff10b1",
+        "headHash": "871ceafbefdc1dfff2365f33706f6875d14a52e757b9800a15cd6917c9b64046"
+      },
+      {
+        "path": "src/services/growthService.ts",
+        "status": "MODIFIED",
+        "currentHash": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+        "headHash": "9518e2a22e7dd083ccde9b8f99452b7f47b2d2cd38e8e7004e50dccda126c0be"
+      },
+      {
+        "path": "src/stores/useOfflineQueueStore.ts",
+        "status": "MODIFIED",
+        "currentHash": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02",
+        "headHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc"
+      },
+      {
+        "path": "src/utils/encryptedQueueStorage.ts",
+        "status": "MODIFIED",
+        "currentHash": "b958ddd0a22c4724daa628cd6dc8c5e189b8d946a5e5314ced3c19c9f71fb819",
+        "headHash": "0241aedfc04672eb3919d2b918c5ee50262123b9b06a3594a0d10fdfa6dcbb7e"
+      },
+      {
+        "path": "storage.rules",
+        "status": "UNCHANGED",
+        "currentHash": "6b50529bde3379059807d91b7ec7751f75d07107c868233f4befb8e0624a5eba",
+        "headHash": "6b50529bde3379059807d91b7ec7751f75d07107c868233f4befb8e0624a5eba"
+      },
+      {
+        "path": "test-results/.last-run.json",
+        "status": "UNTRACKED",
+        "currentHash": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+        "headHash": null
+      },
+      {
+        "path": "tests/daily-check-identity.integration.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+        "headHash": null
+      },
+      {
+        "path": "tests/daily-check-rolling.integration.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+        "headHash": null
+      },
+      {
+        "path": "tests/daily-check-rollout.integration.test.ts",
+        "status": "UNTRACKED",
+        "currentHash": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+        "headHash": null
+      },
+      {
+        "path": "tests/daily-check.vitest.config.ts",
+        "status": "UNTRACKED",
+        "currentHash": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+        "headHash": null
+      },
+      {
+        "path": "tests/e2e/daily-check-offline.spec.ts",
+        "status": "UNTRACKED",
+        "currentHash": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076",
+        "headHash": null
+      }
+    ],
+    "groups": [
+      {
+        "path": ".agents/",
+        "count": 14,
+        "sha256": "2ec053f129791a9f8972cc23d8d02cfbb37ca497f0841d9972fa0bbe351ab079"
+      },
+      {
+        "path": ".serena/",
+        "count": 11,
+        "sha256": "ef67d40cea6ced345bc18bb12e4f492b5286cb667c7632267a30d81b22669864"
+      },
+      {
+        "path": "agency-agents/",
+        "count": 1,
+        "sha256": "343f8a15726da93d4ac397aac63fefe9c633b0d3015862173bc6d9d023ca7401"
+      },
+      {
+        "path": "functions/lib/",
+        "count": 70,
+        "sha256": "64bfc5f64ef1ad53d79752501e8df530b818882e95b2fa9ac45e5a574abfce60"
+      }
+    ],
+    "mismatches": [
+      {
+        "id": "STEP-2L-SRC-SERVICES-CHECKINSUBMISSION-TS",
+        "path": "src/services/checkinSubmission.ts",
+        "expectedHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040",
+        "currentHash": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2",
+        "headHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040"
+      },
+      {
+        "id": "STEP-2L-SRC-STORES-USEOFFLINEQUEUESTORE-TS",
+        "path": "src/stores/useOfflineQueueStore.ts",
+        "expectedHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+        "currentHash": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02",
+        "headHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc"
+      },
+      {
+        "id": "STEP-2L-FUNCTIONS-SRC-MIDDLEWARE-TS",
+        "path": "functions/src/middleware.ts",
+        "expectedHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+        "currentHash": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+        "headHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9"
+      },
+      {
+        "id": "GATE-C0-IMPLEMENTATION-SRC-FIREBASE-CONFIG-TS",
+        "path": "src/firebase/config.ts",
+        "expectedHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+        "currentHash": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+        "headHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5"
+      }
+    ]
+  },
+  "intendedFiles": [
+    {
+      "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+      "status": "MODIFIED",
+      "currentHash": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+      "headHash": "b2478a23860d73df48ad42af20d9b0531dddeb866da14cfd508469c91155b21b",
+      "classification": "DOCUMENTATION"
+    },
+    {
+      "path": "functions/src/dailyCheckIdentity.ts",
+      "status": "UNTRACKED",
+      "currentHash": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+      "headHash": null,
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "functions/src/dailyCheckStorageMode.ts",
+      "status": "UNTRACKED",
+      "currentHash": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+      "headHash": null,
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "functions/src/middleware.ts",
+      "status": "MODIFIED",
+      "currentHash": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "headHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "functions/src/routes/me.ts",
+      "status": "MODIFIED",
+      "currentHash": "c7e57631703de40de8b0ceb6b2e66475fe8decd9a39658711d28ae920b9d62a5",
+      "headHash": "b3d30367083f0d89ca88d42a36e3bf67cebc7f4fd6ecde1b3fd427c7ada52861",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "playwright.daily-check.config.ts",
+      "status": "UNTRACKED",
+      "currentHash": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "scripts/daily-check-audit-identity.mjs",
+      "status": "UNTRACKED",
+      "currentHash": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+      "headHash": null,
+      "classification": "RELEASE_AUDIT"
+    },
+    {
+      "path": "scripts/daily-check-emulator-run.mjs",
+      "status": "UNTRACKED",
+      "currentHash": "e4463520d528bbbf4d85213b680ff0a8c802054eb6ab4a1bdd3213989bc492d7",
+      "headHash": null,
+      "classification": "LOCAL_EMULATOR_HARNESS"
+    },
+    {
+      "path": "scripts/release-audit.mjs",
+      "status": "MODIFIED",
+      "currentHash": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+      "headHash": "298dbffca98c69a593903f6bd62da2875f4cf8a3de478e82a1a022d4e68b858f",
+      "classification": "RELEASE_AUDIT"
+    },
+    {
+      "path": "src/__tests__/dailyCheckAuditId.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckIdentity.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckLookup.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+      "status": "UNTRACKED",
+      "currentHash": "2c03b6158ad4188bc8358751420cf85b7de075422fdf344bf571e43a26437379",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "src/firebase/config.ts",
+      "status": "MODIFIED",
+      "currentHash": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "headHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/routes/me/checkin.tsx",
+      "status": "MODIFIED",
+      "currentHash": "7fef40fb9610733492f36e12a697cd373a75a4b3b9d2975880af8c9048b9cf5f",
+      "headHash": "dc814a5e295bef4a6f48cfbbb4fcf8c737edf15bbea119c3283173fcd32951d5",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/routes/me/flow.tsx",
+      "status": "MODIFIED",
+      "currentHash": "45e20f93427328c87a8aad2e1d19ac5c70672945adcec8e3129f7b3f8647f40c",
+      "headHash": "757d090225b64ef8f7303c7c916426e15f20521ad06a286fb39dc115c51dc21c",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/services/checkinSubmission.ts",
+      "status": "MODIFIED",
+      "currentHash": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2",
+      "headHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/services/firebaseService.ts",
+      "status": "MODIFIED",
+      "currentHash": "e2a209b0a9cbdf21a7eb9e9071dd79463d871b37468f6de30745756141ff10b1",
+      "headHash": "871ceafbefdc1dfff2365f33706f6875d14a52e757b9800a15cd6917c9b64046",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/services/growthService.ts",
+      "status": "MODIFIED",
+      "currentHash": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+      "headHash": "9518e2a22e7dd083ccde9b8f99452b7f47b2d2cd38e8e7004e50dccda126c0be",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "status": "MODIFIED",
+      "currentHash": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02",
+      "headHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "src/utils/encryptedQueueStorage.ts",
+      "status": "MODIFIED",
+      "currentHash": "b958ddd0a22c4724daa628cd6dc8c5e189b8d946a5e5314ced3c19c9f71fb819",
+      "headHash": "0241aedfc04672eb3919d2b918c5ee50262123b9b06a3594a0d10fdfa6dcbb7e",
+      "classification": "RUNTIME_IMPLEMENTATION"
+    },
+    {
+      "path": "tests/daily-check-identity.integration.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "tests/daily-check-rolling.integration.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "tests/daily-check-rollout.integration.test.ts",
+      "status": "UNTRACKED",
+      "currentHash": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "tests/daily-check.vitest.config.ts",
+      "status": "UNTRACKED",
+      "currentHash": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+      "headHash": null,
+      "classification": "TEST"
+    },
+    {
+      "path": "tests/e2e/daily-check-offline.spec.ts",
+      "status": "UNTRACKED",
+      "currentHash": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076",
+      "headHash": null,
+      "classification": "TEST"
+    }
+  ],
+  "mismatchReconciliation": [
+    {
+      "id": "STEP-2L-SRC-SERVICES-CHECKINSUBMISSION-TS",
+      "path": "src/services/checkinSubmission.ts",
+      "expectedHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040",
+      "currentHash": "3a111f395392650b10d2862d885b32ad78f6cc925cea6551510c556b98efdbf2",
+      "headHash": "6ba72bdf634a8cdb164558604d3ac506cb5d88380a0c7a5e7d489056a7842040",
+      "classification": "CURRENT_DAILY_CHECK_INTENDED_CHANGE",
+      "gitDiff": true,
+      "provenance": {
+        "session": "C:/Users/강민균/.codex/sessions/2026/08/30/rollout-2026-08-30T15-34-19-01a05160-460b-7a31-8a73-931d023c1c79.jsonl",
+        "line": 7757,
+        "timestamp": "2026-09-20T01:24:34.379Z",
+        "reason": "Daily Check response identity / capability boundary; not App Check mutation."
+      },
+      "expectedEqualsHead": true,
+      "manifestUpdated": false
+    },
+    {
+      "id": "STEP-2L-SRC-STORES-USEOFFLINEQUEUESTORE-TS",
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "expectedHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+      "currentHash": "09fa567a6e3168ad43f46b4a2be2891eca6692b6bc2ada01723ac5c45ac01e02",
+      "headHash": "636db3a3c96a6ca0afc14dbf98a85f3ba41297ec54205a239968ee9a79000dcc",
+      "classification": "CURRENT_DAILY_CHECK_INTENDED_CHANGE",
+      "gitDiff": true,
+      "provenance": {
+        "session": "C:/Users/강민균/.codex/sessions/2026/08/30/rollout-2026-08-30T15-34-19-01a05160-460b-7a31-8a73-931d023c1c79.jsonl",
+        "line": 7757,
+        "timestamp": "2026-09-20T01:24:34.379Z",
+        "reason": "Daily Check revision-bound offline acknowledgement, session checks and authoritative response identity."
+      },
+      "expectedEqualsHead": true,
+      "manifestUpdated": false
+    },
+    {
+      "id": "STEP-2L-FUNCTIONS-SRC-MIDDLEWARE-TS",
+      "path": "functions/src/middleware.ts",
+      "expectedHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+      "currentHash": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "headHash": "712179d369b64f4b76884a568a404cd6b92c1d4a36f4a44c94791e500cbc55f9",
+      "classification": "CURRENT_DAILY_CHECK_INTENDED_CHANGE",
+      "gitDiff": true,
+      "provenance": {
+        "session": "C:/Users/강민균/.codex/sessions/2026/08/30/rollout-2026-08-30T15-34-19-01a05160-460b-7a31-8a73-931d023c1c79.jsonl",
+        "line": 8951,
+        "timestamp": "2026-09-25T10:25:01.458Z",
+        "reason": "Daily Check conflict/upgrade error mapping only (422 / 503); no auth or App Check middleware change."
+      },
+      "expectedEqualsHead": true,
+      "manifestUpdated": false
+    },
+    {
+      "id": "GATE-C0-IMPLEMENTATION-SRC-FIREBASE-CONFIG-TS",
+      "path": "src/firebase/config.ts",
+      "expectedHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+      "currentHash": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "headHash": "727a36df84a826bedf4e189d37c4f2dd15a6aee66294b3f834eee1300a5f3ba5",
+      "classification": "CURRENT_DAILY_CHECK_INTENDED_CHANGE",
+      "gitDiff": true,
+      "provenance": {
+        "session": "C:/Users/강민균/.codex/sessions/2026/08/30/rollout-2026-08-30T15-34-19-01a05160-460b-7a31-8a73-931d023c1c79.jsonl",
+        "line": 8990,
+        "timestamp": "2026-09-25T10:26:30.547Z",
+        "reason": "Daily Check browser-emulator configurable localhost ports only, guarded by !PROD and VITE_USE_EMULATOR. No provider, site key, enforcement or registration change."
+      },
+      "expectedEqualsHead": true,
+      "manifestUpdated": false
+    }
+  ],
+  "unexplainedMismatchCount": 0,
+  "validation": [
+    {
+      "command": "npm.cmd test -- --maxWorkers=2",
+      "result": "PASS",
+      "pass": 394,
+      "skip": 65,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-emulator-run.mjs",
+      "result": "PASS",
+      "pass": 14,
+      "skip": 0,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-emulator-run.mjs --compat",
+      "result": "PASS",
+      "pass": 5,
+      "skip": 0,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-emulator-run.mjs --rolling",
+      "result": "PASS",
+      "pass": 6,
+      "skip": 0,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-emulator-run.mjs --rules",
+      "result": "PASS",
+      "pass": 7,
+      "skip": 0,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/daily-check-emulator-run.mjs --browser",
+      "result": "PASS",
+      "pass": 1,
+      "skip": 0,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd run lint",
+      "result": "PASS",
+      "pass": null,
+      "skip": null,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd run build",
+      "result": "PASS",
+      "pass": null,
+      "skip": null,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd exec tsc -- --project functions/tsconfig.json --noEmit",
+      "result": "PASS",
+      "pass": null,
+      "skip": null,
+      "fail": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "pass": null,
+      "skip": null,
+      "fail": 0,
+      "exitCode": 0
+    }
+  ],
+  "localReleaseAuditLogic": "PASS (unit suite)",
+  "fullExecutionReleaseAudit": "NOT RUN",
+  "freezeProof": {
+    "changed": [],
+    "groupChanges": [],
+    "stage": "",
+    "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+    "snapshotSha256": "10e9c699c886aceeb64ba117cce48dadbc9c510aac65db3654a3f498dc09ba60"
+  },
+  "snapshotHashRecipe": "SHA256 UTF8 compact JSON of ordered intendedFiles.map(f=>({path:f.path,sha256:f.currentHash}))",
+  "safeDefault": "LEGACY_COMPAT",
+  "clientCapabilitySelectsStorageMode": false,
+  "productionSaveCheckinReferences": 0,
+  "saveCheckinDisposition": "DEPRECATE / REMOVE_IN_SEPARATE_GATE",
+  "releaseReadiness": "BLOCKED",
+  "localImplementationCommitCandidate": true,
+  "stageAuthorized": false,
+  "commitAuthorized": false,
+  "deploymentActivationEligible": false,
+  "cloudMutation": false,
+  "migration": false,
+  "manifestPinsUpdated": false,
+  "limitations": [
+    "65 unit tests skipped, not passed",
+    "Full release-audit external-account execution NOT RUN",
+    "Stale old-client uninterrupted UX not guaranteed",
+    "OLD SERVER + strict bridge unsupported",
+    "Adoption/cached-client evidence absent",
+    "Deployment propagation barrier unproven",
+    "QA document dc2 wording requires independent phase-specific review; frozen unchanged",
+    "Junction inventories hash link metadata only, not external target contents"
+  ],
+  "verdict": "DAILY CHECK MANIFEST RECONCILIATION PASS",
+  "freeze": "DAILY CHECK IMPLEMENTATION SNAPSHOT FROZEN",
+  "eligibility": "ELIGIBLE FOR INDEPENDENT DAILY CHECK AUDIT"
+}

@@ -1,6 +1,6 @@
 {
   "projects": {
-    "default": "teamchiu-dev",
+    "default": "team-chiu-os",
     "production": "team-chiu-os"
   },
   "targets": {},

@@ -1,0 +1,21 @@
+{
+  "fixtureId": "focus-area-blocked",
+  "syntheticOnly": true,
+  "description": "focusArea requires unavailable ABR dictionary",
+  "specialValue": null,
+  "legacyInput": {
+    "perceivedRecovery": 3,
+    "fatigue": 3,
+    "mentalTension": 3,
+    "energyLevel": 3,
+    "focusArea": "Shoulder",
+    "sceneDemand": 3
+  },
+  "expected": {
+    "legacyAccepted": true,
+    "writeAuthorized": false,
+    "migrationAuthorized": false,
+    "unsafeAutomaticMappings": [],
+    "shadowOnly": true
+  }
+}

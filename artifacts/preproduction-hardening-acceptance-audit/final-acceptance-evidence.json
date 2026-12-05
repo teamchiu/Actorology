@@ -1,0 +1,92 @@
+{
+  "evidenceId": "STEP-2I-PREPRODUCTION-HARDENING-FINAL-ACCEPTANCE",
+  "version": "1.0.0",
+  "date": "2026-08-19",
+  "implementationHead": "defee8895f7f0d65589a1acec0e2587b3d57fa94",
+  "baseline": "34fd3ef5a7a2d40459aa54bb3c91278311bfd8ca",
+  "verdict": "STEP 2I PRE-PRODUCTION HARDENING ACCEPTANCE AUDIT PASS",
+  "frozenState": "STEP 2I FINAL ACCEPTED AND FROZEN",
+  "eligibility": "ELIGIBLE FOR STEP 2J PILOT READINESS GAP-CLOSURE REVIEW",
+  "results": {
+    "staticIsolation": "PASS",
+    "step2iValidator": {
+      "initial": "FAIL_MANIFEST_HASH_MISMATCH_FOR_NEW_AUDIT_MARKERS",
+      "final": "PASS_AFTER_AUTHORIZED_MANIFEST_REGISTRATION"
+    },
+    "independentNegativeProbes": "PASS",
+    "functionsEmulator": {
+      "passed": 14,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "rulesEmulator": {
+      "passed": 7,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "step2fRegression": {
+      "passed": 38,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "browserE2E": {
+      "passed": 7,
+      "failed": 0,
+      "blocked": 3,
+      "status": "PASS_WITH_PILOT_BLOCKERS"
+    },
+    "unit": {
+      "passed": 298,
+      "failed": 0,
+      "skipped": 40,
+      "status": "PASS"
+    },
+    "lint": "PASS",
+    "frontendBuild": "PASS",
+    "functionsBuild": "PASS",
+    "manifest": "PASS",
+    "historicalValidators": "NOT_APPLICABLE_AFTER_AUTHORIZED_STEP_2I_IMPLEMENTATION",
+    "dependencyAudit": {
+      "root": {
+        "info": 0,
+        "low": 1,
+        "moderate": 14,
+        "high": 9,
+        "critical": 0,
+        "total": 24
+      },
+      "functions": {
+        "info": 0,
+        "low": 0,
+        "moderate": 8,
+        "high": 1,
+        "critical": 0,
+        "total": 9
+      }
+    }
+  },
+  "authority": {
+    "productionWrite": false,
+    "productionPilot": false,
+    "migration": false,
+    "canonicalPrimary": false,
+    "deployment": false,
+    "productionDataAccess": false
+  },
+  "executed": {
+    "productionAccess": 0,
+    "migration": 0,
+    "backfill": 0,
+    "deployment": 0,
+    "push": 0
+  },
+  "blockersForStep2J": [
+    "Production Firebase project ID",
+    "3 blocked external App Check Browser E2E",
+    "App Check replay/token-consumption policy",
+    "Retention policy",
+    "Quantitative alert thresholds",
+    "Exact Pilot size",
+    "Applicable dependency security advisories"
+  ]
+}

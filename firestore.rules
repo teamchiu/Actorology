@@ -1,98 +1,166 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Helper functions
+    // Helper functions (Optimized to reuse user profile document reads)
     function isSignedIn() {
       return request.auth != null;
     }
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
     function isAdmin() {
-      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      return isSignedIn() &&
+        getUserData().status == 'approved' &&
+        getUserData().role == 'admin';
     }
     function isStaff() {
       return isSignedIn() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved' &&
+        getUserData().status == 'approved' &&
         (
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'staff' ||
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+          getUserData().role == 'staff' ||
+          getUserData().role == 'trainer' ||
+          getUserData().role == 'admin'
         );
-    }
-    function isApproved() {
-      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved';
-    }
-    function isActor() {
-      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'actor';
     }
     function hasProductionAccess(productionId) {
       return isSignedIn() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds is list &&
-        productionId in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds;
+        getUserData().productionIds is list &&
+        productionId in getUserData().productionIds;
     }
-    function ownHealthRecord(actorId) {
+    function sharesProduction(otherProductionIds) {
       return isSignedIn() &&
-        request.auth.uid == actorId &&
-        request.resource.data.actorId == request.auth.uid &&
-        request.resource.data.productionIds is list &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds is list &&
-        request.resource.data.productionIds.hasOnly(get(/databases/$(database)/documents/users/$(request.auth.uid)).data.productionIds);
+        otherProductionIds is list &&
+        getUserData().productionIds is list &&
+        getUserData().productionIds.hasAny(otherProductionIds);
+    }
+    function validSelfProfileUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'updatedAt', 'displayName', 'photoURL',
+        'consentVersion', 'consentAcceptedAt', 'noticeVersion', 'privacyVersion',
+        'privacySettings'
+      ]) &&
+      (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['displayName']) ||
+        (request.resource.data.displayName is string && request.resource.data.displayName.size() <= 80)) &&
+      (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['photoURL']) ||
+        (request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 2048 &&
+          (request.resource.data.photoURL == '' || request.resource.data.photoURL.matches('^https://.*')))) &&
+      (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['privacySettings']) ||
+        (request.resource.data.privacySettings is map &&
+          request.resource.data.privacySettings.keys().hasOnly([
+            'shareDetailedPain', 'shareCoachingMessage', 'healthDataConsent',
+            'shareHealthDetailsWithAdmin', 'shareWorkSummaryWithStaff',
+            'allowAnonymizedHealthInsights'
+          ])));
     }
 
     // User profiles
     match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow create: if isSignedIn() && request.auth.uid == userId;
+      // Full profiles may contain owner-only avatar download references.
+      // TEAM CHIU roster access must use the sanitized Functions boundary.
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+                    request.resource.data.role == 'actor' &&
+                    (request.resource.data.requestedRole == 'actor' || request.resource.data.requestedRole == 'staff') &&
+                    request.resource.data.status == 'pending' &&
+                    request.resource.data.productionIds is list &&
+                    request.resource.data.productionIds.size() <= 1 &&
+                    request.resource.data.activeProductionId is string &&
+                    (request.resource.data.productionIds.size() == 0 ||
+                      request.resource.data.activeProductionId == request.resource.data.productionIds[0]) &&
+                    request.resource.data.keys().hasOnly([
+                      'id', 'displayName', 'email', 'role', 'requestedRole', 'status', 'activeProductionId',
+                      'productionIds', 'privacySettings', 'updatedAt'
+                    ]);
       allow update: if isSignedIn() && (
-        (request.auth.uid == userId && (
-          !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
-          resource.data.status == 'pending' ||
-          (
-            resource.data.status == 'approved' &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeProductionId', 'updatedAt']) &&
-            request.resource.data.activeProductionId in resource.data.productionIds
-          )
-        )) || 
-        isAdmin()
+        (request.auth.uid == userId && validSelfProfileUpdate())
       );
-      // SUPREME ADMIN DELETE PERMISSION
+      // Membership, status, role, and deletion are server-governed operations.
+      allow delete: if false;
+    }
+
+    match /invitations/{invitationId} {
+      // Legacy invitation onboarding was retired. Existing documents are inert.
+      allow read, write: if false;
+    }
+
+    // Consent records (Subcollection of users)
+    match /users/{userId}/consents/{consentId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll([
+          'userId', 'consentType', 'consentVersion', 'noticeVersion', 'privacyVersion',
+          'accepted', 'acceptedAt', 'locale', 'dataScope', 'sharingScope', 'appVersion'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'id', 'userId', 'projectId', 'consentType', 'consentVersion', 'noticeVersion',
+          'privacyVersion', 'accepted', 'acceptedAt', 'locale', 'dataScope',
+          'sharingScope', 'appVersion'
+        ]) &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.accepted == true &&
+        request.resource.data.consentType == 'daily_check_privacy';
+      allow update: if false;
       allow delete: if isAdmin();
     }
 
     // Performance data (Check-ins)
     match /checkins/{checkinId} {
-      allow read: if isSignedIn() && (
-        resource == null ||
-        (resource.data.userId == request.auth.uid && hasProductionAccess(resource.data.productionId))
-      );
-      allow create: if isApproved() &&
-        isActor() &&
-        request.resource.data.userId == request.auth.uid &&
-        hasProductionAccess(request.resource.data.productionId);
-      allow update: if isAdmin() || (
-        isApproved() &&
-        isActor() &&
+      allow read: if isSignedIn() &&
         resource.data.userId == request.auth.uid &&
-        hasProductionAccess(resource.data.productionId) &&
-        request.resource.data.productionId == resource.data.productionId
-      );
-      // SUPREME ADMIN DELETE PERMISSION
-      allow delete: if isAdmin();
+        hasProductionAccess(resource.data.productionId);
+      // All writes go through the authenticated Functions gateway (Admin SDK bypasses rules).
+      allow create, update, delete: if false;
     }
 
     // Longitudinal actor health records: injury history, care plans, treatment log, rehab progress.
     match /actor_health_records/{actorId} {
+      allow read: if isSignedIn() && request.auth.uid == actorId;
+      // Private health records are written only through the Functions gateway.
+      allow create, update, delete: if false;
+    }
+
+    // Actor-generated, consent-filtered view for approved TEAM CHIU staff and trainers.
+    match /actor_health_shared_views/{actorId} {
       allow read: if isSignedIn() && (
         request.auth.uid == actorId ||
-        isAdmin()
+        isAdmin() ||
+        (isStaff() && sharesProduction(resource.data.productionIds))
       );
-      allow create, update: if isSignedIn() && (
-        ownHealthRecord(actorId) ||
-        isAdmin()
-      );
-      allow delete: if isAdmin();
+      // Derived by the server from the actor's private record and sharing consent.
+      allow create, update, delete: if false;
+    }
+
+    // Detailed consent-filtered view. Served only through the admin Functions gateway.
+    match /actor_health_admin_views/{actorId} {
+      allow read, write: if false;
+    }
+
+    // Productions
+    match /productions/{productionId} {
+      allow read: if isAdmin() || hasProductionAccess(productionId);
+      // Production lifecycle changes go through the audited admin gateway.
+      allow write: if false;
+    }
+
+    match /admin_audit_logs/{logId} {
+      // Audit events are immutable and exposed only through the admin gateway.
+      allow read, write: if false;
+    }
+
+    match /operational_access_logs/{logId} {
+      // Production switches are immutable and written only by the server.
+      allow read, write: if false;
+    }
+
+    // Scenes
+    match /projects/{projectId}/scenes/{sceneId} {
+      allow read: if isSignedIn() && hasProductionAccess(projectId);
+      allow write: if isAdmin();
     }
     
     // Default deny
     match /{path=**} {
-      allow read, write: if isAdmin();
+      allow read, write: if false;
     }
   }
 }

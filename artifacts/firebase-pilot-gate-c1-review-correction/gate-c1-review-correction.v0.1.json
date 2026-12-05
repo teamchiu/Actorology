@@ -1,0 +1,37 @@
+{
+  "reviewId": "GATE-C1-EXTERNAL-APP-CHECK-CHANGE-REVIEW-CORRECTION",
+  "version": "GATE-C1-CORRECTION-0.1.0",
+  "date": "2026-09-07",
+  "status": "PASS",
+  "authority": "HUMAN-APPROVAL-044",
+  "originalC1Commit": "c31a32dc58b83561c5e7e21d217a92b0f6ff0fc2",
+  "c1aCommit": "e0de19d139287717555255e7f7765750f667fc4a",
+  "target": {"projectId":"actorlogy-pilot-kr-01","projectNumber":"157749312265","appId":"1:157749312265:web:4a1035e9f5fb5dda9c31d8"},
+  "c1aEvidence": {
+    "keyCount": 0,
+    "siteKeyPresent": false,
+    "tokenTtl": "3600s",
+    "minValidScore": 0.5,
+    "serviceEnforcementRecordCount": 0,
+    "finalApis": {"firebaseappcheck.googleapis.com":"DISABLED","recaptchaenterprise.googleapis.com":"DISABLED"},
+    "iamPolicyUnchanged": true,
+    "boundGoogleManagedIdentitySetUnchanged": true,
+    "unboundServiceAccountSideEffect": "UNVERIFIED"
+  },
+  "restCapability": {"methods":["batchGet","get","patch"],"deletePresent":false,"exactAbsenceRollbackAvailable":false},
+  "defaults": {"tokenTtl":"3600s","tokenTtlRange":"1800s..604800s","minValidScore":0.5,"matchesC1A":true},
+  "stateModel": {"stateA":"UNCONFIGURED_APP_CHECK_METADATA","stateB":"CONFIGURED_APP_CHECK_ENTERPRISE_METADATA","exactAtoBReversalGuaranteed":false},
+  "twoPhasePlan": {
+    "C1B":{"scope":"ENTERPRISE_KEY_PREPARATION_ONLY","appCheckPatch":false,"localEnvChange":false,"enforcement":"OFF","independentAuditRequired":true},
+    "C1C":{"scope":"ONE_WAY_APP_CHECK_METADATA_REGISTRATION","separateExplicitOwnerAuthorizationRequired":true,"acknowledgeExactAbsenceRollbackUnavailable":true,"enforcement":"OFF"}
+  },
+  "keySpec": {"count":1,"displayName":"Actorlogy Pilot Web App Check","platform":"WEB","integrationType":"SCORE","allowAllDomains":false,"allowedDomains":["actorlogy-pilot-kr-01.web.app","actorlogy-pilot-kr-01.firebaseapp.com"],"localhost":false,"customDomain":false,"challengeConfiguration":false},
+  "c1cCandidate": {"siteKey":"EXACT_C1B_APPROVED_GENERATED_KEY","tokenTtl":"3600s","minValidScore":0.5,"enforcement":"OFF"},
+  "operationalSafeStop": {"exactMetadataRollback":false,"enforcement":"OFF","hostingDeploy":false,"functionsDeploy":false,"productionPilot":false,"servedSiteKeyUse":false,"retainDormantReferencedConfigAndKey":true},
+  "resolvedBlockers":["HIDDEN_EXTERNAL_STATE","SERVICE_PERMISSION"],
+  "acceptedDesignConstraint":"EXACT_ABSENCE_ROLLBACK_UNAVAILABLE",
+  "cloudMutationCount":0,
+  "hostedE2ECount":0,
+  "authorities":{"appCheckConfigUpdate":false,"appCheckEnforcement":false,"iamChange":false,"hostedE2E":false,"functionsDeployment":false,"hostingDeployment":false,"productionPilot":false},
+  "finalGate":"ELIGIBLE_FOR_GATE_C1B_ENTERPRISE_KEY_PREPARATION_AUTHORIZATION"
+}

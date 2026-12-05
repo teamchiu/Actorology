@@ -37,6 +37,7 @@ export interface DailyAnswers {
   movementLimit: number;
   historyRelatedPain: number;
   focusArea: string;
+  customFocusArea?: string;
   demandingScene: string;
   painType?: string; // 'soreness' | 'sharp' | 'numb' | 'none'
 }
@@ -77,7 +78,7 @@ export interface CheckinProtocol {
   evidenceModel: 'subjective-readiness-v7';
   researchUse: {
     suitableForImmediateTriage: boolean;
-    suitableForLongitudinalPrediction: boolean;
+    suitableForTrendDisplay: boolean;
     minimumDailyProfileComplete: boolean;
   };
 }
@@ -87,7 +88,7 @@ export interface DayMetrics {
   readiness: number;
   sceneRisk: number;
   sceneStrain: number;
-  acwr?: number; // Acute-to-Chronic Workload Ratio (Sports Science)
+  acwr?: number; // Exploratory acute:chronic scene-load ratio. Not an injury predictor.
   confidence: number;
   actionLevel: ActionLevel;
   status: ReadinessStatus;
@@ -162,11 +163,39 @@ export interface ReadinessAnalytics {
   };
 }
 
+export const DAILY_CHECK_REQUIRED_FIELDS: Array<keyof DailyAnswers> = [
+  'perceivedRecovery',
+  'fatigue',
+  'mentalTension',
+  'energyLevel',
+  'focusArea',
+  'sceneDemand',
+];
+
+const MIN_PERSONAL_TREND_RESPONSES = 7;
+
 const clamp = (value: number, min = 0, max = 100) => Math.max(min, Math.min(max, value));
 const asScore = (value: number | undefined, fallback = 3) => clamp(((value ?? fallback) - 1) * 25);
 const inverseScore = (value: number | undefined, fallback = 3) => clamp((5 - (value ?? fallback)) * 25);
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 const inverseLikert = (value: number) => Math.max(1, Math.min(5, 6 - value));
+
+function localDateStr(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function isLikert5(value: unknown) {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 5;
+}
+
+function hasDirectDailyCheckFields(day: DayMetrics) {
+  const direct = day.protocol?.directFields ?? [];
+  if (!direct.length) return true;
+  return DAILY_CHECK_REQUIRED_FIELDS.every((field) => direct.includes(field));
+}
 
 function metricStatus(value: number, lowerIsBetter = false): ReadinessStatus {
   const normalized = lowerIsBetter ? 100 - value : value;
@@ -222,6 +251,7 @@ function normalizeAnswers(answers: Partial<DailyAnswers>): DailyAnswers {
     movementLimit,
     historyRelatedPain,
     focusArea: answers.focusArea || 'General',
+    customFocusArea: answers.customFocusArea?.trim() || undefined,
     demandingScene: answers.demandingScene || 'Standard',
     painType: answers.painType || 'none',
   };
@@ -326,7 +356,7 @@ function buildCheckinProtocol(rawAnswers: Partial<DailyAnswers>, inferredFields:
     evidenceModel: 'subjective-readiness-v7',
     researchUse: {
       suitableForImmediateTriage: minimumDailyFields.filter((field) => rawAnswers[field] !== undefined).length >= 8,
-      suitableForLongitudinalPrediction: minimumDailyProfileComplete || adaptiveBranches.length >= 2,
+      suitableForTrendDisplay: minimumDailyProfileComplete || adaptiveBranches.length >= 2,
       minimumDailyProfileComplete,
     },
   };
@@ -342,7 +372,7 @@ function buildRiskFlags(answers: DailyAnswers, subscores: DayMetrics['subscores'
       severity: 'high',
       titleKo: '컨디션 이상 신호',
       titleEn: 'Illness signal',
-      detailKo: '몸살, 목 통증, 두통, 열감 등 회복을 방해할 수 있는 신호가 강합니다. 촬영 강도 조절과 스태프 공유가 필요합니다.',
+      detailKo: '몸살, 목 통증, 두통, 열감 등 회복을 방해할 수 있는 신호가 강합니다. 촬영 강도 조절과 TEAM CHIU 공유가 필요합니다.',
       detailEn: 'Strong illness-like symptoms are reported. Reduce scene load and notify the set trainer or staff.',
     });
   }
@@ -366,7 +396,7 @@ function buildRiskFlags(answers: DailyAnswers, subscores: DayMetrics['subscores'
         ? `${area} 부위에 날카로운 통증이 있습니다. 강도 저하 및 동작 전면 대체를 강력 권장합니다.`
         : `${area} 부위의 통증 또는 뻣뻣함이 높습니다. 액션, 와이어, 반복 동작 전 워밍업과 동작 수정이 필요합니다.`,
       detailEn: isSharp
-        ? `Sharp pain reported in ${area}. Reducing workload or full stunt replacement is highly recommended.`
+        ? `Sharp pain reported in ${area}. Pause high-risk action and review alternatives with stunt, care, or production staff.`
         : `Pain or stiffness is elevated around ${area}. Warm-up and adjust action or repeated movement demands.`,
     });
   }
@@ -488,12 +518,12 @@ function buildReportMetrics(
     {
       id: 'sceneRisk',
       labelKo: '장면 리스크',
-      labelEn: 'Injury Risk Signal',
+      labelEn: 'Scene Load Mismatch',
       value: Math.round(sceneRisk),
       direction: 'lower-better',
       status: metricStatus(sceneRisk, true),
       detailKo: '오늘 예정 장면 부담과 현재 컨디션의 충돌 정도입니다. 높을수록 촬영 전 조정이 필요합니다.',
-      detailEn: 'Reflects the mismatch between today\'s load and current health signals. Higher means care adjustment is more important.',
+      detailEn: 'Reflects the mismatch between today\'s scene demand and self-reported readiness signals. Higher means care adjustment is more important.',
     },
     {
       id: 'confidence',
@@ -522,7 +552,7 @@ function computeSceneRisk(readiness: number, burden: DayMetrics['burden'], subsc
 }
 
 function computeSceneStrain(sceneRisk: number) {
-  // WHOOP-like 0-21 non-linear scale, adapted for expected on-set strain.
+  // Actorology 0-21 scene-load index derived from self-reported demand/readiness.
   return Number((21 * Math.pow(sceneRisk / 100, 1.35)).toFixed(1));
 }
 
@@ -593,7 +623,7 @@ function generateCoaching(
     coachingKo = '오늘은 관리형 투입 상태입니다. 강도 높은 장면 전 워밍업 시간을 확보하고, 대기 시간에는 회복 루틴을 넣는 것이 좋습니다.';
     coachingEn = 'Today is a managed-readiness day. Secure warm-up time before high-demand scenes and add recovery blocks during waiting periods.';
   } else {
-    coachingKo = '오늘은 신체 또는 심리 부하가 높은 상태입니다. 무리한 반복 동작을 줄이고, 트레이너/스태프와 강도 조절을 먼저 논의하세요.';
+    coachingKo = '오늘은 신체 또는 심리 부하가 높은 상태입니다. 무리한 반복 동작을 줄이고, TEAM CHIU와 강도 조절을 먼저 논의하세요.';
     coachingEn = 'Today shows elevated body or mental load. Reduce repeated high-intensity actions and align load adjustments with staff.';
   }
 
@@ -743,7 +773,7 @@ export function calculateReadiness(rawAnswers: Partial<DailyAnswers>): DayMetric
   const { coachingMessage, insight } = generateCoaching(answers, readiness, subscores, riskFlags);
 
   return {
-    date: new Date().toISOString().split('T')[0],
+    date: localDateStr(),
     readiness,
     sceneRisk,
     sceneStrain,
@@ -765,6 +795,42 @@ export function calculateReadiness(rawAnswers: Partial<DailyAnswers>): DayMetric
     coachingMessage,
     insight,
     answers,
+  };
+}
+
+export function sanitizeDailyCheckMetrics(metrics: DayMetrics): DayMetrics {
+  return {
+    ...metrics,
+    burden: {
+      ...metrics.burden,
+      pain: 0,
+      illness: 0,
+    },
+    reportMetrics: metrics.reportMetrics.filter((metric) => (
+      metric.id === 'sleepRecovery' ||
+      metric.id === 'fatigue' ||
+      metric.id === 'sceneRisk' ||
+      metric.id === 'confidence'
+    )),
+    riskFlags: [],
+    protocol: {
+      ...metrics.protocol,
+      mode: 'triage',
+      adaptiveBranches: [],
+      researchUse: {
+        suitableForImmediateTriage: true,
+        suitableForTrendDisplay: true,
+        minimumDailyProfileComplete: false,
+      },
+    },
+    coachingMessage: {
+      ko: '오늘 입력한 6개 항목만 기반으로 TEAM CHIU가 확인할 신호를 정리했습니다.',
+      en: 'TEAM CHIU signals were prepared from only the six Daily Check answers submitted today.',
+    },
+    insight: {
+      ko: '개인 기준선 추세는 유효 응답이 7회 이상 쌓인 뒤 표시됩니다.',
+      en: 'Personal baseline trends are shown only after at least seven valid Daily Check responses.',
+    },
   };
 }
 
@@ -850,17 +916,18 @@ export function analyzeReadinessHistory(history: DayMetrics[], todayOverride?: D
   const readiness7Delta = readiness7 !== null && prior7Avg !== null ? Math.round(readiness7 - prior7Avg) : null;
   const readiness14Delta = readiness14 !== null && prior14Avg !== null ? Math.round(readiness14 - prior14Avg) : null;
 
-  // ACWR (Acute-to-Chronic Workload Ratio)
-  // Acute: mean of last 7 days strain; Chronic: mean of last 28 days strain.
+  // Exploratory acute:chronic scene-load ratio.
+  // This is only shown when enough subjective scene-load records exist; it is not an injury prediction model.
   const acuteStrains = last7.map(day => day.sceneStrain ?? 0);
   const chronicStrains = sorted.slice(-28).map(day => day.sceneStrain ?? 0);
   
   const acuteAvg = acuteStrains.length > 0 ? mean(acuteStrains) : 0;
   const chronicAvg = chronicStrains.length > 0 ? mean(chronicStrains) : 0;
   
-  const acwrVal = chronicAvg > 0 ? acuteAvg / chronicAvg : 1.0;
-  const acwr = Number(acwrVal.toFixed(2));
-  const acwrDanger = acwr >= 1.5;
+  const hasEnoughLoadHistory = sorted.length >= 14 && chronicAvg > 0;
+  const acwrVal = hasEnoughLoadHistory ? acuteAvg / chronicAvg : undefined;
+  const acwr = acwrVal === undefined ? undefined : Number(acwrVal.toFixed(2));
+  const acwrDanger = acwr !== undefined && acwr >= 1.5;
 
   let direction: ReadinessAnalytics['trend']['direction'] = 'insufficient-data';
   if (readiness7Delta !== null) {
@@ -869,11 +936,13 @@ export function analyzeReadinessHistory(history: DayMetrics[], todayOverride?: D
 
   const fallbackDay = today ?? calculateReadiness({});
   
-  // Inject calculated ACWR into the active today report
-  if (today) {
+  // Attach exploratory ratio only when the sample is large enough to avoid false precision.
+  if (today && acwr !== undefined) {
     today.acwr = acwr;
   }
-  fallbackDay.acwr = acwr;
+  if (acwr !== undefined) {
+    fallbackDay.acwr = acwr;
+  }
 
   return {
     sampleSize: sorted.length,
@@ -895,7 +964,7 @@ export function analyzeReadinessHistory(history: DayMetrics[], todayOverride?: D
       focusDays7: last7.filter((day) => day.status === 'Focus').length,
       watchOrFocusDays7: last7.filter((day) => day.status !== 'OK').length,
       highPainDays7: last7.filter((day) => metricValue(day, 'pain') >= 75).length,
-      highMentalDays7: last7.filter((day) => metricValue(day, 'mental') >= 75).length,
+      highMentalDays7: last7.filter((day) => (day.burden?.mental ?? 0) >= 75 || metricValue(day, 'mental') <= 35).length,
       highIllnessDays7: last7.filter((day) => day.burden?.illness >= 75).length,
     },
     trend: {
@@ -905,5 +974,43 @@ export function analyzeReadinessHistory(history: DayMetrics[], todayOverride?: D
       acwr,
       acwrDanger,
     },
+  };
+}
+
+export function isValidDailyCheckMetric(day: DayMetrics | null | undefined): day is DayMetrics {
+  if (!day || !Number.isFinite(day.readiness) || !day.answers) return false;
+  if (!hasDirectDailyCheckFields(day)) return false;
+  return DAILY_CHECK_REQUIRED_FIELDS.every((field) => {
+    const value = day.answers[field];
+    if (field === 'focusArea') return typeof value === 'string' && value.trim().length > 0;
+    return isLikert5(value);
+  });
+}
+
+export function buildPersonalBaselineTrend(history: DayMetrics[], windowSize = 28) {
+  const today = localDateStr();
+  const start = new Date(`${today}T00:00:00`);
+  start.setDate(start.getDate() - (windowSize - 1));
+  const startStr = localDateStr(start);
+  const valid = history
+    .filter(isValidDailyCheckMetric)
+    .filter((day) => day.date >= startStr && day.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-windowSize);
+  const hasEnoughData = valid.length >= MIN_PERSONAL_TREND_RESPONSES;
+  const baseline = hasEnoughData
+    ? valid.reduce((sum, day) => sum + day.readiness, 0) / valid.length
+    : null;
+
+  return {
+    valid,
+    baseline,
+    hasEnoughData,
+    minimumResponses: MIN_PERSONAL_TREND_RESPONSES,
+    points: hasEnoughData ? valid.map((day) => ({
+      date: day.date,
+      label: day.date.slice(5),
+      change: baseline === null ? 0 : Math.round(day.readiness - baseline),
+    })) : [],
   };
 }

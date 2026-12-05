@@ -1,0 +1,7 @@
+# Final failure-origin diagnostic
+
+The Functions v2 API explicitly declares 30-second timeout and concurrency 20. Direct same-actor limiter calls were 12 accepted/8 rejected with up to 18.95s latency; different-actor calls were 20 accepted and at most 0.54s. Authority-only and limiter-plus-authority direct controls completed without 500 or timeout. Valid existing-record HTTP controls returned 20/20 in both payload conditions. Seven instrumented fresh 20-request sessions also passed, with authority/candidate 1 each. The original reproduced 4×500/9×timeout failure remains real but untraced at its internal exception/stage boundary. Therefore **failure origin remains UNRESOLVED**; no runtime, original harness or emulator defect is certified.
+
+Diagnostic-only preload and disposable compiled Auth marker were process-local. All completed temporary instrumentation audits show original/restored hashes equal. All 32 repository implementation hashes match the corrected snapshot; functional drift 0. No source behavior, Rules, timeout, limiter policy, Manifest, cloud, IAM, App Check, migration, staging, commit or deploy changed.
+
+The mandatory failing per-request stage table, first internal 500 exception and delayed post-timeout state could not be completed because no failure recurred under full instrumentation. These omissions are explicit blockers, not PASS evidence. A later authorized diagnostic or correction decision is required.

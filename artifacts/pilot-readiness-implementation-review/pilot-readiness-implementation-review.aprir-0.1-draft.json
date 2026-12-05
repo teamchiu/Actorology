@@ -1,0 +1,37 @@
+{
+  "reviewId": "APRIR-001",
+  "reviewVersion": "APRIR-0.1-DRAFT",
+  "parentReview": "APRR-0.1-DRAFT",
+  "source": "shared/pilot-readiness-implementation-review/pilot-readiness-implementation-review.v0.1.json",
+  "baseline": "2c0dc6d4111595a72f15393043aa6e8964af871f",
+  "openGapCount": 6,
+  "fileMatrixCount": 23,
+  "externalChangeCount": 11,
+  "hostedCaseCount": 6,
+  "criticalAlertCount": 8,
+  "highAdvisoryCount": 2,
+  "authority": {
+    "pilotReadinessImplementationAuthorized": false,
+    "productionWriteAuthorized": false,
+    "productionPilotAuthorized": false,
+    "deploymentAuthorized": false,
+    "migrationAuthorized": false,
+    "backfillAuthorized": false,
+    "canonicalPrimaryAuthorized": false,
+    "productionFirebaseAccessAuthorized": false,
+    "firebaseProjectCreationAuthorized": false,
+    "iamChangeAuthorized": false,
+    "dependencyUpgradeAuthorized": false,
+    "appCheckReplayActivationAuthorized": false,
+    "retentionDeletionAuthorized": false,
+    "securityAlertDeploymentAuthorized": false
+  },
+  "finalGate": {
+    "reviewGate": "STEP 2K PILOT READINESS IMPLEMENTATION AUTHORIZATION REVIEW PASS",
+    "implementationEligibility": "ELIGIBLE FOR PILOT READINESS IMPLEMENTATION AUTHORIZATION",
+    "pilotReadinessImplementationAuthorization": "NOT ACTIVE",
+    "productionWriteAuthorization": "NOT ACTIVE",
+    "productionPilotAuthorization": "NOT ACTIVE",
+    "deploymentAuthorization": "NOT ACTIVE"
+  }
+}

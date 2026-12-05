@@ -1,0 +1,13 @@
+{
+  "fixtureId": "arbitrary-body-region",
+  "syntheticOnly": true,
+  "expectedValid": false,
+  "expectedErrorCode": "BODY_REGION_DICTIONARY_UNAVAILABLE",
+  "expectedRule": "arbitrary body region mapping forbidden",
+  "mutation": {
+    "bodyRegion": {
+      "approvedRegionCodeCount": 1,
+      "bodyRegionCanonicalWriteAuthorized": true
+    }
+  }
+}

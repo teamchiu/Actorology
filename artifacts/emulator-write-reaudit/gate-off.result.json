@@ -1,0 +1,14 @@
+{
+  "suite": "STEP_2F_INDEPENDENT_REAUDIT_GATE_OFF",
+  "projectId": "demo-actorology-step2f",
+  "dataClass": "SYNTHETIC_ONLY",
+  "canonicalGateServerState": false,
+  "attemptedClientActivationChannels": ["request body", "query", "HTTP header", "cookie"],
+  "httpStatus": 200,
+  "publicKeys": ["date", "existing", "metrics", "productionId", "success"],
+  "legacy": 1,
+  "canonical": 0,
+  "clientActivationSucceeded": false,
+  "executedAt": "2026-08-19T13:21:00+09:00",
+  "pass": true
+}

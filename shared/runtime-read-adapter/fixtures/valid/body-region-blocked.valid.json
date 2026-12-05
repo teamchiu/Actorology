@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "expectedValid": true,
+    "description": "Body Region remains blocked.",
+    "assertions": {
+      "bodyBlocked": true
+    }
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": []
+  }
+}

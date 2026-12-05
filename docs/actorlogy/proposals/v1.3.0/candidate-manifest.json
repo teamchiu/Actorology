@@ -1,0 +1,31 @@
+{
+  "manifest_id": "actorlogy-questionnaire-redteam-1.3.0-candidate.1",
+  "manifest_version": "1.3.0-candidate.1",
+  "effective_date": null,
+  "status": "NOT_IMPLEMENTATION_AUTHORITY",
+  "precedence": "BELOW_ACTIVE_1.2.0_MANIFEST",
+  "authoritative_manifest": "docs/actorlogy/spec-manifest.json",
+  "external_expert_approved": false,
+  "actor_cognitive_interview_completed": false,
+  "files": [
+    {"path": "API-CONTRACT-CANDIDATES_v1.3.0.md", "sha256": "4618ac492088eca83f76ae8293149b1f0c19f321c9faab34b9eb3cfe746ed16e"},
+    {"path": "DAILY-CHECK-CONTRACT-CANDIDATE_v1.3.0.schema.json", "sha256": "8eec9d4ddb6614cad5085cc8c29a85ebe82967c444bc51d027ab5ca4e46a5775"},
+    {"path": "INTERVENTION-OUTCOME-001_v1.3.0.md", "sha256": "2e93b6108eb4a556d97812ff5dec16ae70cd1eb87826c1b6eb931a19e0b0ba1d"},
+    {"path": "MANIFEST-CHANGE-PROPOSAL_v1.3.0.md", "sha256": "53ea28efb4829d8cf401fc2610c02dd6bc08f51f63f040a6f6066411249e077e"},
+    {"path": "MEASUREMENT-ARCHITECTURE-001_v1.3.0.md", "sha256": "19a6511b5a049e899dd5b927acca6b655ab42dbdf706fef5e16f3a9b745b8ec9"},
+    {"path": "PERSONAL-CONDITION-INDEX-001_v1.3.0.md", "sha256": "e9acb5d9adf59be553a1c4ec7e7471b56d6f0ae0d36ce660f17173159c53276b"},
+    {"path": "PREDICTION-DATA-CONTRACT-001_v1.3.0.md", "sha256": "4626a0f6e6a3358e6be9f22e9d21dae7c4fef0c8ca21b12c8c66752acdae6206"},
+    {"path": "PREDICTION-ROADMAP-001_v1.3.0.md", "sha256": "288c44a4c9a32a72c887627594e6eee9a6b8b7b2c76fed5f0d901853aa0bb45f"},
+    {"path": "QUESTIONNAIRE-001_v1.3.0_Red-Team-Candidate.md", "sha256": "b8e5b34663a4d9ac20f5da917bcd5b1be88353c7509b7fb3218c6104500b2793"},
+    {"path": "QUESTIONNAIRE-CHANGELOG-001_v1.3.0.md", "sha256": "2290b01838fbf46743e99c8ddd254838d89daf4888363649381432610e22cad5"},
+    {"path": "QUESTIONNAIRE-CODEBOOK-001_v1.3.0.json", "sha256": "263bd96220083e8b245c7c6daee4c3c8d3e1a0129c9ce2af7effc2a932a63cd5"},
+    {"path": "QUESTIONNAIRE-MIGRATION-001_v1.3.0.md", "sha256": "c81bbe7af04ad72befb79c7b6e3f9a5580f6b6d8b2ae207af2c1e003dba9be49"},
+    {"path": "QUESTIONNAIRE-SUPERSESSION-REGISTER_v1.3.0.csv", "sha256": "525e21e934f6570ed7593908cd67869b3f040a457c234cb19c72a6ecc6c9ddaf"},
+    {"path": "QUESTIONNAIRE-TEST-001_v1.3.0.md", "sha256": "95b26360b8d3645b561f0b94da28199d816390285d520196699f868c522fafe5"},
+    {"path": "QUESTIONNAIRE-TRACEABILITY-001_v1.3.0.md", "sha256": "0dc80e89eb822e68b90323635064eef6f5b9bd584a4a72aee86af2630b6642ec"},
+    {"path": "QUESTIONNAIRE-VALIDATION-001_v1.3.0.md", "sha256": "609999b70ecd46d26f408a2baea11f674936c309949a05e1555c2458e5d56913"},
+    {"path": "README.md", "sha256": "4e28f6743b9982a4c9c12854b7cb61e79129e335ee5e886bd51e93177ba43e87"},
+    {"path": "SHOOTING-EXPOSURE-001_v1.3.0.md", "sha256": "2727ff5442e5e8f142964b815a3a64920fc76fb43101d4e7d5a1de620ef8330f"},
+    {"path": "SYNTHETIC-FIXTURE-SPEC_v1.3.0.md", "sha256": "398c75a54a547d74820d4f0e069e1b5c792c42d3e3c93ad4960d22535bc970dc"}
+  ]
+}

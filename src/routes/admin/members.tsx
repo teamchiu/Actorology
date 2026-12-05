@@ -1,111 +1,102 @@
-import { useEffect, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import { Check, UserX, UserPlus, Users, Clapperboard, Plus } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AlertTriangle, Check, Clapperboard, Plus, UserX, Users } from 'lucide-react';
+import { getApiErrorDetails } from '../../api/apiClient';
 import { firebaseService, normalizeProductionName, type ProductionSummary, type UserProfileSummary } from '../../services/firebaseService';
 import { useAuthStore } from '../../stores/useAuthStore';
 
 type Tab = 'pending' | 'members' | 'productions';
+type ConfirmationAction = { kind: 'remove' | 'block'; target: UserProfileSummary };
 
-function roleKo(role?: string) {
-  if (role === 'admin') return '관리자';
-  if (role === 'staff') return '스태프';
-  return '배우';
-}
-
-function statusKo(status?: string) {
-  if (status === 'approved') return '승인됨';
-  if (status === 'pending') return '대기';
-  if (status === 'rejected') return '반려';
-  return status || '상태 없음';
+function RoleBadge({ role }: { role?: string }) {
+  let label = '배우';
+  let className = 'actor';
+  if (role === 'admin') { label = '관리자'; className = 'admin'; }
+  else if (role === 'staff') { label = 'TEAM CHIU'; className = 'staff'; }
+  else if (role === 'trainer') { label = 'TEAM CHIU'; className = 'trainer'; }
+  return <span className={`premium-pill ${className}`}>{label}</span>;
 }
 
 export default function AdminMembersPage() {
-  const { user: currentUser } = useAuthStore();
+  const uid = useAuthStore((state) => state.user?.uid);
+  const role = useAuthStore((state) => state.profile?.role);
   const [productions, setProductions] = useState<ProductionSummary[]>([]);
   const [users, setUsers] = useState<UserProfileSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [newProductionName, setNewProductionName] = useState('');
   const [selectedProductionId, setSelectedProductionId] = useState('');
+  const [pendingProductionSelections, setPendingProductionSelections] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
   const [tab, setTab] = useState<Tab>('pending');
+  const [confirmation, setConfirmation] = useState<ConfirmationAction | null>(null);
 
-  const load = async () => {
+  const isAdmin = role === 'admin';
+
+  const load = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const [productionData, userData] = await Promise.all([
-        firebaseService.getProductions(),
-        firebaseService.getAllUsers(),
-      ]);
-      setProductions(productionData);
-      setUsers(userData);
-      setSelectedProductionId(s => s || productionData[0]?.id || '');
-    } catch (err) {
-      console.error('[AdminMembersPage] load failed:', err);
+      const roster = await firebaseService.getStaffRoster();
+      setProductions(roster.productions);
+      setUsers(roster.users);
+      setSelectedProductionId((current) => current || roster.productions[0]?.id || '');
+    } catch {
+      console.error('[AdminMembersPage] load failed.');
       setError('데이터를 불러오지 못했습니다.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [load]);
 
-  const pendingUsers = users.filter(u => u.status === 'pending');
-  const approvedUsers = users.filter(u => u.status === 'approved');
-  const activeProductions = productions.filter(p => p.status !== 'archived');
-  const selectedMembers = users.filter(u => selectedProductionId && u.productionIds?.includes(selectedProductionId));
-  const availableUsers = approvedUsers.filter(u => !u.productionIds?.includes(selectedProductionId));
+  const pendingUsers = users.filter((user) => user.status === 'pending');
+  const approvedUsers = users.filter((user) => user.status === 'approved');
+  const activeProductions = productions.filter((production) => production.status !== 'archived');
+  const selectedMembers = users.filter((user) => selectedProductionId && user.productionIds?.includes(selectedProductionId));
+  const availableUsers = approvedUsers.filter((user) => !user.productionIds?.includes(selectedProductionId));
 
-  const approve = async (user: UserProfileSummary) => {
-    const prodId = user.activeProductionId || selectedProductionId;
+  const approve = async (target: UserProfileSummary, requestedProductionId?: string) => {
+    const prodId = requestedProductionId || selectedProductionId;
     if (!prodId) {
       setError('먼저 프로덕션을 선택해 주세요.');
       return;
     }
     setSaving(true);
     try {
-      await firebaseService.approveUserForProduction(user.id, prodId, user.role);
+      await firebaseService.approveUserForProduction(target.id, prodId);
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] approve failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] approve failed.');
       setError('승인 처리에 실패했습니다.');
     } finally {
       setSaving(false);
     }
   };
 
-  const reject = async (user: UserProfileSummary) => {
+  const reject = async (target: UserProfileSummary) => {
     setSaving(true);
     try {
-      await firebaseService.updateUserStatus(user.id, 'rejected');
+      await firebaseService.updateUserStatus(target.id, 'rejected');
       await load();
     } catch (err) {
-      console.error('[AdminMembersPage] reject failed:', err);
-      setError('반려 처리에 실패했습니다.');
+      console.error('[AdminMembersPage] reject failed.');
+      const details = getApiErrorDetails(err);
+      setError(details?.code === 'REAUTH_REQUIRED'
+        ? '보안을 위해 다시 로그인한 뒤 계정 접근 차단을 진행해 주세요.'
+        : '접근 불가 처리에 실패했습니다.');
     } finally {
       setSaving(false);
     }
   };
 
-  const markUnavailable = async (user: UserProfileSummary) => {
-    if (user.id === currentUser?.uid) {
+  const markUnavailable = async (target: UserProfileSummary) => {
+    if (target.id === uid) {
       setError('본인 계정은 접근 불가 처리할 수 없습니다.');
       return;
     }
-    const ok = window.confirm(`${user.displayName || user.email || '이 멤버'} 계정을 접근 불가 상태로 변경할까요?`);
-    if (!ok) return;
-
-    setSaving(true);
-    try {
-      await firebaseService.updateUserStatus(user.id, 'rejected');
-      await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] mark unavailable failed:', err);
-      setError('접근 불가 처리에 실패했습니다.');
-    } finally {
-      setSaving(false);
-    }
+    await reject(target);
   };
 
   const createProduction = async () => {
@@ -119,44 +110,54 @@ export default function AdminMembersPage() {
       await firebaseService.createProduction(name, name);
       setNewProductionName('');
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] create production failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] create production failed.');
       setError('프로덕션 생성에 실패했습니다.');
     } finally {
       setSaving(false);
     }
   };
 
-  const addMember = async (user: UserProfileSummary) => {
+  const addMember = async (target: UserProfileSummary) => {
     if (!selectedProductionId) return;
     setSaving(true);
     try {
-      await firebaseService.approveUserForProduction(user.id, selectedProductionId, user.role);
+      await firebaseService.addUserToProduction(target.id, selectedProductionId);
       await load();
-    } catch (err) {
-      console.error('[AdminMembersPage] add member failed:', err);
+    } catch {
+      console.error('[AdminMembersPage] add member failed.');
       setError('멤버 추가에 실패했습니다.');
     } finally {
       setSaving(false);
     }
   };
 
-  const removeMember = async (user: UserProfileSummary) => {
+  const removeMember = async (target: UserProfileSummary) => {
     if (!selectedProductionId) return;
-    if (user.id === currentUser?.uid) {
-      setError('본인 계정은 작품에서 제거할 수 없습니다.');
+    if (target.id === uid) {
+      setError('본인 계정은 프로덕션에서 제거할 수 없습니다.');
       return;
     }
     setSaving(true);
     try {
-      await firebaseService.removeUserFromProduction(user.id, selectedProductionId);
+      await firebaseService.removeUserFromProduction(target.id, selectedProductionId);
       await load();
     } catch (err) {
-      console.error('[AdminMembersPage] remove member failed:', err);
-      setError('멤버 제거에 실패했습니다.');
+      console.error('[AdminMembersPage] remove member failed.');
+      const details = getApiErrorDetails(err);
+      setError(details?.code === 'REAUTH_REQUIRED'
+        ? '보안을 위해 다시 로그인한 뒤 멤버 제거를 진행해 주세요.'
+        : '멤버 제거에 실패했습니다.');
     } finally {
       setSaving(false);
     }
+  };
+
+  const confirmMemberAction = async () => {
+    if (!confirmation) return;
+    if (confirmation.kind === 'remove') await removeMember(confirmation.target);
+    else await markUnavailable(confirmation.target);
+    setConfirmation(null);
   };
 
   if (loading) {
@@ -168,75 +169,73 @@ export default function AdminMembersPage() {
   }
 
   const tabItems: Array<{ id: Tab; label: string; count?: number }> = [
-    { id: 'pending', label: '대기', count: pendingUsers.length },
+    { id: 'pending', label: '승인 대기', count: pendingUsers.length },
     { id: 'members', label: '멤버' },
-    { id: 'productions', label: '작품' },
   ];
+  if (isAdmin) tabItems.push({ id: 'productions', label: '프로덕션' });
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-core)', color: 'var(--t-primary)', padding: '84px 20px 100px' }}>
-      <header style={{ marginBottom: 20 }}>
-        <span className="instrument-label">멤버 관리</span>
-        <h1 style={{ margin: '8px 0 0', fontSize: 27, fontWeight: 620 }}>접근 권한과 작품</h1>
-      </header>
+    <main className="admin-screen chiu-screen with-top-nav command-canvas">
+      <div className="w-full max-w-[1440px] mx-auto px-4 md:px-8" style={{ paddingBottom: 100 }}>
+        <header style={{ marginBottom: 24, textAlign: 'center' }}>
+          <span style={{ fontSize: 12, fontWeight: 900, color: 'var(--c-purple)', letterSpacing: '0.1em' }}>TEAM CHIU ROSTER</span>
+          <h1 style={{ margin: '8px 0 0', fontSize: 28, fontWeight: 800 }}>멤버 권한 설정</h1>
+        </header>
 
-      {error && (
-        <div style={{
-          background: 'rgba(255,116,137,0.065)',
-          border: '1px solid rgba(255,116,137,0.2)',
-          borderLeft: '3px solid var(--c-reset)',
-          borderRadius: 8,
-          color: 'var(--c-reset)',
-          padding: 12,
-          marginBottom: 14,
-          fontSize: 12,
-        }}>
-          {error}
-        </div>
-      )}
+      {error && <div className="admin-error" style={{ marginBottom: 14 }}>{error}</div>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 18 }}>
-        {tabItems.map(item => {
-          const active = tab === item.id;
-          return (
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
+        <div className="premium-segmented-control">
+          {tabItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`tactile-control ${active ? 'is-active' : ''}`}
-              style={{ minHeight: 44, cursor: 'pointer', fontSize: 12, fontWeight: 900 }}
+              className={`premium-segment-btn ${tab === item.id ? 'active' : ''}`}
             >
-              {item.label}{typeof item.count === 'number' && item.count > 0 ? ` ${item.count}` : ''}
+              {item.label}
+              {typeof item.count === 'number' && item.count > 0 && (
+                <span style={{ background: 'var(--sig-red)', color: '#fff', borderRadius: 10, padding: '2px 6px', fontSize: 10 }}>{item.count}</span>
+              )}
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
       {tab === 'pending' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="roster-grid">
           {pendingUsers.length === 0 ? (
             <EmptyState icon={Users} text="승인 대기 중인 멤버가 없습니다." />
-          ) : pendingUsers.map(user => {
-            const reqProd = user.activeProductionId || selectedProductionId;
+          ) : pendingUsers.map((target) => {
+            const requestedProduction = activeProductions.some((production) => production.id === target.activeProductionId)
+              ? target.activeProductionId || ''
+              : selectedProductionId || activeProductions[0]?.id || '';
+            const approvalProductionId = pendingProductionSelections[target.id] || requestedProduction;
             return (
-              <div key={user.id} className="tactile-panel" style={{ padding: 16 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
-                  <UserBlock user={user} subtitle={`${roleKo(user.role)} · ${reqProd || '프로덕션 미지정'}`} />
-                  <span style={{ fontSize: 10, color: 'var(--c-moderate)', fontWeight: 900 }}>대기</span>
+              <div key={target.id} className="premium-glass-card" style={{ padding: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 16 }}>
+                  <UserBlock user={target} statusClass="pending" />
+                  <RoleBadge role={target.requestedRole || target.role} />
                 </div>
 
-                <select
-                  defaultValue={reqProd}
-                  onChange={e => setSelectedProductionId(e.target.value)}
-                  style={selectStyle}
-                >
-                  {activeProductions.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-                  {activeProductions.length === 0 && <option value="">프로덕션 없음</option>}
-                </select>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ display: 'block', fontSize: 11, color: 'var(--t-muted)', marginBottom: 6, fontWeight: 700 }}>요청 프로덕션</label>
+                  <select
+                    value={approvalProductionId}
+                    onChange={(event) => setPendingProductionSelections((current) => ({
+                      ...current,
+                      [target.id]: event.target.value,
+                    }))}
+                    style={selectStyle}
+                  >
+                    {activeProductions.map((production) => <option key={production.id} value={production.id}>{production.title}</option>)}
+                    {activeProductions.length === 0 && <option value="">프로덕션 없음</option>}
+                  </select>
+                </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
-                  <ActionButton disabled={saving} onClick={() => approve(user)} tone="peak" icon={<Check size={13} />} label="승인" />
-                  <ActionButton disabled={saving} onClick={() => reject(user)} tone="reset" icon={<UserX size={13} />} label="반려" />
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  <ActionButton disabled={saving} onClick={() => approve(target, approvalProductionId)} tone="peak" icon={<Check size={14} />} label="승인" />
+                  <ActionButton disabled={saving} onClick={() => reject(target)} tone="reset" icon={<UserX size={14} />} label="거절" />
                 </div>
               </div>
             );
@@ -245,56 +244,77 @@ export default function AdminMembersPage() {
       )}
 
       {tab === 'members' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <select value={selectedProductionId} onChange={e => setSelectedProductionId(e.target.value)} style={selectStyle}>
-            {activeProductions.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-          </select>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="premium-glass-card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span style={{ fontSize: 14, fontWeight: 800 }}>프로덕션:</span>
+            <select value={selectedProductionId} onChange={(event) => setSelectedProductionId(event.target.value)} style={{ ...selectStyle, flex: 1, minHeight: 38, marginBottom: 0 }}>
+              {activeProductions.map((production) => <option key={production.id} value={production.id}>{production.title}</option>)}
+            </select>
+          </div>
 
-          <SectionLabel label="현재 멤버" />
-          {selectedMembers.length === 0 ? (
-            <EmptyState icon={Users} text="아직 이 작품에 연결된 멤버가 없습니다." />
-          ) : selectedMembers.map(user => (
-            <Row key={user.id}>
-              <UserBlock user={user} subtitle={`${roleKo(user.role)} · ${statusKo(user.status)}`} />
-              {user.id === currentUser?.uid ? (
-                <StatusBadge label="본인" />
-              ) : (
-                <ActionButton disabled={saving} onClick={() => removeMember(user)} tone="reset" label="제거" />
-              )}
-            </Row>
-          ))}
+          <div>
+            <SectionLabel label="현재 멤버" />
+            {selectedMembers.length === 0 ? (
+              <EmptyState icon={Users} text="아직 이 프로덕션에 연결된 멤버가 없습니다." />
+            ) : (
+              <div className="roster-grid">
+                {selectedMembers.map((target) => (
+                  <div key={target.id} className="roster-card">
+                    <UserBlock user={target} statusClass="active" />
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                      <RoleBadge role={target.role} />
+                      {target.id === uid ? (
+                        <span style={{ fontSize: 11, color: 'var(--t-muted)' }}>본인</span>
+                      ) : isAdmin ? (
+                        <ActionButton disabled={saving} onClick={() => setConfirmation({ kind: 'remove', target })} tone="reset" icon={<UserX size={14} />} label="제거" />
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
-          <SectionLabel label="추가 가능한 멤버" />
-          {availableUsers.length === 0 ? (
-            <EmptyState icon={Users} text="추가 가능한 멤버가 없습니다." />
-          ) : availableUsers.slice(0, 12).map(user => (
-            <Row key={user.id}>
-              <UserBlock user={user} subtitle={roleKo(user.role)} />
-              {user.id === currentUser?.uid ? (
-                <StatusBadge label="본인" />
-              ) : (
-                <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                  <ActionButton disabled={saving} onClick={() => addMember(user)} tone="peak" icon={<UserPlus size={12} />} label="추가" />
-                  <ActionButton disabled={saving} onClick={() => markUnavailable(user)} tone="reset" icon={<UserX size={12} />} label="불가" />
-                </div>
-              )}
-            </Row>
-          ))}
+          <div>
+            <SectionLabel label="추가 가능한 멤버" />
+            {availableUsers.length === 0 ? (
+              <EmptyState icon={Users} text="추가 가능한 멤버가 없습니다." />
+            ) : (
+              <div className="roster-grid">
+                {availableUsers.slice(0, 12).map((target) => (
+                  <div key={target.id} className="roster-card">
+                    <UserBlock user={target} statusClass="active" />
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                      <RoleBadge role={target.role} />
+                      {target.id === uid ? (
+                        <span style={{ fontSize: 11, color: 'var(--t-muted)' }}>본인</span>
+                      ) : (
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <ActionButton disabled={saving} onClick={() => addMember(target)} tone="peak" icon={<Plus size={14} />} label="추가" />
+                          {isAdmin && <ActionButton disabled={saving} onClick={() => setConfirmation({ kind: 'block', target })} tone="reset" icon={<UserX size={14} />} label="차단" />}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
       {tab === 'productions' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div className="tactile-panel" style={{ padding: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-              <Plus size={16} color="var(--c-peak)" />
-              <span style={{ fontSize: 13, fontWeight: 900 }}>새 작품</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="premium-glass-card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+              <Plus size={18} color="var(--c-peak)" />
+              <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>새 프로덕션 만들기</h2>
             </div>
             <input
               value={newProductionName}
-              onChange={e => setNewProductionName(e.target.value)}
-              placeholder="작품명"
-              onKeyDown={e => e.key === 'Enter' && createProduction()}
+              onChange={(event) => setNewProductionName(event.target.value)}
+              placeholder="프로덕션 이름 입력"
+              onKeyDown={(event) => event.key === 'Enter' && createProduction()}
               style={inputStyle}
             />
             <button
@@ -303,72 +323,91 @@ export default function AdminMembersPage() {
               style={{
                 width: '100%',
                 minHeight: 46,
-                borderRadius: 8,
+                borderRadius: 24,
                 border: 'none',
-                background: '#F8F7F3',
-                color: '#050507',
-                fontSize: 13,
-                fontWeight: 900,
+                background: 'var(--c-peak)',
+                color: 'var(--bg-void)',
+                fontSize: 14,
+                fontWeight: 800,
                 cursor: saving ? 'wait' : 'pointer',
               }}
             >
-              {saving ? '생성 중...' : '작품 생성'}
+              {saving ? '생성 중...' : '프로덕션 생성'}
             </button>
           </div>
 
-          <SectionLabel label={`활성 작품 ${activeProductions.length}`} />
-          {activeProductions.map(p => {
-            const memberCount = users.filter(u => u.productionIds?.includes(p.id)).length;
-            return (
-              <Row key={p.id}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Clapperboard size={14} color="var(--c-info)" />
-                    <span style={{ fontSize: 14, fontWeight: 850 }}>{p.title}</span>
+          <div>
+            <SectionLabel label={`활성 프로덕션 (${activeProductions.length})`} />
+            <div className="roster-grid">
+              {activeProductions.map((production) => {
+                const memberCount = users.filter((target) => target.productionIds?.includes(production.id)).length;
+                return (
+                  <div key={production.id} className="roster-card">
+                    <div className="status-ring active">
+                      <Clapperboard size={20} color="var(--sig-green)" />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: 16, fontWeight: 800 }}>{production.title}</div>
+                      <div style={{ fontSize: 12, color: 'var(--t-muted)', marginTop: 4 }}>참여 인원 {memberCount}명</div>
+                    </div>
                   </div>
-                  <div style={{ fontSize: 11, color: 'var(--t-muted)', marginTop: 5 }}>{memberCount}명 참여 중</div>
-                </div>
-                <span style={{ fontSize: 10, color: 'var(--c-info)', fontWeight: 900 }}>활성</span>
-              </Row>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
-    </div>
+      </div>
+      <AnimatePresence>
+        {confirmation && (
+          <MemberConfirmationDialog
+            key={`${confirmation.kind}-${confirmation.target.id}`}
+            action={confirmation}
+            productionTitle={activeProductions.find((production) => production.id === selectedProductionId)?.title}
+            saving={saving}
+            onCancel={() => setConfirmation(null)}
+            onConfirm={confirmMemberAction}
+          />
+        )}
+      </AnimatePresence>
+    </main>
   );
 }
 
 function SectionLabel({ label }: { label: string }) {
-  return <div className="instrument-label" style={{ marginTop: 4 }}>{label}</div>;
+  return <h3 style={{ fontSize: 13, fontWeight: 900, color: 'var(--t-muted)', marginBottom: 12, letterSpacing: '0.05em' }}>{label}</h3>;
 }
 
 function EmptyState({ icon: Icon, text }: { icon: typeof Users; text: string }) {
   return (
-    <div className="tactile-panel" style={{ padding: '40px 20px', color: 'var(--t-muted)', textAlign: 'center', fontSize: 13 }}>
-      <Icon size={30} style={{ opacity: 0.22, marginBottom: 12 }} />
-      <p style={{ margin: 0 }}>{text}</p>
+    <div className="premium-glass-card" style={{ padding: '40px 20px', textAlign: 'center', gridColumn: '1 / -1' }}>
+      <Icon size={36} style={{ color: 'var(--t-muted)', opacity: 0.3, marginBottom: 16, margin: '0 auto' }} />
+      <p style={{ margin: 0, color: 'var(--t-secondary)', fontSize: 14 }}>{text}</p>
     </div>
   );
 }
 
-function UserBlock({ user, subtitle }: { user: UserProfileSummary; subtitle: string }) {
+function UserBlock({ user, statusClass }: { user: UserProfileSummary; statusClass?: string }) {
+  const initials = (user.displayName || user.email || '?').substring(0, 1).toUpperCase();
   return (
-    <div style={{ minWidth: 0 }}>
-      <div style={{ fontSize: 15, fontWeight: 900, color: 'var(--t-primary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {user.displayName || user.email || user.id}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 1, minWidth: 0 }}>
+      <div className={`status-ring ${statusClass || ''}`}>
+        {user.photoURL ? (
+          <img src={user.photoURL} alt={initials} />
+        ) : (
+          <span className="status-ring-initials">{initials}</span>
+        )}
       </div>
-      <div style={{ fontSize: 11, color: 'var(--t-muted)', marginTop: 4, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {subtitle}
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--t-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {user.displayName || user.email || user.id}
+        </div>
+        {user.email && (
+          <div style={{ fontSize: 11, color: 'var(--t-muted)', marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {user.email}
+          </div>
+        )}
       </div>
-      {user.email && <div style={{ fontSize: 10, color: 'rgba(248,247,243,0.32)', marginTop: 3 }}>{user.email}</div>}
-    </div>
-  );
-}
-
-function Row({ children }: { children: ReactNode }) {
-  return (
-    <div className="tactile-panel" style={{ padding: '13px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-      {children}
     </div>
   );
 }
@@ -386,28 +425,13 @@ function ActionButton({
   icon?: ReactNode;
   label: string;
 }) {
-  const color = tone === 'peak' ? 'var(--c-peak)' : 'var(--c-reset)';
-  const border = tone === 'peak' ? 'rgba(126,241,196,0.22)' : 'rgba(255,116,137,0.22)';
-  const bg = tone === 'peak' ? 'rgba(126,241,196,0.055)' : 'rgba(255,116,137,0.055)';
+  const isPeak = tone === 'peak';
   return (
     <button
+      type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{
-        minHeight: 36,
-        padding: '0 12px',
-        borderRadius: 8,
-        border: `1px solid ${border}`,
-        background: bg,
-        color,
-        fontSize: 11,
-        fontWeight: 900,
-        cursor: disabled ? 'wait' : 'pointer',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 6,
-      }}
+      className={`member-action-button is-${isPeak ? 'peak' : 'reset'}`}
     >
       {icon}
       {label}
@@ -415,53 +439,106 @@ function ActionButton({
   );
 }
 
-function StatusBadge({ label }: { label: string }) {
+function MemberConfirmationDialog({
+  action,
+  productionTitle,
+  saving,
+  onCancel,
+  onConfirm,
+}: {
+  action: ConfirmationAction;
+  productionTitle?: string;
+  saving: boolean;
+  onCancel: () => void;
+  onConfirm: () => Promise<void>;
+}) {
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const memberName = action.target.displayName || action.target.email || '이 멤버';
+  const isRemove = action.kind === 'remove';
+  const title = isRemove ? '프로덕션에서 멤버를 제거할까요?' : '계정 접근을 차단할까요?';
+  const description = isRemove
+    ? `${memberName}님은 ${productionTitle || '현재 프로덕션'}의 운영 화면과 기록에 더 이상 접근할 수 없습니다.`
+    : `${memberName}님의 Actorology 로그인이 차단됩니다. 다시 사용하려면 관리자가 재승인해야 합니다.`;
+
+  useEffect(() => {
+    cancelRef.current?.focus();
+  }, []);
+
   return (
-    <span
-      style={{
-        minHeight: 36,
-        padding: '0 12px',
-        borderRadius: 8,
-        border: '1px solid rgba(255,255,255,0.12)',
-        background: 'rgba(255,255,255,0.035)',
-        color: 'var(--t-muted)',
-        fontSize: 11,
-        fontWeight: 900,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        whiteSpace: 'nowrap',
+    <motion.div
+      className="member-confirmation-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && !saving) onCancel();
+        if (event.key === 'Tab') {
+          const controls = Array.from(
+            event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
+          );
+          if (controls.length < 2) return;
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !saving) onCancel();
       }}
     >
-      {label}
-    </span>
+      <motion.section
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="member-confirmation-title"
+        aria-describedby="member-confirmation-description"
+        className="member-confirmation-dialog"
+        initial={{ opacity: 0, transform: shouldReduceMotion ? 'none' : 'translateY(10px) scale(0.985)' }}
+        animate={{ opacity: 1, transform: 'translateY(0) scale(1)' }}
+        exit={{ opacity: 0, transform: shouldReduceMotion ? 'none' : 'translateY(6px) scale(0.99)' }}
+        transition={{ duration: shouldReduceMotion ? 0.16 : 0.2, ease: [0.23, 1, 0.32, 1] }}
+      >
+        <div className="member-confirmation-dialog__icon" aria-hidden="true">
+          <AlertTriangle size={20} />
+        </div>
+        <div>
+          <h2 id="member-confirmation-title">{title}</h2>
+          <p id="member-confirmation-description">{description}</p>
+        </div>
+        <div className="member-confirmation-dialog__actions">
+          <button ref={cancelRef} type="button" className="member-dialog-cancel" disabled={saving} onClick={onCancel}>
+            취소
+          </button>
+          <button type="button" className="member-dialog-confirm" disabled={saving} onClick={onConfirm}>
+            {saving ? '처리 중…' : isRemove ? '멤버 제거' : '접근 차단'}
+          </button>
+        </div>
+      </motion.section>
+    </motion.div>
   );
 }
 
 const selectStyle: CSSProperties = {
   width: '100%',
   minHeight: 44,
-  borderRadius: 8,
-  border: '1px solid var(--b-mid)',
-  background: 'var(--bg-card-2)',
+  borderRadius: 12,
+  border: '1px solid var(--b-subtle)',
+  background: 'rgba(255,255,255,0.03)',
   color: 'var(--t-primary)',
   fontSize: 13,
-  fontWeight: 720,
-  padding: '0 12px',
+  fontWeight: 700,
+  padding: '0 14px',
   outline: 'none',
+  marginBottom: 16,
 };
 
 const inputStyle: CSSProperties = {
-  width: '100%',
-  minHeight: 44,
-  borderRadius: 8,
-  border: '1px solid var(--b-mid)',
-  background: 'rgba(255,255,255,0.035)',
-  color: 'var(--t-primary)',
-  fontSize: 13,
-  fontWeight: 720,
-  padding: '0 13px',
-  boxSizing: 'border-box',
-  marginBottom: 10,
-  outline: 'none',
+  ...selectStyle,
 };

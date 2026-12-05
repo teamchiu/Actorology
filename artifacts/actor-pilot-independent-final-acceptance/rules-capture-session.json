@@ -1,0 +1,12 @@
+{
+  "kind": "rules",
+  "args": [
+    "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-1DwtlX\\runner.mjs",
+    "rules"
+  ],
+  "code": 0,
+  "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actor-independent-capture-1DwtlX",
+  "sourceMutations": 0,
+  "timeoutChanges": 0,
+  "assertionChanges": 0
+}

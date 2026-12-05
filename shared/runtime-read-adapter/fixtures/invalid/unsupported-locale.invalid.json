@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "UNSUPPORTED_LOCALE",
+    "expectedRule": "EXPLICIT_KO_EN_ONLY",
+    "description": "Synthetic rejection for EXPLICIT_KO_EN_ONLY."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "fr",
+    "localResponses": []
+  }
+}

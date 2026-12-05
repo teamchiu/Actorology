@@ -1,0 +1,115 @@
+{
+  "auditId": "GATE-C0-ENTERPRISE-PROVIDER-INDEPENDENT-IMPLEMENTATION-AUDIT",
+  "version": "GATE-C0-AUDIT-0.1.0",
+  "auditDate": "2026-09-04",
+  "status": "PASS",
+  "authority": "HUMAN-APPROVAL-041",
+  "branch": "audit/gate-c0-enterprise-provider-implementation-v0.1",
+  "auditTarget": "edcfbda9e253a815deb9bc143b2211452b74e497",
+  "frozenParent": "f7ff05090d3c0cc4763c61cb373234fc5d2b1b5c",
+  "targetIsDirectChild": true,
+  "committedScope": {
+    "changedPaths": 22,
+    "functionalPaths": [
+      "src/firebase/config.ts",
+      "src/__tests__/gateC0AppCheckProvider.test.ts",
+      "src/__tests__/gateC0ApiClient.test.ts"
+    ],
+    "unapprovedFunctionalChanges": 0,
+    "protectedDiffs": 0
+  },
+  "providerMatrix": [
+    { "id": "C0-AUD-01", "case": "pilot + key + non-emulator", "expected": "ReCaptchaEnterpriseProvider", "status": "PASS" },
+    { "id": "C0-AUD-02", "case": "non-pilot + key + non-emulator", "expected": "ReCaptchaV3Provider", "status": "PASS" },
+    { "id": "C0-AUD-03", "case": "no key", "expected": "App Check initialization 0", "status": "PASS" },
+    { "id": "C0-AUD-04", "case": "emulator", "expected": "production provider initialization 0", "status": "PASS" },
+    { "id": "C0-AUD-05", "case": "pilot production", "expected": "debug token 0", "status": "PASS" }
+  ],
+  "tokenInvariants": {
+    "standard": "getToken(appCheck, false)",
+    "limitedUse": "getLimitedUseToken(appCheck)",
+    "tokenPersistenceAdded": 0,
+    "apiClientBlobUnchanged": true
+  },
+  "backendReplay": {
+    "functionsSourceDiff": 0,
+    "consume": "verifyToken(token, { consume: true })",
+    "alreadyConsumed": "401 APP_CHECK_REPLAY_REJECT",
+    "iamFailure": "503 APP_CHECK_CONSUMPTION_PERMISSION_DENIED",
+    "serviceFailure": "503 APP_CHECK_SERVICE_UNAVAILABLE",
+    "default": "OFF"
+  },
+  "environmentContract": {
+    "siteKeyVariable": "VITE_FIREBASE_APP_CHECK_SITE_KEY",
+    "enterpriseSpecificVariablesAdded": 0,
+    "envCommittedDiff": 0,
+    "pilotEnvIgnored": true,
+    "pilotSiteKeyEmpty": true
+  },
+  "securityScan": {
+    "hardcodedRealCredentialFindings": 0,
+    "credentialPersistenceAdded": 0,
+    "modeSecurityAuthorityAdded": 0,
+    "appCheckEnforcementActivated": false
+  },
+  "testResults": {
+    "focused": { "filesPassed": 2, "passed": 9, "skipped": 0 },
+    "replaySecurity": { "filesPassed": 6, "passed": 61, "skipped": 33 },
+    "pilotReadinessLocal": { "filesPassed": 3, "passed": 30, "skipped": 0 },
+    "preproductionFunctionsEmulator": { "filesPassed": 1, "passed": 14, "skipped": 0 },
+    "preproductionRulesEmulator": { "filesPassed": 1, "passed": 7, "skipped": 0 },
+    "canonicalWriteEmulator": { "filesPassed": 1, "passed": 38, "skipped": 0 },
+    "fullUnit": { "filesPassed": 38, "filesSkipped": 1, "passed": 338, "skipped": 40 },
+    "lint": "PASS",
+    "defaultBuild": "PASS",
+    "functionsBuild": "PASS",
+    "typeScriptBuild": "PASS",
+    "pilotBuild": "PASS"
+  },
+  "pilotBuildIdentity": {
+    "projectIdPresent": "actorlogy-pilot-kr-01",
+    "approvedAppIdPresent": "1:157749312265:web:4a1035e9f5fb5dda9c31d8",
+    "teamChiuOsPresent": false,
+    "enterpriseSiteKeyLiteralPresent": false,
+    "syntheticSiteKeyPresent": false
+  },
+  "hostedE2E": {
+    "executed": false,
+    "reason": "Explicitly prohibited by HUMAN-APPROVAL-041"
+  },
+  "nonBlockingInfrastructureNotices": [
+    "firebase-functions dependency reported as outdated; no dependency change was authorized.",
+    "Local emulator Functions emitted a metadata lookup fetch warning.",
+    "Firestore Emulator reported SIGKILL during shutdown after each script exited successfully."
+  ],
+  "cloudMutationEvidence": {
+    "auditCommandsExecuted": 0,
+    "mutatingCommandsOrConfigAddedByTarget": 0,
+    "appCheckApiEnablement": 0,
+    "enterpriseApiEnablement": 0,
+    "enterpriseKeyCreation": 0,
+    "appCheckRegistration": 0,
+    "iamBinding": 0,
+    "functionsDeploy": 0,
+    "hostingDeploy": 0
+  },
+  "authorities": {
+    "appCheckExternalChangeAuthorization": false,
+    "recaptchaEnterpriseKeyCreationAuthorization": false,
+    "iamChangeAuthorization": false,
+    "hostedE2EAuthorization": false,
+    "functionsDeploymentAuthorization": false,
+    "hostingDeploymentAuthorization": false,
+    "productionPilotAuthorization": false
+  },
+  "limitations": [
+    "Hosted E2E was not run by explicit authorization boundary.",
+    "The ignored Pilot site key is empty, so no live Enterprise token exchange was attempted.",
+    "The audit establishes local committed implementation correctness and does not authorize or assert external cloud configuration."
+  ],
+  "finalStatements": [
+    "GATE C0 ENTERPRISE PROVIDER INDEPENDENT IMPLEMENTATION AUDIT PASS",
+    "GATE C0 IMPLEMENTATION FINAL ACCEPTED AND FROZEN",
+    "ELIGIBLE FOR GATE C1 EXTERNAL APP CHECK CHANGE REVIEW"
+  ]
+}

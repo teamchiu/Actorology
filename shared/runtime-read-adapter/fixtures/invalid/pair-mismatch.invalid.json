@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "QUESTION_FIELD_MISMATCH",
+    "expectedRule": "AMR_QUESTION_FIELD_PAIR",
+    "description": "Synthetic rejection for AMR_QUESTION_FIELD_PAIR."
+  },
+  "input": {
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "locale": "ko",
+    "localResponses": [
+      {
+        "questionId": "ASDC-SLP-01",
+        "fieldName": "sleep_quality",
+        "responseState": "ANSWERED",
+        "value": 480
+      }
+    ]
+  }
+}

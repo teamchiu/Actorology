@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "CONTROL_ENUM_MISMATCH",
+    "expectedRule": "AMR_CONTROL_ENUM",
+    "description": "Synthetic rejection for AMR_CONTROL_ENUM."
+  },
+  "mutation": {
+    "type": "CONTROL_ENUM",
+    "questionId": "ASDC-SUP-01",
+    "value": "MAYBE"
+  }
+}

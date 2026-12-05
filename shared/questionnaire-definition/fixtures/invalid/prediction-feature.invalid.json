@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "PREDICTION_FEATURE_FORBIDDEN",
+    "expectedRule": "NO_PREDICTION_FEATURE",
+    "description": "Synthetic rejection for NO_PREDICTION_FEATURE."
+  },
+  "mutation": {
+    "type": "PREDICTION_FEATURE",
+    "questionId": "ASDC-FAT-01"
+  }
+}

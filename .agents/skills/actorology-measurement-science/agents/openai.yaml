@@ -1,0 +1,4 @@
+interface:
+  display_name: "Actorology Measurement Science"
+  short_description: "Evaluate Actorology measurement science rigor"
+  default_prompt: "Use $actorology-measurement-science to evaluate this measurement proposal and validation status."

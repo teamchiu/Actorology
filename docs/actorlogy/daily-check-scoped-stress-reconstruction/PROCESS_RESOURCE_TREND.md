@@ -1,0 +1,3 @@
+# Process and resource trend
+
+During the failing iteration, the diagnostic worker verified Functions, Firestore and Auth TCP ports all open immediately after failure, before teardown. Emulator log recorded 20 Functions execution starts and repeated `Your function timed out after ~30s` plus `socket hang up`. It did not expose a complete per-process PID/CPU/memory sample, so resource exhaustion is NOT CONFIRMED. The later trace emitted 26 `preload_ready` events (not necessarily 26 unique Functions workers); this is a distinct session. No aging trend is available because fail-stop ended same-session soak after iteration 1. Final post-teardown check found no listeners on 15001/18080/19099.

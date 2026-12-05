@@ -1,0 +1,11 @@
+{
+  "command": "npm run emulator-write:test",
+  "projectId": "demo-actorology-step2f",
+  "testFilesPassed": 1,
+  "testFilesFailed": 0,
+  "testsPassed": 38,
+  "testsFailed": 0,
+  "durationSeconds": 9.32,
+  "executedAt": "2026-08-19T13:22:15+09:00",
+  "pass": true
+}

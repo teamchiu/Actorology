@@ -1,0 +1,1333 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node-v22.14.0-win-x64\\node.exe",
+      "C:\\Users\\강민균\\Desktop\\Actorology\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf/playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\playwright.config.ts",
+    "rootDir": "C:/Users/강민균/AppData/Local/Temp/actorology-five-browser-9rPtWf/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790901560362/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/강민균/AppData/Local/Temp/actorology-five-browser-9rPtWf/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "actor-cold-offline.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790901560362/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "cwd": "C:/Users/강민균/Desktop/Actorology",
+      "command": "node scripts/actor-cold-offline-preview.mjs",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "actor-cold-offline.spec.ts",
+      "file": "actor-cold-offline.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-new: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "199"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1264"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "155"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21907,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:43320) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:40:27.407Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "199"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1264"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "155"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-REAL-BR-088a9-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-0ec76b216988a396fa3e",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-resume: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "112"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "651"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "131"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15656,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:23460) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:40:52.064Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "112"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "651"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "131"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-70c03bc26e4133ccc000",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR cold-pending: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "181"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1237"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "178"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9968,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:23460) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:41:08.245Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "181"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1237"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "178"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-REAL-BR-81924-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-95aac88783f2f44668df",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR membership-revoked: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "108"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1155"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "102"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13743,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:26116) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:41:19.970Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "108"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1155"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "102"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-REAL-BR-69dcb-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-2925618e8480fdf84b46",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_REAL_EMULATOR consent-revoked: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "110"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1116"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "129"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14341,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:49396) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:41:36.347Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "110"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1116"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "129"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-REAL-BR-889fc-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-088d6ee74f35c804f6f2",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "SYNTHETIC_MOCK 429: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "103"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1104"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "145"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14163,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:4312) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:41:53.015Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "103"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1104"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "145"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-SYNTHET-740f3-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-2aebf529d76aef4e26ca",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "SYNTHETIC_MOCK 503: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "123"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1090"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "94"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13798,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:44532) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:42:09.572Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "123"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1090"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "94"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-SYNTHET-c8744-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-d8f3c86f5a01ba6510dd",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "SYNTHETIC_MOCK 500: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "141"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1090"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "119"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13124,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:37976) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:42:25.777Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "141"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1090"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "119"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-SYNTHET-ef364-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-af17af1db7d7e65372c9",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "SYNTHETIC_MOCK identity-mismatch: cold shell, encrypted state and truthful acknowledgement",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "120"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1081"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "132"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13807,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30",
+                    "location": {
+                      "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                      "column": 30,
+                      "line": 230
+                    },
+                    "snippet": "  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                        "column": 30,
+                        "line": 230
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -4,6 +4,7 @@\u001b[39m\n\u001b[2m    \"lastVerifiedAt\",\u001b[22m\n\u001b[2m    \"membershipVerified\",\u001b[22m\n\u001b[2m    \"productionId\",\u001b[22m\n\u001b[2m    \"productionLabel\",\u001b[22m\n\u001b[2m    \"schemaVersion\",\u001b[22m\n\u001b[31m+   \"serverSubmissionDay\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  228 |       }, { uid, productionId });\n  229 |       expect(privacy).toMatchObject({ extractable: false, algorithm: 'AES-GCM', actorMatches: true, productionMatches: true, leaked: false });\n> 230 |       expect(privacy.fields).toEqual(['actorUid', 'consentVersion', 'lastVerifiedAt', 'membershipVerified', 'productionId', 'productionLabel', 'schemaVersion']);\n      |                              ^\n  231 |       await context.setOffline(false);\n  232 |       if (scenario.startsWith('cold-')) {\n  233 |         await expect(page.getByRole('heading', { name: '오늘 체크 완료', exact: true })).toBeVisible();\n    at C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts:230:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:8220) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:42:41.136Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "120"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1081"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "132"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\cold-1790901560362\\results\\actor-cold-offline-SYNTHET-6b7c2-nd-truthful-acknowledgement\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf\\tests\\e2e\\actor-cold-offline.spec.ts",
+                    "column": 30,
+                    "line": 230
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-be8957280c62fc14343f",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL corrupt-bootstrap: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "280"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8969,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:42:57.025Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "280"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-1209746587ec5c24dd80",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-actor: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "169"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:06.455Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "169"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-35eeffe079206e274da8",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-actor-draft: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "179"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "900"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:17.103Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "179"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "900"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-e5880fe749c232682949",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL wrong-production: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "152"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1144"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:29.835Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "152"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1144"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-e9f4f87ef26f1d1f3581",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL misleading-online-hint: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "151"
+                },
+                {
+                  "type": "cold-home-render-ms",
+                  "description": "1086"
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "152"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:38.136Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "151"
+                    },
+                    {
+                      "type": "cold-home-render-ms",
+                      "description": "1086"
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "152"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-ca40623b3a739bb64d46",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL missing-key: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "186"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:47.680Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "186"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-c6528bd76a7c01be430e",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL shell-update: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "SYNTHETIC_MOCK",
+                  "description": "Local static SW update returns 503 once; actual browser lifecycle and subsequent rebuilt shell are used."
+                },
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "154"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:43:54.310Z",
+                  "annotations": [
+                    {
+                      "type": "SYNTHETIC_MOCK",
+                      "description": "Local static SW update returns 503 once; actual browser lifecycle and subsequent rebuilt shell are used."
+                    },
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "154"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-b9c267bbdb36454fff91",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        },
+        {
+          "title": "REAL_BROWSER_OFFLINE_LOCAL first-time: cold shell, encrypted state and truthful acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "startup-navigation-ms",
+                  "description": "100"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:33060) MetadataLookupWarning: received unexpected error = All promises were rejected code = UNKNOWN\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-02T00:44:14.606Z",
+                  "annotations": [
+                    {
+                      "type": "startup-navigation-ms",
+                      "description": "100"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6edae52a039631302e3-1f3a00c676bc03506e69",
+          "file": "actor-cold-offline.spec.ts",
+          "line": 50,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-02T00:39:48.781Z",
+    "duration": 271068.222,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

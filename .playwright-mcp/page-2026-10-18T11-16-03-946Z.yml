@@ -1,0 +1,24 @@
+- main [ref=e70]:
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - link "ACTOR VITALITY TEAM CHIU" [ref=e73] [cursor=pointer]:
+        - /url: /me/today
+        - text: ACTOR VITALITY
+        - generic [ref=e74]: TEAM CHIU
+      - generic [ref=e75]: 나의 촬영일
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]: STEP 3 OF 4
+        - heading "지원 요청" [active] [level=1] [ref=e287]
+        - progressbar "3 / 4" [ref=e288]
+      - group "오늘 TEAM CHIU와 확인하고 싶은 게 있나요?" [ref=e289]:
+        - generic [ref=e291]:
+          - generic [ref=e293]:
+            - button "예" [ref=e294] [cursor=pointer]
+            - button "아니요" [ref=e295] [cursor=pointer]
+            - button "잘 모르겠음" [ref=e296] [cursor=pointer]
+          - group [ref=e297]:
+            - generic "지금 답하기 어렵다면" [ref=e298] [cursor=pointer]
+      - generic [ref=e116]:
+        - button "뒤로" [ref=e117] [cursor=pointer]
+        - button "다음" [ref=e185] [cursor=pointer]

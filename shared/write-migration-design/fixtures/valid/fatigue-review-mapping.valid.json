@@ -1,0 +1,9 @@
+{
+  "fixtureId": "fatigue-review-mapping",
+  "syntheticOnly": true,
+  "expectedValid": true,
+  "expectedErrorCode": null,
+  "expectedRule": "BASE_DESIGN_REMAINS_VALID",
+  "description": "fatigue requires manual review",
+  "mutation": {}
+}

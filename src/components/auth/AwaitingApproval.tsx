@@ -1,22 +1,24 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ShieldAlert, LogOut, Clock, Terminal, Zap } from 'lucide-react';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { firebaseService } from '../../services/firebaseService';
 
 export function AwaitingApproval() {
-  const { user, profile, logout } = useAuthStore();
+  const uid = useAuthStore((state) => state.user?.uid);
+  const displayName = useAuthStore((state) => state.profile?.displayName);
+  const logout = useAuthStore((state) => state.logout);
   const [approving, setApproving] = useState(false);
 
   const handleDevApprove = async () => {
-    if (!user) return;
+    if (!uid) return;
     setApproving(true);
     try {
-      await firebaseService.syncUserProfile(user.uid, { status: 'approved' });
+      await firebaseService.syncUserProfile(uid, { status: 'approved' });
       window.location.reload();
-    } catch (err: any) {
-      console.error('[DevApprove] Failed:', err);
-      alert(`승인 처리에 실패했습니다: ${err.message || err}`);
+    } catch (err: unknown) {
+      const e = err as Error;
+      console.error('[DevApprove] Failed:', e);
+      alert(`승인 처리에 실패했습니다: ${e.message || err}`);
     } finally {
       setApproving(false);
     }
@@ -36,9 +38,7 @@ export function AwaitingApproval() {
       textAlign: 'center',
     }}>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <motion.div
-          animate={{ opacity: [0.62, 1, 0.62] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        <div
           className="tactile-panel"
           style={{
             width: 82,
@@ -49,7 +49,7 @@ export function AwaitingApproval() {
           }}
         >
           <Clock size={32} />
-        </motion.div>
+        </div>
       </div>
 
       <div>
@@ -59,7 +59,7 @@ export function AwaitingApproval() {
         </h2>
         <p style={{ fontSize: 14, color: 'var(--t-secondary)', lineHeight: 1.65, margin: 0 }}>
           등록은 완료되었습니다.<br />
-          <span style={{ color: 'var(--c-peak)', fontWeight: 820 }}>{profile?.displayName || '사용자'}</span>님의
+          <span style={{ color: 'var(--c-peak)', fontWeight: 820 }}>{displayName || '사용자'}</span>님의
           프로덕션 접근 권한을 관리자가 확인하면 바로 사용할 수 있습니다.
         </p>
       </div>

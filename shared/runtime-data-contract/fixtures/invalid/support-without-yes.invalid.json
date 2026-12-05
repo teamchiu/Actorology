@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "SUPPORT_STATUS_REQUIRED",
+    "expectedRule": "SUPPORT_RESPONSE_REQUIRED",
+    "description": "Support document must include a support status response."
+  },
+  "document": {
+    "kind": "SUPPORT_RESPONSE_DRAFT",
+    "contractId": "ACRDC-001",
+    "contractVersion": "ACRDC-0.1-DRAFT",
+    "registryVersion": "AMR-1.0-DRAFT",
+    "eventId": "synthetic_support_yes",
+    "requestedProjectId": "synthetic_project_001",
+    "productionDayKey": "2026-08-04",
+    "questionnaireVersion": "ASDC-Q-0.1",
+    "idempotencyKey": "idem-support-yes-0001",
+    "sourceSubmissionId": "synthetic_submission_001",
+    "clientSubmittedAt": "2026-08-04T00:05:00.000Z",
+    "responses": [
+      {
+        "questionId": "ASDC-SUP-02",
+        "fieldName": "preferred_support_timing",
+        "responseState": "ANSWERED",
+        "value": "DURING_BREAK"
+      }
+    ]
+  }
+}

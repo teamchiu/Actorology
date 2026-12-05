@@ -1,0 +1,2084 @@
+{
+  "branch": "fix/daily-check-encryption-key-init-race-v0.1",
+  "head": "f39312e9487a78bc9e785c6dd564a31731c585d2",
+  "staged": "",
+  "baselineFileCount": 1731,
+  "sourcePins": [
+    {
+      "path": "functions/src/dailyCheckIdentity.ts",
+      "before": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+      "after": "3102022745f2108d3ecb08603cc4cc5e8f07ababecb90c009ee450d3ba6f40c0",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/dailyCheckRateLimitMode.ts",
+      "before": "a0c547c44ab6cf8204e45c66134c8727945933f918ac3caec54665a90ce2fbf6",
+      "after": "a0c547c44ab6cf8204e45c66134c8727945933f918ac3caec54665a90ce2fbf6",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/dailyCheckStorageMode.ts",
+      "before": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+      "after": "3bf6649f2fca22a84c34e6e8b9ec142ea33399b7dfa39b2832789005740dd1eb",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/morningIntake.ts",
+      "before": "7b4e34eff2881d2c485757874c6c7e6d0143a60785c87bd618fe61c0f4e07972",
+      "after": "7b4e34eff2881d2c485757874c6c7e6d0143a60785c87bd618fe61c0f4e07972",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "playwright.actor-cold-offline.config.ts",
+      "before": "c5050f66d2f8d369f733383ee618493f250aaa3eb0409aea76fe2d0d036b5121",
+      "after": "c5050f66d2f8d369f733383ee618493f250aaa3eb0409aea76fe2d0d036b5121",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "playwright.actor-pilot.config.ts",
+      "before": "e955d3b3a1c67dce6eb516639a91815830aff5d7a2f52cea7077ea0600f9bf8c",
+      "after": "271ce7ca942a7816778e1b5d7cad52163fa53c208d98e12201516c06013f44ff",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "playwright.daily-check-key-race.config.mjs",
+      "before": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb",
+      "after": "547d756568c17026e40cdcd55edc51b1a945990c26f8003c4b4becea390c79bb",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "playwright.daily-check.config.ts",
+      "before": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+      "after": "3593f27ec3c6f1ec0b8eb1addc53421e759ec3c26207b6ce0a8178d723a9f352",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "playwright.morning-check.config.ts",
+      "before": "76aabe58025228bfc6909bfadac1d84d920cb35b9ba352d5db6ec2e937afe5c7",
+      "after": "76aabe58025228bfc6909bfadac1d84d920cb35b9ba352d5db6ec2e937afe5c7",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/actor-cold-offline-preview.mjs",
+      "before": "10491f121cc6e87f14ae45db657fceec9bb6df8777d83462731394b7bae85d41",
+      "after": "10491f121cc6e87f14ae45db657fceec9bb6df8777d83462731394b7bae85d41",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/daily-check-audit-identity.mjs",
+      "before": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+      "after": "7d3e085ce4266ac000136dc395574e3e3461d5047b003ecb316c419aec65e947",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/daily-check-emulator-run.mjs",
+      "before": "a40ca195c40ef1187dfbc7b0c1ceb53720a8d0105732d82ad3780a36bd94dd67",
+      "after": "a40ca195c40ef1187dfbc7b0c1ceb53720a8d0105732d82ad3780a36bd94dd67",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-audit.mjs",
+      "before": "a602563cf28711fd77266777e0e8245eccbf2a093d01f634119f8dbedb730d7c",
+      "after": "a602563cf28711fd77266777e0e8245eccbf2a093d01f634119f8dbedb730d7c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-regression.mjs",
+      "before": "2606ba4a2bd0ec02b019f9380af8493c211104f42dd2043ba9f3176e440925ef",
+      "after": "2606ba4a2bd0ec02b019f9380af8493c211104f42dd2043ba9f3176e440925ef",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/pilot-daily-check-rate-limit-run.mjs",
+      "before": "14250c232a97443b1912af4e268871e190ba4aceea259f07a16de811700f1329",
+      "after": "14250c232a97443b1912af4e268871e190ba4aceea259f07a16de811700f1329",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/actorOfflineBootstrap.test.ts",
+      "before": "3cb4d854ec1c8f4366895ab6f5a1b56ad7ee76407f937ed865a70e002ef037c1",
+      "after": "3cb4d854ec1c8f4366895ab6f5a1b56ad7ee76407f937ed865a70e002ef037c1",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/actorPilotUx.test.tsx",
+      "before": "d652b72d0271ee77c4473a5ae22546f49f0c4ef33c79a71c9ca6612ac468931a",
+      "after": "921da1013174117f9436ed5e6676124f3ce598031bef983d7a02910a8bf33a6a",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/dailyCheckAuditId.test.ts",
+      "before": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+      "after": "517ac4f48931bfb0759e9088a78a9212a37fd51528230a60319cfceefe2abad8",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckDirectWriteGuard.test.ts",
+      "before": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+      "after": "4ffd49b80b0e3b443b0f93104f198c112d2442342b7a371ee6f08baa5f35170d",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckIdentity.test.ts",
+      "before": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+      "after": "55d37f71c7158bb4f48e1ae1e3515fc208d13bb89af7c478638e97080623327e",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckLookup.test.ts",
+      "before": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+      "after": "f66cba72602401c0696a7aad789db795bccc484182c379bba74367258bfb29bf",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckOnlineIdentity.test.tsx",
+      "before": "3335916118a981696c12b74e7879a2cf28ee3b059a9e6ea5c256caa10234db84",
+      "after": "3335916118a981696c12b74e7879a2cf28ee3b059a9e6ea5c256caa10234db84",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckPilotRoute.test.ts",
+      "before": "13a4f52851a241a47d3211fa2cc1939adea3a1da1037781cbf8ec2704330ea1e",
+      "after": "13a4f52851a241a47d3211fa2cc1939adea3a1da1037781cbf8ec2704330ea1e",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckRateLimitMode.test.ts",
+      "before": "da71b2ad8e9a9582aab461832ce27437b5dfde15e5497dbb9e51f18a12da8449",
+      "after": "da71b2ad8e9a9582aab461832ce27437b5dfde15e5497dbb9e51f18a12da8449",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckResponseIdentity.test.ts",
+      "before": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+      "after": "db1db11a79bbf24f0aa952e847a8d7b63125a820151b76c88a6b6a994ef65526",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/dailyCheckStorageMode.test.ts",
+      "before": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+      "after": "17d2aa06438126425eb0cc9731105d39d62a32e770aef836ced79f598c00b81c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/encryptedQueueKeySafety.test.ts",
+      "before": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8",
+      "after": "01d2ad20fc84b03d2200175a4e2e1cf8aacfbaa52e53073f6034a30b4eaea1b8",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/morningCheckClient.test.tsx",
+      "before": "100d3ee23412798668736e90da411a19d7613cdd2542aad57616afdaf27deb11",
+      "after": "943d29483f05c3b8ad6d897803cedd181a68dfe573701a968af06adfce3f1251",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/morningDraftState.test.ts",
+      "before": "8ca7ae566575d73db470141acbb67eddda8f87b1e2896b1d2f9332599c690a2c",
+      "after": "8ca7ae566575d73db470141acbb67eddda8f87b1e2896b1d2f9332599c690a2c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/morningIntake.test.ts",
+      "before": "61d16642baadba82bdcfc0b13c14f14aa9adae6a63558d4e1b6ceeb34661a2ba",
+      "after": "61d16642baadba82bdcfc0b13c14f14aa9adae6a63558d4e1b6ceeb34661a2ba",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/components/actor/ActorPrimitives.tsx",
+      "before": "fe8a43667be5b8ba05555a4ea762adc46a43c0fc981731efd663fed56939cb3e",
+      "after": "2136d0de6ea40ffd75ed4f15576126b1b99f9a7e56383ec43558788aa58b0dd7",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/components/actor/ActorSubmissionState.tsx",
+      "before": "0caf41ae38df27cfedf1f9223c4d7b9c34aad86c42b989c98de40045541b5bc0",
+      "after": "0caf41ae38df27cfedf1f9223c4d7b9c34aad86c42b989c98de40045541b5bc0",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/components/actor/MorningCheckPage.tsx",
+      "before": "45f43da543f4cb38cb2edc3a5120b9485aecf6126b82a94236bbbbb1b7f00956",
+      "after": "da4fdf2ef57bdeff746d25d599e79f8a3532e32eb2d233ce2c7794bccabe028d",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/components/actor/actor-pilot.css",
+      "before": "becb655cad9b9e55d2909a7087d4d4eb90976134c6ceb66ace10963420b79fbb",
+      "after": "becb655cad9b9e55d2909a7087d4d4eb90976134c6ceb66ace10963420b79fbb",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/services/actorBootstrap.ts",
+      "before": "b5875b474931bf9e525202f32ee140be5d7d3169fd2986536bcd7efadebe1e5c",
+      "after": "b5875b474931bf9e525202f32ee140be5d7d3169fd2986536bcd7efadebe1e5c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/services/morningCheck.ts",
+      "before": "11a23fdb52106c637b7710ce74735fde638dc06e69facb03f08870e30058fc5c",
+      "after": "11a23fdb52106c637b7710ce74735fde638dc06e69facb03f08870e30058fc5c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/stores/useMorningDraftStore.ts",
+      "before": "0959ec2396d1164b7b119b328d30cef1d3a030e844acaba30beec45dbc5ab198",
+      "after": "0959ec2396d1164b7b119b328d30cef1d3a030e844acaba30beec45dbc5ab198",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/utils/encryptedActorBootstrap.ts",
+      "before": "0eb3de23076eca5c319e45ce44df6e51001fe872e804bf6f3a784c85300341b2",
+      "after": "b588e4d3e4680dabba5213e76e711f61ecad16f022757ab6e9acc5961f5ee01f",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/utils/encryptedMorningDraft.ts",
+      "before": "389d362dcb75724bf2480f4cb644e91a0cfb51235e24a6eba7c6edbf96152790",
+      "after": "f812f4906d74376555dbd226bfaccafd10e427fbe8fed1ed0113bf6faa732cc1",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "tests/daily-check-identity.integration.test.ts",
+      "before": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+      "after": "0e3009c3235771197bad4bf8e358f2df18c4bf38dfc2db88081d965037e31049",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/daily-check-rolling.integration.test.ts",
+      "before": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+      "after": "b16e07e5a4834a39eea96e0d25ef102e7cb40e47adb9fbf0b91b0b8621a8e4e6",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/daily-check-rollout.integration.test.ts",
+      "before": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+      "after": "cbb42267560616f4bd846706b5a361aa91e31e666e7cb8c602b271b4c44c4732",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/daily-check.vitest.config.ts",
+      "before": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+      "after": "481f946b1e966cb0be18156ee017f557192ecb14d7878d7b23bb3cab45d1788c",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/e2e/actor-cold-offline.spec.ts",
+      "before": "335c7f4ea0447f44b679f39681c5e509c99ea171ec9d6bc4549dd12c4512144b",
+      "after": "564a988900553573732b9201d77b9a021094ba5e0e22dc64e89f91f330ab4e10",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "tests/e2e/actor-pilot-ux.spec.ts",
+      "before": "e78ca6cb3f9d4291a819eb654eeaffcbedeb17198bb478fbb0cc44abb140c505",
+      "after": "666e4e86c24638cf434218a7a2207b95396cf6eb89bd00d99955a2a87d86d4d6",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "tests/e2e/daily-check-key-race.spec.mjs",
+      "before": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5",
+      "after": "9d186134dcfc5db7fba1d19290a394bf84e4ebfbd602e2b03ed10400356b0cc5",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/e2e/daily-check-offline.spec.ts",
+      "before": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076",
+      "after": "6563913da71e1b20e4c18477bc9302f25607eee7d50454a94d7bcdff33f2a21b",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "tests/e2e/morning-check-isolated.spec.ts",
+      "before": "f522ffd0a82a4bf962c585e6d1ab92fb941370b33941036273ba8b6d41946d3c",
+      "after": "84edd517e159e47a2a93301f7d8a612af2428eaaeefa99f5e802236f7966582c",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "tests/e2e/morning-check.spec.ts",
+      "before": "9913a773b081169a758304e5900e5abc99182a77bcc2fc1f5ce9b6d7bd23e8e7",
+      "after": "47af5c71cf47c13a266f7fb55f8853a6fa9e81c2ca42d1b009148799fa0f3a0f",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "tests/morning-check.integration.test.ts",
+      "before": "1df11571a414ac5aa62f60ba9273514a199982a1d0ada72c5fbc8e71711c9bab",
+      "after": "1df11571a414ac5aa62f60ba9273514a199982a1d0ada72c5fbc8e71711c9bab",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/morning-check.vitest.config.ts",
+      "before": "a711f39765e61cd56a0816d6f635265a5a8c70d6a721f315497a3099f7903ec6",
+      "after": "a711f39765e61cd56a0816d6f635265a5a8c70d6a721f315497a3099f7903ec6",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.integration.test.ts",
+      "before": "8ddfe16002ef7698fc5cf74b3f7c478b6b79ce138aed27671c9cf83228eccc21",
+      "after": "8ddfe16002ef7698fc5cf74b3f7c478b6b79ce138aed27671c9cf83228eccc21",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "tests/pilot-daily-check-rate-limit.vitest.config.ts",
+      "before": "d36677745eed0c6aec3e8df621123164de1ce633fb25bc235193e5808ef16916",
+      "after": "d36677745eed0c6aec3e8df621123164de1ce633fb25bc235193e5808ef16916",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "docs/qa/ACTOROLOGY_DEMO_QA.md",
+      "before": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+      "after": "624df25575b556facc33ed4568277e8faa31d41651dfb7810a2b48ab63e2d19f",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/middleware.ts",
+      "before": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "after": "f22021c4281f5165661df1c57e70bf868bbb1eee1f61b24c74d7b833d4e2dbb2",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/routes/me.ts",
+      "before": "fb15f6ece7c944477fa55701a39ecbafc9a18b21e394dfef13f822ec4a974137",
+      "after": "fb15f6ece7c944477fa55701a39ecbafc9a18b21e394dfef13f822ec4a974137",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "scripts/release-audit.mjs",
+      "before": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+      "after": "b8ca44a4d009dffb19be286820d208379bd697b2fc96814878c640fcbaebf50b",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/App.tsx",
+      "before": "58daaf5985e29449d4721e2a1b05bc040c73326b7c50ed2ac8cd27d90b111f00",
+      "after": "565a077ad85d28556abc8406378db3a15f9701477f21f6bf0fca0a631655c475",
+      "classification": "EMPTY_OFFLINE_UX_FIX"
+    },
+    {
+      "path": "src/__tests__/launchBlockers.test.ts",
+      "before": "b3bc7864b55c6e1c261c9577f2399eaf8cbd8abfb08ae8bd9b018edd068a961e",
+      "after": "b3bc7864b55c6e1c261c9577f2399eaf8cbd8abfb08ae8bd9b018edd068a961e",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/__tests__/smoke.test.tsx",
+      "before": "2fbb6eca792befe400e02973ca202735738bd59596aed4b3eac6b0d7e88c8dbf",
+      "after": "807809cb2852aeb4c89f70c181b31bdf64a52059d6e9f63aaa90c58883eed956",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/components/dashboard/TodayDashboard.tsx",
+      "before": "aa1d36f5eac63444e68dce924ec526f01e95f6a6231e998f4e860ab4a3e96029",
+      "after": "678c3f848c5a7fb0ea1e191a75990d3a0453c1e26f0ad2010891627516e179fe",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/components/ui/AppUpdatePrompt.tsx",
+      "before": "d89b2aab57c376bb471e9d0170261498e96bdbbe54de774d5e7a56a4902d9aac",
+      "after": "d89b2aab57c376bb471e9d0170261498e96bdbbe54de774d5e7a56a4902d9aac",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/firebase/config.ts",
+      "before": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "after": "f0525985ca5228e74f444da4a1bf233aa668a96a1fa8d0b70920cb4efd8379c5",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/hooks/useOfflineSync.ts",
+      "before": "60d4085450982f7baddc687e9f5c12e9dd4730b776eb2fafa970cf500c0dfbfc",
+      "after": "60d4085450982f7baddc687e9f5c12e9dd4730b776eb2fafa970cf500c0dfbfc",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/routes/me/checkin.tsx",
+      "before": "efcfb464df1100181b95e1c673f619bf814480645adfc8cd79f38e42b11c4ffa",
+      "after": "efcfb464df1100181b95e1c673f619bf814480645adfc8cd79f38e42b11c4ffa",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/routes/me/flow.tsx",
+      "before": "5efc09ec0bc300905387d07d82bfd1de44d89ad886ffd1e9f470bc402ee67861",
+      "after": "17ded310023f61ca8864c58e7ee1147218bfe66e67050f2ec870c08b916d4431",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/services/checkinSubmission.ts",
+      "before": "66a9fc9c17391408933b700ac6a8b02674cb581cf7b3c059c981fd34b45b2cd0",
+      "after": "66a9fc9c17391408933b700ac6a8b02674cb581cf7b3c059c981fd34b45b2cd0",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/services/firebaseService.ts",
+      "before": "a3aa9e1c715c4dcd3ab45a4cf3d2ce4e72cdf9dc19ecdb0928bf9e6ec7d7fd52",
+      "after": "a3aa9e1c715c4dcd3ab45a4cf3d2ce4e72cdf9dc19ecdb0928bf9e6ec7d7fd52",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/services/growthService.ts",
+      "before": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+      "after": "3fbee6e5298ee9ce9b365dec901820589c515693b3711e4e2172ea03c62ac272",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/setupTests.ts",
+      "before": "c838b0947b237c7ed02b0a4ebde9f89b0b5840da2fe941e795151f7916d25ffe",
+      "after": "c838b0947b237c7ed02b0a4ebde9f89b0b5840da2fe941e795151f7916d25ffe",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/stores/useAuthStore.ts",
+      "before": "1d7eaaa9c1c99f9359cb13f0719622237578929f31b442c0acb650c0ec87e051",
+      "after": "1d7eaaa9c1c99f9359cb13f0719622237578929f31b442c0acb650c0ec87e051",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "before": "463b7e6197615f74257f75060804a68a8b2b73fb2eeea162fc77e8bf22843d05",
+      "after": "527ebf41a2e46587e072c59480bc784538d83dfd0560ac31c173d5ede6a2ed01",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/utils/encryptedQueueStorage.ts",
+      "before": "d78b9d2b524162047ea4cb4d3973b6f3fc8911ac67e579e40ed8b754c3bc282f",
+      "after": "d78b9d2b524162047ea4cb4d3973b6f3fc8911ac67e579e40ed8b754c3bc282f",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "vite.config.ts",
+      "before": "b52c37c2649ca1c359f224d7615c601a8cbc34fd7dcdacf2b1319a7cf24b93a9",
+      "after": "b52c37c2649ca1c359f224d7615c601a8cbc34fd7dcdacf2b1319a7cf24b93a9",
+      "classification": "UNCHANGED"
+    },
+    {
+      "path": "functions/src/dailyCheckContention.ts",
+      "before": "d501e1e5391ae827d4d564a21b51b534594ee363fa3b306ad53e76e0575c568d",
+      "after": "d501e1e5391ae827d4d564a21b51b534594ee363fa3b306ad53e76e0575c568d",
+      "classification": "UNCHANGED"
+    }
+  ],
+  "changes": [
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/FINAL_EVIDENCE.v0.1.json",
+      "before": null,
+      "after": "92ba27957fcc35a573ecaec3047458aaf09292f335edb8d9082c93ecaf410616",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/inventory.v0.1.json",
+      "before": null,
+      "after": "c1fd339be6db89b7c93526f2090af9b7ed16cecf70475ca75b476a3a547e25b8",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/actor-1790900726158/session.json",
+      "before": null,
+      "after": "05823aba68cc9a37e587418cc44e1476682247ec66905f37592e52ba0aac8259",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/actor-1790900962196/session.json",
+      "before": null,
+      "after": "284a1237d820565c00796c368417d135e8cb1ffc740af86f00e98b0c4db7d6d3",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/actor-1790901175428/session.json",
+      "before": null,
+      "after": "3aa61b24a5f0e34bb1bd11b4868295d3ac56be9971f5255a013805a4733b1861",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790901560362/browser-results.json",
+      "before": null,
+      "after": "c93f1e3c20ea3ebfcef402ac3cf1af26e18b9780376fae53dcff6e8e401c014b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790901560362/session.json",
+      "before": null,
+      "after": "1de0892d8486556d051ba89a89b7ac23184f572b737b7c885e55ff28240190f9",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790919599068/session.json",
+      "before": null,
+      "after": "c915414b840a6e6166417b0b16345f14a100d547df11bef82363fd1afe53a2a1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790919760544/browser-results.json",
+      "before": null,
+      "after": "18e7837497c3c3f1b4ce6653ca364574b0431c91de991d5305328162ed434a45",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790919760544/session.json",
+      "before": null,
+      "after": "2c476ad166d2d8061ef80305b059e309d7dd70e2395be9792e02d25635be4e9b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790920719964/browser-results.json",
+      "before": null,
+      "after": "9588edec83318ffc72320d8fb2682b7cec3761c5474a502f3523f7dd428d4d1c",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/cold-1790920719964/session.json",
+      "before": null,
+      "after": "d48bd9f949e021979a927e04b996384e9d70e71ca9fc9e8b30a4d2492d36ede1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/compat-1790902014532/session.json",
+      "before": null,
+      "after": "a71c5293267d1b25f72377ed2822d42cd1cbdae3343d55d22f29a99f06c868f0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900421987/browser-results.json",
+      "before": null,
+      "after": "cd3cd8117388af56d6c8bdee22f4e7de5302968ad2d174f10744ab9aca4ed631",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900421987/session.json",
+      "before": null,
+      "after": "46c70807552dc4fd2b9c13e139ed73c88ac3c36dafd546e15147b6e71ded168d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900494418/browser-results.json",
+      "before": null,
+      "after": "4eedec1672edfbd41e2a72a6e449a944112e6f145cad17181961c7243980e3ea",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900494418/session.json",
+      "before": null,
+      "after": "60e990a9dc5f20d081a976adca13f7a2b30ac5ee0859ce8f7a49539ffb1445e8",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900628123/browser-results.json",
+      "before": null,
+      "after": "5ad7b654f75ed7b7be1117e6f4b8ab1cca0c8fd70bc086dd44a277c9400cabce",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790900628123/session.json",
+      "before": null,
+      "after": "8e5b3c589ce63d67095d1bea2bbcd2b0914b2b2c693a7cf8e929f258cd498f40",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790902241213/browser-results.json",
+      "before": null,
+      "after": "8713398be1ed70dfb368a87d89e015e30372ecc06d21c30d63acd5bb63b38600",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790902241213/session.json",
+      "before": null,
+      "after": "1df53fe7f7bcba2f5d21e9e19834d455c201880ef569cbc443d233066555f333",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790921064034/browser-results.json",
+      "before": null,
+      "after": "485b31b3fecf9002d3aaeeef064ed0031e48a42ca5516589b1df751a63e9fa9b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/five-browser-1790921064034/session.json",
+      "before": null,
+      "after": "4542bb39e1a82f73a6271537405398d262954b2cbc68276f23737fe8806c6ce1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/key-1790902225427/session.json",
+      "before": null,
+      "after": "9176dc3de43720434c98f7d338abf60579ef6869facc68fb5169900ab6756d23",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/morning-1790902173628/session.json",
+      "before": null,
+      "after": "5fe53925e1157c2a1bc2417b66da62717366853930de103e342e9e1e3e26474b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/morning-browser-1790901861364/session.json",
+      "before": null,
+      "after": "5a07ec51a0a4cf0c8cf2aed94fcc379e6d07cf1968a5866c3d5e92878d6e69cf",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/pre-correction/cold-browser-results.json",
+      "before": null,
+      "after": "fae95c61764f4e4742f3902e3332d77426adc0c364dcc7b530db264eff33d085",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/pre-correction/cold-regression-session.json",
+      "before": null,
+      "after": "6635ec9a6f47d75dc86655b6e8794200d293105cb192c51a1e0695ba0577b631",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/pre-correction/warm-regression-session.json",
+      "before": null,
+      "after": "da9fe1fe9416c5fc3cb1340486ff5ea1717b78e268a268dfb8338beec1d42a5f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/rolling-1790902071089/session.json",
+      "before": null,
+      "after": "d6aa0525b4ae1a7d92bd288a1f8adc92ad4d270e1af86caf2c0fac3becd081ec",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/rules-1790902212235/session.json",
+      "before": null,
+      "after": "89e3ab4942ff4294024c9564649a2e9381af7bd860d03cfbbf4a975174c5d5f0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/scoped-1790902121504/session.json",
+      "before": null,
+      "after": "31140522df86b071d842de4e0b28a907cd00c4c5fefdd5657576c19bb756faae",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790900166579/bounded.integration.test.ts",
+      "before": null,
+      "after": "f21f49770aa7049cd2e211bc1242d6bcf6544975aeec585c1ee21dd82bc8e473",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790900166579/http-results.json",
+      "before": null,
+      "after": "0ad73d6984b8844890c2f8057289e929d9848d104f1d40f4bdc29741e87cb5db",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790900166579/session.json",
+      "before": null,
+      "after": "2486e6194228d6251b7e75cb7dc40c74e72bc8b1969290e19e4d438bb3a741e9",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790919604877/bounded.integration.test.ts",
+      "before": null,
+      "after": "565d94223b966f0b94b3fb1abd08cfc4934e027e3d7e71f861719ab03c2cb79e",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790919604877/session.json",
+      "before": null,
+      "after": "fff371af5e15f41008dd1a13e3eea026dfc8892e5dedb46fbefaeb692e414c1e",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790920037020/bounded.integration.test.ts",
+      "before": null,
+      "after": "4121c7cd8db07febcb272c38466ee5e2de532dc28b801372904ff51c8f59b459",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790920037020/http-results.json",
+      "before": null,
+      "after": "c93919caa4ed6aaa2ab5b3d1a0e3c67b5eab75bd012da7570836e97f06b57461",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790920037020/session.json",
+      "before": null,
+      "after": "b0bf79ad94acadba1a1de8229ff791082633bac9c7c5177aa17c30817077700d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790921127907/bounded.integration.test.ts",
+      "before": null,
+      "after": "19ff4a925f0e12b22e1b46df8a84ef9e7f86c4f57335ade07c99b4dc4adb0740",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790921127907/http-results.json",
+      "before": null,
+      "after": "9fd4479a9c1caeb92231aec8471fce4584308aceacd8ca0a15cd075a8104447d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/soak-1790921127907/session.json",
+      "before": null,
+      "after": "c9676d029b312ee104e81b222a398bae24600a57889b0cf2ec87675b71006666",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/validation-1790920152129/session.json",
+      "before": null,
+      "after": "93398afbcb65539e82a65324e7343ff7a8e55881c599ceb241cfaf07e082443d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/validation-1790920777960/session.json",
+      "before": null,
+      "after": "0f80fea4ed3ae50d0922e207850a6b4db1421af443eebcc95e71d7a92783f8fb",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/validation-1790920922389/session.json",
+      "before": null,
+      "after": "f58f8bae00924b33c25c66f303f7e2a6fcb78869b84b3f48e7f4a4cc7fdadc65",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/warm-1790901330159/session.json",
+      "before": null,
+      "after": "f7acae5b0e09bfac8dd265aadc5d316a4ac878542e6ca0924a164f12ceb075e4",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/warm-1790901485093/session.json",
+      "before": null,
+      "after": "48d817473089d06116c1f9c6954b811807d5c6ae1ffc1c7912cab8742db73867",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/warm-1790919550148/session.json",
+      "before": null,
+      "after": "bb37acb92c29677093868f035721f97c5fe3a88a91d741ef9a66700ddbc94c7e",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/warm-1790919647610/session.json",
+      "before": null,
+      "after": "729860c01aa14cdf3c4a9db7fc4bfa24d6723f8ef0b384806834cf145df59934",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/runs/warm-1790920651260/session.json",
+      "before": null,
+      "after": "aba324b3e36bb0b1daa1c99316835d909213152e1a4a1110bbf19d4d53d40441",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/completion-v1-360.png",
+      "before": null,
+      "after": "c0853dd80c5fd975eb6ad0184624b336c41e46dec2514f460238dbd703cbcb58",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/completion-v1-390.png",
+      "before": null,
+      "after": "c6f28dcb54072a828b58a85ee0c56d308722c589dbbf72d0edc87bb1d378246a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/completion-v1-393.png",
+      "before": null,
+      "after": "26b881c6ddbcb3454d841d12ea1b4621783a5f30dbb2c0de4d4b6f1a5746862f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/completion-v1-430.png",
+      "before": null,
+      "after": "ad291322be1676c979446923c75d2d38cf159bf620a8642928c4c243eebd53ae",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/date-review-v1-360.png",
+      "before": null,
+      "after": "158a1599384913bee96a33c9cc54f1bbc43da845260e5d4c143f8dea550d9aa5",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/date-review-v1-390.png",
+      "before": null,
+      "after": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/date-review-v1-393.png",
+      "before": null,
+      "after": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/date-review-v1-430.png",
+      "before": null,
+      "after": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/empty-offline-v1-360.png",
+      "before": null,
+      "after": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/empty-offline-v1-390.png",
+      "before": null,
+      "after": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/empty-offline-v1-393.png",
+      "before": null,
+      "after": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/empty-offline-v1-430.png",
+      "before": null,
+      "after": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/history-v1-360.png",
+      "before": null,
+      "after": "489d0a21f576948830fab8b6db805954e72e0a12a3dd5d4d6b385b112589808c",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/history-v1-390.png",
+      "before": null,
+      "after": "fc7769fe4b74b65ac79516668f114811d12e93d9536b80f630df4713ee73ba12",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/history-v1-393.png",
+      "before": null,
+      "after": "0137135d9534927a015cdda60956a1244fe3d00d528c3a83bd289db134fc19ff",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/history-v1-430.png",
+      "before": null,
+      "after": "623dd664d28ebe95bd3eb814f8081359edff9a99b3e37d2fb94af31916c71f13",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/home-v1-360.png",
+      "before": null,
+      "after": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/home-v1-390.png",
+      "before": null,
+      "after": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/home-v1-393.png",
+      "before": null,
+      "after": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/home-v1-430.png",
+      "before": null,
+      "after": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/morning-v1-360.png",
+      "before": null,
+      "after": "74f5c0774c3962d445bd26329efbfe096f08a2ba303cc41fd33338cc8a71df73",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/morning-v1-390.png",
+      "before": null,
+      "after": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/morning-v1-393.png",
+      "before": null,
+      "after": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/morning-v1-430.png",
+      "before": null,
+      "after": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/pending-v1-360.png",
+      "before": null,
+      "after": "97dc51513c5d2aad02099c2f2b1499755cc6a6a0f76c3b284d48b84cda2fc69c",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/pending-v1-390.png",
+      "before": null,
+      "after": "c5798f2278760343505c2bd2bb9dba4682adfcb365b7b1f0a6932625d38151e7",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/pending-v1-393.png",
+      "before": null,
+      "after": "4fb8240f3c51ba35e21ccc8b86605fa330f6e31a86a2c05ea58b376d688764ab",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790900628123/pending-v1-430.png",
+      "before": null,
+      "after": "2d9b2884ac153eaa9507c436572556c703e5e5fceac0ae3d26ec64e273b70b50",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/completion-v1-360.png",
+      "before": null,
+      "after": "c0853dd80c5fd975eb6ad0184624b336c41e46dec2514f460238dbd703cbcb58",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/completion-v1-390.png",
+      "before": null,
+      "after": "c6f28dcb54072a828b58a85ee0c56d308722c589dbbf72d0edc87bb1d378246a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/completion-v1-393.png",
+      "before": null,
+      "after": "26b881c6ddbcb3454d841d12ea1b4621783a5f30dbb2c0de4d4b6f1a5746862f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/completion-v1-430.png",
+      "before": null,
+      "after": "ad291322be1676c979446923c75d2d38cf159bf620a8642928c4c243eebd53ae",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/date-review-v1-360.png",
+      "before": null,
+      "after": "58e474ac11534d401736055e447e57e91942a29e08fc61bbd3a2cdbcf925f9bf",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/date-review-v1-390.png",
+      "before": null,
+      "after": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/date-review-v1-393.png",
+      "before": null,
+      "after": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/date-review-v1-430.png",
+      "before": null,
+      "after": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/empty-offline-v1-360.png",
+      "before": null,
+      "after": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/empty-offline-v1-390.png",
+      "before": null,
+      "after": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/empty-offline-v1-393.png",
+      "before": null,
+      "after": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/empty-offline-v1-430.png",
+      "before": null,
+      "after": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/history-v1-360.png",
+      "before": null,
+      "after": "7db6eb5e5b134352606d28de3d001be69e1f1263bf1ef5977979f32dfd466d69",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/history-v1-390.png",
+      "before": null,
+      "after": "b1714af41b1c658308e144f58cf490c97a782e59dfe7f2a01ce8a667e969fe3d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/history-v1-393.png",
+      "before": null,
+      "after": "3e06c21c7ca8cde7254d50b8869e43816127139b92101b02be2bf822bb56617b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/history-v1-430.png",
+      "before": null,
+      "after": "784b17388b4bc1ce7d37b08f147f9049475022927af20143429c55ee51c51a24",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/home-v1-360.png",
+      "before": null,
+      "after": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/home-v1-390.png",
+      "before": null,
+      "after": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/home-v1-393.png",
+      "before": null,
+      "after": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/home-v1-430.png",
+      "before": null,
+      "after": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/morning-v1-360.png",
+      "before": null,
+      "after": "74f5c0774c3962d445bd26329efbfe096f08a2ba303cc41fd33338cc8a71df73",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/morning-v1-390.png",
+      "before": null,
+      "after": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/morning-v1-393.png",
+      "before": null,
+      "after": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/morning-v1-430.png",
+      "before": null,
+      "after": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/pending-v1-360.png",
+      "before": null,
+      "after": "07f2bfbeb0157874a2ffca46ee89c2a7a1504dc6338d8d28e7cff1f0e9d1600c",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/pending-v1-390.png",
+      "before": null,
+      "after": "5bc298cf73f25e34a1ffa9d4292fa761aae30af52810b114b43bad7169420382",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/pending-v1-393.png",
+      "before": null,
+      "after": "99da53b57c1b53e41f400b0913e90d767fd9142b6c54e365697c3e8c37a7d43a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790902241213/pending-v1-430.png",
+      "before": null,
+      "after": "265df54cf6f6d407e5a5f1d8f5518fc23fe046fe885c22b3de63939d7ac12b9b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-360.png",
+      "before": null,
+      "after": "c0853dd80c5fd975eb6ad0184624b336c41e46dec2514f460238dbd703cbcb58",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-390.png",
+      "before": null,
+      "after": "c6f28dcb54072a828b58a85ee0c56d308722c589dbbf72d0edc87bb1d378246a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-393.png",
+      "before": null,
+      "after": "26b881c6ddbcb3454d841d12ea1b4621783a5f30dbb2c0de4d4b6f1a5746862f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-430.png",
+      "before": null,
+      "after": "ad291322be1676c979446923c75d2d38cf159bf620a8642928c4c243eebd53ae",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-360.png",
+      "before": null,
+      "after": "58e474ac11534d401736055e447e57e91942a29e08fc61bbd3a2cdbcf925f9bf",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-390.png",
+      "before": null,
+      "after": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-393.png",
+      "before": null,
+      "after": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-430.png",
+      "before": null,
+      "after": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-360.png",
+      "before": null,
+      "after": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-390.png",
+      "before": null,
+      "after": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-393.png",
+      "before": null,
+      "after": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-430.png",
+      "before": null,
+      "after": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-360.png",
+      "before": null,
+      "after": "7db6eb5e5b134352606d28de3d001be69e1f1263bf1ef5977979f32dfd466d69",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-390.png",
+      "before": null,
+      "after": "b1714af41b1c658308e144f58cf490c97a782e59dfe7f2a01ce8a667e969fe3d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-393.png",
+      "before": null,
+      "after": "3e06c21c7ca8cde7254d50b8869e43816127139b92101b02be2bf822bb56617b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-430.png",
+      "before": null,
+      "after": "784b17388b4bc1ce7d37b08f147f9049475022927af20143429c55ee51c51a24",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-360.png",
+      "before": null,
+      "after": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-390.png",
+      "before": null,
+      "after": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-393.png",
+      "before": null,
+      "after": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-430.png",
+      "before": null,
+      "after": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-360.png",
+      "before": null,
+      "after": "74f5c0774c3962d445bd26329efbfe096f08a2ba303cc41fd33338cc8a71df73",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-390.png",
+      "before": null,
+      "after": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-393.png",
+      "before": null,
+      "after": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-430.png",
+      "before": null,
+      "after": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-360.png",
+      "before": null,
+      "after": "07f2bfbeb0157874a2ffca46ee89c2a7a1504dc6338d8d28e7cff1f0e9d1600c",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-390.png",
+      "before": null,
+      "after": "5bc298cf73f25e34a1ffa9d4292fa761aae30af52810b114b43bad7169420382",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-393.png",
+      "before": null,
+      "after": "99da53b57c1b53e41f400b0913e90d767fd9142b6c54e365697c3e8c37a7d43a",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-430.png",
+      "before": null,
+      "after": "265df54cf6f6d407e5a5f1d8f5518fc23fe046fe885c22b3de63939d7ac12b9b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/sprint-baseline.v0.1.json",
+      "before": null,
+      "after": "1e26b080c6374e540f1c519dfb83df0c8ce79ba9b2a76a6aa30d0208b0f64fcc",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "docs/actorlogy/actor-pilot-final-five-closure/CONTENTION_REGRESSION_FAILURE.md",
+      "before": null,
+      "after": "00fdb621c93dd324123392584741e4c9fa0573ebffd8adc9c1f7c241f72d535b",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "docs/actorlogy/actor-pilot-final-five-closure/EVIDENCE_INTEGRITY.md",
+      "before": null,
+      "after": "d878149144c3e22d2dd0f9761fe5f2dd241b9e2ed89221be37210fb27619e72e",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "docs/actorlogy/actor-pilot-final-five-closure/FINAL_CLOSURE_REPORT.md",
+      "before": null,
+      "after": "ed18ebb1b24fb2a0a0dd257ba8944a9e4465d8b23f19caf827ff76609be5fe40",
+      "classification": "EVIDENCE_ONLY"
+    },
+    {
+      "path": "playwright.actor-pilot.config.ts",
+      "before": "e955d3b3a1c67dce6eb516639a91815830aff5d7a2f52cea7077ea0600f9bf8c",
+      "after": "271ce7ca942a7816778e1b5d7cad52163fa53c208d98e12201516c06013f44ff",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+      "before": null,
+      "after": "bca307e587229eaceb73009f46d53feffa4a338aa10655ce5d7a1f160b88603c",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/actorHistoryPrivacy.test.tsx",
+      "before": null,
+      "after": "cdb6f17f3d3314c81c01039fe71b8dbd02f44983f21d0299aea43ebbf40db9a0",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/actorPilotUx.test.tsx",
+      "before": "d652b72d0271ee77c4473a5ae22546f49f0c4ef33c79a71c9ca6612ac468931a",
+      "after": "921da1013174117f9436ed5e6676124f3ce598031bef983d7a02910a8bf33a6a",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/morningCheckClient.test.tsx",
+      "before": "100d3ee23412798668736e90da411a19d7613cdd2542aad57616afdaf27deb11",
+      "after": "943d29483f05c3b8ad6d897803cedd181a68dfe573701a968af06adfce3f1251",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+      "before": "d2b41d3d0dbde04e051bf3c281a19fbd64ba963ee7916ee57ca9cfe012a89845",
+      "after": "ee5cfbe6dca29cd770bd0c313cff246b343d3842ef8e7df39cb2d721600808d4",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/components/actor/ActorPrimitives.tsx",
+      "before": "fe8a43667be5b8ba05555a4ea762adc46a43c0fc981731efd663fed56939cb3e",
+      "after": "2136d0de6ea40ffd75ed4f15576126b1b99f9a7e56383ec43558788aa58b0dd7",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/components/actor/MorningCheckPage.tsx",
+      "before": "45f43da543f4cb38cb2edc3a5120b9485aecf6126b82a94236bbbbb1b7f00956",
+      "after": "da4fdf2ef57bdeff746d25d599e79f8a3532e32eb2d233ce2c7794bccabe028d",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/utils/encryptedActorBootstrap.ts",
+      "before": "0eb3de23076eca5c319e45ce44df6e51001fe872e804bf6f3a784c85300341b2",
+      "after": "b588e4d3e4680dabba5213e76e711f61ecad16f022757ab6e9acc5961f5ee01f",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/utils/encryptedMorningDraft.ts",
+      "before": "389d362dcb75724bf2480f4cb644e91a0cfb51235e24a6eba7c6edbf96152790",
+      "after": "f812f4906d74376555dbd226bfaccafd10e427fbe8fed1ed0113bf6faa732cc1",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "tests/e2e/actor-cold-offline.spec.ts",
+      "before": "335c7f4ea0447f44b679f39681c5e509c99ea171ec9d6bc4549dd12c4512144b",
+      "after": "564a988900553573732b9201d77b9a021094ba5e0e22dc64e89f91f330ab4e10",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "tests/e2e/actor-final-five.spec.ts",
+      "before": null,
+      "after": "07281dd31bc14da8d8bb78841624388190d9ef7662c67b2fbba16e6f758086b1",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "tests/e2e/actor-pilot-ux.spec.ts",
+      "before": "e78ca6cb3f9d4291a819eb654eeaffcbedeb17198bb478fbb0cc44abb140c505",
+      "after": "666e4e86c24638cf434218a7a2207b95396cf6eb89bd00d99955a2a87d86d4d6",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "tests/e2e/daily-check-offline.spec.ts",
+      "before": "4c19054d8ef4b235fa7ca2d8f92c8352007494b3cef6e5a494cd562bab566076",
+      "after": "6563913da71e1b20e4c18477bc9302f25607eee7d50454a94d7bcdff33f2a21b",
+      "classification": "LEGACY_COMPAT_FIX"
+    },
+    {
+      "path": "tests/e2e/morning-check-isolated.spec.ts",
+      "before": "f522ffd0a82a4bf962c585e6d1ab92fb941370b33941036273ba8b6d41946d3c",
+      "after": "84edd517e159e47a2a93301f7d8a612af2428eaaeefa99f5e802236f7966582c",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "tests/e2e/morning-check.spec.ts",
+      "before": "9913a773b081169a758304e5900e5abc99182a77bcc2fc1f5ce9b6d7bd23e8e7",
+      "after": "47af5c71cf47c13a266f7fb55f8853a6fa9e81c2ca42d1b009148799fa0f3a0f",
+      "classification": "EVIDENCE_REMEDIATION"
+    },
+    {
+      "path": "src/App.tsx",
+      "before": "58daaf5985e29449d4721e2a1b05bc040c73326b7c50ed2ac8cd27d90b111f00",
+      "after": "565a077ad85d28556abc8406378db3a15f9701477f21f6bf0fca0a631655c475",
+      "classification": "EMPTY_OFFLINE_UX_FIX"
+    },
+    {
+      "path": "src/__tests__/smoke.test.tsx",
+      "before": "2fbb6eca792befe400e02973ca202735738bd59596aed4b3eac6b0d7e88c8dbf",
+      "after": "807809cb2852aeb4c89f70c181b31bdf64a52059d6e9f63aaa90c58883eed956",
+      "classification": "TEST_ONLY"
+    },
+    {
+      "path": "src/components/dashboard/TodayDashboard.tsx",
+      "before": "aa1d36f5eac63444e68dce924ec526f01e95f6a6231e998f4e860ab4a3e96029",
+      "after": "678c3f848c5a7fb0ea1e191a75990d3a0453c1e26f0ad2010891627516e179fe",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/routes/me/flow.tsx",
+      "before": "5efc09ec0bc300905387d07d82bfd1de44d89ad886ffd1e9f470bc402ee67861",
+      "after": "17ded310023f61ca8864c58e7ee1147218bfe66e67050f2ec870c08b916d4431",
+      "classification": "DATE_TRANSITION_FIX"
+    },
+    {
+      "path": "src/routes/me/trends.tsx",
+      "before": "e5f1de3357fe0cbb75566c43945addbac3fb0a56d0f494222d0bf85abd9f31d6",
+      "after": "3e1255dbf8663f00637c8b8aa37368356766c9248e758a60f74ea59f7e456fb1",
+      "classification": "HISTORY_PRIVACY_FIX"
+    },
+    {
+      "path": "src/stores/useOfflineQueueStore.ts",
+      "before": "463b7e6197615f74257f75060804a68a8b2b73fb2eeea162fc77e8bf22843d05",
+      "after": "527ebf41a2e46587e072c59480bc784538d83dfd0560ac31c173d5ede6a2ed01",
+      "classification": "DATE_TRANSITION_FIX"
+    }
+  ],
+  "protectedDrift": [],
+  "unexplained": [],
+  "sessions": [
+    {
+      "kind": "actor",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/actor-1790900726158",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-Rv8959",
+      "args": [
+        "--morning-browser"
+      ]
+    },
+    {
+      "kind": "actor",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/actor-1790900962196",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-wDle2f",
+      "args": [
+        "--morning-browser"
+      ]
+    },
+    {
+      "kind": "actor",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/actor-1790901175428",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-uVG3Ou",
+      "args": [
+        "--morning-browser"
+      ]
+    },
+    {
+      "kind": "cold",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790901560362",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-9rPtWf",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "cold",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790919599068",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-KgHWSK",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "cold",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790919760544",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-jWIQrA",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "cold",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/cold-1790920719964",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-eEgRuj",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "compat",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/compat-1790902014532",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-99O6hY",
+      "args": [
+        "--compat"
+      ]
+    },
+    {
+      "kind": "five-browser",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790900421987",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-y11WJQ",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "five-browser",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790900494418",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-el4Y9P",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "five-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790900628123",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-e6fmee",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "five-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790902241213",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-78BBRT",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "five-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/five-browser-1790921064034",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-QExwlH",
+      "args": [
+        "--cold-browser"
+      ]
+    },
+    {
+      "kind": "key",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/key-1790902225427",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-UVOKrV",
+      "args": []
+    },
+    {
+      "kind": "morning",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/morning-1790902173628",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-yHCwV4",
+      "args": [
+        "--morning"
+      ]
+    },
+    {
+      "kind": "morning-browser",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/morning-browser-1790901861364",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-Vo66lm",
+      "args": [
+        "--morning-browser"
+      ]
+    },
+    {
+      "kind": "rolling",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/rolling-1790902071089",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-5pcbY9",
+      "args": [
+        "--rolling"
+      ]
+    },
+    {
+      "kind": "rules",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/rules-1790902212235",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-P9Tz9S",
+      "args": [
+        "--rules"
+      ]
+    },
+    {
+      "kind": "scoped",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/scoped-1790902121504",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-ngiNis",
+      "args": [
+        "--nonstress"
+      ]
+    },
+    {
+      "code": 0,
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790900166579",
+      "restoreCode": 0,
+      "markersRemaining": [],
+      "lockTimeoutWarningCount": 274,
+      "functionalSourceDrift": [
+        "tests/e2e/actor-cold-offline.spec.ts",
+        "tests/e2e/morning-check-isolated.spec.ts",
+        "tests/e2e/morning-check.spec.ts"
+      ],
+      "baselineFileDrift": [
+        "tests/e2e/actor-cold-offline.spec.ts",
+        "tests/e2e/morning-check-isolated.spec.ts",
+        "tests/e2e/morning-check.spec.ts"
+      ],
+      "staged": "",
+      "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+    },
+    {
+      "code": 1,
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790919604877",
+      "restoreCode": 0,
+      "markersRemaining": [],
+      "lockTimeoutWarningCount": 0,
+      "functionalSourceDrift": [],
+      "baselineFileDrift": [],
+      "staged": "",
+      "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+    },
+    {
+      "code": 0,
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790920037020",
+      "restoreCode": 0,
+      "markersRemaining": [],
+      "lockTimeoutWarningCount": 272,
+      "functionalSourceDrift": [
+        "src/__tests__/smoke.test.tsx"
+      ],
+      "baselineFileDrift": [
+        "src/__tests__/smoke.test.tsx"
+      ],
+      "staged": "",
+      "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+    },
+    {
+      "code": 1,
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-final-five-20261002\\soak-1790921127907",
+      "restoreCode": 0,
+      "markersRemaining": [],
+      "lockTimeoutWarningCount": 101,
+      "functionalSourceDrift": [],
+      "baselineFileDrift": [
+        "artifacts/actor-pilot-final-five-closure/inventory.v0.1.json",
+        "docs/actorlogy/actor-pilot-final-five-closure/FINAL_CLOSURE_REPORT.md"
+      ],
+      "staged": "",
+      "head": "f39312e9487a78bc9e785c6dd564a31731c585d2"
+    },
+    {
+      "kind": "validation",
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/validation-1790920152129",
+      "commands": [
+        {
+          "name": "unit",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--globals",
+            "--exclude",
+            "functions/lib/**",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "focused",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "src/__tests__/smoke.test.tsx",
+            "src/__tests__/actorPilotUx.test.tsx",
+            "src/__tests__/actorHistoryPrivacy.test.tsx",
+            "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+            "src/__tests__/morningCheckClient.test.tsx",
+            "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+            "src/__tests__/actorOfflineBootstrap.test.ts",
+            "src/__tests__/morningDraftState.test.ts",
+            "src/__tests__/encryptedQueueKeySafety.test.ts",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "lint",
+          "exe": "node",
+          "args": [
+            "node_modules/eslint/bin/eslint.js",
+            "."
+          ],
+          "code": 0
+        },
+        {
+          "name": "build",
+          "exe": "cmd",
+          "args": [
+            "/d",
+            "/c",
+            "npm.cmd run build"
+          ],
+          "code": 0
+        },
+        {
+          "name": "functions-typescript",
+          "exe": "node",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "functions/tsconfig.json",
+            "--noEmit"
+          ],
+          "code": 0
+        },
+        {
+          "name": "diff-check",
+          "exe": "git",
+          "args": [
+            "diff",
+            "--check"
+          ],
+          "code": 0
+        }
+      ],
+      "code": 0
+    },
+    {
+      "kind": "validation",
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/validation-1790920777960",
+      "commands": [
+        {
+          "name": "unit",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--globals",
+            "--exclude",
+            "functions/lib/**",
+            "--maxWorkers=2"
+          ],
+          "code": 1
+        },
+        {
+          "name": "focused",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "src/__tests__/smoke.test.tsx",
+            "src/__tests__/actorPilotUx.test.tsx",
+            "src/__tests__/actorHistoryPrivacy.test.tsx",
+            "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+            "src/__tests__/morningCheckClient.test.tsx",
+            "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+            "src/__tests__/actorOfflineBootstrap.test.ts",
+            "src/__tests__/morningDraftState.test.ts",
+            "src/__tests__/encryptedQueueKeySafety.test.ts",
+            "--maxWorkers=2"
+          ],
+          "code": 1
+        },
+        {
+          "name": "lint",
+          "exe": "node",
+          "args": [
+            "node_modules/eslint/bin/eslint.js",
+            "."
+          ],
+          "code": 0
+        },
+        {
+          "name": "build",
+          "exe": "cmd",
+          "args": [
+            "/d",
+            "/c",
+            "npm.cmd run build"
+          ],
+          "code": 0
+        },
+        {
+          "name": "functions-typescript",
+          "exe": "node",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "functions/tsconfig.json",
+            "--noEmit"
+          ],
+          "code": 0
+        },
+        {
+          "name": "diff-check",
+          "exe": "git",
+          "args": [
+            "diff",
+            "--check"
+          ],
+          "code": 0
+        }
+      ],
+      "code": 1
+    },
+    {
+      "kind": "validation",
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/validation-1790920922389",
+      "commands": [
+        {
+          "name": "unit",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--globals",
+            "--exclude",
+            "functions/lib/**",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "focused",
+          "exe": "node",
+          "args": [
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "src/__tests__/smoke.test.tsx",
+            "src/__tests__/actorPilotUx.test.tsx",
+            "src/__tests__/actorHistoryPrivacy.test.tsx",
+            "src/__tests__/actorEmptyOfflineGuidance.test.tsx",
+            "src/__tests__/morningCheckClient.test.tsx",
+            "src/__tests__/morningQueueDateTransitionAcceptance.test.ts",
+            "src/__tests__/actorOfflineBootstrap.test.ts",
+            "src/__tests__/morningDraftState.test.ts",
+            "src/__tests__/encryptedQueueKeySafety.test.ts",
+            "--maxWorkers=2"
+          ],
+          "code": 0
+        },
+        {
+          "name": "lint",
+          "exe": "node",
+          "args": [
+            "node_modules/eslint/bin/eslint.js",
+            "."
+          ],
+          "code": 0
+        },
+        {
+          "name": "build",
+          "exe": "cmd",
+          "args": [
+            "/d",
+            "/c",
+            "npm.cmd run build"
+          ],
+          "code": 0
+        },
+        {
+          "name": "functions-typescript",
+          "exe": "node",
+          "args": [
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "functions/tsconfig.json",
+            "--noEmit"
+          ],
+          "code": 0
+        },
+        {
+          "name": "diff-check",
+          "exe": "git",
+          "args": [
+            "diff",
+            "--check"
+          ],
+          "code": 0
+        }
+      ],
+      "code": 0
+    },
+    {
+      "kind": "warm",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790901330159",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-zuGnqR",
+      "args": [
+        "--browser"
+      ]
+    },
+    {
+      "kind": "warm",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790901485093",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-sgFqAu",
+      "args": [
+        "--browser"
+      ]
+    },
+    {
+      "kind": "warm",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790919550148",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-IwVXx2",
+      "args": [
+        "--browser"
+      ]
+    },
+    {
+      "kind": "warm",
+      "code": 1,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790919647610",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-khJ0QU",
+      "args": [
+        "--browser"
+      ]
+    },
+    {
+      "kind": "warm",
+      "code": 0,
+      "out": "C:/Users/강민균/AppData/Local/Temp/actorology-final-five-20261002/warm-1790920651260",
+      "temp": "C:\\Users\\강민균\\AppData\\Local\\Temp\\actorology-five-browser-ICpIjX",
+      "args": [
+        "--browser"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-360.png",
+      "sha256": "9e3bcf68ab270b9beda2d3d0df242492e7b1c8870bba5ba7cc4e822c2b5fee05",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-390.png",
+      "sha256": "6b1b90556e8dd1295fa27fa52628b4dda8ed5aab25fa521fce4f506c87a2dec1",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-393.png",
+      "sha256": "6591a10b24b20722ffe19f20399b07e52c1774c8bbced95738b242496ef76829",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/empty-offline-v1-430.png",
+      "sha256": "34b40f9c67dad34a0b5babb6ad3f86962a65331ba76332015344bb3b696d825d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-360.png",
+      "sha256": "c0853dd80c5fd975eb6ad0184624b336c41e46dec2514f460238dbd703cbcb58",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-390.png",
+      "sha256": "c6f28dcb54072a828b58a85ee0c56d308722c589dbbf72d0edc87bb1d378246a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-393.png",
+      "sha256": "26b881c6ddbcb3454d841d12ea1b4621783a5f30dbb2c0de4d4b6f1a5746862f",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/completion-v1-430.png",
+      "sha256": "ad291322be1676c979446923c75d2d38cf159bf620a8642928c4c243eebd53ae",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-360.png",
+      "sha256": "58e474ac11534d401736055e447e57e91942a29e08fc61bbd3a2cdbcf925f9bf",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-390.png",
+      "sha256": "4cd47519427aff97509c0b7c2fb73ba3366eda4586601f775999a3025bd59a39",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-393.png",
+      "sha256": "390ffc69621e7a3694db4c9f12f3fd58f182521d18a7131c55084dc40f3f48ed",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/date-review-v1-430.png",
+      "sha256": "65bc86c1c6571b47166226e5c6d956d4852c0e3a209f99a03a7dc00d78abfac7",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-360.png",
+      "sha256": "7db6eb5e5b134352606d28de3d001be69e1f1263bf1ef5977979f32dfd466d69",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-390.png",
+      "sha256": "b1714af41b1c658308e144f58cf490c97a782e59dfe7f2a01ce8a667e969fe3d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-393.png",
+      "sha256": "3e06c21c7ca8cde7254d50b8869e43816127139b92101b02be2bf822bb56617b",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/history-v1-430.png",
+      "sha256": "784b17388b4bc1ce7d37b08f147f9049475022927af20143429c55ee51c51a24",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-360.png",
+      "sha256": "760528f466f26a1d992bdcaea893209fa75a65705eda3898c867dae5b476d9de",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-390.png",
+      "sha256": "e058f8a4bea1dea9a2bcf177a05b8e8a3099630d6d80eebdfec6801698df928a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-393.png",
+      "sha256": "1057e13f0d58bce1ab26e23b248d3cfdf1a6e8b2c10335bceccd26c0deaf043d",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/home-v1-430.png",
+      "sha256": "21d4b5104a0540f4ddcbc6ae65d75e4858a1dab5c5fef049a8d350fc84504787",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-360.png",
+      "sha256": "74f5c0774c3962d445bd26329efbfe096f08a2ba303cc41fd33338cc8a71df73",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-390.png",
+      "sha256": "58e277f4da7b1a6cae9211c8d52378edc85f19ac62303a4f887719278b31a5c0",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-393.png",
+      "sha256": "17817d956d4217768f99f7d86c0d3752492dbf3cff10d216604e707a939ac47f",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/morning-v1-430.png",
+      "sha256": "b2b328ab53b70d1bf3e29fd2df3c0f649446a59feef4c92d622cf1d7b3d75ed0",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-360.png",
+      "sha256": "07f2bfbeb0157874a2ffca46ee89c2a7a1504dc6338d8d28e7cff1f0e9d1600c",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-390.png",
+      "sha256": "5bc298cf73f25e34a1ffa9d4292fa761aae30af52810b114b43bad7169420382",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-393.png",
+      "sha256": "99da53b57c1b53e41f400b0913e90d767fd9142b6c54e365697c3e8c37a7d43a",
+      "sourceRun": "five-browser-1790921064034"
+    },
+    {
+      "path": "artifacts/actor-pilot-final-five-closure/screenshots/five-browser-1790921064034/pending-v1-430.png",
+      "sha256": "265df54cf6f6d407e5a5f1d8f5518fc23fe046fe885c22b3de63939d7ac12b9b",
+      "sourceRun": "five-browser-1790921064034"
+    }
+  ],
+  "originalScreenshotBytes": "UNRECOVERABLE / NOT AVAILABLE",
+  "manifestUpdated": false,
+  "cloudMutation": false,
+  "commit": false,
+  "deployment": false
+}

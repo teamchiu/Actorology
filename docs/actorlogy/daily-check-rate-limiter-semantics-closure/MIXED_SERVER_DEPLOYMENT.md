@@ -1,0 +1,3 @@
+# Mixed server rollout
+
+Old instance using V1 and newly activated instance using V2 cannot independently serve the same actor: each can grant a full quota, violating strictness and making lock decisions inconsistent. Deployment of V2 code *inactive* is necessary but not sufficient. Activation requires a proven `RATE_LIMIT_V2_PROPAGATION_BARRIER = TRUE`: all old instances drained/fenced; new instances default V1 until verified; activation is server-only; rollback cannot reintroduce an old independent V1 writer after V2 permits exist. No such operational barrier exists in this design-only gate. **P12 UNPROVEN; V2 ACTIVATION FORBIDDEN**.

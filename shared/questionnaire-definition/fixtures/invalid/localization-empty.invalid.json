@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "expectedValid": false,
+    "expectedErrorCode": "LOCALIZATION_EMPTY",
+    "expectedRule": "LOCALIZATION_NONEMPTY",
+    "description": "Synthetic rejection for LOCALIZATION_NONEMPTY."
+  },
+  "mutation": {
+    "type": "EMPTY_LOCALIZATION",
+    "key": "question.ASDC-FAT-01.wording",
+    "locale": "en"
+  }
+}
