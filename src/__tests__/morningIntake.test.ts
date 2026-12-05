@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizeMorningAnswers } from '../../functions/src/morningIntake';
-import { morningQuestions } from '../services/morningCheck';
+import { morningQuestions } from '../features/checkin/morningPresentation';
 
 const answered = (value: unknown) => ({ responseState: 'ANSWERED', value });
 describe('canonical Morning intake', () => {

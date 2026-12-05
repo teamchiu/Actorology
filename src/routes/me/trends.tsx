@@ -7,7 +7,6 @@ import { useAuthStore } from '../../stores/useAuthStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useI18nStore } from '../../i18n';
 import { GOVERNANCE_FLAGS } from '../../constants/governance';
-import '../../components/actor/actor-pilot.css';
 
 export default function TrendsPage() {
   const navigate = useNavigate();

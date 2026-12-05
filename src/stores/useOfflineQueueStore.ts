@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { useAuthStore } from './useAuthStore';
 import { submitDailyCheck } from '../services/checkinSubmission';
-import { clearMorningDraftsForActor } from '../utils/encryptedMorningDraft';
-import { useMorningDraftStore } from './useMorningDraftStore';
+import { clearMorningDraftFromMemory } from './morningDraftSession';
 import { getApiErrorDetails } from '../api/apiClient';
 import { saveTodayMetricsCache } from '../utils/storage';
 import { verifyActorContext } from '../services/actorBootstrap';
 import { getMorningServerDate } from '../services/morningCheck';
+import { requireAppUpdate, useAppUpdateState } from './useAppUpdateState';
 import {
   clearEncryptedQueue,
   deleteEncryptedQueueItem,
@@ -35,6 +35,11 @@ const MAX_QUEUE_ITEMS = 3;
 const MAX_QUEUE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 let testFallbackQueue: DecryptedQueueItem[] = [];
 let flushing = false;
+
+function canUseQueue(uid: string) {
+  const state = useAuthStore.getState();
+  return state.user?.uid === uid && !state.isLocked && state.contextSource !== 'BLOCKED';
+}
 
 function secureStorageUnavailable(error: unknown) {
   return error instanceof Error && error.message === 'SECURE_OFFLINE_STORAGE_UNAVAILABLE';
@@ -79,11 +84,13 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     set({ pendingCount: (await loadQueue(userId)).length, dateReviewScope: null });
   },
   hydrate: async (userId) => {
+    if (!canUseQueue(userId)) return;
     const now = Date.now();
     const items = await loadQueue(userId);
+    if (!canUseQueue(userId)) return;
     const valid = items.filter((item) => now - item.enqueuedAt <= MAX_QUEUE_AGE_MS);
-    await Promise.all(items.filter((item) => !valid.includes(item)).map((item) => deleteEncryptedQueueItem(item.id)));
-    set({ pendingCount: valid.length, hydratedUserId: userId });
+    await Promise.all(items.filter((item) => !valid.includes(item)).map((item) => deleteEncryptedQueueItem(item.id, item.revision)));
+    if (canUseQueue(userId)) set({ pendingCount: valid.length, hydratedUserId: userId });
   },
   hasPendingCheckin: async (userId, productionId, date) => {
     const items = await loadQueue(userId);
@@ -94,7 +101,8 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
   enqueue: async (payload) => {
     const user = useAuthStore.getState().user;
     const userId = typeof payload.userId === 'string' ? payload.userId : '';
-    if (!user || !userId || user.uid !== userId) throw new Error('OFFLINE_QUEUE_USER_MISMATCH');
+    if (!user || !userId || user.uid !== userId || useAuthStore.getState().isLocked ||
+      useAuthStore.getState().contextSource === 'BLOCKED') throw new Error('OFFLINE_QUEUE_USER_MISMATCH');
 
     const productionId = typeof payload.productionId === 'string' ? payload.productionId : '';
     const date = typeof payload.date === 'string' ? payload.date : '';
@@ -103,7 +111,7 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
 
     const item = { payload: structuredClone(payload), userId, productionId, date, enqueuedAt: Date.now() };
     try {
-      await persistEncryptedQueueItem(item);
+      await persistEncryptedQueueItem(item, () => canUseQueue(userId));
     } catch (error) {
       if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
         const id = `${userId}:${productionId}:${date}`;
@@ -113,18 +121,19 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
         throw error;
       }
     }
+    if (!canUseQueue(userId)) return;
     let items = await loadQueue(userId);
     const overflow = items.slice(0, Math.max(0, items.length - MAX_QUEUE_ITEMS));
     await Promise.all(overflow.map((entry) => deleteEncryptedQueueItem(entry.id).catch(() => {
       testFallbackQueue = testFallbackQueue.filter((item) => item.id !== entry.id);
     })));
     items = await loadQueue(userId);
-    set({ pendingCount: items.length, hydratedUserId: userId });
+    if (canUseQueue(userId)) set({ pendingCount: items.length, hydratedUserId: userId });
   },
   flushQueue: async () => {
-    if (flushing || !navigator.onLine) return;
+    if (flushing || !navigator.onLine || useAppUpdateState.getState().required || useAppUpdateState.getState().activating) return;
     const authState = useAuthStore.getState();
-    if (authState.isLocked || !authState.user) return;
+    if (authState.isLocked || !authState.user || authState.contextSource === 'BLOCKED') return;
     if (authState.profile?.role !== 'actor') {
       set({ pendingCount: 0 });
       return;
@@ -134,22 +143,23 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
     flushing = true;
     const reads = new AbortController();
     const unsubscribe = useAuthStore.subscribe(state => {
-      if (state.isLocked || state.user?.uid !== authState.user?.uid) reads.abort();
+      if (state.isLocked || state.contextSource === 'BLOCKED' || state.user?.uid !== authState.user?.uid) reads.abort();
     });
     try {
     const eligible = (await loadQueue(authState.user.uid))
       .filter((item) => now - item.enqueuedAt <= MAX_QUEUE_AGE_MS);
     for (const item of eligible) {
+      if (reads.signal.aborted || useAppUpdateState.getState().required || useAppUpdateState.getState().activating) break;
       set({ syncingScope: JSON.stringify([item.userId, item.productionId]) });
       try {
-        if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
+        if (reads.signal.aborted) return;
         let serverDate: string | undefined;
         if (item.payload.questionnaireVersion === 'ASDC_MORNING_V1') {
           const verified = await verifyActorContext(authState.user, item.productionId, reads.signal);
-          if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
+          if (reads.signal.aborted) return;
           useAuthStore.setState({ profile: verified.profile, offlineContext: verified.context, contextSource: 'ONLINE_SERVER_VERIFIED_NOW' });
           const verifiedDate = await getMorningServerDate(reads.signal);
-          if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
+          if (reads.signal.aborted) return;
           if (verifiedDate === null) {
             set({ retryScope: JSON.stringify([item.userId, item.productionId]) });
             continue;
@@ -164,7 +174,7 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
         }
         const payload = item.payload as unknown as Parameters<typeof submitDailyCheck>[0];
         const response = serverDate === undefined ? await submitDailyCheck(payload) : await submitDailyCheck(payload, serverDate);
-        if (useAuthStore.getState().user?.uid !== item.userId || useAuthStore.getState().isLocked) return;
+        if (reads.signal.aborted) return;
         const acknowledged = await deleteEncryptedQueueItem(item.id, item.revision).catch((error) => {
           if (secureStorageUnavailable(error) && import.meta.env.MODE === 'test') {
             if (!testFallbackQueue.some((entry) => entry.id === item.id && entry.revision === item.revision)) return false;
@@ -177,15 +187,25 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
           set({ retryScope: null, dateReviewScope: null });
           saveTodayMetricsCache({ uid: item.userId, productionId: item.productionId, dateKey: response.date }, response.metrics);
           if (!response.existing && item.payload.questionnaireVersion === 'ASDC_MORNING_V1' && typeof item.payload.partialDraftRevision === 'string') {
-            await useMorningDraftStore.getState().acknowledge(item.userId, item.productionId, item.payload.partialDraftRevision)
-              .catch(() => useMorningDraftStore.setState({ storageFailed: true }));
+            const { useMorningDraftStore } = await import('./useMorningDraftStore');
+            if (!reads.signal.aborted) {
+              await useMorningDraftStore.getState().acknowledge(item.userId, item.productionId, item.payload.partialDraftRevision)
+                .catch(() => {
+                  if (!reads.signal.aborted) useMorningDraftStore.setState({ storageFailed: true });
+                });
+            }
           }
         }
       } catch (error) {
+        if (reads.signal.aborted) return;
         set({ retryScope: JSON.stringify([item.userId, item.productionId]) });
         // Network, rate-limit, and 5xx failures remain encrypted for retry.
         // Other permanent client errors and duplicate acknowledgements are removed.
         const apiError = getApiErrorDetails(error);
+        if (apiError?.code === 'CLIENT_UPGRADE_REQUIRED') {
+          requireAppUpdate();
+          break;
+        }
         // Identity failures are not acknowledgements; keep the encrypted draft.
         if (apiError?.code === 'DAILY_CHECK_RESPONSE_IDENTITY_MISMATCH' ||
           apiError?.code === 'DAILY_CHECK_LEGACY_IDENTITY_CONFLICT') continue;
@@ -195,8 +215,10 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
         });
       } finally { set({ syncingScope: null }); }
     }
-    const remaining = await loadQueue(authState.user.uid);
-    set({ pendingCount: remaining.length, hydratedUserId: authState.user.uid });
+    if (!reads.signal.aborted) {
+      const remaining = await loadQueue(authState.user.uid);
+      if (!reads.signal.aborted) set({ pendingCount: remaining.length, hydratedUserId: authState.user.uid });
+    }
     } finally {
       unsubscribe();
       reads.abort();
@@ -206,16 +228,17 @@ export const useOfflineQueueStore = create<OfflineQueueStore>((set) => ({
   clearQueue: () => {
     const userId = useAuthStore.getState().user?.uid;
     testFallbackQueue = userId ? testFallbackQueue.filter((item) => item.userId !== userId) : [];
-    void clearEncryptedQueue(userId).catch(() => undefined);
+    if (userId) void clearEncryptedQueue(userId, true).catch(() => undefined);
     set({ pendingCount: 0, hydratedUserId: userId ?? null, dateReviewScope: null });
   },
   clearQueueForUser: async (userId) => {
+    const { clearMorningDraftsForActor } = await import('../utils/encryptedMorningDraft');
     await clearMorningDraftsForActor(userId).catch((error) => {
       if (!secureStorageUnavailable(error) && typeof indexedDB !== 'undefined') throw error;
     });
-    if (useMorningDraftStore.getState().draft?.actorId === userId) useMorningDraftStore.setState({ draft: null, restored: false });
+    clearMorningDraftFromMemory(userId);
     testFallbackQueue = testFallbackQueue.filter((item) => item.userId !== userId);
-    await clearEncryptedQueue(userId).catch((error) => {
+    await clearEncryptedQueue(userId, true).catch((error) => {
       if (!secureStorageUnavailable(error)) throw error;
     });
     set({ pendingCount: 0, hydratedUserId: null, dateReviewScope: null });

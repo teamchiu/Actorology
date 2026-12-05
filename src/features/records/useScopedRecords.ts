@@ -48,7 +48,11 @@ function createRecordQueries<Scope, T>(
   function drop(match: (scope: Scope) => boolean) {
     const affected = new Set<string>();
     for (const [key, row] of cache) if (match(row.scope)) { cache.delete(key); affected.add(key); }
-    for (const [key, row] of inFlight) if (match(row.scope)) { inFlight.delete(key); affected.add(key); }
+    for (const [key, row] of inFlight) if (match(row.scope)) {
+      row.entry.controller.abort();
+      inFlight.delete(key);
+      affected.add(key);
+    }
     for (const key of affected) revisions.set(key, (revisions.get(key) ?? 0) + 1);
     listeners.forEach(listener => listener());
   }

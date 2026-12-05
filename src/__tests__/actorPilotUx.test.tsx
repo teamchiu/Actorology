@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor, act, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import TodayDashboard from '../components/dashboard/TodayDashboard';
 import ActorSubmissionState from '../components/actor/ActorSubmissionState';
 import RitualFlow from '../routes/me/flow';
-import { useI18nStore } from '../i18n';
 import { useAuthStore } from '../stores/useAuthStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -22,7 +21,7 @@ const mount = (element: React.ReactNode) => render(<MemoryRouter>{element}</Memo
 beforeEach(() => {
   cleanup(); sessionStorage.clear();
   useAuthStore.setState({ user: null });
-  useI18nStore.setState({ lang: 'ko' });
+  useSettingsStore.setState({ lang: 'ko' });
   useSettingsStore.setState({ activeProductionId: 'synthetic-A' });
   useAuthStore.setState({ user: { uid: 'synthetic-actor' } as never,
     profile: { role: 'actor', status: 'approved', productionIds: ['synthetic-A'], activeProductionId: 'synthetic-A', consentVersion: 'v1' } as never,
@@ -32,6 +31,24 @@ beforeEach(() => {
 });
 
 describe('actor status presentation', () => {
+  it('updates the inline mobility guide while the submission state is still loading', () => {
+    useSettingsStore.setState({ lang: 'en' });
+    mount(<TodayDashboard today={null} loading />);
+    const guide = within(screen.getByRole('region', { name: 'Mobility guide' }));
+    const neck = guide.getByRole('button', { name: 'Neck' });
+    const shoulders = guide.getByRole('button', { name: 'Shoulders' });
+
+    expect(guide.queryByRole('img')).not.toBeInTheDocument();
+    fireEvent.click(shoulders);
+    expect(shoulders).toHaveAttribute('aria-pressed', 'true');
+    expect(neck).toHaveAttribute('aria-pressed', 'false');
+    expect(guide.getByText(/Shoulders.*5 min/)).toBeInTheDocument();
+    fireEvent.click(neck);
+    expect(neck).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { name: /Checking today/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Start today/ })).not.toBeInTheDocument();
+  });
+
   it('has one clear start action and no derived scores or raw answers', () => {
     mount(<TodayDashboard today={null} />);
     expect(screen.getByRole('button', { name: '오늘 체크 시작' })).toBeInTheDocument();
@@ -81,7 +98,7 @@ describe('actor status presentation', () => {
     expect(screen.getByText(/검토가 필요하면 자동 전송하지/)).toBeInTheDocument();
   });
   it('supports English without changing the flow', () => {
-    useI18nStore.setState({ lang: 'en' }); mount(<TodayDashboard today={null} />);
+    useSettingsStore.setState({ lang: 'en' }); mount(<TodayDashboard today={null} />);
     expect(screen.getByRole('button', { name: 'Start today’s check' })).toBeInTheDocument();
   });
 });

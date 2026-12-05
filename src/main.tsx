@@ -1,11 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { MotionConfig } from 'framer-motion';
 import App from './App.tsx';
-import './index.css';
-import './quiet-precision.css';
-import './product-design.css';
-import './design-engineering.css';
+import './styles/protocol.css';
 
 // Production Force: MSW completely removed to ensure zero mock data in any environment.
 const root = document.getElementById('root') as HTMLElement;
@@ -23,11 +19,6 @@ if (import.meta.env.DEV && 'serviceWorker' in navigator) {
       })
       .catch((error) => console.warn('[Dev] Failed to unregister service workers:', error));
 
-    if ('caches' in window) {
-      caches.keys()
-        .then((keys) => keys.forEach((key) => caches.delete(key)))
-        .catch((error) => console.warn('[Dev] Failed to clear caches:', error));
-    }
   });
 
   import('./stores/useAuthStore').then(({ useAuthStore }) => {
@@ -37,8 +28,6 @@ if (import.meta.env.DEV && 'serviceWorker' in navigator) {
 
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
-    <MotionConfig reducedMotion="user">
-      <App />
-    </MotionConfig>
+    <App />
   </React.StrictMode>,
 );

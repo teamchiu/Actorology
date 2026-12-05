@@ -32,10 +32,6 @@ export function serializeMorning(draft: MorningDraft): MorningCheckSubmission {
   };
 }
 
-export function resolveCheckinProduction(active: string | undefined, assigned: readonly string[] | undefined, preferred: string) {
-  return [active, preferred].find(id => id !== undefined && assigned?.includes(id)) ?? assigned?.[0] ?? '';
-}
-
 export function requiresDateReview(draft: MorningDraft, currentDate: string | null) {
   return currentDate === null || draft.serverSubmissionDay !== currentDate || draft.localUxDate !== currentDate;
 }

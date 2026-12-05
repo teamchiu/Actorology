@@ -62,6 +62,7 @@ vi.mock('./firebase/config', () => ({
   },
   getAppCheckToken: vi.fn(() => Promise.resolve(null)),
 }));
+vi.mock('./firebase/database', () => ({ db: {} }));
 
 // Mock firebase/auth module
 vi.mock('firebase/auth', () => ({

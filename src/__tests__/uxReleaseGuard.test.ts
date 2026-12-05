@@ -11,7 +11,10 @@ describe('UX stabilization guardrails', () => {
     const updatePrompt = read('src/components/ui/AppUpdatePrompt.tsx');
     expect(app).toContain('useAppLifecycle();');
     expect(app).toContain('if (user && isLocked) return <SessionLockScreen />');
-    expect(updatePrompt).toContain("const protectedDraftRoutes = ['/me/checkin', '/me/consent', '/me/health']");
+    expect(updatePrompt).toContain("const finishFirst = ['/me/consent', '/me/health']");
+    const flush = updatePrompt.indexOf('await flushMorningDraftSession()');
+    expect(flush).toBeGreaterThanOrEqual(0);
+    expect(flush).toBeLessThan(updatePrompt.indexOf("type: 'SKIP_WAITING'"));
   });
 
   it('computes forward, backward, and reduced-motion slide transforms', () => {
@@ -28,10 +31,9 @@ describe('UX stabilization guardrails', () => {
   });
 
   it('keeps actor and staff surfaces on the neutral legacy-record presentation', () => {
-    const actor = read('src/components/dashboard/TodayDashboard.tsx');
     const staff = read('src/routes/staff/dashboard.tsx');
     const detail = read('src/routes/staff/actorDetail.tsx');
-    expect(actor).toContain('data-legacy-metrics-hidden');
+    expect(read('src/components/dashboard/TodayFrame.tsx')).toContain('data-legacy-metrics-hidden');
     expect(staff).toContain('data-legacy-ranking-disabled');
     expect(staff).not.toContain('item.metrics.');
     expect(staff).not.toContain('.sort(');
@@ -43,7 +45,7 @@ describe('UX stabilization guardrails', () => {
 
   it('retains keyboard and dialog accessibility contracts', () => {
     const members = read('src/routes/admin/members.tsx');
-    const productDesign = read('src/product-design.css');
+    const productDesign = read('src/styles/protocol.css');
     expect(members).toContain('role="alertdialog"');
     expect(members).toContain('aria-modal="true"');
     expect(members).toContain("event.key === 'Escape'");

@@ -1,5 +1,5 @@
 import { decryptActorPayload, encryptActorPayload, type ActorCiphertext } from './encryptedQueueStorage';
-import { hasMorningCiphertextForActor } from './encryptedMorningDraft';
+import { captureActorStorageEpoch } from './actorStorageLifetime';
 
 export interface ActorBootstrap {
   schemaVersion: 'ACTOR_OFFLINE_BOOTSTRAP_V1';
@@ -56,24 +56,36 @@ function serial<T>(uid: string, operation: () => Promise<T>): Promise<T> {
   return next;
 }
 export async function loadActorBootstrap(uid: string): Promise<ActorBootstrap | null> {
+  const assertCurrent = captureActorStorageEpoch(uid);
   await (writes.get(uid) ?? Promise.resolve()).catch(() => undefined);
   const stored = await read(uid);
   if (!stored) return null;
   if (stored.actorUid !== uid) throw new Error('BOOTSTRAP_IDENTITY_MISMATCH');
-  return validateActorBootstrap(await decryptActorPayload(uid, stored), uid);
+  const value = validateActorBootstrap(await decryptActorPayload(uid, stored), uid);
+  assertCurrent();
+  return value;
 }
-export async function saveActorBootstrap(value: ActorBootstrap): Promise<void> {
+export async function saveActorBootstrap(value: ActorBootstrap, signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted();
+  const assertCurrent = captureActorStorageEpoch(value.actorUid);
   const snapshot = structuredClone(validateActorBootstrap(value, value.actorUid));
   const epoch = epochs.get(value.actorUid) ?? 0;
   return serial(value.actorUid, async () => {
+    signal?.throwIfAborted();
     const prior = await read(value.actorUid);
     // Preserve unreadable/unsupported envelopes for policy-approved recovery.
     if (prior) validateActorBootstrap(await decryptActorPayload(value.actorUid, prior), value.actorUid);
-    const sealed = await encryptActorPayload(value.actorUid, snapshot, Boolean(prior) || await hasMorningCiphertextForActor(value.actorUid));
+    const hasExistingCiphertext = Boolean(prior) || await import('./encryptedMorningDraft')
+      .then(module => module.hasMorningCiphertextForActor(value.actorUid));
+    assertCurrent();
+    signal?.throwIfAborted();
+    const sealed = await encryptActorPayload(value.actorUid, snapshot, hasExistingCiphertext);
     if ((epochs.get(value.actorUid) ?? 0) !== epoch) throw new Error('BOOTSTRAP_SESSION_CHANGED');
     const db = await open();
     try {
       const tx = db.transaction('bootstrap', 'readwrite'); const completed = done(tx);
+      assertCurrent();
+      signal?.throwIfAborted();
       tx.objectStore('bootstrap').put({ actorUid: value.actorUid, ...sealed }); await completed;
     } finally { db.close(); }
   });

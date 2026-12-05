@@ -12,7 +12,21 @@ export interface InteractiveBodyConditionMapperProps {
   title?: string;
   helperText?: string;
   compact?: boolean;
+  lang?: 'ko' | 'en';
 }
+
+const englishLabels: Record<string, string> = {
+  neck: 'Neck and upper traps', shoulder_l: 'Left shoulder', shoulder_r: 'Right shoulder',
+  upper_back: 'Upper back and shoulder blades', chest_core: 'Chest and abdomen', lower_back: 'Lower back and hips',
+  arm_wrist_l: 'Left arm and wrist', arm_wrist_r: 'Right arm and wrist', hip_pelvis: 'Hips and pelvis',
+  leg_knee_l: 'Left thigh and knee', leg_knee_r: 'Right thigh and knee',
+  ankle_foot_l: 'Left ankle and foot', ankle_foot_r: 'Right ankle and foot',
+  stiffness: 'Muscle stiffness or tightness', sharp_nerve: 'Tingling or sharp pain', joint_rom: 'Joint stiffness or limited movement',
+  bruise_friction: 'Bruising, chafing, or pressure', heaviness_ache: 'Heaviness or dull ache',
+  action_jump: 'Difficulty running or jumping', bending_twisting: 'Difficulty bending or twisting',
+  gear_costume_pressure: 'Pressure from costume or equipment', prolonged_standing: 'Difficulty standing for long periods',
+  normal_daily: 'No impact beyond normal activity',
+};
 
 export default function InteractiveBodyConditionMapper({
   value = { regions: [], symptoms: [], impacts: [] },
@@ -20,7 +34,10 @@ export default function InteractiveBodyConditionMapper({
   title = '내 몸 상태 구체적으로 그리기',
   helperText = '어느 부위가 어떻게 불편한지 짚어두면, 상태 변화를 추적하고 현장 케어를 정확히 준비할 수 있어요.',
   compact = false,
+  lang = 'ko',
 }: InteractiveBodyConditionMapperProps) {
+  const t = (ko: string, en: string) => lang === 'ko' ? ko : en;
+  const itemLabel = (id: string, ko: string) => t(ko, englishLabels[id] ?? id);
   const [activeView, setActiveView] = useState<'anterior' | 'posterior'>('anterior');
 
   const selectedRegions = value.regions ?? [];
@@ -53,9 +70,9 @@ export default function InteractiveBodyConditionMapper({
   };
 
   const visibleRegions = REGIONS.filter(r => r.view === 'both' || r.view === activeView);
-  const selectedRegionLabels = REGIONS.filter(r => selectedRegions.includes(r.id)).map(r => r.labelKo);
-  const selectedSymptomLabels = SYMPTOM_TAGS.filter(s => selectedSymptoms.includes(s.id)).map(s => s.label);
-  const selectedImpactLabels = IMPACT_TAGS.filter(i => selectedImpacts.includes(i.id)).map(i => i.label);
+  const selectedRegionLabels = REGIONS.filter(r => selectedRegions.includes(r.id)).map(r => itemLabel(r.id, r.labelKo));
+  const selectedSymptomLabels = SYMPTOM_TAGS.filter(s => selectedSymptoms.includes(s.id)).map(s => itemLabel(s.id, s.label));
+  const selectedImpactLabels = IMPACT_TAGS.filter(i => selectedImpacts.includes(i.id)).map(i => itemLabel(i.id, i.label));
 
   const hasAnySelection = selectedRegions.length > 0 || selectedSymptoms.length > 0 || selectedImpacts.length > 0;
 
@@ -78,7 +95,7 @@ export default function InteractiveBodyConditionMapper({
           onClick={() => setActiveView('anterior')}
           className="ios-segmented-item"
         >
-          앞면 (전면)
+          {t('앞면 (전면)', 'Front')}
         </button>
         <button
           type="button"
@@ -86,7 +103,7 @@ export default function InteractiveBodyConditionMapper({
           onClick={() => setActiveView('posterior')}
           className="ios-segmented-item"
         >
-          뒷면 (후면)
+          {t('뒷면 (후면)', 'Back')}
         </button>
       </div>
 
@@ -97,7 +114,7 @@ export default function InteractiveBodyConditionMapper({
             viewBox="0 0 200 350"
             className="ios-body-mapper__svg"
             role="img"
-            aria-label={`인체 ${activeView === 'anterior' ? '앞면' : '뒷면'} 해부학적 부위 선택 맵`}
+            aria-label={activeView === 'anterior' ? t('인체 앞면 부위 선택', 'Front body map') : t('인체 뒷면 부위 선택', 'Back body map')}
           >
             <defs>
               <radialGradient id="bodyGlow" cx="50%" cy="50%" r="50%">
@@ -145,7 +162,7 @@ export default function InteractiveBodyConditionMapper({
                   role="button"
                   tabIndex={0}
                   aria-pressed={isSelected}
-                  aria-label={`${region.labelKo} ${isSelected ? '선택 해제' : '선택'}`}
+                  aria-label={`${itemLabel(region.id, region.labelKo)} ${isSelected ? t('선택 해제', 'selected') : t('선택', 'unselected')}`}
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
@@ -163,6 +180,8 @@ export default function InteractiveBodyConditionMapper({
                     />
                   )}
                   {/* Hotspot Target Area */}
+                  <circle cx={coords.cx} cy={coords.cy} r={coords.r} vectorEffect="non-scaling-stroke"
+                    className="ios-hotspot-target" aria-hidden="true" />
                   <circle
                     cx={coords.cx}
                     cy={coords.cy}
@@ -183,7 +202,7 @@ export default function InteractiveBodyConditionMapper({
                     className="ios-hotspot-text"
                     textAnchor="middle"
                   >
-                    {region.labelShort}
+                    {itemLabel(region.id, region.labelShort)}
                   </text>
                 </g>
               );
@@ -194,8 +213,8 @@ export default function InteractiveBodyConditionMapper({
         {/* Tactical Quick-Select Pill Grid */}
         <div className="ios-body-mapper__chips-panel">
           <div className="ios-body-mapper__section-subtitle">
-            <span>부위 터치 선택</span>
-            <span className="ios-body-mapper__count-badge">{selectedRegions.length}개 선택</span>
+            <span>{t('부위 터치 선택', 'Choose areas')}</span>
+            <span className="ios-body-mapper__count-badge">{selectedRegions.length}{t('개 선택', ' selected')}</span>
           </div>
           <div className="ios-body-mapper__region-chips">
             {REGIONS.map(region => {
@@ -209,7 +228,7 @@ export default function InteractiveBodyConditionMapper({
                   className={`ios-region-chip ${isSelected ? 'is-active' : ''}`}
                 >
                   <span className="ios-region-chip__dot" />
-                  <span className="ios-region-chip__label">{region.labelKo}</span>
+                  <span className="ios-region-chip__label">{itemLabel(region.id, region.labelKo)}</span>
                   {isSelected && <Check size={12} className="ios-region-chip__check" />}
                 </button>
               );
@@ -221,9 +240,9 @@ export default function InteractiveBodyConditionMapper({
       {/* Sensation / Quality Tags Section */}
       <div className="ios-body-mapper__tags-section">
         <div className="ios-body-mapper__section-subtitle">
-          <span>어떤 느낌이 드나요? (통증·불편 양상)</span>
+          <span>{t('어떤 느낌이 드나요? (통증·불편 양상)', 'What does the discomfort feel like?')}</span>
           {selectedSymptoms.length > 0 && (
-            <span className="ios-body-mapper__count-badge">{selectedSymptoms.length}개</span>
+            <span className="ios-body-mapper__count-badge">{selectedSymptoms.length}{t('개', ' selected')}</span>
           )}
         </div>
         <div className="ios-body-mapper__tag-grid">
@@ -238,7 +257,7 @@ export default function InteractiveBodyConditionMapper({
                 className={`ios-symptom-tag ${isSelected ? 'is-selected' : ''}`}
               >
                 <span className="ios-symptom-tag__icon">{tag.icon}</span>
-                <span className="ios-symptom-tag__label">{tag.label}</span>
+                <span className="ios-symptom-tag__label">{itemLabel(tag.id, tag.label)}</span>
               </button>
             );
           })}
@@ -248,9 +267,9 @@ export default function InteractiveBodyConditionMapper({
       {/* Functional & Movement Impact Section */}
       <div className="ios-body-mapper__tags-section">
         <div className="ios-body-mapper__section-subtitle">
-          <span>오늘 움직임이나 촬영에 미치는 영향</span>
+          <span>{t('오늘 움직임이나 촬영에 미치는 영향', 'Impact on movement or filming')}</span>
           {selectedImpacts.length > 0 && (
-            <span className="ios-body-mapper__count-badge">{selectedImpacts.length}개</span>
+            <span className="ios-body-mapper__count-badge">{selectedImpacts.length}{t('개', ' selected')}</span>
           )}
         </div>
         <div className="ios-body-mapper__tag-grid">
@@ -265,7 +284,7 @@ export default function InteractiveBodyConditionMapper({
                 className={`ios-impact-tag ${isSelected ? 'is-selected' : ''}`}
               >
                 <span className="ios-impact-tag__icon">{tag.icon}</span>
-                <span className="ios-impact-tag__label">{tag.label}</span>
+                <span className="ios-impact-tag__label">{itemLabel(tag.id, tag.label)}</span>
               </button>
             );
           })}
@@ -278,35 +297,35 @@ export default function InteractiveBodyConditionMapper({
           <div className="ios-body-mapper__summary-header">
             <div className="ios-body-mapper__summary-title">
               <Sparkles size={14} className="ios-body-mapper__sparkle-icon" />
-              <span>기록된 자가 신체 상태 요약</span>
+              <span>{t('기록된 자가 신체 상태 요약', 'Body self-check summary')}</span>
             </div>
             <button
               type="button"
               onClick={clearAll}
               className="ios-body-mapper__reset-btn"
-              aria-label="신체 선택 전체 초기화"
+              aria-label={t('신체 선택 전체 초기화', 'Clear all body selections')}
             >
               <RotateCcw size={12} />
-              <span>초기화</span>
+              <span>{t('초기화', 'Clear')}</span>
             </button>
           </div>
 
           <div className="ios-body-mapper__summary-rows">
             {selectedRegionLabels.length > 0 && (
               <div className="ios-body-mapper__summary-row">
-                <span className="ios-body-mapper__row-tag">부위</span>
+                <span className="ios-body-mapper__row-tag">{t('부위', 'Areas')}</span>
                 <span className="ios-body-mapper__row-val">{selectedRegionLabels.join(' · ')}</span>
               </div>
             )}
             {selectedSymptomLabels.length > 0 && (
               <div className="ios-body-mapper__summary-row">
-                <span className="ios-body-mapper__row-tag">양상</span>
+                <span className="ios-body-mapper__row-tag">{t('양상', 'Symptoms')}</span>
                 <span className="ios-body-mapper__row-val">{selectedSymptomLabels.join(' · ')}</span>
               </div>
             )}
             {selectedImpactLabels.length > 0 && (
               <div className="ios-body-mapper__summary-row">
-                <span className="ios-body-mapper__row-tag">동작 영향</span>
+                <span className="ios-body-mapper__row-tag">{t('동작 영향', 'Activity impact')}</span>
                 <span className="ios-body-mapper__row-val">{selectedImpactLabels.join(' · ')}</span>
               </div>
             )}

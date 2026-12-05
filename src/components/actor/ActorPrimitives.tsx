@@ -1,6 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import './actor-pilot.css';
 import { useAuthStore } from '../../stores/useAuthStore';
 
 export function PageShell({ children, lang = 'ko' }: { children: ReactNode; lang?: 'ko' | 'en' }) {
@@ -22,7 +21,8 @@ export function TopBar({ context, lang = 'ko' }: { context?: string; lang?: 'ko'
       </header>
       {source === 'OFFLINE_VERIFIED_CONTEXT' && (
         <p className="actor-pilot__notice" role="status">
-          연결 없이 작성할 수 있어요. 전송 전에 다시 확인합니다.
+          {lang === 'ko' ? '연결 없이 작성할 수 있어요. 전송 전에 다시 확인합니다.'
+            : 'You can answer offline. The app will verify your submission when you reconnect.'}
         </p>
       )}
     </>

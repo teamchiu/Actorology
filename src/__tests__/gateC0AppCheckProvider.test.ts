@@ -36,7 +36,10 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('firebase/app', () => ({ initializeApp: mocks.initializeApp }));
 vi.mock('firebase/auth', () => ({
-  getAuth: mocks.getAuth,
+  initializeAuth: mocks.getAuth,
+  indexedDBLocalPersistence: {},
+  browserLocalPersistence: {},
+  browserSessionPersistence: {},
   connectAuthEmulator: mocks.connectAuthEmulator,
 }));
 vi.mock('firebase/firestore', () => ({
@@ -115,6 +118,7 @@ describe('Gate C0 App Check provider implementation', () => {
 
   it('C0-IMP-04 does not initialize a production provider in emulator mode', async () => {
     await loadConfig({ mode: 'development', prod: false, emulator: true });
+    await vi.importActual('../firebase/database');
 
     expect(mocks.connectAuthEmulator).toHaveBeenCalled();
     expect(mocks.connectFirestoreEmulator).toHaveBeenCalled();

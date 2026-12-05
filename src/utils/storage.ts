@@ -131,9 +131,9 @@ function removeMatchingActorCaches(storage: Storage, predicate: (key: string) =>
 }
 
 export function clearActorSessionCaches(uid: string, productionId?: string) {
-  const ownerSegment = `:${encodedPart(uid)}:`;
-  const productionSegment = productionId ? `:${encodedPart(productionId)}:` : '';
-  const matches = (key: string) => key.includes(ownerSegment) && (!productionSegment || key.includes(productionSegment));
+  const ownerPrefix = `${CACHE_PREFIX}${encodedPart(uid)}:`;
+  const scopePrefix = productionId ? `${ownerPrefix}${encodedPart(productionId)}:` : ownerPrefix;
+  const matches = (key: string) => key.startsWith(scopePrefix);
   removeMatchingActorCaches(localStorage, matches);
   removeMatchingActorCaches(sessionStorage, matches);
   removeLegacyUnscopedCaches();

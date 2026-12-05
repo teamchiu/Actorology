@@ -7,9 +7,13 @@ import {
   ReCaptchaV3Provider,
   type AppCheck,
 } from 'firebase/app-check';
-import { getAuth, connectAuthEmulator } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  connectAuthEmulator,
+  indexedDBLocalPersistence,
+  initializeAuth,
+} from 'firebase/auth';
 
 declare global {
   interface Window {
@@ -27,35 +31,26 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+export const app = initializeApp(firebaseConfig);
+// Email/password flows use the browser defaults for persistence without loading popup/redirect support.
+export const auth = initializeAuth(app, {
+  persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+});
 export let appCheck: AppCheck | null = null;
 
 // VITE_USE_EMULATOR=true 일 때만 에뮬레이터에 연결
 // 프로덕션에서는 절대 에뮬레이터 연결 안 함
-const useEmulator = !import.meta.env.PROD && import.meta.env.VITE_USE_EMULATOR === 'true';
+export const useEmulator = !import.meta.env.PROD && import.meta.env.VITE_USE_EMULATOR === 'true';
 
 if (useEmulator) {
   // Optional local-test ports; production never enters this branch.
   const authEmulatorPort = Number(import.meta.env.VITE_AUTH_EMULATOR_PORT || 9099);
-  const firestoreEmulatorPort = Number(import.meta.env.VITE_FIRESTORE_EMULATOR_PORT || 8080);
   try {
     connectAuthEmulator(auth, `http://127.0.0.1:${authEmulatorPort}`, { disableWarnings: true });
   } catch (err: unknown) {
     const e = err as { message?: string; code?: string };
     if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
       console.warn('Auth emulator connection warning.');
-    }
-  }
-
-  try {
-    connectFirestoreEmulator(db, '127.0.0.1', firestoreEmulatorPort);
-  } catch (err: unknown) {
-    const e = err as { message?: string; code?: string };
-    if (!e.message?.includes('already') && !e.code?.includes('config-failed')) {
-      console.warn('Firestore emulator connection warning.');
     }
   }
 

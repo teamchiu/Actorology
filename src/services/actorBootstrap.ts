@@ -31,7 +31,7 @@ export async function verifyActorContext(user: User, requestedProduction: string
     productionId: response.productionId, membershipVerified: true, consentVersion: 'v1', lastVerifiedAt: Date.now(),
     serverSubmissionDay: response.operationalDate,
     ...(typeof response.productionLabel === 'string' ? { productionLabel: response.productionLabel.slice(0, 120) } : {}) };
-  await saveActorBootstrap(context).catch(() => undefined);
+  void saveActorBootstrap(context, signal).catch(() => undefined);
   signal.throwIfAborted();
   return { profile: { ...bootstrapProfile(context), ...(typeof response.displayName === 'string' ? { displayName: response.displayName } : {}) }, context };
 }

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { loadMorningDraft, clearMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 import { useAuthStore } from './useAuthStore';
+import { registerMorningDraftStore } from './morningDraftSession';
 
 let hydration = 0;
 let activeFlush: (() => Promise<void>) | undefined;
@@ -10,6 +11,7 @@ interface MorningDraftState {
   remember: (draft: MorningDraft) => void;
   bindFlush: (flush: () => Promise<void>) => () => void;
   flush: () => Promise<void>;
+  resetSession: () => void;
   acknowledge: (actorId: string, productionId: string, revision: string) => Promise<void>;
 }
 export const useMorningDraftStore = create<MorningDraftState>((set, get) => ({
@@ -21,7 +23,8 @@ export const useMorningDraftStore = create<MorningDraftState>((set, get) => ({
     set({ draft: null, loading: true, storageFailed: false, restored: false });
     try {
       const draft = await loadMorningDraft(actorId, productionId);
-      if (request !== hydration || useAuthStore.getState().user?.uid !== actorId || useAuthStore.getState().isLocked) return;
+      const auth = useAuthStore.getState();
+      if (request !== hydration || auth.user?.uid !== actorId || auth.isLocked || auth.contextSource === 'BLOCKED') return;
       set({ draft, loading: false, restored: Boolean(draft) });
     } catch {
       if (request === hydration && useAuthStore.getState().user?.uid === actorId) set({ loading: false, storageFailed: true });
@@ -36,9 +39,16 @@ export const useMorningDraftStore = create<MorningDraftState>((set, get) => ({
     return () => { if (activeFlush === flush) activeFlush = undefined; };
   },
   flush: async () => { await activeFlush?.(); },
+  resetSession: () => {
+    hydration++;
+    activeFlush = undefined;
+    set({ draft: null, storageFailed: false, loading: false, restored: false });
+  },
   acknowledge: async (actorId, productionId, revision) => {
     const cleared = await clearMorningDraft(actorId, productionId, revision);
     if (cleared && get().draft?.actorId === actorId && get().draft?.productionId === productionId &&
         get().draft?.revision === revision) set({ draft: null, restored: false });
   },
 }));
+
+registerMorningDraftStore(useMorningDraftStore);

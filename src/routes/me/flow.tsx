@@ -3,13 +3,12 @@ import TodayDashboard from '../../components/dashboard/TodayDashboard';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useOfflineQueueStore } from '../../stores/useOfflineQueueStore';
 import { useCheckinDraftStore } from '../../stores/useCheckinDraftStore';
-import { useMorningDraftStore } from '../../stores/useMorningDraftStore';
 import { saveActorBootstrap } from '../../utils/encryptedActorBootstrap';
-import { useCheckinScope } from '../../features/checkin/useCheckin';
+import { useCheckinScope } from '../../features/checkin/useCheckinScope';
 import { kstDate } from '../../features/records/recordRules';
 import { useTodayStatus } from '../../features/records/useScopedRecords';
 
-export default function RitualFlow() {
+export default function RitualFlow({ embedded = false }: { embedded?: boolean }) {
   const { uid, productionId } = useCheckinScope();
   const contextSource = useAuthStore(state => state.contextSource);
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -22,8 +21,8 @@ export default function RitualFlow() {
   const retryScope = useOfflineQueueStore(state => state.retryScope);
   const dateReviewScope = useOfflineQueueStore(state => state.dateReviewScope);
   const hasLegacyDraft = useCheckinDraftStore(state => state.draft?.actorId === uid && state.draft?.productionId === productionId);
-  const hasMorningDraft = useMorningDraftStore(state => state.draft?.actorId === uid && state.draft?.productionId === productionId);
   const scope = JSON.stringify([uid, productionId]);
+  const [morningDraftScope, setMorningDraftScope] = useState<string>();
   const [pending, setPending] = useState<{ scope: string; exists: boolean; failed: boolean }>();
 
   useEffect(() => {
@@ -37,8 +36,32 @@ export default function RitualFlow() {
   }, []);
 
   useEffect(() => {
-    if (uid && productionId) void useMorningDraftStore.getState().hydrate(uid, productionId);
-  }, [uid, productionId]);
+    if (!uid || !productionId) return;
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        void import('../../stores/useMorningDraftStore').then(({ useMorningDraftStore }) => {
+          const auth = useAuthStore.getState();
+          if (!active || auth.user?.uid !== uid || auth.isLocked || auth.contextSource === 'BLOCKED') return;
+          const update = () => {
+            const { draft } = useMorningDraftStore.getState();
+            setMorningDraftScope(draft?.actorId === uid && draft.productionId === productionId ? scope : undefined);
+          };
+          unsubscribe = useMorningDraftStore.subscribe(update);
+          update();
+          return useMorningDraftStore.getState().hydrate(uid, productionId);
+        }).catch(() => {
+          if (active) setMorningDraftScope(undefined);
+        });
+      });
+    });
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      unsubscribe?.();
+    };
+  }, [uid, productionId, scope]);
 
   useEffect(() => {
     if (!uid || !productionId) return;
@@ -68,11 +91,11 @@ export default function RitualFlow() {
 
   const queueStatus = pending?.scope === scope ? pending : undefined;
   const submitted = result.state === 'success' && result.data.state === 'submitted';
-  return <TodayDashboard today={submitted ? { date: result.data.operationalDate } : null}
+  return <TodayDashboard embedded={embedded} today={submitted ? { date: result.data.operationalDate } : null}
     loading={result.state === 'loading' || Boolean(uid && productionId && !queueStatus)}
     pending={queueStatus?.exists} failed={offline || result.state === 'error' || result.state === 'idle' || queueStatus?.failed}
     canStartWithoutStatus={contextSource === 'OFFLINE_VERIFIED_CONTEXT'}
     syncing={syncingScope === scope} retryRequired={retryScope === scope}
-    dateReviewRequired={dateReviewScope === scope} hasDraft={hasLegacyDraft || hasMorningDraft}
+    dateReviewRequired={dateReviewScope === scope} hasDraft={hasLegacyDraft || morningDraftScope === scope}
     onRefresh={result.retry} />;
 }

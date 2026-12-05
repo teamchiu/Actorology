@@ -1,6 +1,7 @@
 import { decryptActorPayload, encryptActorPayload, type ActorCiphertext } from './encryptedQueueStorage';
 import { MORNING_VERSION, type MorningAnswers } from '../services/morningCheck';
 import type { BodyConditionData } from '../types';
+import { captureActorStorageEpoch } from './actorStorageLifetime';
 
 export interface MorningDraft {
   format: 'ACTOR_DAILY_CHECK_PARTIAL_V1'; questionnaireVersion: typeof MORNING_VERSION;
@@ -42,6 +43,7 @@ export async function hasMorningCiphertextForActor(actorId: string): Promise<boo
   } finally { db.close(); }
 }
 export async function saveMorningDraft(draft: MorningDraft, isCurrent = () => true): Promise<void> {
+  const assertCurrent = captureActorStorageEpoch(draft.actorId);
   const snapshot = structuredClone(draft);
   const epoch = epochs.get(draft.actorId) ?? 0;
   return serial(id(draft.actorId, draft.productionId), async () => {
@@ -60,6 +62,7 @@ export async function saveMorningDraft(draft: MorningDraft, isCurrent = () => tr
       const sealed = await encryptActorPayload(draft.actorId, snapshot, count > 0);
       if (!canWrite()) throw new Error('DRAFT_SCOPE_CHANGED');
       const tx = db.transaction('drafts', 'readwrite'); const complete = done(tx);
+      assertCurrent();
       tx.objectStore('drafts').put({ id: id(draft.actorId, draft.productionId), actorId: draft.actorId,
         productionId: draft.productionId, revision: draft.revision, ...sealed } satisfies StoredDraft);
       await complete;
@@ -67,6 +70,7 @@ export async function saveMorningDraft(draft: MorningDraft, isCurrent = () => tr
   });
 }
 export async function loadMorningDraft(actorId: string, productionId: string): Promise<MorningDraft | null> {
+  const assertCurrent = captureActorStorageEpoch(actorId);
   await (writes.get(id(actorId, productionId)) ?? Promise.resolve()).catch(() => undefined);
   const db = await open();
   try {
@@ -76,6 +80,7 @@ export async function loadMorningDraft(actorId: string, productionId: string): P
     if (!stored) return null;
     if (stored.actorId !== actorId || stored.productionId !== productionId) throw new Error('DRAFT_SCOPE_MISMATCH');
     const draft = await decryptActorPayload(actorId, stored) as MorningDraft;
+    assertCurrent();
     if (!draft || draft.actorId !== actorId || draft.productionId !== productionId ||
         draft.format !== 'ACTOR_DAILY_CHECK_PARTIAL_V1' || draft.questionnaireVersion !== MORNING_VERSION ||
         !Number.isInteger(draft.step) || draft.step < 0 || draft.step > 3 ||

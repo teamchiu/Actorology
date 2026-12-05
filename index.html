@@ -7,7 +7,7 @@
     <meta http-equiv="Expires" content="0" />
 
     <!-- PWA / App Meta -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#000000" />
     <meta name="background-color" content="#000000" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -19,14 +19,6 @@
     <title>ACTOROLOGY · TEAM CHIU</title>
     <meta name="description" content="Private set-readiness app for actors and TEAM CHIU field operators." />
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
-
-    <!-- Fonts: Preconnect first, then load -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    </noscript>
 
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/icons/icon-192.png" />
@@ -68,6 +60,7 @@
 
     <!-- 0-Second Privacy Shield Script — Activates before React loads -->
     <script>
+      document.documentElement.toggleAttribute('data-checkin-route', location.pathname === '/me/checkin');
       (function() {
         function showShield() {
           var shield = document.getElementById('privacy-shield');
@@ -94,7 +87,21 @@
       <div id="privacy-shield-label">PRIVATE</div>
     </div>
 
-    <div id="root"></div>
+    <div id="root" class="protocol-ui"></div>
+    <template id="today-boot-shell">
+      <main class="actor-home-screen actor-vitality-root chiu-performance-today" aria-busy="true">
+        <div class="actor-vitality-phone">
+          <header class="actor-vitality-header">
+            <div class="actor-vitality-brand">
+              <span class="actor-vitality-subbrand">ACTOR VITALITY · TEAM CHIU</span>
+              <h1 class="actor-vitality-title"></h1>
+              <p class="actor-vitality-intro"></p>
+            </div>
+          </header>
+          <section class="actor-vitality-arc-hero"><p role="status"></p></section>
+        </div>
+      </main>
+    </template>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

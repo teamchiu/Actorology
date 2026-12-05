@@ -13,6 +13,7 @@ import { getMorningServerDate } from '../services/morningCheck';
 import { useAuthStore } from '../stores/useAuthStore';
 import { useMorningDraftStore } from '../stores/useMorningDraftStore';
 import { useOfflineQueueStore } from '../stores/useOfflineQueueStore';
+import { useSettingsStore } from '../stores/useSettingsStore';
 import { clearMorningDraft, loadMorningDraft, saveMorningDraft, type MorningDraft } from '../utils/encryptedMorningDraft';
 
 vi.mock('../features/records/recordsGateway', () => ({ readCheckinSlot: vi.fn() }));
@@ -79,6 +80,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it('keeps the check-in render stable when the window confirms the verified bootstrap day', async () => {
+  useAuthStore.setState({ offlineContext: {
+    schemaVersion: 'ACTOR_OFFLINE_BOOTSTRAP_V1', actorUid: uid, productionId,
+    membershipVerified: true, consentVersion: 'v1', lastVerifiedAt: Date.now(), serverSubmissionDay: day,
+  } });
+  let confirmDay!: (date: string) => void;
+  serverDay.mockImplementationOnce(() => new Promise(resolve => { confirmDay = resolve; }));
+  const view = renderHook(() => useCheckin(uid, productionId));
+  expect(view.result.current.crossover).toBe(false);
+  const beforeConfirmation = view.result.current;
+  await act(async () => confirmDay(day));
+  expect(view.result.current).toBe(beforeConfirmation);
+});
+
 it('updates the slider immediately and saves only the latest revision after 350 ms of inactivity', async () => {
   vi.useFakeTimers();
   useMorningDraftStore.setState({ draft: draft({ step: 0 }) });
@@ -111,6 +126,8 @@ it('navigates immediately and flushes the latest text and next step without wait
   fireEvent.click(screen.getAllByRole('button').at(-1)!);
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '4');
   await act(async () => {});
+  expect(save).not.toHaveBeenCalled();
+  await act(() => vi.advanceTimersByTimeAsync(24));
   expect(save).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ step: 3,
     answers: expect.objectContaining({ support_request_note: { responseState: 'ANSWERED', value: 'AB' } }),
   }), expect.any(Function));
@@ -132,6 +149,117 @@ it('shows a storage warning without blocking the next step or discarding answers
   expect(save).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ step: 1,
     answers: { sleep_duration_min: { responseState: 'ANSWERED', value: 420 } },
   }), expect.any(Function));
+});
+
+it('returns to Sleep while the next-step write is in flight and restores the latest step after remount', async () => {
+  vi.useFakeTimers();
+  const previousLang = useSettingsStore.getState().lang;
+  useSettingsStore.getState().setLang('en');
+  useMorningDraftStore.setState({ draft: draft({ step: 0 }) });
+  const pending = deferredSave();
+  let persisted: MorningDraft | null = null;
+  save.mockImplementation(async snapshot => {
+    if (snapshot.step === 1) await pending.promise;
+    persisted = snapshot;
+  });
+  try {
+    const view = wizard();
+    const preset = screen.getByRole('button', { name: '8 hr', exact: true });
+    fireEvent.click(preset);
+    fireEvent.click(screen.getByRole('button', { name: 'Next', exact: true }));
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
+    expect(screen.queryByRole('button', { name: '8 hr', exact: true })).not.toBeInTheDocument();
+    expect(view.container.querySelector('.morning-check__condition-rest')).toHaveAttribute('data-prioritize-first', 'true');
+    await act(() => vi.advanceTimersByTimeAsync(24));
+    expect(view.container.querySelector('.morning-check__condition-rest')).toHaveAttribute('data-prioritize-first', 'true');
+    expect(save.mock.calls.map(([value]) => value.step)).toEqual([1]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back', exact: true }));
+    expect(screen.getByRole('heading', { name: 'Sleep', exact: true })).toBeVisible();
+    expect(view.container.querySelector('.morning-check__condition-rest')).toHaveAttribute('data-prioritize-first', 'false');
+    expect(screen.getByRole('button', { name: '8 hr', exact: true })).toBe(preset);
+    expect(save.mock.calls.map(([value]) => value.step)).toEqual([1]);
+    await act(async () => {
+      pending.resolve();
+      await vi.advanceTimersByTimeAsync(24);
+    });
+    expect(save.mock.calls.map(([value]) => value.step)).toEqual([1, 0]);
+    expect(persisted).toMatchObject({ step: 0, answers: { sleep_duration_min: { value: 480 } } });
+
+    view.unmount();
+    useMorningDraftStore.getState().resetSession();
+    load.mockImplementation(async () => persisted);
+    wizard();
+    await act(async () => {});
+    expect(screen.getByRole('button', { name: '8 hr', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading', { name: 'Sleep', exact: true })).toBeVisible();
+  } finally {
+    act(() => useSettingsStore.getState().setLang(previousLang));
+  }
+});
+
+it('cancels the deferred cards when Back is clicked before the reveal', async () => {
+  vi.useFakeTimers();
+  const previousLang = useSettingsStore.getState().lang;
+  useSettingsStore.getState().setLang('en');
+  useMorningDraftStore.setState({ draft: draft({ step: 0 }) });
+  try {
+    const view = wizard();
+    const condition = () => view.container.querySelector('.morning-check__condition-rest');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next', exact: true }));
+    await act(() => vi.advanceTimersByTimeAsync(24));
+    fireEvent.click(screen.getByRole('button', { name: 'Back', exact: true }));
+    await act(() => vi.advanceTimersByTimeAsync(24));
+    fireEvent.click(screen.getByRole('button', { name: 'Next', exact: true }));
+
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    expect(condition()).toHaveAttribute('data-prioritize-first', 'true');
+    await act(() => vi.advanceTimersByTimeAsync(50));
+    expect(condition()).toHaveAttribute('data-prioritize-first', 'false');
+  } finally {
+    act(() => useSettingsStore.getState().setLang(previousLang));
+  }
+});
+
+it('keeps the step flush pending through the animation frame and until the write completes', async () => {
+  vi.useFakeTimers();
+  let frame!: FrameRequestCallback;
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { frame = callback; return 1; });
+  const write = deferredSave();
+  const saveAfterPaint = vi.fn(() => write.promise);
+  const persistence = createDraftPersistence(() => true, vi.fn(), { save: saveAfterPaint });
+  const completed = vi.fn();
+  const flush = persistence.flushNow(draft({ step: 0 }), { deferUntilPaint: true }).then(completed);
+
+  await vi.advanceTimersByTimeAsync(120);
+  frame(120);
+  await Promise.resolve();
+  expect(saveAfterPaint).not.toHaveBeenCalled();
+  expect(completed).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(saveAfterPaint).toHaveBeenCalledOnce();
+  expect(completed).not.toHaveBeenCalled();
+
+  write.resolve();
+  await flush;
+  expect(completed).toHaveBeenCalledOnce();
+  persistence.dispose();
+});
+
+it('pagehide releases queued step writes without waiting for an animation frame', async () => {
+  vi.useFakeTimers();
+  const current = await hook();
+  let next!: Promise<void>;
+  act(() => { next = current.current.onNextStep(0); });
+  await act(async () => {});
+  expect(save).not.toHaveBeenCalled();
+
+  await act(async () => {
+    window.dispatchEvent(new Event('pagehide'));
+    await next;
+  });
+  expect(save).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ step: 0 }), expect.any(Function));
 });
 
 it.each(['online', 'offline'] as const)('locks %s submission through a delayed flush and permits retry after failure', async mode => {

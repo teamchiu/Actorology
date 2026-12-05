@@ -58,7 +58,7 @@ describe('actor growth loop safety guardrails', () => {
 
   it('uses non-destructive weekly rhythm and staged private insights', () => {
     const component = read('src/components/dashboard/GrowthLoopCard.tsx');
-    const styles = read('src/product-design.css');
+    const styles = read('src/styles/protocol.css');
     expect(component).toContain('[3, 7, 14, 28]');
     expect(component).toContain('효과의 원인으로 단정하지 말고');
     expect(styles).toContain('grid-template-columns: repeat(7, minmax(0, 1fr))');

@@ -465,6 +465,120 @@ for (const ext of Object.keys(limits)) {
   - 전체 Vitest는 64개 파일에서 615건 통과, 144건 건너뜀, 실패 0건이었다.
   - `PROTOCOL_RECORDS_FIRESTORE=127.0.0.1:18128`로 실행한 로컬 Firestore 에뮬레이터 검증에서 `tests/protocol-records.integration.test.ts` 8건이 모두 통과했다. 규칙·쿼리 테스트 2건을 포함했으며, 건너뜀과 실패는 각각 0건이었다. 오늘 조회의 최대 3 reads는 Express 통합 테스트의 Firestore 대역으로 계측했다.
 - [ ] **5. Quiet Luxury 및 PWA 수용 검증.** CSS 5개 통합, 모바일 접근성·KR/EN, 성능 예산 전체, 버전 스큐 및 로그아웃/권한 철회·잠금의 저장 수명을 검증한다. `npm run build` 후 배우 홈·체크인 각각의 `dist/assets/` 초기 JS·CSS gzip 실측값과 180KB·25KB 상한의 통과 여부를 숫자로 남긴다. 앱 셸·현재 초안을 보존하는 업데이트 절차와 중복 제출 보호도 복수 탭에서 점검한다.
+  - 출시 빌드 Vite Manifest SHA-256 앞 16자리 `234d70aea36a98ed`. Chrome 새 컨텍스트에서 라우트별 첫 화면까지 요청한 자산을 수집하고 `gzipSync`로 중복 제거 후 합산했다. 배우 전용·공용 청크로 첫 화면을 렌더링했고 홈의 `GET /me/protocol/today`는 1회였다. 배우 라우트의 정적 의존성을 HTML에서 먼저 요청하고, 언어 설정을 번역 사전과 분리했다.
+  - 서비스 워커 첫 설치의 프리캐시는 초기 문서 로드 후 예약하고, 설치된 워커와 필수 업데이트는 즉시 확인한다. 등록 모듈 `workbox-window.prod.es5-Bd17z0YL.js` 2,199바이트를 포함한 보수적 JS 합계도 홈 145,827바이트, 체크인 157,101바이트로 통과했다.
+  - Chrome에서 390·320·195px 뷰포트, 버튼·링크 44px, 핵심 토큰 명암 대비 4.5:1 이상, 모션 감소, KR/EN, 긴 영문과 키보드 높이 축소를 확인했다. 실제 워커 교체, API 버전 스큐, 탭별 초안 복원, 오프라인 앱 셸, 중복 제출 차단, 권한 철회 시 초안 보존, 로그아웃 후 지연 저장 차단과 다른 UID 키·프리캐시 보존을 합성 계정으로 통과했다.
+  - `npm run build`, 앱·Node·Functions의 `tsc --noEmit`, `node functions/scripts/sync-protocol-shared.cjs --check`, 5단계 관련 Vitest 6개 파일 53건을 통과했다. 이전 빌드 `b0f669881424439e`의 전체 Vitest는 622건 통과와 144건 건너뜀, 로컬 Firestore 통합은 8건 통과였다. 최신 전체 Vitest 재실행과 Chrome 최적화 실험은 `dc.services.visualstudio.com`으로의 외부 텔레메트리 전송을 자동 검토가 차단해 미확인이다. 실험 변경을 되돌린 뒤 동일한 빌드 식별자와 자산 크기를 재확인했다. 로컬 Firestore 재검증은 테스트 전 JVM의 에뮬레이터 클래스 로드 오류로 중단됐다.
+  - LCP·INP는 Chrome에서 CPU 4배 감속, 하향 5Mbps, 지연 85ms, IndexedDB에 보존한 합성 인증 세션으로 측정했다. 라우트마다 콜드·웜 4회씩 측정한 p75를 기록했다. 두 라우트의 웜 LCP와 INP는 목표를 충족했다. 콜드 LCP가 4.1절 상한을 초과해 5단계 수용 판정을 보류했다.
+
+| 배우 라우트 | 초기 JS gzip | JS 상한 | 초기 CSS gzip | CSS 상한 |
+| --- | ---: | ---: | ---: | ---: |
+| `/me/today` | 143,628 B | 180,000 B · PASS | 17,471 B | 25,000 B · PASS |
+| `/me/checkin` | 154,902 B | 180,000 B · PASS | 17,471 B | 25,000 B · PASS |
+
+| 배우 라우트 | 콜드 LCP p75 ≤ 1,800ms | 웜 LCP p75 ≤ 1,800ms | INP p75 ≤ 100ms |
+| --- | ---: | ---: | ---: |
+| `/me/today` | 2,164ms · FAIL | 620ms · PASS | 64ms · PASS |
+| `/me/checkin` | 1,932ms · FAIL | 620ms · PASS | 88ms · PASS |
+
+#### 콜드 LCP 최적화 후 재측정
+
+이전 빌드의 전체 Vitest는 로컬 PowerShell에서 65개 파일 622건 통과, 144건 건너뜀, 실패 0건으로 사용자 확인을 받았다. 아래 용량은 최적화 적용 후 서비스 워커 생성 단계를 제외하고 컴파일한 프로덕션 앱 자산의 결과다. Vite Manifest 식별자는 `6265626b20b98492`이고 Workbox 등록 청크를 포함했다.
+
+| 배우 경로 | 초기 JS gzip (≤ 180,000 B) | 전역 CSS gzip (≤ 25,000 B) | 이전 Manifest 대비 JS 감소 |
+| --- | ---: | ---: | ---: |
+| `/me/today` | 138,320 B · PASS | 17,471 B · PASS | 7,507 B |
+| `/me/checkin` | 153,404 B · PASS | 17,471 B · PASS | 3,697 B |
+
+- 홈 초기 자산에서 체크인 입력 훅 및 암호화 초안 저장소를 분리했다. 홈의 초안 확인은 화면이 그려진 뒤 시작하며, 계정 세션 초기화 및 업데이트의 초안 저장 대기는 동기 연결을 유지한다. 배우 두 경로의 정적 자산 그래프에 운영 화면 청크는 없다.
+- 인증을 검증하는 동안 공개 제목과 중립 대기 안내를 한·영으로 표시한다. 아이콘 6개를 `actor-icons-Bp2LKqjf.js`로 통합했고, 배우 초기 경로에서는 외부 폰트 요청을 제거했다.
+- 타입 검사 3종, 공용 계약 바이트 검사, 관련 Vitest 8개 파일 62건을 통과했다. Chrome 계측의 외부 텔레메트리 전송은 자동 검토가 차단했고, 전체 빌드의 서비스 워커 생성 결과도 같은 목적지의 텔레메트리로 자동 검토가 차단했다. 새 빌드의 콜드·웜 LCP, INP, 실제 LCP 대상은 미확인이다.
+- 완전한 로컬 빌드 후 `node scripts/measure-protocol-budgets.mjs --perf-only`를 실행하면 대상 요소의 태그·클래스·이미지 경로와 각 표본을 출력한다.
+
+#### 홈 이미지와 클릭 렌더 최적화
+
+빌드 `6265626b20b98492`는 로컬 Windows PowerShell에서 전체 Vitest 65개 파일 624건을 통과했다. 브라우저에서는 홈 콜드 LCP 2,544ms, 웜 LCP 948ms, INP 232ms였고, 체크인은 콜드 LCP 1,692ms, 웜 LCP 768ms, INP 232ms였다. 홈의 콜드·웜 LCP 대상 8건 모두 `body_anterior.webp` 이미지였다. 체크인 콜드 진입의 최대 상호작용 지연은 216–360ms였다.
+
+- 홈의 540 × 810, 60,872바이트 WebP를 인라인 SVG로 바꿨다. 홈의 부위 선택 처리를 모빌리티 섹션 안으로 옮기고, 스크롤과 선택에 걸치는 블러·광역 그림자를 줄였다.
+- 체크인 질문별 렌더 범위를 분리하고, 포커스 때 전체 질문 표면을 재합성하던 블러와 그림자 전환을 제거했다. 수면 단계의 두 카드는 사전 레이아웃한다.
+- 서비스 워커 생성 단계를 제외한 프로덕션 앱 자산의 Manifest 식별자는 `89cff168478f0980`이다. 홈 초기 JS 138,691 B, 체크인 초기 JS 153,586 B, 두 경로 전역 CSS 17,522 B로 용량 예산을 통과했다. 타입 검사 3종, 공용 계약 검사, 관련 Vitest 4개 파일 40건을 통과했다.
+- 최적화 후 브라우저 실측은 미확인이다. 로컬 빌드 후 `node scripts/measure-protocol-budgets.mjs --perf-only`로 확인한다. 계측 시나리오와 통과 기준은 그대로다.
+
+빌드 `89cff168478f0980`의 로컬 재검증은 전체 Vitest 65개 파일 625건을 통과했다. 홈의 INP는 96ms, 웜 LCP는 836ms, 콜드 LCP는 2,840ms였다. 홈 LCP는 클래스 없는 텍스트 DIV(6,435px²)였고, 체크인 계측은 영문 `Sleep` 헤딩 대기에서 시간 초과했다.
+
+후속 빌드 `110f50f18b8bfd36`은 인증 확인 전부터 홈의 브랜드·제목·소개를 표시하고, 인증이 완료돼도 같은 헤딩 노드를 유지한다. 미제출 홈의 클래스 없는 텍스트 DIV 후보인 최근 제출 기록 링크를 한 줄로 정리했다. 앱의 선행 로드와 React lazy 로드는 동일한 라우트 모듈 Promise를 사용한다. 이전 및 새 프로덕션 자산은 모의 인증으로 영문 체크인의 `Sleep`과 `8 hr`가 표시됐으므로 로컬 Chrome 타임아웃의 원인은 확정되지 않았다. 브라우저 출력에 LCP 대상 텍스트 앞 40자와 FCP(ms)를 추가했다.
+
+서비스 워커 생성을 제외한 프로덕션 앱 자산의 gzip 결과는 홈 JS 138,777 B, 체크인 JS 153,936 B, 전역 CSS 17,599 B로 모두 통과했다. 타입 검사 3종, 공용 계약 바이트 일치, 관련 Vitest 5개 파일 48건과 `git diff --check`가 통과했다. 브라우저 재측정은 대기 중이다.
+
+로컬 단회 계측에서 홈 콜드·웜 LCP는 752·148ms, 체크인은 892·148ms였다. 4회 계측에서 홈 콜드 LCP p75는 1,164ms로 통과했고 INP p75는 192ms였다. 체크인은 간헐적으로 `Sleep` 헤딩 대기에서 시간 초과했다.
+
+후속 빌드 `4133edb865193251`은 배우 홈·체크인의 소유자 프로필 구독을 입력이 350ms 잠잠해진 뒤 유휴 상태에서 시작한다. 입력이 없으면 2.5초 후 유휴 콜백을 요청하고, 콜백의 타임아웃은 250ms다. 로그아웃·계정 교체·접근 차단 시 대기 작업과 구독을 정리한다. 체크인의 단계는 클릭에 즉시 반영하며, 뒤로 가기는 최신 초안의 단계로 판단한다. 저장 경합 테스트는 진행 중인 1단계 쓰기 뒤에 0단계 쓰기가 완료되고 재마운트에서 수면 입력이 복원됨을 확인했다.
+
+서비스 워커 생성 단계를 제외한 앱 자산 gzip은 홈 JS 139,038 B, 체크인 JS 154,219 B, 전역 CSS 17,599 B다. 세 가지 타입 검사, 공용 계약 바이트 일치, 관련 Vitest 3개 파일 31건, `git diff --check`가 통과했다. 신규 빌드의 4회 Chrome 계측은 미확인이다.
+
+로컬에서 빌드 `4133edb865193251`의 전체 Vitest 65개 파일 630건과 브라우저 수용 검증을 통과했다. 4회 계측에서 홈의 콜드·웜 LCP와 INP는 1,416·404·88ms, 체크인은 1,252·460·176ms였다. 체크인 INP만 예산을 초과했고 `Sleep` 시간 초과는 발생하지 않았다.
+
+후속 빌드 `b221bce11eea7402`는 수면·컨디션의 질문 DOM을 재사용하고 단계 헤딩을 스크롤 없이 포커스한다. 단계 저장은 페인트 기회를 준 뒤 기존 직렬 큐에서 실행한다. 페이지 이탈·앱 업데이트·제출의 명시적 저장은 대기 중인 페인트 예약을 해제한다. 체크인 `LAB` 출력에 버튼별 이벤트 배열을 추가했다. 서비스 워커 생성을 제외한 앱 자산 gzip은 홈 JS 139,044 B, 체크인 JS 154,442 B, 전역 CSS 17,615 B로 용량 예산을 통과했다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 39건과 `git diff --check`를 통과했다. 새 빌드의 브라우저 계측은 미확인이다.
+
+로컬에서 빌드 `b221bce11eea7402`의 전체 Vitest 65개 파일 631건이 통과했다. 브라우저 계측은 10개 지표 중 9개를 통과했고, 체크인 INP p75 168ms는 `Next`에서 발생했다. `Back`과 `8 hr`의 p75는 각각 64ms, 88ms였다.
+
+후속 빌드 `73074260800428a7`은 모바일 수면→컨디션 전환에서 첫 질문을 먼저 표시하고, 나머지 카드의 컨테이너에 고유 크기와 콘텐츠 가시성을 적용했다. 이 전환의 저장은 `requestAnimationFrame` 이후 타이머 태스크까지 기다리며 100ms 타이머가 이 순서를 앞지르지 않는다. `flushNow()`의 완료 대기와 `1 → 0` 직렬 저장은 테스트로 확인했다. 앱 자산 gzip은 홈 JS 139,047 B, 체크인 JS 154,758 B, 전역 CSS 17,691 B로 모두 통과했다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 40건, `git diff --check`가 통과했다. 새 빌드의 `Next` p75 80ms 목표는 Chrome 재측정 대기 중이다.
+
+로컬에서 빌드 `73074260800428a7`의 전체 Vitest 65개 파일 632건이 `act(...)` 경고 없이 통과했다. 4회 계측에서 홈의 콜드·웜 LCP와 INP는 1,124·416·80ms로 통과했고, 체크인은 1,056·368·120ms였다.
+
+후속 빌드 `20842ee8900c06c3`은 체크인의 모든 단계 저장을 프레임 이후 타이머 태스크에 유지하고, 미룬 컨디션 카드의 표시 예약을 단계 이탈 시 취소한다. 체크인에서만 프로필 구독 대기를 무입력 4.5초, 입력 후 1.2초로 조정했다. 앱 자산 gzip은 홈 JS 139,075 B, 체크인 JS 155,034 B, 전역 CSS 17,706 B다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 43건과 `git diff --check`가 통과했다. 신규 빌드의 `Back` 80ms 이하와 체크인 INP 88ms 이하 목표는 Chrome 재측정 대기 중이다.
+
+로컬에서 빌드 `20842ee8900c06c3`의 전체 Vitest 65개 파일 635건이 경고 없이 통과했다. 4회 계측에서 홈 INP p75는 96ms, 체크인은 112ms였다. 체크인 웜 방문은 모든 버튼이 통과했고, 콜드 방문의 `8 hr`와 `Next`에 지연이 남았다.
+
+후속 빌드 `9b885e300fb1c875`는 최초 서비스 워커 등록을 로드 후 최소 2.5초, 마지막 입력 후 650ms로 분산한다. 입력에 따른 대기는 로드 후 3.5초까지이며 유휴 콜백 타임아웃은 250ms다. 기존 워커와 필수 업데이트는 즉시 진행한다. 체크인은 이미 확인한 운영일과 같은 `/me/window` 응답에서 리렌더를 생략하고 첫 피로도 스케일의 렌더 비용을 줄였다. 서비스 워커 생성을 제외한 앱 자산 gzip은 홈 JS 139,310 B, 체크인 JS 155,469 B, 전역 CSS 17,736 B로 통과했다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 49건과 `git diff --check`를 통과했다. 새 빌드의 INP·LCP 및 실제 워커 설치·교체 계측은 미확인이다.
+
+로컬에서 빌드 `9b885e300fb1c875`의 전체 Vitest 65개 파일 641건이 통과했다. 브라우저 계측에서 홈은 전항목을 통과했고, 체크인 INP p75는 168ms였다. 두 비교 빌드의 ID는 Git 커밋이 아니어서 직접 소스 차분을 구할 수 없었다. Vite 엔트리 CSS `index-BwEELdBU.css`에서 체크인의 버튼·공지·상태 카드·바디맵 블러와 `body::before`의 80px 블러를 확인했다.
+
+후속 빌드 `f9aa8f075f279b63`은 체크인에서 블러와 광역 그림자를 제거하고, 첫 페인트 이후에 포커스와 전환 스크롤을 실행한다. 최초 워커 설치의 입력 리스너는 시각만 기록한다. `LAB`에 버튼별 입력 지연·처리·표시 시간과 지원 브라우저의 50ms 이상 긴 프레임을 추가했다. 서비스 워커 생성을 제외한 초기 gzip은 홈 JS 139,347 B, 체크인 JS 155,510 B, 공유 CSS 17,941 B다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 49건, 합성 계측 로그 검증과 `git diff --check`를 통과했다. 신규 빌드의 브라우저 계측은 미확인이다.
+
+로컬에서 빌드 `f9aa8f075f279b63`의 홈은 전체 성능 예산을 통과했고 체크인 INP p75는 112ms였다. 체크인 이벤트의 표시 지연은 52–89ms였다. 후속 빌드 `8ba6c54a483ddfd3`은 첫 HTML부터 체크인의 배경 애니메이션과 고정 배경 레이어를 제거하고, 질문 본문과 수면 위젯의 페인트를 격리한다. 체크인 `pointerdown`의 구독 대기 처리는 입력 시각만 기록한다. 미사용 구형 모달 스타일은 삭제하지 않고 확장 CSS에 보존했다. 엔트리 CSS는 비압축 83,312 B에서 82,643 B로 줄었다.
+
+수정 전 PWA·smoke 단독 실행에서 Windows 실패는 재현되지 않았다. 수정 후 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 49건, `git diff --check`가 통과했다. 서비스 워커 생성을 제외한 앱 자산 gzip은 홈 JS 139,435 B, 체크인 JS 155,592 B, 전역 CSS 17,820 B다. 새 빌드의 체크인 표시 지연 30ms 이하 및 INP 100ms 이하 여부는 브라우저 재계측이 필요하다.
+
+로컬에서 빌드 `8ba6c54a483ddfd3`의 전체 Vitest 65개 파일 641건이 실패 없이 통과했다. 체크인의 웜 버튼·콜드 `Back`은 통과했고, 콜드 `8 hr`는 248–480ms였다. 후속 빌드 `d15b8644944c043b`는 수면 카드의 중첩 페인트 격리와 클립 여백을 제거하고, 전환 정지 규칙을 해당 요소로 한정했다. 수면 위젯은 단색 표면과 얇은 보더를 사용하며, 선택을 지우는 동작의 자리를 미리 확보한다. 회귀 테스트에서 `8 hr` 클릭이 문서의 루트 라우트 속성이나 상위 셸 속성을 변경하지 않는 것을 확인했다.
+
+서비스 워커 생성을 제외한 앱 자산 gzip은 홈 JS 139,441 B, 체크인 JS 155,622 B, 전역 CSS 18,089 B로 예산을 통과했다. 타입 검사 3종, 공용 계약 동기화, 관련 Vitest 4개 파일 49건, `git diff --check`가 통과했다. 신규 빌드의 콜드 `8 hr` 표시 지연 50ms 이하 여부는 Chrome 재계측 대기 중이다.
+
+아래 자산별 표는 이전 실측 빌드 `234d70aea36a98ed` 기준이다.
+
+| `dist/assets/` 파일 | gzip 바이트 | 로드한 화면 |
+| --- | ---: | --- |
+| `config-YDWjhLAR.js` | 28,200 | 공용 |
+| `createLucideIcon-Dpie9XKp.js` | 1,570 | 공용 |
+| `index-CPMKssn3.js` | 78,283 | 공용 |
+| `index.esm-DDXW9IB5.js` | 9,261 | 공용 |
+| `react-D7Q68MmV.js` | 3,231 | 공용 |
+| `recordsGateway-Dpxyj3m4.js` | 712 | 공용 |
+| `useCheckin-supOHDo3.js` | 3,884 | 공용 |
+| `useMorningDraftStore-DH-lnINl.js` | 11,901 | 공용 |
+| `index-CrOoQiJm.css` | 17,471 | 공용 |
+| `flow-ip3wqqk4.js` | 4,467 | 홈 |
+| `refresh-cw-aCwwpr-o.js` | 252 | 홈 |
+| `useScopedRecords-DUe94oNV.js` | 1,867 | 홈 |
+| `CheckinWizard-mEhQaW7g.js` | 16,790 | 체크인 |
+| `activity-DJ-oUO98.js` | 227 | 체크인 |
+| `check-BLvBthVC.js` | 166 | 체크인 |
+| `chevron-right-BPTtvhFF.js` | 165 | 체크인 |
+| `clock-BTwgko1C.js` | 191 | 체크인 |
+| `sparkles-DvtTUYOj.js` | 321 | 체크인 |
+
+5단계 변경 파일
+
+| 구분 | 파일 |
+| --- | --- |
+| 진입점·빌드 | `index.html`, `vite.config.ts`, `src/App.tsx`, `src/main.tsx`, `src/vite-env.d.ts` |
+| CSS 통합 | `src/styles/protocol.css`. 통합 후 제거된 원본은 `src/index.css`, `src/components/actor/actor-pilot.css`, `src/design-engineering.css`, `src/product-design.css`, `src/quiet-precision.css` |
+| 배우 화면 | `src/components/actor/ActorPrimitives.tsx`, `src/components/actor/InteractiveBodyConditionMapper.tsx`, `src/components/dashboard/TodayDashboard.tsx`, `src/components/ui/BottomNav.tsx`, `src/routes/me/trends.tsx`, `public/assets/bodymap/body_anterior.webp` |
+| 체크인·기록 | `src/features/checkin/CheckinWizard.tsx`, `src/features/checkin/checkinGateway.ts`, `src/features/checkin/morningPresentation.ts`, `src/features/checkin/useCheckin.ts`, `src/features/records/useScopedRecords.ts`, `src/services/checkinSubmission.ts`, `src/services/morningCheck.ts` |
+| PWA·인증 | `src/components/ui/AppUpdatePrompt.tsx`, `src/stores/useAppUpdateState.ts`, `src/stores/useAuthStore.ts`, `src/api/apiClient.ts`, `src/firebase/config.ts`, `src/firebase/database.ts`, `src/services/firebaseService.ts`, `src/services/actorBootstrap.ts` |
+| 저장 수명 | `src/stores/useMorningDraftStore.ts`, `src/stores/useOfflineQueueStore.ts`, `src/utils/actorStorageLifetime.ts`, `src/utils/encryptedActorBootstrap.ts`, `src/utils/encryptedMorningDraft.ts`, `src/utils/encryptedQueueStorage.ts`, `src/utils/storage.ts` |
+| 검증 및 기록 | `scripts/measure-protocol-budgets.mjs`, `scripts/protocol-browser-acceptance.mjs`, `src/setupTests.ts`, `src/__tests__/actorPilotUx.test.tsx`, `src/__tests__/gateC0AppCheckProvider.test.ts`, `src/__tests__/growthLoopGuard.test.ts`, `src/__tests__/morningIntake.test.ts`, `src/__tests__/protocolPwaLifetime.test.tsx`, `src/__tests__/smoke.test.tsx`, `src/__tests__/uxReleaseGuard.test.ts`, `plan.md` |
+
 - [ ] **6. 검증된 경로 전환과 레거시 정리.** 삭제 후보표의 호출자·기존 PWA 호환 기간·합성 회귀와 롤백을 점검한다. 저장 경로와 이전 데이터는 별도 승인 없이 폐기하지 않는다. `npx tsc --noEmit` 및 `-p tsconfig.app.json`, `-p tsconfig.node.json`, `-p functions/tsconfig.json`으로 실제 프로젝트를 각각 검사하고 전체 테스트, lint, PWA 빌드, Functions 진입점, 로컬 합성 Firestore Rules와 대표 브라우저 시나리오를 확인한다. 동일 타입 검사는 앞선 변경 단계마다 실행한다.
 
 ### 수용 예시

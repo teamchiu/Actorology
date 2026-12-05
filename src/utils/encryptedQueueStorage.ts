@@ -1,3 +1,5 @@
+import { captureActorStorageEpoch } from './actorStorageLifetime';
+
 interface StoredQueueItem {
   id: string;
   userId: string;
@@ -70,7 +72,7 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-async function getOrCreateKey(database: IDBDatabase, userId: string): Promise<CryptoKey> {
+async function getOrCreateKey(database: IDBDatabase, userId: string, assertCurrent: () => void): Promise<CryptoKey> {
   const readTransaction = database.transaction([KEY_STORE, QUEUE_STORE], 'readonly');
   const readDone = transactionDone(readTransaction);
   const [existing, draftCount] = await Promise.all([
@@ -102,18 +104,25 @@ async function getOrCreateKey(database: IDBDatabase, userId: string): Promise<Cr
     await writeDone;
     throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
   }
+  assertCurrent();
   writeTransaction.objectStore(KEY_STORE).add({ userId, key });
   await writeDone;
   return key;
 }
 
-export async function persistEncryptedQueueItem(item: Omit<DecryptedQueueItem, 'id'>): Promise<void> {
+export async function persistEncryptedQueueItem(item: Omit<DecryptedQueueItem, 'id'>, canWrite = () => true): Promise<void> {
+  const assertCurrent = captureActorStorageEpoch(item.userId);
   const database = await openDatabase();
   try {
-    const key = await getOrCreateKey(database, item.userId);
+    const assertWritable = () => {
+      assertCurrent();
+      if (!canWrite()) throw new Error('OFFLINE_QUEUE_SCOPE_CHANGED');
+    };
+    const key = await getOrCreateKey(database, item.userId, assertWritable);
     const { iv, ciphertext } = await encryptPayload(key, item.payload);
     const id = `${item.userId}:${item.productionId}:${item.date}`;
     const transaction = database.transaction(QUEUE_STORE, 'readwrite');
+    assertWritable();
     transaction.objectStore(QUEUE_STORE).put({
       id,
       userId: item.userId,
@@ -141,6 +150,7 @@ async function encryptPayload(key: CryptoKey, payload: unknown): Promise<ActorCi
 // Partial drafts share the proven non-extractable actor key, not queue records.
 // If ciphertext already exists, loss of its key must never trigger rotation.
 export async function encryptActorPayload(userId: string, payload: unknown, requireExistingKey: boolean): Promise<ActorCiphertext> {
+  const assertCurrent = captureActorStorageEpoch(userId);
   const database = await openDatabase();
   try {
     let key: CryptoKey;
@@ -151,7 +161,7 @@ export async function encryptActorPayload(userId: string, payload: unknown, requ
       await done;
       if (!stored?.key) throw new EncryptedQueueStorageError('KEY_UNAVAILABLE');
       key = stored.key;
-    } else key = await getOrCreateKey(database, userId);
+    } else key = await getOrCreateKey(database, userId, assertCurrent);
     return await encryptPayload(key, payload);
   } finally { database.close(); }
 }
@@ -175,9 +185,10 @@ export async function inspectEncryptedQueue(userId: string): Promise<{
   items: DecryptedQueueItem[];
   failures: Array<{ id: string; code: 'DECRYPTION_FAILED' }>;
 }> {
+  const assertCurrent = captureActorStorageEpoch(userId);
   const database = await openDatabase();
   try {
-    const key = await getOrCreateKey(database, userId);
+    const key = await getOrCreateKey(database, userId, assertCurrent);
     const transaction = database.transaction(QUEUE_STORE, 'readonly');
     const stored = await requestResult<StoredQueueItem[]>(
       transaction.objectStore(QUEUE_STORE).index('userId').getAll(userId),
@@ -207,6 +218,7 @@ export async function inspectEncryptedQueue(userId: string): Promise<{
         failures.push({ id: item.id, code: 'DECRYPTION_FAILED' });
       }
     }
+    assertCurrent();
     return { items: items.sort((a, b) => a.enqueuedAt - b.enqueuedAt), failures };
   } finally {
     database.close();
@@ -241,7 +253,7 @@ export async function deleteEncryptedQueueItem(id: string, expectedRevision?: st
   }
 }
 
-export async function clearEncryptedQueue(userId?: string): Promise<void> {
+export async function clearEncryptedQueue(userId?: string, retainKey = false): Promise<void> {
   const database = await openDatabase();
   try {
     const transaction = database.transaction([QUEUE_STORE, KEY_STORE], 'readwrite');
@@ -252,10 +264,19 @@ export async function clearEncryptedQueue(userId?: string): Promise<void> {
     } else {
       const keys = await requestResult<IDBValidKey[]>(queueStore.index('userId').getAllKeys(userId));
       keys.forEach((key) => queueStore.delete(key));
-      transaction.objectStore(KEY_STORE).delete(userId);
+      if (!retainKey) transaction.objectStore(KEY_STORE).delete(userId);
     }
     await transactionDone(transaction);
   } finally {
     database.close();
   }
+}
+
+export async function clearEncryptedActorKey(uid: string): Promise<void> {
+  const database = await openDatabase();
+  try {
+    const transaction = database.transaction(KEY_STORE, 'readwrite');
+    transaction.objectStore(KEY_STORE).delete(uid);
+    await transactionDone(transaction);
+  } finally { database.close(); }
 }

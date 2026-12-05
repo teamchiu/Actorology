@@ -11,8 +11,9 @@ import {
   where,
   writeBatch
 } from 'firebase/firestore';
-import { getDownloadURL, ref as storageRef, uploadString } from 'firebase/storage';
-import { db, storage } from '../firebase/config';
+import { getDownloadURL, getStorage, ref as storageRef, uploadString } from 'firebase/storage';
+import { app } from '../firebase/config';
+import { db } from '../firebase/database';
 import { apiClient } from '../api/apiClient';
 import type { DayMetrics, DailyAnswers } from '../utils/scienceEngine';
 import type { ActorHealthRecord, ActorHealthSummary, ProductionCheckinSummary, FirestoreCheckin, UserProfileSummary, ProductionSummary, SceneSummary } from '../types';
@@ -414,7 +415,7 @@ export const firebaseService = {
     }
 
     const dataURL = await createProfilePhotoDataUrl(file);
-    const avatarRef = storageRef(storage, `profile_photos/${uid}/avatar.jpg`);
+    const avatarRef = storageRef(getStorage(app), `profile_photos/${uid}/avatar.jpg`);
     await uploadString(avatarRef, dataURL, 'data_url', {
       contentType: 'image/jpeg',
       cacheControl: 'private,max-age=3600',

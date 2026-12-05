@@ -98,7 +98,7 @@ describe('production launch blocker regressions', () => {
     expect(functions).toContain("runtime_mode: 'runtime_legacy'");
     expect(functions).toContain("actor_visibility_policy: 'raw_answers_only_v1_2'");
     expect(functions).toContain('...LEGACY_DAILY_CHECK_CONTRACT');
-    expect(dashboard).toContain('data-legacy-metrics-hidden');
+    expect(read('src/components/dashboard/TodayFrame.tsx')).toContain('data-legacy-metrics-hidden');
     expect(dashboard).toContain('복합 점수, 위험 등급, 촬영 적합성 판단은 표시하지 않습니다.');
     expect(dashboard).not.toContain('<ReadinessHero');
     expect(dashboard).not.toContain('today.readiness <');

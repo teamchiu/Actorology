@@ -1,6 +1,7 @@
-import { useAuthStore } from '../stores/useAuthStore';
+import { blockActorContext, useAuthStore } from '../stores/useAuthStore';
 import { auth, getAppCheckToken, getLimitedUseAppCheckToken } from '../firebase/config';
 import type { User } from 'firebase/auth';
+import { requireAppUpdate } from '../stores/useAppUpdateState';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -40,7 +41,17 @@ export function getApiErrorDetails(error: unknown): ApiErrorDetails | null {
   };
 }
 
-export const apiClient = (endpoint: string, options: ApiClientOptions = {}) => request(endpoint, options);
+export const apiClient = async (endpoint: string, options: ApiClientOptions = {}) => {
+  if (!/^(GET|HEAD)$/i.test(options.method ?? 'GET')) return request(endpoint, options);
+  const controller = new AbortController();
+  const owner = useAuthStore.getState().user?.uid;
+  const unsubscribe = useAuthStore.subscribe(state => {
+    if (state.user?.uid !== owner || state.isLocked || state.contextSource === 'BLOCKED') controller.abort();
+  });
+  const signal = options.signal ? AbortSignal.any([options.signal, controller.signal]) : controller.signal;
+  try { return await request(endpoint, { ...options, signal }); }
+  finally { unsubscribe(); }
+};
 
 export function readActorBootstrapRequest(user: User, productionId: string | undefined, signal: AbortSignal) {
   const query = new URLSearchParams(productionId === undefined ? {} : { productionId });
@@ -59,7 +70,7 @@ async function request(endpoint: string, options: ApiClientOptions, bootstrapUse
   };
 
   // Decision A-01.3: Multi-layer Network Gate
-  if (bootstrapUser ? !bootstrapAllowed() : state.isLocked) {
+  if (bootstrapUser ? !bootstrapAllowed() : state.isLocked || state.contextSource === 'BLOCKED') {
     if (import.meta.env.DEV) {
       console.warn('[Kodari Audit] Network Locked: Request blocked. Awaiting secure unlock from sequence.');
     }
@@ -117,7 +128,14 @@ async function request(endpoint: string, options: ApiClientOptions, bootstrapUse
   const requestOptions = { ...options };
   delete requestOptions.appCheckTokenMode;
   if (method !== 'GET' && method !== 'HEAD') delete requestOptions.signal;
+  if (!bootstrapUser) {
+    const current = useAuthStore.getState();
+    if (current.isLocked || current.contextSource === 'BLOCKED' || current.user?.uid !== user?.uid) {
+      throw new Error('NETWORK_SCOPE_CHANGED');
+    }
+  }
   const response = await fetch(requestUrl, { ...requestOptions, headers });
+  readSignal?.throwIfAborted();
 
   if (!response.ok) {
     // Parse server error body for accurate code propagation
@@ -130,8 +148,17 @@ async function request(endpoint: string, options: ApiClientOptions, bootstrapUse
     } catch {
       // Body not JSON — use defaults
     }
+    readSignal?.throwIfAborted();
+    if (errorCode === 'CLIENT_UPGRADE_REQUIRED' && useAuthStore.getState().user?.uid === user?.uid) requireAppUpdate();
+    if (user && /^\/(?:api\/)?me\/(?:protocol\/|daily-check)/.test(normalizedEndpoint) &&
+        (['CONSENT_REQUIRED', 'CONSENT_INVALID', 'PRODUCTION_ACCESS_DENIED', 'MEMBERSHIP_REQUIRED', 'ACTOR_ACCESS_DENIED'].includes(errorCode) ||
+          (response.status === 403 && errorCode === '403'))) {
+      blockActorContext(user.uid);
+    }
     throw new ApiError(response.status, errorCode, errorMessage);
   }
 
-  return response.json();
+  const body = await response.json();
+  readSignal?.throwIfAborted();
+  return body;
 }
