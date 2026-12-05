@@ -268,7 +268,7 @@ const CheckinHeader = memo(function CheckinHeader({ lang, step, heading }: { lan
         aria-valuemin={1}
         aria-valuemax={4}
         className="morning-check__progress"
-        style={{ ['--step' as string]: step + 1 }}
+        style={{ ['--checkin-progress' as string]: (step + 1) / 4 }}
       />
     </div>
   );

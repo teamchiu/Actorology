@@ -2246,14 +2246,10 @@
   --t-accent: #00D68F;   /* Live data accent */
 
   /* ── Type Scale (measured, not arbitrary) ── */
-  --size-xxl: clamp(36px, 9vw, 48px);
-  --size-xl:  clamp(26px, 7vw, 32px);
   --size-lg:  clamp(18px, 5vw, 22px);
   --size-md:  15px;
   --size-sm:  13px;
-  --size-xs:  11px;
   --size-2xs: 10px;
-  --size-3xs: 9px;
 
   /* ── Font Stack ── */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -2271,7 +2267,6 @@
   --ease-out:     cubic-bezier(0.0, 0.0, 0.2, 1);
   --dur-fast:     120ms;
   --dur-mid:      280ms;
-  --dur-slow:     480ms;
 
   /* ── Shadows (depth without drama) ── */
   --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.5);
@@ -2285,7 +2280,6 @@
   --safe-top:     env(safe-area-inset-top, 0px);
   --nav-height:   68px;
   --app-width: min(100vw, 430px);
-  --ops-width: min(1120px, calc(100vw - 40px));
   color-scheme: dark;
 }
 
@@ -2301,17 +2295,11 @@
   --ring-focus: conic-gradient(from 220deg, #FF3B5C, #FF6B81, #FF5470, #FF3B5C);
 
   /* ── Aurora Glow (ambient background effect per tone) ── */
-  --aurora-ready: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(0, 214, 143, 0.10), transparent 70%);
-  --aurora-watch: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(245, 166, 35, 0.08), transparent 70%);
-  --aurora-focus: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255, 59, 92, 0.08), transparent 70%);
   --aurora-neutral: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(240, 239, 232, 0.04), transparent 70%);
 
   /* ── Glass Material ── */
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(24px) saturate(160%);
-  --glass-hover-bg: rgba(255, 255, 255, 0.065);
-  --glass-hover-border: rgba(255, 255, 255, 0.12);
 }
 
 ::selection { background: rgba(0, 214, 143, 0.24); }
@@ -2531,11 +2519,6 @@ svg { flex-shrink: 0; }
 
 /* Live pulse dot */
 
-@keyframes pulse-anim {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.35; transform: scale(0.75); }
-}
-
 /* ─── Button System ─────────────────────────────────────────────────────── */
 /* Jony: "The most profound technologies are those that disappear."
    Buttons should feel like natural objects, not UI elements. */
@@ -2646,11 +2629,6 @@ svg { flex-shrink: 0; }
 
 /* ─── Skeleton Loading ───────────────────────────────────────────────────── */
 
-@keyframes skeleton-wave {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
 /* ─── Progress Bar (axis) ────────────────────────────────────────────────── */
 
 /* ─── Layout Helpers ─────────────────────────────────────────────────────── */
@@ -2658,18 +2636,6 @@ svg { flex-shrink: 0; }
 /* ─── Auth Screen ────────────────────────────────────────────────────────── */
 
 /* ── Character Stage (full-frame brand artifact) ── */
-
-@keyframes authCharacterPulse {
-  0%, 100% {
-    opacity: 0.2;
-    transform: translateX(-50%) scaleX(0.7);
-  }
-  50% {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(1);
-    box-shadow: 0 0 20px rgba(0, 214, 143, 0.4);
-  }
-}
 
 /* Auth mode selector */
 
@@ -2862,10 +2828,6 @@ svg { flex-shrink: 0; }
 /* Empty copy */
 
 /* ─── Animate spin (for refresh icon) ───────────────────────────────────── */
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
 
 
 /* ─── Top Nav Brand & Links (AdminTopNav component) ─────────────────────── */
@@ -2944,7 +2906,6 @@ svg { flex-shrink: 0; }
   flex: 1;
 }
 
-.pending-approval-shell,
 .production-access-empty,
 .system-boot-loader {
   min-height: 100vh;
@@ -3267,7 +3228,6 @@ body{background-image:radial-gradient(circle at 50% -12%,rgba(101,214,166,.055),
 /* Evidence-based actor baseline: seven short review domains. */
 
 /* Daily Check vertical rhythm: comfortable before, during and after check-in. */
-@keyframes checkin-state-pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 
 /* UX safety and accessibility release gate. */
 .session-lock-screen{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(101,214,166,.08),transparent 32%),#090b0c;color:var(--t-ink)}
@@ -3429,11 +3389,6 @@ a:active {
 /* Authentication keeps its established cinematic character language. */
 
 /* Authentication — the character is the product object, not decoration. */
-
-@keyframes authProductPulse {
-  0%, 100% { opacity: 0.35; transform: scaleX(0.55); transform-origin: right; }
-  50% { opacity: 1; transform: scaleX(1); transform-origin: right; }
-}
 
 .chiu-primary-btn {
   min-height: 54px;
@@ -3690,8 +3645,6 @@ button:active:not(:disabled),
   --de-radius-md: 14px;
   --de-radius-lg: 18px;
   --de-radius-xl: 24px;
-  --de-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.035) inset,
-    0 14px 40px rgba(0, 0, 0, 0.2);
   --de-shadow-float: 0 24px 70px rgba(0, 0, 0, 0.44);
 
   --product-bg: var(--de-bg);
@@ -4046,6 +3999,8 @@ button:disabled,
 }
 .protocol-ui .morning-check__card--sleep { content-visibility: visible; }
 .morning-check__panel[data-active="false"] { content-visibility: hidden; }
+/* The first condition card is visible as soon as its panel opens. */
+.protocol-ui .morning-check__panel > .morning-check__card--condition { content-visibility: visible; }
 .morning-check .ios-card-body { contain: layout style; }
 .morning-check .morning-check__card--condition .ios-card-body {
   background: #171c1e;
@@ -4109,6 +4064,12 @@ html[data-checkin-route] .protocol-ui :is(.actor-pilot__wordmark span, .actor-pi
 html[data-checkin-route] .protocol-ui .morning-check [role='progressbar']::after {
   box-shadow: none;
   text-shadow: none;
+}
+
+.morning-check .morning-check__progress::after {
+  width: 100%;
+  transform: scaleX(var(--checkin-progress));
+  transform-origin: left center;
 }
 
 html[data-checkin-route] .protocol-ui .actor-pilot__page {
@@ -4206,6 +4167,68 @@ html[data-checkin-route] .protocol-ui .morning-check input[type='range']::-moz-r
 }
 
 /* Styles loaded by extended routes */
+
+:root {
+  --size-xxl: clamp(36px, 9vw, 48px);
+  --size-xl:  clamp(26px, 7vw, 32px);
+  --size-xs:  11px;
+  --size-3xs: 9px;
+  --dur-slow:     480ms;
+  --ops-width: min(1120px, calc(100vw - 40px));
+  --aurora-ready: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(0, 214, 143, 0.10), transparent 70%);
+  --aurora-watch: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(245, 166, 35, 0.08), transparent 70%);
+  --aurora-focus: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255, 59, 92, 0.08), transparent 70%);
+  --glass-blur: blur(24px) saturate(160%);
+  --glass-hover-bg: rgba(255, 255, 255, 0.065);
+  --glass-hover-border: rgba(255, 255, 255, 0.12);
+  --de-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.035) inset,
+    0 14px 40px rgba(0, 0, 0, 0.2);
+}
+
+.pending-approval-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000;
+  color: var(--t-ink);
+}
+
+@keyframes pulse-anim {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.75); }
+}
+
+@keyframes skeleton-wave {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes authCharacterPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateX(-50%) scaleX(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+    box-shadow: 0 0 20px rgba(0, 214, 143, 0.4);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes checkin-state-pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+
+@keyframes authProductPulse {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.55); transform-origin: right; }
+  50% { opacity: 1; transform: scaleX(1); transform-origin: right; }
+}
 
 .actor-vitality-modal-overlay {
   -webkit-backdrop-filter: blur(12px);
